@@ -2053,6 +2053,18 @@ export function settlementSweep({
     }
     if (dropped.length) writeRepoFile(repo, REGISTRY_REL, `${JSON.stringify(registry, null, 2)}\n`);
 
+    // THE FINAL ACCOUNT (WLD-266, POS-1291). Every restoration decision above is made (a kept frame was put back into the tree and taken out of
+    // `unpublished`; a returned frame was held back and taken out of `published`), so `unpublished` and `withdrawn` now say what this crossing finally
+    // removed. A mark that was written as a published row (a drop's hand-off prints one) and then lawfully removed in the same crossing, as the bottle
+    // was on 2026-11-30 once its owner's welcome made it a visitor's unbacked thing on another household's ground, is not a publication: the tree
+    // does not hold it, the registry row is gone, and the counts, the commit line and the report must say so. Only an id explicitly declared removed leaves
+    // the list: nothing here asks whether a file exists, so a mark that is missing with no declaration is still reported as it was and the harm gate's
+    // two-way check (`lost`) still refuses it.
+    {
+      const removedIds = new Set(unpublished.map((item) => item.id));
+      for (let i = published.length - 1; i >= 0; i--) if (removedIds.has(published[i].id)) published.splice(i, 1);
+    }
+
     // Now the gate, and it wants a CLEAN tree: an error refuses as it always
     // has. There is no second arm any more — the re-home that used to survive
     // its own pass cannot exist, because "the settlement writes a mark once;

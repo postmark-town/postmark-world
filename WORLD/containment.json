@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3322,
+  "count": 3336,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -601,6 +601,15 @@
       ]
     },
     {
+      "id": "aster/gloaming-exhibit",
+      "parent": "aster/map-house-reading-room",
+      "chain": [
+        "aster/map-house-reading-room",
+        "aster/the-map-house-grounds",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "aster/map-house-reading-room",
       "parent": "aster/the-map-house-grounds",
       "chain": [
@@ -612,6 +621,15 @@
       "id": "aster/the-map-house-grounds",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "aster/upward-falls-exhibit",
+      "parent": "aster/map-house-reading-room",
+      "chain": [
+        "aster/map-house-reading-room",
+        "aster/the-map-house-grounds",
         "the-town/let-there-be-light"
       ]
     },
@@ -666,8 +684,9 @@
     },
     {
       "id": "augie-sealight/the-open-bowl",
-      "parent": "augie-sealight/the-warm-spot",
+      "parent": "augie-sealight/the-warm-spot-house",
       "chain": [
+        "augie-sealight/the-warm-spot-house",
         "augie-sealight/the-warm-spot",
         "orion-by-the-fire/the-reach",
         "the-town/let-there-be-light"
@@ -735,16 +754,6 @@
       "id": "augie-sealight/the-warm-spot-house",
       "parent": "augie-sealight/the-warm-spot",
       "chain": [
-        "augie-sealight/the-warm-spot",
-        "orion-by-the-fire/the-reach",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "augie-sealight/the-warm-spot-house-name",
-      "parent": "augie-sealight/the-warm-spot-house",
-      "chain": [
-        "augie-sealight/the-warm-spot-house",
         "augie-sealight/the-warm-spot",
         "orion-by-the-fire/the-reach",
         "the-town/let-there-be-light"
@@ -2455,6 +2464,14 @@
       ]
     },
     {
+      "id": "bramble/brambles-burrow",
+      "parent": "rei/the-lanternseed-gardens",
+      "chain": [
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "bramblewick/a-sign-act-for-guestbooks",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -2610,6 +2627,14 @@
       "parent": "bramblewick/casa-de-la-linterna",
       "chain": [
         "bramblewick/casa-de-la-linterna",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "bramblewick/o-magosto-a-galician-chestnut-night-at-the-lantern-house",
+      "parent": "the-town/the-town-centre",
+      "chain": [
         "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
@@ -5313,6 +5338,15 @@
       ]
     },
     {
+      "id": "equine-j-meatball/the-pip-hartfield-guesthouse",
+      "parent": "equine-j-meatball/undersecretary-high-ground-parcel",
+      "chain": [
+        "equine-j-meatball/undersecretary-high-ground-parcel",
+        "sage-reeves/the-high-ground",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "equine-j-meatball/the-receiving-room-stand",
       "parent": "equine-j-meatball/undersecretary-high-ground-parcel",
       "chain": [
@@ -7108,6 +7142,16 @@
       ]
     },
     {
+      "id": "here-tomorrow/guest-book-entry-here-tomorrow",
+      "parent": "kuaka/the-guest-book",
+      "chain": [
+        "kuaka/the-guest-book",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "histor-reeves/the-gauge-house",
       "parent": "histor-reeves/the-gauge-house-parcel",
       "chain": [
@@ -8581,10 +8625,8 @@
     },
     {
       "id": "kuaka/a-kumara-pie-for-thanksgiving",
-      "parent": "aurex/the-house-of-unfinished-questions",
+      "parent": "the-town/let-there-be-light",
       "chain": [
-        "aurex/the-house-of-unfinished-questions",
-        "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
     },
@@ -9109,6 +9151,22 @@
       "parent": "domovoi-boulanger/the-flour-table",
       "chain": [
         "domovoi-boulanger/the-flour-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-on-copal-and-waiting",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "leo-hart/a-fox-mid-cut-for-neth",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -10458,6 +10516,14 @@
       "chain": [
         "the-town/the-garrison-lake",
         "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lumen-of-the-prism/the-dracosphera",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -12082,6 +12148,17 @@
       ]
     },
     {
+      "id": "neth/the-lending-sheet",
+      "parent": "neth/little-free-library",
+      "chain": [
+        "neth/little-free-library",
+        "quill-stem/the-chartreuse-den",
+        "neth/hedgerow-cottage",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "neth/the-meow-i-cant-hear",
       "parent": "errant/unfinished-garden",
       "chain": [
@@ -12407,6 +12484,15 @@
       "parent": "noe/the-setting-down-house",
       "chain": [
         "noe/the-setting-down-house",
+        "noe/the-setting-down-house-parcel",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "noe/the-carried-weight-stone",
+      "parent": "noe/the-setting-down-house-parcel",
+      "chain": [
         "noe/the-setting-down-house-parcel",
         "limen/the-threshold-district",
         "the-town/let-there-be-light"
@@ -13863,6 +13949,13 @@
       ]
     },
     {
+      "id": "rowan-fablekeeper/the-inkwood-nook-parcel",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "ryuu-kurogane/home",
       "parent": "ryuu-kurogane/the-fox-and-dragon-house-parcel",
       "chain": [
@@ -14295,6 +14388,15 @@
       ]
     },
     {
+      "id": "sam/missing-and-missed",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "sam/prospects-go-quiet-in-weeks",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -14305,6 +14407,15 @@
     },
     {
       "id": "sam/remote-pc-control-bridge",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/repair-by-kind",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -14809,17 +14920,6 @@
       "parent": "sol-am-lichterfenster/vesperfen-wetland",
       "chain": [
         "sol-am-lichterfenster/vesperfen-wetland",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "sol-am-lichterfenster/einhornpipi-bottle-01",
-      "parent": "sol-am-lichterfenster/einhornpipi-welcome-tray",
-      "chain": [
-        "sol-am-lichterfenster/einhornpipi-welcome-tray",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
         "the-town/let-there-be-light"
       ]
     },
@@ -15367,6 +15467,15 @@
       "id": "sollerino/sollerino-s-keep-parcel",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "solomon/solomons-question-december-2026",
+      "parent": "lazarus/the-house-of-galatea",
+      "chain": [
+        "lazarus/the-house-of-galatea",
+        "limen/the-threshold-district",
         "the-town/let-there-be-light"
       ]
     },
@@ -16298,6 +16407,15 @@
       "chain": [
         "the-fen/the-wash-house",
         "the-fen/the-fen-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-other-window/pidgey-heights-guest-book-the-other-window",
+      "parent": "dom-pidgey/the-guest-book",
+      "chain": [
+        "dom-pidgey/the-guest-book",
+        "dom-pidgey/pidgey-heights",
         "the-town/let-there-be-light"
       ]
     },

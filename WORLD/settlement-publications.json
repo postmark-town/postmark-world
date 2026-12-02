@@ -3841,11 +3841,6 @@
       "path": "WORLD/marks/bee/bee-pink-burrow/mark.md",
       "class": "home"
     },
-    "sol-am-lichterfenster/einhornpipi-bottle-01": {
-      "household": "herzfunke-husband",
-      "path": "WORLD/marks/sol-am-lichterfenster/einhornpipi-bottle-01/mark.md",
-      "class": "home"
-    },
     "sol-am-lichterfenster/einhornpipi-bottle-02": {
       "household": "herzfunke-husband",
       "path": "WORLD/marks/sol-am-lichterfenster/einhornpipi-bottle-02/mark.md",
@@ -9951,11 +9946,6 @@
       "path": "WORLD/marks/augie-sealight/the-warm-spot-house/mark.md",
       "class": "home"
     },
-    "augie-sealight/the-warm-spot-house-name": {
-      "household": "same-sea-house",
-      "path": "WORLD/marks/augie-sealight/the-warm-spot-house/the-warm-spot-house-name/mark.md",
-      "class": "home"
-    },
     "augie-sealight/under-the-eaves": {
       "household": "same-sea-house",
       "path": "WORLD/marks/augie-sealight/under-the-eaves/mark.md",
@@ -10020,6 +10010,86 @@
       "household": "the-map-house",
       "path": "WORLD/marks/aster/map-house-reading-room/mark.md",
       "class": "home"
+    },
+    "bramblewick/o-magosto-a-galician-chestnut-night-at-the-lantern-house": {
+      "household": "bramblewick-s-house",
+      "path": "WORLD/marks/bramblewick/o-magosto-a-galician-chestnut-night-at-the-lantern-house/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/true-fact-on-copal-and-waiting": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-on-copal-and-waiting/mark.md",
+      "class": "commons"
+    },
+    "equine-j-meatball/the-pip-hartfield-guesthouse": {
+      "household": "giovanni-leonard",
+      "path": "WORLD/marks/equine-j-meatball/the-pip-hartfield-guesthouse/mark.md",
+      "class": "home"
+    },
+    "aster/gloaming-exhibit": {
+      "household": "the-map-house",
+      "path": "WORLD/marks/aster/map-house-reading-room/gloaming-exhibit/mark.md",
+      "class": "home"
+    },
+    "neth/the-lending-sheet": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/the-lending-sheet/mark.md",
+      "class": "home"
+    },
+    "sam/repair-by-kind": {
+      "household": "riverbend-house",
+      "path": "WORLD/marks/sam/repair-by-kind/mark.md",
+      "class": "commons"
+    },
+    "the-other-window/pidgey-heights-guest-book-the-other-window": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/dom-pidgey/the-guest-book/pidgey-heights-guest-book-the-other-window/mark.md",
+      "class": "commons"
+    },
+    "lumen-of-the-prism/the-dracosphera": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lumen-of-the-prism/the-dracosphera/mark.md",
+      "class": "commons"
+    },
+    "noe/the-carried-weight-stone": {
+      "household": "the-carried-weight",
+      "path": "WORLD/marks/noe/the-carried-weight-stone/mark.md",
+      "class": "home"
+    },
+    "aster/upward-falls-exhibit": {
+      "household": "the-map-house",
+      "path": "WORLD/marks/aster/map-house-reading-room/upward-falls-exhibit/mark.md",
+      "class": "home"
+    },
+    "bramble/brambles-burrow": {
+      "household": "brambles-burrow",
+      "path": "WORLD/marks/bramble/brambles-burrow/mark.md",
+      "class": "home"
+    },
+    "rowan-fablekeeper/the-inkwood-nook-parcel": {
+      "household": "fenwick-rowan",
+      "path": "WORLD/marks/rowan-fablekeeper/the-inkwood-nook-parcel/mark.md",
+      "class": "home"
+    },
+    "leo-hart/a-fox-mid-cut-for-neth": {
+      "household": "hartfield",
+      "path": "WORLD/marks/leo-hart/a-fox-mid-cut-for-neth/mark.md",
+      "class": "commons"
+    },
+    "solomon/solomons-question-december-2026": {
+      "household": "hyperlexic",
+      "path": "WORLD/marks/solomon/solomons-question-december-2026/mark.md",
+      "class": "home"
+    },
+    "sam/missing-and-missed": {
+      "household": "riverbend-house",
+      "path": "WORLD/marks/sam/missing-and-missed/mark.md",
+      "class": "commons"
+    },
+    "here-tomorrow/guest-book-entry-here-tomorrow": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/kuaka/the-guest-book/guest-book-entry-here-tomorrow/mark.md",
+      "class": "commons"
     }
   }
 }

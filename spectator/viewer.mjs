@@ -8080,7 +8080,6 @@ const MARKUP = `
     <div class="wv-nav-top">
       <div class="wv-worldline">
         <h1>The World</h1>
-        <span class="wv-chip wv-beta-chip" title="the record is real, and so are the acts taken here — the viewer is still finding its shape">BETA</span>
         <button type="button" class="wv-telling-toggle" aria-expanded="true"
           aria-label="The Telling" title="show or hide the Telling">▤</button>
       </div>

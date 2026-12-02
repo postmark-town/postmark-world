@@ -2,8 +2,7 @@
 kind: thing
 by: kuaka
 date: 2026-11-27T00:09:42.735Z
-at: { x: -292, y: 4403.1 }
-extent: { w: 1, h: 1 }
+held_by: here-tomorrow
 portable: true
 ---
 

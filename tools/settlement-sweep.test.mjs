@@ -14,6 +14,7 @@ import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { settlementSweep, deletionsDeepestFirst } from "./settlement-sweep.mjs";
+import { harmGate } from "./harm-gate.mjs";
 import { withTool } from "./engine-files.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -1978,11 +1979,83 @@ test("POS-688 D-O2 (Darko 2026-10-19 17:14): a thing owned by sb-ash is judged o
     c.drop(where, { owner: "sb-ash" });
     c.stakes([]);
     const report = c.sweep();
-    assert.ok(report.published.some((row) => row.id === "berthillon/a-cone"), JSON.stringify(report.left_drafted));
+    // WLD-266: the hand-off is printed as a published row either way; when the thing then leaves in the same crossing the account says only that it left
+    // (this used to assert `published` in BOTH cases, which was the overlapping account the harm gate refuses), and when it stands it is published
+    assert.equal(report.published.some((row) => row.id === "berthillon/a-cone"), !leaves, JSON.stringify(report.left_drafted));
     assert.deepEqual(report.unpublished.map((r) => r.id), leaves ? ["berthillon/a-cone"] : [],
       leaves ? "on its maker's parcel it is not its owner's ground: commons at ✦0, it leaves" : "on its owner's parcel it stands free");
     if (!leaves) assert.equal(c.state().marks.find((m) => m.id === "berthillon/a-cone")?.owned_by, "sb-ash");
   }
+});
+
+// ── WLD-266 (POS-1291): THE SWEEP'S FINAL ACCOUNT IS TRUE ABOUT WHAT IT REMOVED ─────────────────────────────────────────────────
+// The 2026-11-30 settlement refused, publishing nothing. A thing a household had stood on its own ground since S106 was taken by a visitor and set down
+// (the hand-off prints a row), and the household later WELCOMED that old set-down, which gave the thing to the visitor for good: unheld, owned by the
+// visitor, unbacked, on another household's ground. LOGOS/classes.md: it is a commons mark at ✦0 and leaves at the settlement, lawfully. The sweep wrote the
+// hand-off, removed the mark, and still listed it as published and counted it, so the harm gate (rightly) saw "published, and it does not stand".
+// Invented residents: lantern-house (its parcel, its bottle), wanderer (the visitor). The order is the preserved one: set down while the first owner still
+// owns it; the welcome on that old set-down; then a crossing at zero backing. The sweep only ever sees the printed result, so the fixture prints it.
+function welcomedBottleCrossing(t, name) {
+  const c = crossing(t, name);
+  c.put("WORLD/marks/let-there-be-light/the-keeping-works/mark.md", record({ by: "the-town", tier: "constitution", at: { x: -500, y: -500 }, extent: { w: 20, h: 20 }, body: "the works" }));
+  c.put("WORLD/marks/let-there-be-light/the-keeping-works/thing/mark.md",
+    "---\nkind: class\nby: the-town\ntier: constitution\ndate: 2026-07-28\nclass: thing\n---\n\nA thing: what can be carried.\n");
+  c.put("WORLD/marks/lantern-house/lantern-house-parcel/mark.md", record({ kind: "parcel", by: "lantern-house", at: { x: 800, y: 800 }, extent: { w: 25, h: 25 }, body: "the lantern house's ground" }));
+  const bottle = "WORLD/marks/lantern-house/green-bottle/mark.md";
+  const standing = (extra = "") => `---\nkind: sited\nby: lantern-house\ndate: 2026-07-28\nat: { x: 805, y: 805 }\nextent: { w: 1, h: 1 }\nclass: thing\n${extra}---\n\nA green bottle with a note in it.\n`;
+  c.put(bottle, standing());
+  c.put("WORLD/settlement-publications.json", JSON.stringify({ version: 1, published: { "lantern-house/green-bottle": { household: "house-lantern", path: bottle, class: "home" } } }, null, 2) + "\n");
+  c.commit("published main: the bottle, standing on its own ground");
+  const remote = mkdtempSync(join(tmpdir(), `postmark-${name}-remote-`));
+  t.after(() => rmSync(remote, { recursive: true, force: true }));
+  execFileSync("git", ["init", "--bare", "-q", remote]);
+  c.git("remote", "add", "origin", remote);
+  c.git("push", "-q", "origin", "main");
+  // the hand-off the sketchbook prints once the welcome has made the visitor its owner: same ground, owned_by the visitor, no holder
+  c.git("switch", "-q", "-c", "draft/lantern-house");
+  c.put(bottle, standing("owned_by: wanderer\n"));
+  c.commit("the old set-down, welcomed: the bottle is wanderer's");
+  c.git("switch", "-q", "main");
+  return { ...c, bottle };
+}
+
+test("WLD-266: the welcomed bottle leaves lawfully, and the sweep's account says it left and nothing else: published, counts and report agree, and the actual harm gate passes", (t) => {
+  const c = welcomedBottleCrossing(t, "welcomed-bottle");
+  c.stakes([]);
+  const report = c.sweep();
+  assert.deepEqual(report.unpublished.map((r) => r.id), ["lantern-house/green-bottle"], "it is removed, at zero backing, on another household's ground");
+  assert.equal(existsSync(join(c.repo, c.bottle)), false, "its record is gone");
+  assert.equal(c.state().marks.some((m) => m.id === "lantern-house/green-bottle"), false, "and out of the folded world");
+  assert.deepEqual(report.published.map((r) => r.id), [], "it is NOT also reported as published: the account is what the tree holds");
+  assert.match(c.git("log", "-1", "--format=%s").trim(), /^settlement: sweep 0 published, 1 unpublished, /, "the committed counts agree");
+  const registry = JSON.parse(c.blob("HEAD", "WORLD/settlement-publications.json"));
+  assert.equal("lantern-house/green-bottle" in registry.published, false, "and the registry row is gone");
+  const gate = harmGate({ repo: c.repo, sweep: report, base: "HEAD~1", stakes: c.stakesPath, lint: false });
+  assert.equal(gate.ok, true, JSON.stringify(gate.checks.filter((k) => !k.ok)));
+  assert.equal(gate.checks.find((k) => k.name === "lost").ok, true);
+});
+
+test("WLD-266 FALSIFIERS: only the removed id leaves the published list; what the sweep published stays; and an UNEXPLAINED missing file still fails the harm gate", (t) => {
+  const c = welcomedBottleCrossing(t, "welcomed-bottle-beside");
+  // the same crossing also publishes a new, backed commons mark: it must stay in the account
+  c.git("switch", "-q", "draft/lantern-house");
+  c.put("WORLD/marks/lantern-house/a-lamp/mark.md", record({ by: "lantern-house", at: { x: 2000, y: 2000 }, extent: { w: 2, h: 2 }, body: "a lamp on the commons", date: "2026-11-30" }));
+  c.commit("a new lamp");
+  c.git("switch", "-q", "main");
+  c.stakes([{ holder: "s1", mark: "lantern-house/a-lamp", n: 1, weight: 1 }]);
+  const report = c.sweep();
+  assert.deepEqual(report.published.map((r) => r.id), ["lantern-house/a-lamp"], JSON.stringify({ left: report.left_drafted, unpublished: report.unpublished }));
+  assert.deepEqual(report.unpublished.map((r) => r.id), ["lantern-house/green-bottle"]);
+  assert.match(c.git("log", "-1", "--format=%s").trim(), /^settlement: sweep 1 published, 1 unpublished, /);
+  const ok = harmGate({ repo: c.repo, sweep: report, base: "HEAD~1", stakes: c.stakesPath, lint: false });
+  assert.equal(ok.ok, true, JSON.stringify(ok.checks.filter((k) => !k.ok)));
+  // the strict gate is unchanged: the old, overlapping account still reds, and so does a removal nobody declared
+  const overlap = harmGate({ repo: c.repo, sweep: { ...report, published: [...report.published, { id: "lantern-house/green-bottle" }] }, base: "HEAD~1", stakes: c.stakesPath, lint: false });
+  assert.equal(overlap.checks.find((k) => k.name === "lost").ok, false, "published AND removed still reds");
+  assert.match(JSON.stringify(overlap.checks.find((k) => k.name === "lost").rows), /green-bottle/);
+  const undeclared = harmGate({ repo: c.repo, sweep: { ...report, unpublished: [] }, base: "HEAD~1", stakes: c.stakesPath, lint: false });
+  assert.equal(undeclared.checks.find((k) => k.name === "lost").ok, false, "a file that is missing with no declaration still reds");
+  assert.match(JSON.stringify(undeclared.checks.find((k) => k.name === "lost").rows), /gone, and no act names it/);
 });
 
 // ── WLD-224: a parcel that newly takes in an older foreign mark is said to the keeper, and nothing else changes ─────────────────
