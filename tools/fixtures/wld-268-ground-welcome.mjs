@@ -10,6 +10,9 @@
 //                  Not the thing, not every parcel of the giver's house, not an outer parcel around someone else's ground.
 //   LATER WORDS    a later ground word or an amendment's reopening is the Office's to project: the World reads whatever
 //                  the ground's consent map then says. Ownership is untouched by either.
+//   THE WORDS      a consent map holds only consent.mjs § CONSENT_WORDS (welcomed | opposed). NEUTRAL IS THE ENTRY'S
+//                  ABSENCE, never the literal word: a later neutral is projected by dropping the thing's entry, as an
+//                  amendment's reopening is (resolveConsent and mark-lint both refuse "neutral" in a map).
 //
 // Each scenario is the projected output for one case, with the verdict the World must give. Invented handles only;
 // nothing here is a resident's record, and nothing here implements or proves the Office's event/version projection.
@@ -56,8 +59,8 @@ export const SCENARIOS = [
     why: "no ground to welcome it: ownership passes, standing is the commons' (stake or leave)",
   },
   {
-    name: "the ground's holder later says neutral",
-    records: [PARCEL, tray({ [THING_ID]: "neutral" }), thing()],
+    name: "the ground's holder later says neutral (projected as the entry's absence)",
+    records: [PARCEL, tray({}), thing()],
     standing: "market", owner: TAKER,
     why: "a later ground word replaces the folded welcome; the transfer stands",
   },

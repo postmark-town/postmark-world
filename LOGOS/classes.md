@@ -2977,7 +2977,7 @@ lends it, welcomed gives it to the taker for good, and opposed brings it back.
 On a set-down, the owner answers neutral or opposed only: it stays lent, or it
 comes back. Welcomed is not the owner's word on a set-down (Darko, 2026-12-01:
 "welcoming set-down confers no ownership"); a gift already made by a welcomed
-set-down before that ruling stays given.
+set-down stays given.
 Neutral and opposed are revisable for as long as the thing is out, the latest
 word wins, and each take or set-down shows in the owner's "awaiting your word".
 Opposed returns it at the next settlement, to the owner's hands if they have
