@@ -11,4 +11,4 @@ affordances: []
 source: LOGOS/the-response-function.md
 ---
 
-Ground words can change. Your thing taken/set down: neutral lends (still yours); welcomed gives it for good, final; opposed returns next settlement.
+Ground words can change. Your thing taken: neutral lends; welcomed gives it for good; opposed returns it. Set down: answer neutral or opposed only.
