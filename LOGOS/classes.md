@@ -1596,9 +1596,8 @@ initiative's parts are called: **a part's name is never used for a stage**
 
 **Step — a project's milestone inside a stage.** A step is a milestone inside a
 stage, the project's own and not the initiative's (CORE-207/milestones,
-2026-12-03). A step is made of **a sitting and then its doing**: one sitting
-issue and the issues it breaks the step into. Shaping's steps are its four
-questions, TELOS, NOMOS, HODOS and LOGOS; Shaping's four questions and their
+2026-12-03). A step is made of **a sitting and then its doing**. Shaping's
+steps are its four questions, TELOS, NOMOS, HODOS and LOGOS; Shaping's four questions and their
 doing are **not** the Implementing stage's sitting: the sitting for the
 shaping is held, the shaping is applied to the governance surfaces, the
 project's stage then changes to Implementing, and the Implementing sitting is
