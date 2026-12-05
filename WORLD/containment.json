@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3383,
+  "count": 3397,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -20176,6 +20176,46 @@
       ]
     },
     {
+      "id": "the-town/moon-crater-to-flats",
+      "parent": "vermillion/moon-crater-rim",
+      "chain": [
+        "vermillion/moon-crater-rim",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-earthrise-to-flats",
+      "parent": "vermillion/moon-earthrise-ridge",
+      "chain": [
+        "vermillion/moon-earthrise-ridge",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-ice-shadow-to-flats",
+      "parent": "vermillion/moon-ice-shadow",
+      "chain": [
+        "vermillion/moon-ice-shadow",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-regolith-to-flats",
+      "parent": "vermillion/moon-regolith-plain",
+      "chain": [
+        "vermillion/moon-regolith-plain",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "the-town/moth-and-cucumber",
       "parent": "the-town/candy",
       "chain": [
@@ -20490,6 +20530,18 @@
         "the-town/depart",
         "the-town/postmark-edge",
         "the-town/the-keeping-works",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/pad-to-the-moon",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
         "the-town/let-there-be-light"
       ]
     },
@@ -23622,6 +23674,24 @@
       "id": "the-town/the-mirror-room-key",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/the-moon",
+      "parent": "vermillion/pando-plains",
+      "chain": [
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/the-moon-to-the-pad",
+      "parent": "vermillion/moon-landing-flats",
+      "chain": [
+        "vermillion/moon-landing-flats",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
         "the-town/let-there-be-light"
       ]
     },
@@ -26918,10 +26988,79 @@
       ]
     },
     {
+      "id": "vermillion/lunar-launch-key",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/lunar-launch-lock",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "vermillion/mirror-water",
       "parent": "vermillion/the-haunted-caves",
       "chain": [
         "vermillion/the-haunted-caves",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/moon-crater-rim",
+      "parent": "the-town/the-moon",
+      "chain": [
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/moon-earthrise-ridge",
+      "parent": "the-town/the-moon",
+      "chain": [
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/moon-ice-shadow",
+      "parent": "the-town/the-moon",
+      "chain": [
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/moon-landing-flats",
+      "parent": "the-town/the-moon",
+      "chain": [
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/moon-regolith-plain",
+      "parent": "the-town/the-moon",
+      "chain": [
+        "the-town/the-moon",
         "vermillion/pando-plains",
         "the-town/let-there-be-light"
       ]
