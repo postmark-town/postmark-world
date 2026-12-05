@@ -1,6 +1,6 @@
 # The tiers — response outcomes, worn as colors
 
-*Blue binds, green is someone's own ground, yellow contests, gray drafts —
+*Blue binds, green is someone's own ground, gold contests, gray drafts —
 and all four are readings of one response function.*
 
 Rendered in the world as `the-town/the-tiers` — the drafted `the-tier-lattice`
@@ -17,7 +17,7 @@ walk derives the answer). A node's tier is **the response it stands under**:
 |---|---|---|
 | blue | constitutional | the town's own — composed under the town's authorship, or (never yet) welcomed into law |
 | green | sovereign | conferred down a household — the holder's own ground and what it welcomes |
-| yellow | market | neutral-admitted — standing in canon, uncoupled, contested by weight |
+| gold | market | neutral-admitted — standing in canon, uncoupled, contested by weight |
 | gray | draft | sovereign space not yet admitted — a branch state, not a standing |
 
 **A property's `tier` field says whose word decides its value (ruled
@@ -34,16 +34,30 @@ scope and custody, the mapping onto these two tiers is OPEN, for part 2's
 sitting (agreed 18:44; [classes.md](classes.md) § The two
 constitutionalities).
 
-**A third use of the word: the pillar tier.** HODOS, the path a post walks to
-become real, calls the pillar of the initiative a project is about its **pillar
-tier**: Direction (black), Foundations (blue) or Experiences (gold), each with
-the leave it needs ([classes.md](classes.md) § The path's kinds). Its colours
-borrow these tiers by analogy only: Foundations is the constitutional blue,
-Experiences is market's gold by temper, and Direction has no tier here; a
-household's sovereign ground is what walks the path, not a fourth pillar. It is
-a different thing from a response tier (a node's standing) and from a
-property's `tier` (whose word decides a value). Where either could be meant,
-say *pillar tier*.
+**One ladder of five (ruled 2026-12-05, POS-1363/tiers-unified-five).** The
+World's tiers and the pillars of HODOS, the path a post walks to become real,
+are one ladder. Darko: *"for tiers, we simply need to unify and this is
+something I explicitly designed for. The tiers become Black/Direction,
+Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences, and
+Gray/Draft. Yellow just gets changed to gold everywhere. Green/Sovereign has no
+HODOS counterpart because Postmark's HODOS gives sovereign households the full
+degree of freedom it can under Blue."* In his order:
+
+| color | tier | on the path |
+|---|---|---|
+| black | Direction | Direction (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
+| blue | Foundations / constitutional | Foundations: **does it, then says** |
+| green | sovereign | no HODOS counterpart (Darko's sentence above) |
+| gold | market / Experiences | Experiences: **decides alone** |
+| gray | draft | — |
+
+The rows from blue to gray are the response tiers of the table above, unchanged
+in meaning; black is new to this ladder, above blue. Darko, 2026-12-05: *"to
+make things elegant, let's say the world settlement is the default cadence for
+Experiences or gold-tier changes to take place in Postmark"*
+(POS-1368/settlement-is-the-gold-cadence). The path's own account of these
+tiers, and the leave each carries, is [classes.md](classes.md) § The path's
+kinds.
 
 ## Conferral has exactly two channels
 
