@@ -34,6 +34,17 @@ scope and custody, the mapping onto these two tiers is OPEN, for part 2's
 sitting (agreed 18:44; [classes.md](classes.md) § The two
 constitutionalities).
 
+**A third use of the word: the pillar tier.** HODOS, the path a post walks to
+become real, calls the pillar of the initiative a project is about its **pillar
+tier**: Direction (black), Foundations (blue) or Experiences (gold), each with
+the leave it needs ([classes.md](classes.md) § The path's kinds). Its colours
+borrow these tiers by analogy only: Foundations is the constitutional blue,
+Experiences is market's gold by temper, and Direction has no tier here; a
+household's sovereign ground is what walks the path, not a fourth pillar. It is
+a different thing from a response tier (a node's standing) and from a
+property's `tier` (whose word decides a value). Where either could be meant,
+say *pillar tier*.
+
 ## Conferral has exactly two channels
 
 **Ruled 2026-08-13, restoring the sitting's full design.** (This section

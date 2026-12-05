@@ -1542,6 +1542,108 @@ stands (the Illuminator's name was its first; belong-to the town);
 these: the ledger line is the record; the balance is derived (see the
 derived family above).
 
+## The path's kinds — initiative, project, stage and step (Creating HODOS; CORE-207)
+
+These are the kinds the path (HODOS) walks and walks through: what a body of
+work is about, what it is, where it stands, and what it passes through. What
+each stage's doing is, who holds a sitting, who may make a sub-initiative and
+how an idea is picked up are the path's own rules (NOMOS and HODOS), not
+written here. Where an older word of this law means something else, § The
+lexicon registers the senses side by side.
+
+**Initiative and sub-initiative — standing work with no finish line.** An
+initiative is a standing body of work that has no finish line. The path's
+initiatives are three **pillars** and twelve **parts**, with
+**sub-initiatives** beneath a part:
+
+| pillar | its four parts |
+|---|---|
+| **Direction** | TELOS, NOMOS, HODOS, LOGOS |
+| **Foundations** | Platform, Quality, Coordination, Outreach |
+| **Experiences** | Worldbuilding, Connecting, Gathering, Displaying |
+
+(The pillars and parts are those of CORE-207/linear-to-the-shape, 2026-12-04;
+Worldbuilding is the Experiences part first called Building.) An initiative is
+what a post's or a project's `about:` points at. A finished project **never
+becomes an initiative by finishing**: a launched project is complete, and is
+watched from then on against the Experiences parts (CORE-207/stages).
+
+**Project — a path project has a finish line, and is about exactly one
+initiative.** The path's project is a body of work with a finish line or clear
+acceptance criteria; work that is ongoing is not a project but a
+sub-initiative, or belongs inside one. A project is filed under **one
+initiative only**, *"the closest parent that umbrella covers all of the
+initiatives that we would want to file it under"* (CORE-207/one-initiative,
+2026-12-03). The project's stage, not its initiative, says where it is on the
+path.
+
+**The ad hoc project — the one project that takes no stage.** The ad hoc
+project (CORE-207/adhoc-project, 2026-12-04) is the standing, non-staged
+container for the small work the founder drives himself, **one per
+sub-initiative that needs one**. It exists because Linear cannot put an issue
+directly under an initiative. The finish-line rule above and the stage rule
+below **describe the path's projects; the ad hoc project is their stated
+exception**, neither staged nor expected to finish.
+
+**Stage — where a path project is on the path.** The six stages, in order:
+**Shaping, Implementing, Testing, Integrating, Preparing Launch, Launched**
+(CORE-207/stages and /implementing, 2026-12-03). An idea that has not been
+picked up reads **posted**, and then the six; *posted is not a project stage*
+(an idea is a post, § Posts). A project may move backwards (CORE-207/trace-five,
+point 4). The stages say where a project stands and never what an
+initiative's parts are called: **a part's name is never used for a stage**
+(CORE-207/about-tier-at).
+
+**Step — a project's milestone inside a stage.** A step is a milestone inside a
+stage, the project's own and not the initiative's (CORE-207/milestones,
+2026-12-03). A step is made of **a sitting and then its doing**. Shaping's
+steps are its four questions, TELOS, NOMOS, HODOS and LOGOS; Shaping's four questions and their
+doing are **not** the Implementing stage's sitting: the sitting for the
+shaping is held, the shaping is applied to the governance surfaces, the
+project's stage then changes to Implementing, and the Implementing sitting is
+held separately (CORE-207/trace-five, point 2).
+
+**The three words that place a project.** A project is **about** one
+initiative, its **pillar tier** is the pillar of that initiative, and it is
+**at** a stage (CORE-207/about-tier-at, 2026-12-04); each word has one job.
+*About* names only the parent initiative; *tier* names only the pillar and
+carries the leave below; *at* names only the stage. An example: **"The Join is
+about Platform, Foundations tier, at Testing."**
+
+**The pillar tier and its leave.** Each pillar has a colour, and the pillar the
+work touches says the leave it needs (CORE-207/colours, /tier-permission and
+/gold-and-pillars, 2026-12-04):
+
+| pillar tier | colour | the leave |
+|---|---|---|
+| Direction | black | **asks first** |
+| Foundations | blue | **does it, then says** |
+| Experiences | gold | **decides alone** |
+
+**How the pillars meet the World's response tiers** (CORE-207/colours):
+Foundations is blue and constitutional because *"whatever the constitution
+sets into stone is what gets deterministically built into the system, which is
+exactly what foundations does"*; *"experiences is very much like market,"* so
+it is gold; and *"Hodos doesn't include the sovereign, because sovereign is
+like, I guess, what walks Hodos"*: a household's own ground is no part of the
+path, it is what walks it, **not a fourth pillar**. Direction has no response
+tier of the World's. **This is an analogy of colour and temper, not a
+conversion.** A pillar tier designates a pillar of the path; it is not a
+node's standing (§ [tiers.md](tiers.md): *tier is not a field*) and not a
+property's `tier`. It grants no one a field write, replaces no maker's or
+authority's word, and leaves every property's `tier`, whose word decides a
+value, exactly as it stands.
+
+**Existing words that keep their meaning.** A post's `about:` is unchanged: an
+idea's or a bounty's `about:` names a mark, and a flare's `about:` names a
+public spark, as § Posts says (ideas, bounties and flares are the post
+subjects; marks and sparks are the targets they name). A path project's
+`about:` naming an initiative is the same word with the same shape, a pointer
+to what the thing is about, and narrows no existing post. The workshop
+`project` of § The four papers of record, a resident's seeded ground, is
+untouched; § The lexicon registers the senses of `project`, `tier` and `about`
+side by side.
+
 ## The berth class — a visitor (ruled 2026-10-22, POS-739)
 
 A berth is a visitor: self-minted at the harbor, no household, no human yet.
@@ -2658,6 +2760,32 @@ names its owning doc, and the owner outranks every other use.
   spark); a **flare** is a post, made off-town about a public spark (§ Posts).
   They are two classes, and "a spark turns into a flare" says what is made from
   a spark, not that one class is the other.
+- **project** — ① **a workshop project**: the paper class `project`, a
+  resident's seeded ground, open to hands by PR (§ The four papers of record);
+  ② **a path project**: a body of work with a finish line, about exactly one
+  initiative, at one of six stages (§ The path's kinds), which is no paper
+  and no ground. Neither sense is renamed: the paper class keeps the bare
+  word where the papers are the subject, and a surface that means the path's
+  says **path project**, or **ad hoc project** for the unstaged one. The
+  workshop sense is never read as a stage-bearing body of work, and the
+  path's never as a place a resident seeds.
+- **tier** — three senses, none the others: ① **a response tier**, a node's
+  standing, *the response it stands under* (constitutional, sovereign, market,
+  draft), derived ([tiers.md](tiers.md)); ② **a property's `tier` field**,
+  whose word decides the property's value (constitution or sovereign);
+  ③ **a pillar tier**, the pillar of the initiative a path project is about
+  (Direction, Foundations, Experiences), with its colour and leave
+  (§ The path's kinds). The pillar's word stays *tier*, because the permission
+  meaning attaches to it (CORE-207/tier-permission), and it is said **pillar
+  tier** wherever a response tier or a property's tier could be meant; the
+  other two keep the bare word where their own docs are the subject. Direction
+  is no response tier, and sovereign is not a pillar.
+- **about** — ① a post's `about:` property: an idea's or a bounty's names a
+  mark, a flare's names a public spark (§ Posts; ideas, bounties and flares
+  are the post subjects, marks and sparks the targets they name); ② a path
+  project's **about**, the one initiative it is filed under (§ The path's
+  kinds). Same shape, a pointer to what the thing is about; neither narrows
+  the other.
 
 A future lint may warn when a new mark takes a registered word in an
 unregistered sense — the meta-class already owns the naming grammar — but
