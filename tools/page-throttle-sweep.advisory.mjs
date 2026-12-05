@@ -60,7 +60,7 @@ const SWEPT = [
   "tools/lately-reads-the-store.test.mjs", "tools/lite-mode.test.mjs", "tools/mine-stands-out.test.mjs", "tools/mists-stage.test.mjs",
   "tools/part2-on-the-page.test.mjs", "tools/pinned-house-card.test.mjs", "tools/placed-art.test.mjs",
   "tools/region-column-reads-the-door.test.mjs", "tools/resident-middle-on-the-page.test.mjs", "tools/room-feather.test.mjs",
-  "tools/search-the-town.test.mjs", "tools/standpoint-dot-culled.test.mjs", "tools/thumbnails-follow-the-drawn-size.test.mjs",
+  "tools/search-the-town.test.mjs", "tools/standpoint-dot-culled.test.mjs", "tools/telling-card-names-on-the-page.test.mjs", "tools/thumbnails-follow-the-drawn-size.test.mjs",
   "tools/tour-first-visit.test.mjs", "tools/town-ground-page.test.mjs", "tools/viewer-display-filter.test.mjs", "tools/viewer-walk-hover.test.mjs", "tools/walk-enter-terms-page.test.mjs", "tools/walk-layer-once.test.mjs",
   "tools/wld74-card-on-the-page.test.mjs",
 ];

@@ -6173,8 +6173,8 @@ export function worldFrameReading(mark, marks = []) {
 // the owning cell's always-visible byline.
 export function investigateNameLine(mark, { name, determined = false, tier = "market", draft = false } = {}) {
   const identity = name || deslugMarkId(mark?.id);
-  return `<div class="wv-rnode ${markStateClasses({ tier, draft, mark })}" data-id="${esc(mark?.id)}" role="button" tabindex="0">`
-    + `<div class="wv-rnode-head"><b class="cname${determined ? " is-determined" : ""}">${esc(identity)}</b>`
+  return `<div class="wv-rnode ${markStateClasses({ tier, draft, mark })}" data-id="${esc(mark?.id)}" role="group" aria-label="${esc(identity)}">`
+    + `<div class="wv-rnode-head"><b class="cname${determined ? " is-determined" : ""}"><button type="button" class="wv-pick">${esc(identity)}</button></b>`
     + `${backingButton(mark?.id, mark?.weight ?? mark?.stamps ?? 0)}</div>`
     + `</div>`;
 }
@@ -6215,7 +6215,7 @@ function tierChip(tier) {
   return "";
 }
 
-export function markCellTitle({ name = "", determined = false, bearing = null, tier = "market", draft = false } = {}) {
+export function markCellTitle({ name = "", determined = false, bearing = null, tier = "market", draft = false, pick = false } = {}) {
   const arrow = bearing
     ? `<span class="wv-name-arrow" title="${esc(BEARING_LONG[bearing] ?? bearing)}">${bearingArrow(bearing)}</span>`
     : "";
@@ -6224,7 +6224,16 @@ export function markCellTitle({ name = "", determined = false, bearing = null, t
   const draftChip = draft
     ? `<span class="wv-chip is-draft" title="your household has written this; the town has not published it">draft</span>`
     : "";
-  return `<div class="cname${determined ? " is-determined" : ""}"><span>${esc(name)}</span>${arrow}${draftChip}${tierChip(tier)}</div>`;
+  // THE NAME IS THE BUTTON (opie, #5056). A card used to be role="button" with
+  // the ✦ backing and the door nested inside it: a button inside a button, with
+  // no name of its own, so a screen reader could announce only "button" and a
+  // keyboard could focus the card but never press it. With pick, the mark's name
+  // is a real <button>: it carries the name, Enter and Space press it natively,
+  // and its click bubbles to the card exactly as a pointer click on the card does.
+  const label = pick
+    ? `<button type="button" class="wv-pick" aria-pressed="false">${esc(name)}</button>`
+    : `<span>${esc(name)}</span>`;
+  return `<div class="cname${determined ? " is-determined" : ""}">${label}${arrow}${draftChip}${tierChip(tier)}</div>`;
 }
 
 // ───────────────────────── THE one mark-shape builder ──────────────────────
@@ -6809,6 +6818,8 @@ html.wv-lite .wv-mc-flit, html.wv-lite .wv-mc-lift, html.wv-lite .wv-mc-eyes { a
 .wv-card .wv-name-arrow { display:inline-flex; align-items:center; color:var(--wv-mark-accent); }
 .wv-card .wv-name-arrow .wv-arrow { width:1.3em; height:1.3em; margin:0; vertical-align:middle; }
 .wv-card .cname > .wv-chip { font-weight:400; }
+.wv-pick { font:inherit; color:inherit; background:none; border:0; padding:0; margin:0; text-align:left; cursor:pointer; line-height:inherit; }
+.wv-pick:focus-visible { outline:2px solid var(--wv-mark-accent, var(--amber)); outline-offset:2px; border-radius:2px; }
 .wv-card .cbody { line-height:1.45; }
 .wv-card .cname + .cbody { margin-top:5px; }
 /* A MARK'S PICTURE. The figure mounts EMPTY and is filled on real nodes, and a
@@ -9746,8 +9757,8 @@ export function mountViewer(appEl) {
     ].filter(Boolean).join("");
     const cluster = (role === "fov" && m.clusteredCount > 1)
       ? `<div class="wv-cluster">+${m.clusteredCount - 1} more of ${esc(m.household ?? "this household")}'s — investigate</div>` : "";
-    return `<article class="wv-card ${role}${far ? " far" : ""} ${markClasses(m)}" data-id="${esc(m.id)}" role="button" tabindex="0">
-      ${markCellTitle({ name: identity.name, determined: identity.determined, bearing: where.bearing, tier, draft })}
+    return `<article class="wv-card ${role}${far ? " far" : ""} ${markClasses(m)}" data-id="${esc(m.id)}" role="group" aria-label="${esc(identity.name || m.id)}">
+      ${markCellTitle({ name: identity.name || m.id, determined: identity.determined, bearing: where.bearing, tier, draft, pick: true })}
       <div class="cbody">${esc(far ? (m.label ?? m.id) : (m.body ?? m.id))}</div>
       ${!far && cardArt && markImageURL(full) ? `<figure class="wv-mark-image" data-image-for="${esc(m.id)}"></figure>` : ""}
       ${markCellBylineRow(full, markActions(m))}
@@ -11006,9 +11017,9 @@ export function mountViewer(appEl) {
     const tier = tierOf(full);
     const slot = full.kind === "naming" ? "name" : (full.slot || "property");
     const value = full.value ?? "";
-    return `<div class="wv-attribute ${markClasses(full)}" data-id="${esc(full.id)}" role="button" tabindex="0">`
-      + `<span class="wv-attribute-value"><b>${esc(slot)}:</b> ${esc(value)}`
-      + `${annotation ? ` <span class="wv-attribute-state">· ${esc(annotation)}</span>` : ""}</span>`
+    return `<div class="wv-attribute ${markClasses(full)}" data-id="${esc(full.id)}" role="group" aria-label="${esc(`${slot}: ${value}`)}">`
+      + `<button type="button" class="wv-pick wv-attribute-value"><b>${esc(slot)}:</b> ${esc(value)}`
+      + `${annotation ? ` <span class="wv-attribute-state">· ${esc(annotation)}</span>` : ""}</button>`
       + `${markActions(full)}</div>`;
   }
 
@@ -13438,7 +13449,7 @@ export function mountViewer(appEl) {
       const selected = cell.dataset.id === interaction.selectedId;
       cell.classList.toggle("is-mark-selected", selected);
       cell.classList.toggle("is-mark-hovered", cell.dataset.id === interaction.hoveredId);
-      if (cell.classList.contains("wv-card")) cell.setAttribute("aria-selected", String(selected));
+      if (cell.classList.contains("wv-card")) cell.querySelector(":scope > .cname > .wv-pick")?.setAttribute("aria-pressed", String(selected));
     }
     renderMarkHighlight();
     syncChip(interaction);
