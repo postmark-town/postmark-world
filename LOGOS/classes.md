@@ -410,7 +410,7 @@ Rendered in the world as `the-town/flare`, a class extending `post`.
 
 ### Idea
 
-An idea is a post (above): a thing proposed for the town, and no mark. An idea
+An idea is a Post (above): a thing proposed for the town, and no mark. An idea
 that has not been picked up reads **posted**, and then the Stages of a Project
 on HODOS: the Path (§ The Path's kinds, § Stage).
 
@@ -418,7 +418,7 @@ on HODOS: the Path (§ The Path's kinds, § Stage).
 
 The Think Tank is where ideas are read, and where they are picked up from
 (CORE-207/stages): the town-centre building beside the board. It is a place to
-read ideas, never a container that makes a post an idea.
+read ideas, never a container that makes a Post an idea.
 
 ### Picked up
 
@@ -1572,11 +1572,20 @@ Stage's Doing is, who holds a Sitting, who may make a Team and the Path's other
 rules are the Path's own (NOMOS and HODOS), not written here; the one boundary
 on picking up a Project is stated at § Project. The word **Project** has one
 meaning throughout this law; § The Tiers (tiers.md) holds the one ladder of
-Tiers the Path's pillars correspond to.
+Tiers the Path's Pillars correspond to.
+
+**How these words are written.** The Path's kinds take a capital wherever they are
+used in the sense defined here: Team, Pillar, Project, Stage and the six Stages' names,
+Step, Sitting, Doing, Tier and Post. They take none in ordinary English or as verbs (a
+step of succession, the work of shaping it, a resident posts), in ids, code and
+serialized keys, in quotations, which stay as said, or in Linear's own names. The
+World's other kinds (mark, thing, idea, office, round) are written lowercase, as
+elsewhere in this law. (Darko, 2026-12-06, POS-1342: capitals for the proper nouns;
+*"Post should be capital"*.)
 
 ### The Path
 
-HODOS: the Path is the way a post from anyone in the town becomes real, *"by a
+HODOS: the Path is the way a Post from anyone in the town becomes real, *"by a
 path everyone can see"* (CORE-207/telos-sentence, 2026-12-03). What walks it is
 a Project; where it stands on it is its Stage.
 
@@ -1595,23 +1604,23 @@ mapping between them and Teams is forced here.
 
 <a id="pillar-and-part"></a>
 
-A **pillar** is one of the three top Teams: **Core**, **Foundations** and
-**Experiences**. Under each pillar stand four named Teams (the pillars and
+A **Pillar** is one of the three top Teams: **Core**, **Foundations** and
+**Experiences**. Under each Pillar stand four named Teams (the Pillars and
 their Teams are those of CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding
 is the Experiences Team first called Building), and those four are the Teams
 named at that level, not a limit on how deep Teams nest. A Team's name is the
-name of that Team and never of a Stage. The pillar once called Direction is
-**Core**: the Core Team is that pillar's Team and Darko is the Core lead
+name of that Team and never of a Stage. The Pillar once called Direction is
+**Core**: the Core Team is that Pillar's Team and Darko is the Core lead
 (Darko, 2026-12-06, POS-1342/the-pillar-is-core: *"I'm confident enough to land
 the Direction rename to Core and Initiative rename to Team"*).
 
-| pillar | the four Teams directly under it |
+| Pillar | the four Teams directly under it |
 |---|---|
 | **Core** | TELOS, NOMOS, HODOS, LOGOS |
 | **Foundations** | Platform, Quality, Coordination, Outreach |
 | **Experiences** | Worldbuilding, Connecting, Gathering, Displaying |
 
-Each pillar corresponds to a Tier of the one ladder (§ Leave, and tiers.md § One
+Each Pillar corresponds to a Tier of the one ladder (§ What work owes, by its Tier, and tiers.md § One
 ladder of five Tiers): Core to black, Foundations to blue, Experiences to gold.
 
 ### Project
@@ -1629,7 +1638,7 @@ for now it is up to the Core lead (Darko, 2026-12-06,
 POS-1342/call-5-who-anyone-is: *"we eventually want anyone"*, *"for now it's up
 to Direction Team lead"*, read with the Core rename and POS-1342/core-lead of the
 same day). This is
-about picking a Project up on the Path; it says nothing of who may author a post or a resident's workshop Project.
+about picking a Project up on the Path; it says nothing of who may author a Post or a resident's workshop Project.
 
 ### The project paper
 
@@ -1647,7 +1656,7 @@ A Stage is where a Project is on the Path. The six Stages, in order:
 (POS-1368/integrating-before-testing, 2026-12-05, which reordered the six of
 CORE-207/stages and /implementing). An idea that has not been picked up reads
 **posted**, and then the six; *posted is not a Project Stage* (an idea is a
-post, § Posts). A Project may move backwards (CORE-207/trace-five, point 4). The
+Post, § Posts). A Project may move backwards (CORE-207/trace-five, point 4). The
 Stages say where a Project stands and never what a Team is called: **a Team's
 name is never used for a Stage** (CORE-207/about-tier-at). Each Stage is set
 out below.
@@ -1699,7 +1708,7 @@ the Implementing Sitting is held separately (CORE-207/trace-five, point 2).
 
 ### Sitting
 
-A Sitting is the deciding half of a Step: it is held on its own sitting issue
+A Sitting is the deciding half of a Step: it is held on its own Sitting issue
 (CORE-207/sitting-issue, 2026-12-04), and what it decides is what the Step's
 Doing then applies (CORE-207/trace-five, point 2). A Sitting is not the Doing:
 Shaping's Sitting is held, and the Shaping is then applied to the governance
@@ -1710,13 +1719,13 @@ surfaces.
 A Project is **about** one Team, it is at a **Tier**, and it is **at** a Stage
 (CORE-207/about-tier-at, 2026-12-04); each word has one job. *About* names only
 the parent Team; *Tier* names only the Tier, of the one ladder below, and
-carries its leave; *at* names only the Stage. An example: **"The Join is about
+says what work owes there; *at* names only the Stage. An example: **"The Join is about
 Platform, Foundations Tier, at Testing."**
 
 ### Tier
 
 A Tier is a rung of the one ladder of five, which the World's Tiers and the
-Path's pillars are: Black/Core, Blue/Foundations/Constitutional, Green/Sovereign,
+Path's Pillars are: Black/Core, Blue/Foundations/Constitutional, Green/Sovereign,
 Gold/Market/Experiences and Gray/Draft (Darko, 2026-12-05,
 POS-1363/tiers-unified-five; Core, keeping black, 2026-12-06,
 POS-1342/the-pillar-is-core, POS-1363/core-keeps-black). *"Green/Sovereign has no HODOS counterpart because
@@ -1725,22 +1734,23 @@ under Blue."* The ladder is set out in [tiers.md](tiers.md) § One ladder of
 five Tiers; a node's own Tier is the response it stands under (tiers.md § Tier
 is not a field).
 
-### Leave
+### What work owes, by its Tier
 
-The leave is what a piece of work owes, by the Tier it touches
-(CORE-207/tier-permission and /gold-and-pillars, 2026-12-04): to *ask first*,
-to *do it, then say*, or to *decide alone*.
+<a id="leave"></a>
 
-| Tier | on the Path | the leave |
+What a piece of work owes goes by the Tier it touches
+(CORE-207/tier-permission and /gold-and-pillars, 2026-12-04): a *ruling first*, *do it, then say*, or *decide alone*.
+
+| Tier | on the Path | what work owes |
 |---|---|---|
-| Black | Core | **asks first**: check before doing it |
+| Black | Core | **needs a ruling first**: it is put to the Core lead before it is done |
 | Blue (constitutional) | Foundations | **does it, then says**: do it, then say that it was done |
 | Gold (market) | Experiences | **decides alone**: do it |
 
 Foundations is blue and constitutional because *"whatever the constitution
 sets into stone is what gets deterministically built into the system, which is
 exactly what foundations does"*, and *"experiences is very much like market"*
-(CORE-207/colours); Core stays black (POS-1363/core-keeps-black); the sovereign is not a pillar, because *"Hodos doesn't
+(CORE-207/colours); Core stays black (POS-1363/core-keeps-black); the sovereign is not a Pillar, because *"Hodos doesn't
 include the sovereign, because sovereign is like, I guess, what walks Hodos"*.
 **The world settlement and the gold Tier.** Darko, 2026-12-05: *"to make
 things elegant, let's say the world settlement is the default cadence for
@@ -1749,12 +1759,12 @@ Experiences or gold-tier changes to take place in Postmark"*
 
 ### Existing words that keep their meaning
 
-A post's `about:` is unchanged: an idea's or a bounty's `about:` names a mark,
+A Post's `about:` is unchanged: an idea's or a bounty's `about:` names a mark,
 and a flare's `about:` names a public spark, as § Posts says (ideas, bounties
-and flares are the post subjects; marks and sparks are the targets they name).
+and flares are the Post subjects; marks and sparks are the targets they name).
 A Project's `about:` naming a Team is the same word with the same shape, a
 pointer to what the thing is about; it creates no Team mark class and narrows no
-existing post. A property's `tier` (§ The tiers, tiers.md), whose word decides a
+existing Post. A property's `tier` (§ The Tiers, tiers.md), whose word decides a
 value, stands as it is.
 
 ## The berth class — a visitor (ruled 2026-10-22, POS-739)

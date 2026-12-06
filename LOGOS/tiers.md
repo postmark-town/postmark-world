@@ -37,8 +37,8 @@ constitutionalities).
 ## One ladder of five Tiers
 
 **Ruled 2026-12-05, POS-1363/tiers-unified-five; Core and keeping black
-ruled 2026-12-06 (POS-1342/the-pillar-is-core, POS-1363/core-keeps-black).** The World's Tiers and the pillars of
-HODOS: the Path, the way a post walks to become real, are one ladder. Darko, on
+ruled 2026-12-06 (POS-1342/the-pillar-is-core, POS-1363/core-keeps-black).** The World's Tiers and the Pillars of
+HODOS: the Path, the way a Post walks to become real, are one ladder. Darko, on
 unifying them: *"this is something I explicitly designed for"*; the ladder is
 Black/Core, Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences
 and Gray/Draft, yellow becoming gold everywhere. *"Green/Sovereign has no HODOS counterpart because
@@ -47,15 +47,15 @@ under Blue."* In that order:
 
 | color | Tier | on the Path |
 |---|---|---|
-| black | Core | Core (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
+| black | Core | Core (TELOS, NOMOS, HODOS, LOGOS): work touching it **needs a ruling first** |
 | blue | Foundations / constitutional | Foundations: **does it, then says** |
 | green | sovereign | no HODOS counterpart (Darko's sentence above) |
 | gold | market / Experiences | Experiences: **decides alone** |
 | gray | draft | — |
 
 The rows from blue to gray are the response Tiers of the table above, unchanged
-in meaning. **Black adds no standing to the World.** Black names Core and its leave (a
-change there asks first); the World's four standings stay exactly as the table
+in meaning. **Black adds no standing to the World.** Black names Core and what work touching it owes (a
+change there needs a ruling first); the World's four standings stay exactly as the table
 above has them (POS-1363/c). Nothing stands above constitutional in the World, so
 where Core shows up inside the World it stands as constitutional, and the World's
 own copy of LOGOS in the Keeping Works is a render of the real LOGOS, which lives
@@ -63,7 +63,7 @@ in Core; the render is not the source. Darko, 2026-12-05: *"to
 make things elegant, let's say the world settlement is the default cadence for
 Experiences or gold-tier changes to take place in Postmark"*
 (POS-1368/settlement-is-the-gold-cadence). The Path's own account of these
-Tiers, and the leave each carries, is [classes.md](classes.md) § The Path's
+Tiers, and what work owes at each, is [classes.md](classes.md) § The Path's
 kinds.
 
 ## Conferral has exactly two channels
