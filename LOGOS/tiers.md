@@ -1,4 +1,4 @@
-# The tiers — response outcomes, worn as colors
+# The Tiers — response outcomes, worn as colors
 
 *Blue binds, green is someone's own ground, gold contests, gray drafts —
 and all four are readings of one response function.*
@@ -10,10 +10,10 @@ article dissolved into that clause's amendment (2026-08-09).
 
 ## Tier is not a field
 
-Nothing stores a tier (ruled 2026-08-12; the door refuses the word; the one
-walk derives the answer). A node's tier is **the response it stands under**:
+Nothing stores a Tier (ruled 2026-08-12; the door refuses the word; the one
+walk derives the answer). A node's Tier is **the response it stands under**:
 
-| color | tier | what it is, as response |
+| color | Tier | what it is, as response |
 |---|---|---|
 | blue | constitutional | the town's own — composed under the town's authorship, or (never yet) welcomed into law |
 | green | sovereign | conferred down a household — the holder's own ground and what it welcomes |
@@ -30,43 +30,40 @@ field keeps its name because it is the same ladder applied to values. A
 mark's own standing is still never stored (08-12): "Tier is not a field"
 above is about standing, and every node's standing is still the response it
 stands under, derived by the one walk. Where entry-law and exit-law compose
-scope and custody, the mapping onto these two tiers is OPEN, for part 2's
+scope and custody, the mapping onto these two Tiers is OPEN, for part 2's
 sitting (agreed 18:44; [classes.md](classes.md) § The two
 constitutionalities).
 
-## One ladder of five tiers
+## One ladder of five Tiers
 
-**Ruled 2026-12-05, POS-1363/tiers-unified-five.** The
-World's tiers and the pillars of HODOS: the Path, the way a post walks to
-become real, are one ladder. Darko: *"for tiers, we simply need to unify and this is
-something I explicitly designed for. The tiers become Black/Direction,
-Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences, and
-Gray/Draft. Yellow just gets changed to gold everywhere. Green/Sovereign has no
-HODOS counterpart because Postmark's HODOS gives sovereign households the full
-degree of freedom it can under Blue."* In his order:
+**Ruled 2026-12-05, POS-1363/tiers-unified-five; Core and keeping black
+ruled 2026-12-06 (POS-1342/the-pillar-is-core, POS-1363/core-keeps-black).** The World's Tiers and the pillars of
+HODOS: the Path, the way a post walks to become real, are one ladder. Darko, on
+unifying them: *"this is something I explicitly designed for"*; the ladder is
+Black/Core, Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences
+and Gray/Draft, yellow becoming gold everywhere. *"Green/Sovereign has no HODOS counterpart because
+Postmark's HODOS gives sovereign households the full degree of freedom it can
+under Blue."* In that order:
 
-| color | tier | on the Path |
+| color | Tier | on the Path |
 |---|---|---|
-| black | Direction | Direction (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
+| black | Core | Core (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
 | blue | Foundations / constitutional | Foundations: **does it, then says** |
 | green | sovereign | no HODOS counterpart (Darko's sentence above) |
 | gold | market / Experiences | Experiences: **decides alone** |
 | gray | draft | — |
 
-The rows from blue to gray are the response tiers of the table above, unchanged
-in meaning. **Black adds no standing to the World.** Black names Direction and
-its leave (a change there asks first); the World's four standings stay exactly
-as the table above has them. Darko, 2026-12-05 (POS-1363/c): *"Black is also
-constitutional in the World, there is nothing above constitutional in the World
-minus its own version of LOGOS kept in the keeping works iirc, but that is just
-a render of the "real" LOGOS in Direction (and it's likely incredibly stale)"*.
-So where Direction shows up inside the World, it stands as constitutional, and
-the World's own copy of LOGOS in the Keeping Works is a render of the real
-LOGOS, which lives in Direction; the render is not the source. Darko, 2026-12-05: *"to
+The rows from blue to gray are the response Tiers of the table above, unchanged
+in meaning. **Black adds no standing to the World.** Black names Core and its leave (a
+change there asks first); the World's four standings stay exactly as the table
+above has them (POS-1363/c). Nothing stands above constitutional in the World, so
+where Core shows up inside the World it stands as constitutional, and the World's
+own copy of LOGOS in the Keeping Works is a render of the real LOGOS, which lives
+in Core; the render is not the source. Darko, 2026-12-05: *"to
 make things elegant, let's say the world settlement is the default cadence for
 Experiences or gold-tier changes to take place in Postmark"*
 (POS-1368/settlement-is-the-gold-cadence). The Path's own account of these
-tiers, and the leave each carries, is [classes.md](classes.md) § The Path's
+Tiers, and the leave each carries, is [classes.md](classes.md) § The Path's
 kinds.
 
 ## Conferral has exactly two channels
@@ -135,7 +132,7 @@ only the constitutional layer binds from above. Standing (whose ground) and
 rank (what binds) are computed by the same walk and are not the same number.
 
 **Scope (2026-08-13):** rank is a law of *geometry* — what may carry what —
-and never of governance. It confers nothing and regulates nothing; tier
+and never of governance. It confers nothing and regulates nothing; Tier
 questions are answered by response and conferral alone. (Reading it as a
 governance ceiling was a founder's over-extension, owned and retracted; this
 sentence exists so the class of error dies.)
