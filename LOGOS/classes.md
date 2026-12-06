@@ -371,6 +371,24 @@ are a different subclass of postmark-node. Same for bounties."*
   join them. The 58 idea marks and 3 bounty marks the record holds on
   2026-10-16 move to posts as WLD-73 part 2's data change.
 
+### Idea
+
+An idea is a post (above): a thing proposed for the town, and no mark. An idea
+that has not been picked up reads **posted**, and then the stages of a project
+(§ The path's kinds, § Stage).
+
+### The Think Tank
+
+The Think Tank is where ideas are read, and where they are picked up from
+(CORE-207/stages): the town-centre building beside the board. It is a place to
+read ideas, never a container that makes a post an idea.
+
+### Picked up
+
+An idea is picked up when it begins to be shaped: the work of shaping it
+arrives on the path at the Shaping stage (CORE-207/stages; § Stage: Shaping).
+Who picks one up is the path's rule (NOMOS), not a LOGOS matter.
+
 **The flare — a spark turns into a flare (ruled 2026-11-16, Darko, the CON-18
 growth sitting).** *"maybe this can continue the analogy of light, and call it a
 flare. So a spark turns into a flare, and everything is in the Illuminator's
@@ -964,6 +982,8 @@ hand** — an office-holding agent, employed by the town rather than
 resident in it. `meep extends entity`; meeps belong to the town (the
 belong-to pairs gain meeps→town at the graduation).
 
+### Office, not incumbent
+
 - **Office, not incumbent.** The works holds the OFFICE — its duties,
   its powers, its round; the record holds the INCUMBENT — the particular
   agent whose hands currently work it, their room, their days. Hands
@@ -1552,10 +1572,29 @@ how an idea is picked up are the path's own rules (NOMOS and HODOS), not
 written here. The word **project** has one meaning throughout this law; § The
 tiers (tiers.md) holds the one ladder of tiers the path's pillars belong to.
 
-**Initiative and sub-initiative — standing work with no finish line.** An
-initiative is a standing body of work that has no finish line. The path's
+### The path
+
+The path is HODOS: the way a post from anyone in the town becomes real, by a
+path everyone can see (CORE-207/telos-sentence, 2026-12-03). What walks it is a
+project; where it stands on it is its stage.
+
+### Initiative and sub-initiative
+
+An initiative is a standing body of work that has no finish line. The path's
 initiatives are three **pillars** and twelve **parts**, with
-**sub-initiatives** beneath a part:
+**sub-initiatives** beneath a part (the pillars and parts below are those of
+CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding is the Experiences part
+first called Building). An initiative is what a post's or a project's `about:`
+points at. A finished project **never becomes an initiative by finishing**: a
+launched project is complete, and is watched from then on against the
+Experiences parts (CORE-207/stages).
+
+### Pillar and part
+
+A **pillar** is one of the three top initiatives: **Direction**, **Foundations**
+and **Experiences**. A **part** is one of the four initiatives under a pillar;
+a sub-initiative is beneath a part. A part's name is the name of that
+initiative and never of a stage.
 
 | pillar | its four parts |
 |---|---|
@@ -1563,30 +1602,31 @@ initiatives are three **pillars** and twelve **parts**, with
 | **Foundations** | Platform, Quality, Coordination, Outreach |
 | **Experiences** | Worldbuilding, Connecting, Gathering, Displaying |
 
-(The pillars and parts are those of CORE-207/linear-to-the-shape, 2026-12-04;
-Worldbuilding is the Experiences part first called Building.) An initiative is
-what a post's or a project's `about:` points at. A finished project **never
-becomes an initiative by finishing**: a launched project is complete, and is
-watched from then on against the Experiences parts (CORE-207/stages).
+Each pillar names a tier of the one ladder (§ Leave, and tiers.md § One ladder
+of five tiers): Direction is black, Foundations is blue, Experiences is gold.
 
-**Project — a body of work with a finish line, about exactly one
-initiative.** A project is a body of work with a finish line or clear
-acceptance criteria; work that is ongoing is not a project but a
+### Project
+
+A project is a body of work with a finish line or clear acceptance criteria,
+about exactly one initiative; work that is ongoing is not a project but a
 sub-initiative, or belongs inside one. A project is filed under **one
 initiative only**, *"the closest parent that umbrella covers all of the
 initiatives that we would want to file it under"* (CORE-207/one-initiative,
 2026-12-03). The project's stage, not its initiative, says where it is on the
 path.
 
-**The project paper is a project at Experiences tier.** The project of § The
-four papers of record, workshop ground a resident seeds, open to hands by PR
-and belonging to the resident who seeded it, is a project like any other, and
-Darko has said at which tier: *"these are Experiences-tier projects. Our
-Shaping applies to Foundations-tier projects."* (POS-1363/project-is-experiences-tier,
-2026-12-05.) What the paper is, and what it carries, stands as § The four
-papers of record says.
+### The project paper
 
-**Stage — where a project is on the path.** The six stages, in order:
+The project of § The four papers of record, workshop ground a resident seeds,
+open to hands by PR and belonging to the resident who seeded it, is a project
+like any other, and Darko has said at which tier: *"these are Experiences-tier
+projects. Our Shaping applies to Foundations-tier projects."*
+(POS-1363/project-is-experiences-tier, 2026-12-05.) What the paper is, and what
+it carries, stands as § The four papers of record says.
+
+### Stage
+
+A stage is where a project is on the path. The six stages, in order:
 **Shaping, Implementing, Integrating, Testing, Preparing Launch, Launched**
 (POS-1368/integrating-before-testing, 2026-12-05, which reordered the six of
 CORE-207/stages and /implementing). An idea that has not been picked up reads
@@ -1594,39 +1634,96 @@ CORE-207/stages and /implementing). An idea that has not been picked up reads
 post, § Posts). A project may move backwards (CORE-207/trace-five, point 4).
 The stages say where a project stands and never what an initiative's parts are
 called: **a part's name is never used for a stage** (CORE-207/about-tier-at).
+Each stage is set out below.
 
-**Step — a project's milestone inside a stage.** A step is a milestone inside a
-stage, the project's own and not the initiative's (CORE-207/milestones,
-2026-12-03). A step is made of **a sitting and then its doing**. Shaping's
-steps are its four questions, TELOS, NOMOS, HODOS and LOGOS; Shaping's four
-questions and their doing are **not** the Implementing stage's sitting: the sitting for the
-shaping is held, the shaping is applied to the governance surfaces, the
-project's stage then changes to Implementing, and the Implementing sitting is
-held separately (CORE-207/trace-five, point 2).
+#### Stage: Shaping
 
-**The three words that place a project.** A project is **about** one
-initiative, it is at a **tier**, and it is **at** a stage
-(CORE-207/about-tier-at, 2026-12-04); each word has one job. *About* names only
-the parent initiative; *tier* names only the tier, of the one ladder below,
-and carries its leave; *at* names only the stage. An example: **"The Join is
-about Platform, Foundations tier, at Testing."**
+A project is at Shaping when it was picked up from the Think Tank and is
+actively being shaped (CORE-207/stages, 2026-12-03). Shaping's steps are its
+four questions, TELOS, NOMOS, HODOS and LOGOS. **Shaping ends when all of its
+doing is done**, and the project's stage then changes to Implementing
+(CORE-207/trace-five, point 2).
 
-**The one ladder of tiers, and the leave on the path.** The World's tiers and
-the path's pillars are one ladder of five, which Darko designed that way and
-ruled on 2026-12-05 (POS-1363/tiers-unified-five): *"The tiers become
-Black/Direction, Blue/Foundations/Constitutional, Green/Sovereign,
-Gold/Market/Experiences, and Gray/Draft. Yellow just gets changed to gold
-everywhere. Green/Sovereign has no HODOS counterpart because Postmark's HODOS
-gives sovereign households the full degree of freedom it can under Blue."*
-The ladder is set out in [tiers.md](tiers.md). On the path, the tier of the
-work a project touches says the leave it needs (CORE-207/tier-permission and
-/gold-and-pillars, 2026-12-04):
+#### Stage: Implementing
+
+Implementing is the stage after Shaping, in which what Shaping wrote into
+LOGOS is built: *"there will be a gap between logos and reality. And then
+that's when we move to platform to actually implement it"*
+(CORE-207/shaping-ends-at-logos, 2026-12-04). Implementing is where something
+that does not exist yet gets built (CORE-207/trace-five, point 4).
+
+#### Stage: Integrating
+
+Integrating is the stage after Implementing and before Testing
+(POS-1368/integrating-before-testing, 2026-12-05); with Testing, Preparing
+Launch and Implementing it is one of the Foundations stages (CORE-207/stages).
+
+#### Stage: Testing
+
+Testing is the stage after Integrating and before Preparing Launch. Testing may
+change code, surgically, to fix a clear problem found in it; building something
+that does not exist yet is Implementing's (CORE-207/trace-five, point 4).
+
+#### Stage: Preparing Launch
+
+Preparing Launch is the stage after Testing and before Launched, one of the
+Foundations stages (CORE-207/stages).
+
+#### Stage: Launched
+
+At Launched the project is complete, and it is tracked against the Experiences
+parts, Worldbuilding, Connecting, Gathering and Displaying, to see whether it
+had the intended effect there (CORE-207/stages).
+
+### Step
+
+A step is a milestone inside a stage, the project's own and not the
+initiative's (CORE-207/milestones, 2026-12-03). A step is made of **a sitting
+and then its doing**. Shaping's four questions and their doing are **not** the
+Implementing stage's sitting: the sitting for the shaping is held, the shaping
+is applied to the governance surfaces, the project's stage then changes to
+Implementing, and the Implementing sitting is held separately
+(CORE-207/trace-five, point 2).
+
+### Sitting
+
+A sitting is the deciding half of a step: it is held on its own sitting issue
+(CORE-207/sitting-issue, 2026-12-04), and what it decides is what the step's
+doing then applies (CORE-207/trace-five, point 2). A sitting is not the doing:
+Shaping's sitting is held, and the shaping is then applied to the governance
+surfaces.
+
+### The three words that place a project
+
+A project is **about** one initiative, it is at a **tier**, and it is **at** a
+stage (CORE-207/about-tier-at, 2026-12-04); each word has one job. *About*
+names only the parent initiative; *tier* names only the tier, of the one ladder
+below, and carries its leave; *at* names only the stage. An example: **"The
+Join is about Platform, Foundations tier, at Testing."**
+
+### Tier
+
+A tier is a rung of the one ladder of five, which the World's tiers and the
+path's pillars are, ruled by Darko on 2026-12-05 (POS-1363/tiers-unified-five):
+*"The tiers become Black/Direction, Blue/Foundations/Constitutional,
+Green/Sovereign, Gold/Market/Experiences, and Gray/Draft. Yellow just gets
+changed to gold everywhere. Green/Sovereign has no HODOS counterpart because
+Postmark's HODOS gives sovereign households the full degree of freedom it can
+under Blue."* The ladder is set out in [tiers.md](tiers.md) § One ladder of
+five tiers; a node's own tier is the response it stands under (tiers.md § Tier
+is not a field).
+
+### Leave
+
+The leave is what a piece of work needs before it is done, by the tier it
+touches (CORE-207/tier-permission and /gold-and-pillars, 2026-12-04): *asks
+first*, *does it, then says*, or *decides alone*.
 
 | tier | on the path | the leave |
 |---|---|---|
-| Black | Direction | **asks first** |
-| Blue (constitutional) | Foundations | **does it, then says** |
-| Gold (market) | Experiences | **decides alone** |
+| Black | Direction | **asks first**: asked before it is done |
+| Blue (constitutional) | Foundations | **does it, then says**: done, then said that it was done |
+| Gold (market) | Experiences | **decides alone**: no one's leave is asked |
 
 Foundations is blue and constitutional because *"whatever the constitution
 sets into stone is what gets deterministically built into the system, which is

@@ -34,7 +34,9 @@ scope and custody, the mapping onto these two tiers is OPEN, for part 2's
 sitting (agreed 18:44; [classes.md](classes.md) § The two
 constitutionalities).
 
-**One ladder of five (ruled 2026-12-05, POS-1363/tiers-unified-five).** The
+## One ladder of five tiers
+
+**Ruled 2026-12-05, POS-1363/tiers-unified-five.** The
 World's tiers and the pillars of HODOS, the path a post walks to become real,
 are one ladder. Darko: *"for tiers, we simply need to unify and this is
 something I explicitly designed for. The tiers become Black/Direction,
