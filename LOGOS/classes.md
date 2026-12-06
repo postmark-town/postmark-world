@@ -424,7 +424,7 @@ read ideas, never a container that makes a post an idea.
 
 An idea is picked up when it begins to be shaped: the work of shaping it
 arrives on the Path at the Shaping Stage (CORE-207/stages; § Stage: Shaping).
-Who may pick one up is stated at § Project (for now the Direction Team lead,
+Who may pick one up is stated at § Project (for now the Core Team Lead,
 eventually anyone); the rest of the Path's rules are NOMOS's, not a LOGOS matter.
 
 ## Class-nodes
@@ -1595,21 +1595,31 @@ mapping between them and Teams is forced here.
 
 <a id="pillar-and-part"></a>
 
-A **pillar** is one of the three top Teams: **Direction**, **Foundations** and
+A **pillar** is one of the three top Teams: **Core**, **Foundations** and
 **Experiences**. Under each pillar stand four named Teams (the pillars and
 their Teams are those of CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding
 is the Experiences Team first called Building), and those four are the Teams
 named at that level, not a limit on how deep Teams nest. A Team's name is the
-name of that Team and never of a Stage.
+name of that Team and never of a Stage. Darko ruled on 2026-12-06 that the
+pillar once called Direction is **Core**: the Core Team is that pillar's Team and
+he is the Core Team Lead (POS-1342/the-pillar-is-core: *"I'm confident enough to
+land the Direction rename to Core and Initiative rename to Team"*).
 
 | pillar | the four Teams directly under it |
 |---|---|
-| **Direction** | TELOS, NOMOS, HODOS, LOGOS |
+| **Core** | TELOS, NOMOS, HODOS, LOGOS |
 | **Foundations** | Platform, Quality, Coordination, Outreach |
 | **Experiences** | Worldbuilding, Connecting, Gathering, Displaying |
 
 Each pillar names a Tier of the one ladder (§ Leave, and tiers.md § One ladder
-of five tiers): Direction is black, Foundations is blue, Experiences is gold.
+of five tiers): Core is black, Foundations is blue, Experiences is gold.
+
+*Proposal, not ruled (Wright, 2026-12-06):* the top Tier is renamed from
+Direction to Core so that the pillar and the Tier still match. This draft writes
+the Tier as Core and marks it so wherever it appears; Darko's ruling of
+2026-12-05 stays quoted in his own word, Direction. Wright also proposes that
+every Team's human lead sits on the Core Team; that is a proposal, and is not
+stated here as law.
 
 ### Project
 
@@ -1622,9 +1632,9 @@ initiatives that we would want to file it under"* (CORE-207/one-initiative,
 2026-12-03). The Project's Stage, not its Team, says where it is on the Path.
 
 **Picking up a Project.** The aim is that eventually anyone can pick up Projects;
-for now it is up to the Direction Team lead (Darko, 2026-12-06,
+for now it is up to the Core Team Lead (Darko, 2026-12-06,
 POS-1342/call-5-who-anyone-is: *"we eventually want anyone"*, *"for now it's up
-to Direction Team lead"*). This is about picking a Project up on the Path; it
+to Direction Team lead"*, read with the Core rename of the same day). This is about picking a Project up on the Path; it
 says nothing of who may author a post or a resident's workshop Project.
 
 ### The project paper
@@ -1729,7 +1739,7 @@ to *do it, then say*, or to *decide alone*.
 
 | Tier | on the Path | the leave |
 |---|---|---|
-| Black | Direction | **asks first**: check before doing it |
+| Black | Core (Tier name proposed; Direction as ruled 2026-12-05) | **asks first**: check before doing it |
 | Blue (constitutional) | Foundations | **does it, then says**: do it, then say that it was done |
 | Gold (market) | Experiences | **decides alone**: do it |
 

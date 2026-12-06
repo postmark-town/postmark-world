@@ -47,22 +47,22 @@ degree of freedom it can under Blue."* In his order:
 
 | color | Tier | on the Path |
 |---|---|---|
-| black | Direction | Direction (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
+| black | Core (Tier name proposed by Wright, 2026-12-06, not ruled; Direction as ruled 2026-12-05) | Core (TELOS, NOMOS, HODOS, LOGOS; the pillar was named Direction until Darko's ruling of 2026-12-06): work touching it **asks first** |
 | blue | Foundations / constitutional | Foundations: **does it, then says** |
 | green | sovereign | no HODOS counterpart (Darko's sentence above) |
 | gold | market / Experiences | Experiences: **decides alone** |
 | gray | draft | — |
 
 The rows from blue to gray are the response tiers of the table above, unchanged
-in meaning. **Black adds no standing to the World.** Black names Direction and
+in meaning. **Black adds no standing to the World.** Black names Core and
 its leave (a change there asks first); the World's four standings stay exactly
 as the table above has them. Darko, 2026-12-05 (POS-1363/c): *"Black is also
 constitutional in the World, there is nothing above constitutional in the World
 minus its own version of LOGOS kept in the keeping works iirc, but that is just
 a render of the "real" LOGOS in Direction (and it's likely incredibly stale)"*.
-So where Direction shows up inside the World, it stands as constitutional, and
+So where Core (Direction, in his word) shows up inside the World, it stands as constitutional, and
 the World's own copy of LOGOS in the Keeping Works is a render of the real
-LOGOS, which lives in Direction; the render is not the source. Darko, 2026-12-05: *"to
+LOGOS, which lives in Core; the render is not the source. Darko, 2026-12-05: *"to
 make things elegant, let's say the world settlement is the default cadence for
 Experiences or gold-tier changes to take place in Postmark"*
 (POS-1368/settlement-is-the-gold-cadence). The Path's own account of these
