@@ -1612,8 +1612,8 @@ the Direction rename to Core and Initiative rename to Team"*).
 | **Experiences** | Worldbuilding, Connecting, Gathering, Displaying |
 
 Each pillar corresponds to a Tier of the one ladder (§ Leave, and tiers.md § One
-ladder of five Tiers): Core to red (`#E91E63`), Foundations to blue, Experiences
-to gold.
+ladder of five Tiers): Core to red (the colour of the Linear team CORE holds
+its value), Foundations to blue, Experiences to gold.
 
 ### Project
 
@@ -1719,7 +1719,7 @@ A Tier is a rung of the one ladder of five, which the World's Tiers and the
 Path's pillars are: Red/Core, Blue/Foundations/Constitutional, Green/Sovereign,
 Gold/Market/Experiences and Gray/Draft (Darko, 2026-12-05,
 POS-1363/tiers-unified-five; Core and its red, 2026-12-06,
-POS-1342/the-pillar-is-core). *"Green/Sovereign has no HODOS counterpart because
+POS-1342/the-pillar-is-core, POS-1363/red-core-all-surfaces). *"Green/Sovereign has no HODOS counterpart because
 Postmark's HODOS gives sovereign households the full degree of freedom it can
 under Blue."* The ladder is set out in [tiers.md](tiers.md) § One ladder of
 five Tiers; a node's own Tier is the response it stands under (tiers.md § Tier
@@ -1740,8 +1740,9 @@ to *do it, then say*, or to *decide alone*.
 Foundations is blue and constitutional because *"whatever the constitution
 sets into stone is what gets deterministically built into the system, which is
 exactly what foundations does"*, and *"experiences is very much like market"*
-(CORE-207/colours); Core is red because it is the red of the Linear team and
-rig (POS-1342/the-pillar-is-core); the sovereign is not a pillar, because *"Hodos doesn't
+(CORE-207/colours); Core is red, the red of the Linear team and rig, and its
+value is the colour of the Linear team CORE, held nowhere else
+(POS-1363/red-core-all-surfaces, POS-1363/core-red-single-source); the sovereign is not a pillar, because *"Hodos doesn't
 include the sovereign, because sovereign is like, I guess, what walks Hodos"*.
 **The world settlement and the gold Tier.** Darko, 2026-12-05: *"to make
 things elegant, let's say the world settlement is the default cadence for

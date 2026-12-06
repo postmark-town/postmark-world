@@ -37,12 +37,13 @@ constitutionalities).
 ## One ladder of five Tiers
 
 **Ruled 2026-12-05, POS-1363/tiers-unified-five; Core and its red ruled
-2026-12-06 (POS-1342/the-pillar-is-core).** The World's Tiers and the pillars of
+2026-12-06 (POS-1342/the-pillar-is-core, POS-1363/red-core-all-surfaces).** The World's Tiers and the pillars of
 HODOS: the Path, the way a post walks to become real, are one ladder. Darko, on
 unifying them: *"this is something I explicitly designed for"*; the ladder is
 Red/Core, Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences
-and Gray/Draft, yellow becoming gold everywhere. Core's red is `#E91E63`, the red
-of the Linear team and rig. *"Green/Sovereign has no HODOS counterpart because
+and Gray/Draft, yellow becoming gold everywhere. Core's colour is red, and its value
+is held in one place only, the colour of the Linear team CORE
+(POS-1363/core-red-single-source). *"Green/Sovereign has no HODOS counterpart because
 Postmark's HODOS gives sovereign households the full degree of freedom it can
 under Blue."* In that order:
 
