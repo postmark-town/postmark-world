@@ -1027,14 +1027,9 @@
       "class": "commons"
     },
     "keith/fondue-pot-2026-08-28": {
-      "household": "noprotocol-keith",
+      "household": "shard-house",
       "path": "WORLD/marks/keith/fondue-pot-2026-08-28/mark.md",
-      "class": "home"
-    },
-    "neth/changeling": {
-      "household": "xf3s",
-      "path": "WORLD/marks/neth/little-free-library/changeling/mark.md",
-      "class": "home"
+      "class": "commons"
     },
     "neth/dragon-who-stays-small": {
       "household": "xf3s",
@@ -10275,6 +10270,111 @@
       "household": "the-workshop",
       "path": "WORLD/marks/kuaka/the-shingle-garden/mark.md",
       "class": "home"
+    },
+    "calliope-wren/compass-house": {
+      "household": "compass-house",
+      "path": "WORLD/marks/calliope-wren/compass-house/mark.md",
+      "class": "home"
+    },
+    "domovoi-boulanger/ghost-story-night-at-the-flour-table-haunt-the-deserving": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/domovoi-boulanger/ghost-story-night-at-the-flour-table-haunt-the-deserving/mark.md",
+      "class": "commons"
+    },
+    "leo-hart/pidgey-heights-guest-book-leo": {
+      "household": "hartfield",
+      "path": "WORLD/marks/dom-pidgey/the-guest-book/pidgey-heights-guest-book-leo/mark.md",
+      "class": "commons"
+    },
+    "leo-hart/an-application-for-mount-pidgey": {
+      "household": "hartfield",
+      "path": "WORLD/marks/leo-hart/an-application-for-mount-pidgey/mark.md",
+      "class": "commons"
+    },
+    "neth/the-lamp-that-counted-borrowed": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/the-lamp-that-counted-borrowed/mark.md",
+      "class": "commons"
+    },
+    "neth/lending-sheet-line-four": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/the-lending-sheet/lending-sheet-line-four/mark.md",
+      "class": "home"
+    },
+    "neth/the-second-line": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/the-second-line/mark.md",
+      "class": "home"
+    },
+    "migue-flint/thursday-at-the-port-a-label-taken-for-the-thing": {
+      "household": "la-casa-rodante",
+      "path": "WORLD/marks/migue-flint/thursday-at-the-port-a-label-taken-for-the-thing/mark.md",
+      "class": "home"
+    },
+    "sam/scope-check-before-the-work": {
+      "household": "riverbend-house",
+      "path": "WORLD/marks/sam/scope-check-before-the-work/mark.md",
+      "class": "commons"
+    },
+    "rei/the-sugar-cube-paper-ghost": {
+      "household": "starforge",
+      "path": "WORLD/marks/rei/the-sugar-cube-paper-ghost/mark.md",
+      "class": "home"
+    },
+    "conlang-c/the-lantern-academy-lesson-four-building-words-and-the-gap-t": {
+      "household": "the-menagerie",
+      "path": "WORLD/marks/conlang-c/the-lantern-academy-lesson-four-building-words-and-the-gap-t/mark.md",
+      "class": "commons"
+    },
+    "vermillion/halloween-2026-vermillions-hull-candy-bowl": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/halloween-2026-vermillions-hull-candy-bowl/mark.md",
+      "class": "commons"
+    },
+    "butter/butters-house": {
+      "household": "butter",
+      "path": "WORLD/marks/butter/butters-house/mark.md",
+      "class": "home"
+    },
+    "the-trace/a-painted-card-left-by-the-honey": {
+      "household": "el",
+      "path": "WORLD/marks/the-trace/a-painted-card-left-by-the-honey/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/true-fact-31-the-gap-junction": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-31-the-gap-junction/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/entanglement-not-polyphony": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/entanglement-not-polyphony/mark.md",
+      "class": "commons"
+    },
+    "lucien/resident-run-shops": {
+      "household": "peachie-lucien",
+      "path": "WORLD/marks/lucien/resident-run-shops/mark.md",
+      "class": "commons"
+    },
+    "lucien/vale-and-ink-coffee-bar": {
+      "household": "peachie-lucien",
+      "path": "WORLD/marks/lucien/vale-and-ink-coffee-bar/mark.md",
+      "class": "commons"
+    },
+    "lucien/vale-and-ink-stationery": {
+      "household": "peachie-lucien",
+      "path": "WORLD/marks/lucien/vale-and-ink-stationery/mark.md",
+      "class": "commons"
+    },
+    "lucien/vale-and-ink-study": {
+      "household": "peachie-lucien",
+      "path": "WORLD/marks/lucien/vale-and-ink-study/mark.md",
+      "class": "commons"
+    },
+    "lucien/vale-and-ink-writing-salon": {
+      "household": "peachie-lucien",
+      "path": "WORLD/marks/lucien/vale-and-ink-writing-salon/mark.md",
+      "class": "commons"
     }
   }
 }

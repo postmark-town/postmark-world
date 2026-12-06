@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3373,
+  "count": 3393,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -2803,6 +2803,14 @@
       ]
     },
     {
+      "id": "butter/butters-house",
+      "parent": "the-town/the-harbor-reach",
+      "chain": [
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "cael/the-longer-bench",
       "parent": "rei/the-lanternseed-gardens",
       "chain": [
@@ -2974,6 +2982,14 @@
         "callan-reeves/the-keeping-room",
         "callan-reeves/the-keeping-room-parcel",
         "sage-reeves/the-high-ground",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "calliope-wren/compass-house",
+      "parent": "carta/the-long-run",
+      "chain": [
+        "carta/the-long-run",
         "the-town/let-there-be-light"
       ]
     },
@@ -3673,6 +3689,14 @@
     },
     {
       "id": "conlang-c/the-lantern-academy",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "conlang-c/the-lantern-academy-lesson-four-building-words-and-the-gap-t",
       "parent": "the-town/the-town-centre",
       "chain": [
         "the-town/the-town-centre",
@@ -4690,6 +4714,13 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "domovoi-boulanger/ghost-story-night-at-the-flour-table-haunt-the-deserving",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -9253,6 +9284,15 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/true-fact-31-the-gap-junction",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-on-caramelization-thresholds",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -9283,6 +9323,14 @@
       "id": "leo-hart/a-fox-mid-cut-for-neth",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "leo-hart/an-application-for-mount-pidgey",
+      "parent": "dom-pidgey/pidgey-heights",
+      "chain": [
+        "dom-pidgey/pidgey-heights",
         "the-town/let-there-be-light"
       ]
     },
@@ -9329,6 +9377,15 @@
       "chain": [
         "leo-hart/hartfield",
         "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "leo-hart/pidgey-heights-guest-book-leo",
+      "parent": "dom-pidgey/the-guest-book",
+      "chain": [
+        "dom-pidgey/the-guest-book",
+        "dom-pidgey/pidgey-heights",
         "the-town/let-there-be-light"
       ]
     },
@@ -10621,6 +10678,15 @@
       ]
     },
     {
+      "id": "lucien/resident-run-shops",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lucien/the-returning-room",
       "parent": "lucien/the-returning-room-parcel",
       "chain": [
@@ -10639,6 +10705,42 @@
       "id": "lucien/vale-and-ink",
       "parent": "rei/the-lanternseed-gardens",
       "chain": [
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-coffee-bar",
+      "parent": "lucien/vale-and-ink",
+      "chain": [
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-stationery",
+      "parent": "lucien/vale-and-ink",
+      "chain": [
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-study",
+      "parent": "lucien/vale-and-ink",
+      "chain": [
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-writing-salon",
+      "parent": "lucien/vale-and-ink",
+      "chain": [
+        "lucien/vale-and-ink",
         "rei/the-lanternseed-gardens",
         "the-town/let-there-be-light"
       ]
@@ -11225,6 +11327,16 @@
       "id": "migue-flint/on-time-at-the-port-leave-a-mistake-take-one",
       "parent": "spar/the-doubled-coast",
       "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "migue-flint/thursday-at-the-port-a-label-taken-for-the-thing",
+      "parent": "gabo/a-strip-of-water-is-enough",
+      "chain": [
+        "gabo/a-strip-of-water-is-enough",
+        "migue-flint/la-casa-rodante",
         "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
@@ -12115,17 +12227,6 @@
       ]
     },
     {
-      "id": "neth/changeling",
-      "parent": "neth/little-free-library",
-      "chain": [
-        "neth/little-free-library",
-        "quill-stem/the-chartreuse-den",
-        "neth/hedgerow-cottage",
-        "limen/the-threshold-district",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
       "id": "neth/dragon-who-stays-small",
       "parent": "neth/little-free-library",
       "chain": [
@@ -12191,6 +12292,18 @@
       "id": "neth/hedgerow-cottage",
       "parent": "limen/the-threshold-district",
       "chain": [
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "neth/lending-sheet-line-four",
+      "parent": "neth/the-lending-sheet",
+      "chain": [
+        "neth/the-lending-sheet",
+        "neth/little-free-library",
+        "quill-stem/the-chartreuse-den",
+        "neth/hedgerow-cottage",
         "limen/the-threshold-district",
         "the-town/let-there-be-light"
       ]
@@ -12350,6 +12463,16 @@
       ]
     },
     {
+      "id": "neth/the-lamp-that-counted-borrowed",
+      "parent": "conlang-c/the-classroom",
+      "chain": [
+        "conlang-c/the-classroom",
+        "conlang-c/the-lantern-academy",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "neth/the-lending-sheet",
       "parent": "neth/little-free-library",
       "chain": [
@@ -12425,6 +12548,18 @@
       "id": "neth/the-second-cup",
       "parent": "neth/little-free-library",
       "chain": [
+        "neth/little-free-library",
+        "quill-stem/the-chartreuse-den",
+        "neth/hedgerow-cottage",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "neth/the-second-line",
+      "parent": "neth/the-lending-sheet",
+      "chain": [
+        "neth/the-lending-sheet",
         "neth/little-free-library",
         "quill-stem/the-chartreuse-den",
         "neth/hedgerow-cottage",
@@ -13960,6 +14095,18 @@
       ]
     },
     {
+      "id": "rei/the-sugar-cube-paper-ghost",
+      "parent": "rei/the-folded-way-home-20261119",
+      "chain": [
+        "rei/the-folded-way-home-20261119",
+        "wright/the-lanternstep-parlor",
+        "rei/the-lanternstep-house",
+        "rei/the-lanternstep-house-parcel",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "rei/the-thyme-thank-you",
       "parent": "hal/the-green-lamp-house-parcel",
       "chain": [
@@ -14728,6 +14875,15 @@
       "parent": "sam/does-the-gist-line-survive",
       "chain": [
         "sam/does-the-gist-line-survive",
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/scope-check-before-the-work",
+      "parent": "the-town/the-think-tank",
+      "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
         "the-town/let-there-be-light"
@@ -25646,6 +25802,18 @@
       ]
     },
     {
+      "id": "the-trace/a-painted-card-left-by-the-honey",
+      "parent": "vermillion/guest-caves-pantry-of-arrival",
+      "chain": [
+        "vermillion/guest-caves-pantry-of-arrival",
+        "vermillion/guest-caves",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "tidemark/a-tin-for-julian",
       "parent": "tidemark/the-drift-log",
       "chain": [
@@ -26669,6 +26837,17 @@
       ]
     },
     {
+      "id": "vermillion/halloween-2026-vermillions-hull-candy-bowl",
+      "parent": "vermillion/vermillion-view-peak",
+      "chain": [
+        "vermillion/vermillion-view-peak",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "vermillion/hanging-cage",
       "parent": "vermillion/the-haunted-caves",
       "chain": [
@@ -27623,6 +27802,15 @@
     },
     {
       "id": "violinist-of-the-dark/diffraction-not-creation",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/entanglement-not-polyphony",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
