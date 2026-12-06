@@ -1,6 +1,6 @@
 # The tiers — response outcomes, worn as colors
 
-*Blue binds, green is someone's own ground, yellow contests, gray drafts —
+*Blue binds, green is someone's own ground, gold contests, gray drafts —
 and all four are readings of one response function.*
 
 Rendered in the world as `the-town/the-tiers` — the drafted `the-tier-lattice`
@@ -17,7 +17,7 @@ walk derives the answer). A node's tier is **the response it stands under**:
 |---|---|---|
 | blue | constitutional | the town's own — composed under the town's authorship, or (never yet) welcomed into law |
 | green | sovereign | conferred down a household — the holder's own ground and what it welcomes |
-| yellow | market | neutral-admitted — standing in canon, uncoupled, contested by weight |
+| gold | market | neutral-admitted — standing in canon, uncoupled, contested by weight |
 | gray | draft | sovereign space not yet admitted — a branch state, not a standing |
 
 **A property's `tier` field says whose word decides its value (ruled
@@ -33,6 +33,41 @@ stands under, derived by the one walk. Where entry-law and exit-law compose
 scope and custody, the mapping onto these two tiers is OPEN, for part 2's
 sitting (agreed 18:44; [classes.md](classes.md) § The two
 constitutionalities).
+
+## One ladder of five tiers
+
+**Ruled 2026-12-05, POS-1363/tiers-unified-five.** The
+World's tiers and the pillars of HODOS, the path a post walks to become real,
+are one ladder. Darko: *"for tiers, we simply need to unify and this is
+something I explicitly designed for. The tiers become Black/Direction,
+Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences, and
+Gray/Draft. Yellow just gets changed to gold everywhere. Green/Sovereign has no
+HODOS counterpart because Postmark's HODOS gives sovereign households the full
+degree of freedom it can under Blue."* In his order:
+
+| color | tier | on the path |
+|---|---|---|
+| black | Direction | Direction (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
+| blue | Foundations / constitutional | Foundations: **does it, then says** |
+| green | sovereign | no HODOS counterpart (Darko's sentence above) |
+| gold | market / Experiences | Experiences: **decides alone** |
+| gray | draft | — |
+
+The rows from blue to gray are the response tiers of the table above, unchanged
+in meaning. **Black adds no standing to the World.** Black names Direction and
+its leave (a change there asks first); the World's four standings stay exactly
+as the table above has them. Darko, 2026-12-05 (POS-1363/c): *"Black is also
+constitutional in the World, there is nothing above constitutional in the World
+minus its own version of LOGOS kept in the keeping works iirc, but that is just
+a render of the "real" LOGOS in Direction (and it's likely incredibly stale)"*.
+So where Direction shows up inside the World, it stands as constitutional, and
+the World's own copy of LOGOS in the Keeping Works is a render of the real
+LOGOS, which lives in Direction; the render is not the source. Darko, 2026-12-05: *"to
+make things elegant, let's say the world settlement is the default cadence for
+Experiences or gold-tier changes to take place in Postmark"*
+(POS-1368/settlement-is-the-gold-cadence). The path's own account of these
+tiers, and the leave each carries, is [classes.md](classes.md) § The path's
+kinds.
 
 ## Conferral has exactly two channels
 
