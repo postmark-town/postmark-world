@@ -424,7 +424,7 @@ read ideas, never a container that makes a post an idea.
 
 An idea is picked up when it begins to be shaped: the work of shaping it
 arrives on the Path at the Shaping Stage (CORE-207/stages; § Stage: Shaping).
-Who may pick one up is stated at § Project (for now the Core Team Lead,
+Who may pick one up is stated at § Project (for now the Core lead,
 eventually anyone); the rest of the Path's rules are NOMOS's, not a LOGOS matter.
 
 ## Class-nodes
@@ -1568,7 +1568,7 @@ derived family above).
 
 These are the kinds the Path walks and walks through: what a body of work is
 about, what it is, where it stands, and what it passes through. What each
-Stage's doing is, who holds a Sitting, who may make a Team and the Path's other
+Stage's Doing is, who holds a Sitting, who may make a Team and the Path's other
 rules are the Path's own (NOMOS and HODOS), not written here; the one boundary
 on picking up a Project is stated at § Project. The word **Project** has one
 meaning throughout this law; § The Tiers (tiers.md) holds the one ladder of
@@ -1601,7 +1601,7 @@ their Teams are those of CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding
 is the Experiences Team first called Building), and those four are the Teams
 named at that level, not a limit on how deep Teams nest. A Team's name is the
 name of that Team and never of a Stage. The pillar once called Direction is
-**Core**: the Core Team is that pillar's Team and Darko is the Core Team Lead
+**Core**: the Core Team is that pillar's Team and Darko is the Core lead
 (Darko, 2026-12-06, POS-1342/the-pillar-is-core: *"I'm confident enough to land
 the Direction rename to Core and Initiative rename to Team"*).
 
@@ -1625,9 +1625,10 @@ initiatives that we would want to file it under"* (CORE-207/one-initiative,
 2026-12-03). The Project's Stage, not its Team, says where it is on the Path.
 
 **Picking up a Project.** The aim is that eventually anyone can pick up Projects;
-for now it is up to the Core Team Lead (Darko, 2026-12-06,
+for now it is up to the Core lead (Darko, 2026-12-06,
 POS-1342/call-5-who-anyone-is: *"we eventually want anyone"*, *"for now it's up
-to Direction Team lead"*, read with the Core rename of the same day). This is
+to Direction Team lead"*, read with the Core rename and POS-1342/core-lead of the
+same day). This is
 about picking a Project up on the Path; it says nothing of who may author a post or a resident's workshop Project.
 
 ### The project paper
@@ -1656,7 +1657,7 @@ out below.
 A Project is at Shaping when it was picked up from the Think Tank and is
 actively being shaped (CORE-207/stages, 2026-12-03). Shaping's Steps are its
 four questions, TELOS, NOMOS, HODOS and LOGOS. **Shaping ends when all of its
-doing is done**, and the Project's Stage then changes to Implementing
+Doing is done**, and the Project's Stage then changes to Implementing
 (CORE-207/trace-five, point 2).
 
 #### Stage: Implementing
@@ -1691,7 +1692,7 @@ had the intended effect there (CORE-207/stages).
 
 A Step is a milestone inside a Stage, the Project's own and not the Team's
 (CORE-207/milestones, 2026-12-03). A Step is made of **a Sitting and then its
-doing**. Shaping's four questions and their doing are **not** the Implementing
+Doing**. Shaping's four questions and their Doing are **not** the Implementing
 Stage's Sitting: the Sitting for the Shaping is held, the Shaping is applied to
 the governance surfaces, the Project's Stage then changes to Implementing, and
 the Implementing Sitting is held separately (CORE-207/trace-five, point 2).
@@ -1700,7 +1701,7 @@ the Implementing Sitting is held separately (CORE-207/trace-five, point 2).
 
 A Sitting is the deciding half of a Step: it is held on its own sitting issue
 (CORE-207/sitting-issue, 2026-12-04), and what it decides is what the Step's
-doing then applies (CORE-207/trace-five, point 2). A Sitting is not the doing:
+Doing then applies (CORE-207/trace-five, point 2). A Sitting is not the Doing:
 Shaping's Sitting is held, and the Shaping is then applied to the governance
 surfaces.
 
