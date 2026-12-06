@@ -1583,6 +1583,15 @@ World's other kinds (mark, thing, idea, office, round) are written lowercase, as
 elsewhere in this law. (Darko, 2026-12-06, POS-1342: capitals for the proper nouns;
 *"Post should be capital"*.)
 
+**How a Project is named.** Wherever a Project is named in prose, its Tier's circle
+stands in front of its name: ⚫ for Core, 🔵 for Foundations, 🟡 for Experiences. The
+circle is what says a Project is meant, so a short form may follow it (⚫ Release
+Cycle is the Project Solidifying the Weekly Release Cycle), and the same words with
+no circle mean the thing itself. An issue keeps its own id and takes no circle.
+(Darko, 2026-12-06: *"I like the tier color system a lot. let's go with that, and
+that way you can just use shorthand like 'release cycle' and it's clear you're
+talking about the project due to the emoji."*)
+
 ### The Path
 
 HODOS: the Path is the way a Post from anyone in the town becomes real, *"by a
@@ -1610,7 +1619,7 @@ their Teams are those of CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding
 is the Experiences Team first called Building), and those four are the Teams
 named at that level, not a limit on how deep Teams nest. A Team's name is the
 name of that Team and never of a Stage. The Pillar once called Direction is
-**Core**: the Core Team is that Pillar's Team and Darko is the Core lead
+**Core**, and Darko is the Core lead
 (Darko, 2026-12-06, POS-1342/the-pillar-is-core: *"I'm confident enough to land
 the Direction rename to Core and Initiative rename to Team"*).
 
