@@ -36,27 +36,25 @@ constitutionalities).
 
 ## One ladder of five Tiers
 
-**Ruled 2026-12-05, POS-1363/tiers-unified-five; Core and its red ruled
-2026-12-06 (POS-1342/the-pillar-is-core, POS-1363/red-core-all-surfaces).** The World's Tiers and the pillars of
+**Ruled 2026-12-05, POS-1363/tiers-unified-five; Core and keeping black
+ruled 2026-12-06 (POS-1342/the-pillar-is-core, POS-1363/core-keeps-black).** The World's Tiers and the pillars of
 HODOS: the Path, the way a post walks to become real, are one ladder. Darko, on
 unifying them: *"this is something I explicitly designed for"*; the ladder is
-Red/Core, Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences
-and Gray/Draft, yellow becoming gold everywhere. Core's colour is red, and its value
-is held in one place only, the colour of the Linear team CORE
-(POS-1363/core-red-single-source). *"Green/Sovereign has no HODOS counterpart because
+Black/Core, Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences
+and Gray/Draft, yellow becoming gold everywhere. *"Green/Sovereign has no HODOS counterpart because
 Postmark's HODOS gives sovereign households the full degree of freedom it can
 under Blue."* In that order:
 
 | color | Tier | on the Path |
 |---|---|---|
-| red | Core | Core (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
+| black | Core | Core (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
 | blue | Foundations / constitutional | Foundations: **does it, then says** |
 | green | sovereign | no HODOS counterpart (Darko's sentence above) |
 | gold | market / Experiences | Experiences: **decides alone** |
 | gray | draft | — |
 
 The rows from blue to gray are the response Tiers of the table above, unchanged
-in meaning. **Red adds no standing to the World.** Red names Core and its leave (a
+in meaning. **Black adds no standing to the World.** Black names Core and its leave (a
 change there asks first); the World's four standings stay exactly as the table
 above has them (POS-1363/c). Nothing stands above constitutional in the World, so
 where Core shows up inside the World it stands as constitutional, and the World's
