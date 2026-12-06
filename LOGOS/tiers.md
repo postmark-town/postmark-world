@@ -37,7 +37,7 @@ constitutionalities).
 ## One ladder of five tiers
 
 **Ruled 2026-12-05, POS-1363/tiers-unified-five.** The
-World's tiers and the pillars of HODOS: the Path, the way a post walks to
+World's Tiers and the pillars of HODOS: the Path, the way a post walks to
 become real, are one ladder. Darko: *"for tiers, we simply need to unify and this is
 something I explicitly designed for. The tiers become Black/Direction,
 Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences, and
@@ -45,7 +45,7 @@ Gray/Draft. Yellow just gets changed to gold everywhere. Green/Sovereign has no
 HODOS counterpart because Postmark's HODOS gives sovereign households the full
 degree of freedom it can under Blue."* In his order:
 
-| color | tier | on the Path |
+| color | Tier | on the Path |
 |---|---|---|
 | black | Direction | Direction (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
 | blue | Foundations / constitutional | Foundations: **does it, then says** |
@@ -66,7 +66,7 @@ LOGOS, which lives in Direction; the render is not the source. Darko, 2026-12-05
 make things elegant, let's say the world settlement is the default cadence for
 Experiences or gold-tier changes to take place in Postmark"*
 (POS-1368/settlement-is-the-gold-cadence). The Path's own account of these
-tiers, and the leave each carries, is [classes.md](classes.md) § The Path's
+Tiers, and the leave each carries, is [classes.md](classes.md) § The Path's
 kinds.
 
 ## Conferral has exactly two channels

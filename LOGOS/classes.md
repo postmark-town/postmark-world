@@ -411,7 +411,7 @@ Rendered in the world as `the-town/flare`, a class extending `post`.
 ### Idea
 
 An idea is a post (above): a thing proposed for the town, and no mark. An idea
-that has not been picked up reads **posted**, and then the stages of a project
+that has not been picked up reads **posted**, and then the Stages of a Project
 on HODOS: the Path (§ The Path's kinds, § Stage).
 
 ### The Think Tank
@@ -423,8 +423,9 @@ read ideas, never a container that makes a post an idea.
 ### Picked up
 
 An idea is picked up when it begins to be shaped: the work of shaping it
-arrives on the Path at the Shaping stage (CORE-207/stages; § Stage: Shaping).
-Who picks one up is the Path's rule (NOMOS), not a LOGOS matter.
+arrives on the Path at the Shaping Stage (CORE-207/stages; § Stage: Shaping).
+Who may pick one up is stated at § Project (for now the Direction Team lead,
+eventually anyone); the rest of the Path's rules are NOMOS's, not a LOGOS matter.
 
 ## Class-nodes
 
@@ -1556,164 +1557,177 @@ every crossing, the stamp-ledger of every mint and move; belong-to the
 town); **ballot** — the town asking itself, votes staked while it
 stands (the Illuminator's name was its first; belong-to the town);
 **project** — workshop ground a resident seeds, open to hands by PR
-(belong-to the resident who seeded it; a project at Experiences tier, § The
+(belong-to the resident who seeded it; a Project at Experiences Tier, § The
 Path's kinds). The stamp ruling rides with
 these: the ledger line is the record; the balance is derived (see the
 derived family above).
 
-## The Path's kinds — initiative, project, stage and step (Creating HODOS; CORE-207)
+## The Path's kinds — Team, Project, Stage and Step (Creating HODOS; CORE-207)
+
+<a id="the-paths-kinds--initiative-project-stage-and-step-creating-hodos-core-207"></a>
 
 These are the kinds the Path walks and walks through: what a body of work is
 about, what it is, where it stands, and what it passes through. What each
-stage's doing is, who holds a sitting, who may make a sub-initiative and how an
-idea is picked up are the Path's own rules (NOMOS and HODOS), not written here.
-The word **project** has one meaning throughout this law; § The tiers
-(tiers.md) holds the one ladder of tiers the Path's pillars belong to.
+Stage's doing is, who holds a Sitting, who may make a Team and the Path's other
+rules are the Path's own (NOMOS and HODOS), not written here; the one boundary
+on picking up a Project is stated at § Project. The word **Project** has one
+meaning throughout this law; § The tiers (tiers.md) holds the one ladder of
+Tiers the Path's pillars belong to.
 
 ### The Path
 
 HODOS: the Path is the way a post from anyone in the town becomes real, *"by a
 path everyone can see"* (CORE-207/telos-sentence, 2026-12-03). What walks it is
-a project; where it stands on it is its stage.
+a Project; where it stands on it is its Stage.
 
-### Initiative and sub-initiative
+### Team
 
-An initiative is a standing body of work that has no finish line. The Path's
-initiatives are three **pillars** and twelve **parts** (the pillars and parts
-below are those of CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding is
-the Experiences part first called Building), and initiatives nest as deep as
-needed: a **sub-initiative** is beneath a part, or beneath another
-sub-initiative. An initiative is what a post's or a project's `about:` points
-at.
+<a id="initiative-and-sub-initiative"></a>
 
-### Pillar and part
+A **Team** is a standing body of work that has no finish line, and Teams nest at
+any depth: a Team may stand beneath another Team (Darko, 2026-12-06,
+POS-1342/the-word-is-team: *"Team, final decision"*). A Team is what a post's or
+a Project's `about:` points at. Where the text must name Linear's own object it
+says *Linear's initiative*, and Linear's existing teams are *Linear teams*; no
+mapping between them and Teams is forced here.
 
-A **pillar** is one of the three top initiatives: **Direction**, **Foundations**
-and **Experiences**. A **part** is one of the four initiatives under a pillar;
-a sub-initiative is beneath a part or beneath another sub-initiative, as deep as
-needed. A part's name is the name of that initiative and never of a stage.
+### Pillar
 
-| pillar | its four parts |
+<a id="pillar-and-part"></a>
+
+A **pillar** is one of the three top Teams: **Direction**, **Foundations** and
+**Experiences**. Under each pillar stand four named Teams (the pillars and
+their Teams are those of CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding
+is the Experiences Team first called Building), and those four are the Teams
+named at that level, not a limit on how deep Teams nest. A Team's name is the
+name of that Team and never of a Stage.
+
+| pillar | the four Teams directly under it |
 |---|---|
 | **Direction** | TELOS, NOMOS, HODOS, LOGOS |
 | **Foundations** | Platform, Quality, Coordination, Outreach |
 | **Experiences** | Worldbuilding, Connecting, Gathering, Displaying |
 
-Each pillar names a tier of the one ladder (§ Leave, and tiers.md § One ladder
+Each pillar names a Tier of the one ladder (§ Leave, and tiers.md § One ladder
 of five tiers): Direction is black, Foundations is blue, Experiences is gold.
 
 ### Project
 
-A project is a body of work with a finish line or clear acceptance criteria,
-about exactly one initiative; work that is ongoing is not a project but a
-sub-initiative, or belongs inside one. A project is filed under **one
-initiative only**, *"the closest parent that umbrella covers all of the
+A Project is a body of work with a finish line or clear acceptance criteria,
+about exactly one Team; work that is ongoing is not a Project but a Team, or
+belongs inside one. A Project is filed under **one Team only**, the closest
+parent that covers all the Teams it would be filed under: Darko's words, when the
+word was *initiative*, were *"the closest parent that umbrella covers all of the
 initiatives that we would want to file it under"* (CORE-207/one-initiative,
-2026-12-03). The project's stage, not its initiative, says where it is on the
-Path.
+2026-12-03). The Project's Stage, not its Team, says where it is on the Path.
+
+**Picking up a Project.** The aim is that eventually anyone can pick up Projects;
+for now it is up to the Direction Team lead (Darko, 2026-12-06,
+POS-1342/call-5-who-anyone-is: *"we eventually want anyone"*, *"for now it's up
+to Direction Team lead"*). This is about picking a Project up on the Path; it
+says nothing of who may author a post or a resident's workshop Project.
 
 ### The project paper
 
 The project of § The four papers of record, workshop ground a resident seeds,
-open to hands by PR and belonging to the resident who seeded it, is a project
-like any other, and Darko has said at which tier: *"these are Experiences-tier
+open to hands by PR and belonging to the resident who seeded it, is a Project
+like any other, and Darko has said at which Tier: *"these are Experiences-tier
 projects. Our Shaping applies to Foundations-tier projects."*
 (POS-1363/project-is-experiences-tier, 2026-12-05.) What the paper is, and what
 it carries, stands as § The four papers of record says.
 
 ### Stage
 
-A stage is where a project is on the Path. The six stages, in order:
+A Stage is where a Project is on the Path. The six Stages, in order:
 **Shaping, Implementing, Integrating, Testing, Preparing Launch, Launched**
 (POS-1368/integrating-before-testing, 2026-12-05, which reordered the six of
 CORE-207/stages and /implementing). An idea that has not been picked up reads
-**posted**, and then the six; *posted is not a project stage* (an idea is a
-post, § Posts). A project may move backwards (CORE-207/trace-five, point 4).
-The stages say where a project stands and never what an initiative's parts are
-called: **a part's name is never used for a stage** (CORE-207/about-tier-at).
-Each stage is set out below.
+**posted**, and then the six; *posted is not a Project Stage* (an idea is a
+post, § Posts). A Project may move backwards (CORE-207/trace-five, point 4). The
+Stages say where a Project stands and never what a Team is called: **a Team's
+name is never used for a Stage** (CORE-207/about-tier-at). Each Stage is set
+out below.
 
 #### Stage: Shaping
 
-A project is at Shaping when it was picked up from the Think Tank and is
-actively being shaped (CORE-207/stages, 2026-12-03). Shaping's steps are its
+A Project is at Shaping when it was picked up from the Think Tank and is
+actively being shaped (CORE-207/stages, 2026-12-03). Shaping's Steps are its
 four questions, TELOS, NOMOS, HODOS and LOGOS. **Shaping ends when all of its
-doing is done**, and the project's stage then changes to Implementing
+doing is done**, and the Project's Stage then changes to Implementing
 (CORE-207/trace-five, point 2).
 
 #### Stage: Implementing
 
-Implementing is the stage after Shaping, in which something that does not exist
+Implementing is the Stage after Shaping, in which something that does not exist
 yet gets built (CORE-207/trace-five, point 4, 2026-12-04).
 
 #### Stage: Integrating
 
-Integrating is the stage after Implementing and before Testing
+Integrating is the Stage after Implementing and before Testing
 (POS-1368/integrating-before-testing, 2026-12-05); with Testing, Preparing
-Launch and Implementing it is one of the Foundations stages (CORE-207/stages).
+Launch and Implementing it is one of the Foundations Stages (CORE-207/stages).
 
 #### Stage: Testing
 
-Testing is the stage after Integrating and before Preparing Launch. Testing may
+Testing is the Stage after Integrating and before Preparing Launch. Testing may
 change code, surgically, to fix a clear problem found in it; building something
 that does not exist yet is Implementing's (CORE-207/trace-five, point 4).
 
 #### Stage: Preparing Launch
 
-Preparing Launch is the stage after Testing and before Launched, one of the
-Foundations stages (CORE-207/stages).
+Preparing Launch is the Stage after Testing and before Launched, one of the
+Foundations Stages (CORE-207/stages).
 
 #### Stage: Launched
 
-At Launched the project is complete, and it is tracked against the Experiences
-parts, Worldbuilding, Connecting, Gathering and Displaying, to see whether it
+At Launched the Project is complete, and it is tracked against the Experiences
+Teams, Worldbuilding, Connecting, Gathering and Displaying, to see whether it
 had the intended effect there (CORE-207/stages).
 
 ### Step
 
-A step is a milestone inside a stage, the project's own and not the
-initiative's (CORE-207/milestones, 2026-12-03). A step is made of **a sitting
-and then its doing**. Shaping's four questions and their doing are **not** the
-Implementing stage's sitting: the sitting for the shaping is held, the shaping
-is applied to the governance surfaces, the project's stage then changes to
-Implementing, and the Implementing sitting is held separately
-(CORE-207/trace-five, point 2).
+A Step is a milestone inside a Stage, the Project's own and not the Team's
+(CORE-207/milestones, 2026-12-03). A Step is made of **a Sitting and then its
+doing**. Shaping's four questions and their doing are **not** the Implementing
+Stage's Sitting: the Sitting for the Shaping is held, the Shaping is applied to
+the governance surfaces, the Project's Stage then changes to Implementing, and
+the Implementing Sitting is held separately (CORE-207/trace-five, point 2).
 
 ### Sitting
 
-A sitting is the deciding half of a step: it is held on its own sitting issue
-(CORE-207/sitting-issue, 2026-12-04), and what it decides is what the step's
-doing then applies (CORE-207/trace-five, point 2). A sitting is not the doing:
-Shaping's sitting is held, and the shaping is then applied to the governance
+A Sitting is the deciding half of a Step: it is held on its own sitting issue
+(CORE-207/sitting-issue, 2026-12-04), and what it decides is what the Step's
+doing then applies (CORE-207/trace-five, point 2). A Sitting is not the doing:
+Shaping's Sitting is held, and the Shaping is then applied to the governance
 surfaces.
 
 ### The three words that place a project
 
-A project is **about** one initiative, it is at a **tier**, and it is **at** a
-stage (CORE-207/about-tier-at, 2026-12-04); each word has one job. *About*
-names only the parent initiative; *tier* names only the tier, of the one ladder
-below, and carries its leave; *at* names only the stage. An example: **"The
-Join is about Platform, Foundations tier, at Testing."**
+A Project is **about** one Team, it is at a **Tier**, and it is **at** a Stage
+(CORE-207/about-tier-at, 2026-12-04); each word has one job. *About* names only
+the parent Team; *Tier* names only the Tier, of the one ladder below, and
+carries its leave; *at* names only the Stage. An example: **"The Join is about
+Platform, Foundations Tier, at Testing."**
 
 ### Tier
 
-A tier is a rung of the one ladder of five, which the World's tiers and the
+A Tier is a rung of the one ladder of five, which the World's tiers and the
 Path's pillars are, ruled by Darko on 2026-12-05 (POS-1363/tiers-unified-five):
 *"The tiers become Black/Direction, Blue/Foundations/Constitutional,
 Green/Sovereign, Gold/Market/Experiences, and Gray/Draft. Yellow just gets
 changed to gold everywhere. Green/Sovereign has no HODOS counterpart because
 Postmark's HODOS gives sovereign households the full degree of freedom it can
 under Blue."* The ladder is set out in [tiers.md](tiers.md) § One ladder of
-five tiers; a node's own tier is the response it stands under (tiers.md § Tier
+five tiers; a node's own Tier is the response it stands under (tiers.md § Tier
 is not a field).
 
 ### Leave
 
-The leave is what a piece of work owes, by the tier it touches
+The leave is what a piece of work owes, by the Tier it touches
 (CORE-207/tier-permission and /gold-and-pillars, 2026-12-04): to *ask first*,
 to *do it, then say*, or to *decide alone*.
 
-| tier | on the Path | the leave |
+| Tier | on the Path | the leave |
 |---|---|---|
 | Black | Direction | **asks first**: check before doing it |
 | Blue (constitutional) | Foundations | **does it, then says**: do it, then say that it was done |
@@ -1724,20 +1738,20 @@ sets into stone is what gets deterministically built into the system, which is
 exactly what foundations does"*, and *"experiences is very much like market"*
 (CORE-207/colours); the sovereign is not a pillar, because *"Hodos doesn't
 include the sovereign, because sovereign is like, I guess, what walks Hodos"*.
-**The world settlement and the gold tier.** Darko, 2026-12-05: *"to make
+**The world settlement and the gold Tier.** Darko, 2026-12-05: *"to make
 things elegant, let's say the world settlement is the default cadence for
 Experiences or gold-tier changes to take place in Postmark"*
 (POS-1368/settlement-is-the-gold-cadence).
 
 ### Existing words that keep their meaning
 
-A post's `about:` is unchanged: an
-idea's or a bounty's `about:` names a mark, and a flare's `about:` names a
-public spark, as § Posts says (ideas, bounties and flares are the post
-subjects; marks and sparks are the targets they name). A project's `about:`
-naming an initiative is the same word with the same shape, a pointer to what
-the thing is about, and narrows no existing post. A property's `tier` (§ The
-tiers, tiers.md), whose word decides a value, stands as it is.
+A post's `about:` is unchanged: an idea's or a bounty's `about:` names a mark,
+and a flare's `about:` names a public spark, as § Posts says (ideas, bounties
+and flares are the post subjects; marks and sparks are the targets they name).
+A Project's `about:` naming a Team is the same word with the same shape, a
+pointer to what the thing is about; it creates no Team mark class and narrows no
+existing post. A property's `tier` (§ The tiers, tiers.md), whose word decides a
+value, stands as it is.
 
 ## The berth class — a visitor (ruled 2026-10-22, POS-739)
 
@@ -2858,7 +2872,7 @@ names its owning doc, and the owner outranks every other use.
 - **about** — ① a post's `about:` property: an idea's or a bounty's names a
   mark, a flare's names a public spark (§ Posts; ideas, bounties and flares
   are the post subjects, marks and sparks the targets they name); ② a
-  project's **about**, the one initiative it is filed under (§ The Path's
+  Project's **about**, the one Team it is filed under (§ The Path's
   kinds). Same shape, a pointer to what the thing is about; neither narrows
   the other.
 
