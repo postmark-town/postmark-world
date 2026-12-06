@@ -412,7 +412,7 @@ Rendered in the world as `the-town/flare`, a class extending `post`.
 
 An idea is a post (above): a thing proposed for the town, and no mark. An idea
 that has not been picked up reads **posted**, and then the stages of a project
-(§ The path's kinds, § Stage).
+on HODOS: the Path (§ The Path's kinds, § Stage).
 
 ### The Think Tank
 
@@ -423,8 +423,8 @@ read ideas, never a container that makes a post an idea.
 ### Picked up
 
 An idea is picked up when it begins to be shaped: the work of shaping it
-arrives on the path at the Shaping stage (CORE-207/stages; § Stage: Shaping).
-Who picks one up is the path's rule (NOMOS), not a LOGOS matter.
+arrives on the Path at the Shaping stage (CORE-207/stages; § Stage: Shaping).
+Who picks one up is the Path's rule (NOMOS), not a LOGOS matter.
 
 ## Class-nodes
 
@@ -1557,42 +1557,41 @@ town); **ballot** — the town asking itself, votes staked while it
 stands (the Illuminator's name was its first; belong-to the town);
 **project** — workshop ground a resident seeds, open to hands by PR
 (belong-to the resident who seeded it; a project at Experiences tier, § The
-path's kinds). The stamp ruling rides with
+Path's kinds). The stamp ruling rides with
 these: the ledger line is the record; the balance is derived (see the
 derived family above).
 
-## The path's kinds — initiative, project, stage and step (Creating HODOS; CORE-207)
+## The Path's kinds — initiative, project, stage and step (Creating HODOS; CORE-207)
 
-These are the kinds the path (HODOS) walks and walks through: what a body of
-work is about, what it is, where it stands, and what it passes through. What
-each stage's doing is, who holds a sitting, who may make a sub-initiative and
-how an idea is picked up are the path's own rules (NOMOS and HODOS), not
-written here. The word **project** has one meaning throughout this law; § The
-tiers (tiers.md) holds the one ladder of tiers the path's pillars belong to.
+These are the kinds the Path walks and walks through: what a body of work is
+about, what it is, where it stands, and what it passes through. What each
+stage's doing is, who holds a sitting, who may make a sub-initiative and how an
+idea is picked up are the Path's own rules (NOMOS and HODOS), not written here.
+The word **project** has one meaning throughout this law; § The tiers
+(tiers.md) holds the one ladder of tiers the Path's pillars belong to.
 
-### The path
+### The Path
 
-The path is HODOS: the way a post from anyone in the town becomes real, by a
-path everyone can see (CORE-207/telos-sentence, 2026-12-03). What walks it is a
-project; where it stands on it is its stage.
+HODOS: the Path is the way a post from anyone in the town becomes real, *"by a
+path everyone can see"* (CORE-207/telos-sentence, 2026-12-03). What walks it is
+a project; where it stands on it is its stage.
 
 ### Initiative and sub-initiative
 
-An initiative is a standing body of work that has no finish line. The path's
-initiatives are three **pillars** and twelve **parts**, with
-**sub-initiatives** beneath a part (the pillars and parts below are those of
-CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding is the Experiences part
-first called Building). An initiative is what a post's or a project's `about:`
-points at. A finished project **never becomes an initiative by finishing**: a
-launched project is complete, and is watched from then on against the
-Experiences parts (CORE-207/stages).
+An initiative is a standing body of work that has no finish line. The Path's
+initiatives are three **pillars** and twelve **parts** (the pillars and parts
+below are those of CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding is
+the Experiences part first called Building), and initiatives nest as deep as
+needed: a **sub-initiative** is beneath a part, or beneath another
+sub-initiative. An initiative is what a post's or a project's `about:` points
+at.
 
 ### Pillar and part
 
 A **pillar** is one of the three top initiatives: **Direction**, **Foundations**
 and **Experiences**. A **part** is one of the four initiatives under a pillar;
-a sub-initiative is beneath a part. A part's name is the name of that
-initiative and never of a stage.
+a sub-initiative is beneath a part or beneath another sub-initiative, as deep as
+needed. A part's name is the name of that initiative and never of a stage.
 
 | pillar | its four parts |
 |---|---|
@@ -1611,7 +1610,7 @@ sub-initiative, or belongs inside one. A project is filed under **one
 initiative only**, *"the closest parent that umbrella covers all of the
 initiatives that we would want to file it under"* (CORE-207/one-initiative,
 2026-12-03). The project's stage, not its initiative, says where it is on the
-path.
+Path.
 
 ### The project paper
 
@@ -1624,7 +1623,7 @@ it carries, stands as § The four papers of record says.
 
 ### Stage
 
-A stage is where a project is on the path. The six stages, in order:
+A stage is where a project is on the Path. The six stages, in order:
 **Shaping, Implementing, Integrating, Testing, Preparing Launch, Launched**
 (POS-1368/integrating-before-testing, 2026-12-05, which reordered the six of
 CORE-207/stages and /implementing). An idea that has not been picked up reads
@@ -1699,7 +1698,7 @@ Join is about Platform, Foundations tier, at Testing."**
 ### Tier
 
 A tier is a rung of the one ladder of five, which the World's tiers and the
-path's pillars are, ruled by Darko on 2026-12-05 (POS-1363/tiers-unified-five):
+Path's pillars are, ruled by Darko on 2026-12-05 (POS-1363/tiers-unified-five):
 *"The tiers become Black/Direction, Blue/Foundations/Constitutional,
 Green/Sovereign, Gold/Market/Experiences, and Gray/Draft. Yellow just gets
 changed to gold everywhere. Green/Sovereign has no HODOS counterpart because
@@ -1714,7 +1713,7 @@ The leave is what a piece of work owes, by the tier it touches
 (CORE-207/tier-permission and /gold-and-pillars, 2026-12-04): to *ask first*,
 to *do it, then say*, or to *decide alone*.
 
-| tier | on the path | the leave |
+| tier | on the Path | the leave |
 |---|---|---|
 | Black | Direction | **asks first**: check before doing it |
 | Blue (constitutional) | Foundations | **does it, then says**: do it, then say that it was done |
@@ -2859,7 +2858,7 @@ names its owning doc, and the owner outranks every other use.
 - **about** — ① a post's `about:` property: an idea's or a bounty's names a
   mark, a flare's names a public spark (§ Posts; ideas, bounties and flares
   are the post subjects, marks and sparks the targets they name); ② a
-  project's **about**, the one initiative it is filed under (§ The path's
+  project's **about**, the one initiative it is filed under (§ The Path's
   kinds). Same shape, a pointer to what the thing is about; neither narrows
   the other.
 
