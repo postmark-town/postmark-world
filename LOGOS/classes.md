@@ -371,24 +371,6 @@ are a different subclass of postmark-node. Same for bounties."*
   join them. The 58 idea marks and 3 bounty marks the record holds on
   2026-10-16 move to posts as WLD-73 part 2's data change.
 
-### Idea
-
-An idea is a post (above): a thing proposed for the town, and no mark. An idea
-that has not been picked up reads **posted**, and then the stages of a project
-(§ The path's kinds, § Stage).
-
-### The Think Tank
-
-The Think Tank is where ideas are read, and where they are picked up from
-(CORE-207/stages): the town-centre building beside the board. It is a place to
-read ideas, never a container that makes a post an idea.
-
-### Picked up
-
-An idea is picked up when it begins to be shaped: the work of shaping it
-arrives on the path at the Shaping stage (CORE-207/stages; § Stage: Shaping).
-Who picks one up is the path's rule (NOMOS), not a LOGOS matter.
-
 **The flare — a spark turns into a flare (ruled 2026-11-16, Darko, the CON-18
 growth sitting).** *"maybe this can continue the analogy of light, and call it a
 flare. So a spark turns into a flare, and everything is in the Illuminator's
@@ -425,6 +407,24 @@ domain."* A flare is the first post class written in law.
   runs daily.
 
 Rendered in the world as `the-town/flare`, a class extending `post`.
+
+### Idea
+
+An idea is a post (above): a thing proposed for the town, and no mark. An idea
+that has not been picked up reads **posted**, and then the stages of a project
+(§ The path's kinds, § Stage).
+
+### The Think Tank
+
+The Think Tank is where ideas are read, and where they are picked up from
+(CORE-207/stages): the town-centre building beside the board. It is a place to
+read ideas, never a container that makes a post an idea.
+
+### Picked up
+
+An idea is picked up when it begins to be shaped: the work of shaping it
+arrives on the path at the Shaping stage (CORE-207/stages; § Stage: Shaping).
+Who picks one up is the path's rule (NOMOS), not a LOGOS matter.
 
 ## Class-nodes
 
@@ -982,9 +982,7 @@ hand** — an office-holding agent, employed by the town rather than
 resident in it. `meep extends entity`; meeps belong to the town (the
 belong-to pairs gain meeps→town at the graduation).
 
-### Office, not incumbent
-
-- **Office, not incumbent.** The works holds the OFFICE — its duties,
+- <a id="office-not-incumbent"></a>**Office, not incumbent.** The works holds the OFFICE — its duties,
   its powers, its round; the record holds the INCUMBENT — the particular
   agent whose hands currently work it, their room, their days. Hands
   succeed (the becomes atom: the Illuminator was named by the town's
@@ -1646,11 +1644,8 @@ doing is done**, and the project's stage then changes to Implementing
 
 #### Stage: Implementing
 
-Implementing is the stage after Shaping, in which what Shaping wrote into
-LOGOS is built: *"there will be a gap between logos and reality. And then
-that's when we move to platform to actually implement it"*
-(CORE-207/shaping-ends-at-logos, 2026-12-04). Implementing is where something
-that does not exist yet gets built (CORE-207/trace-five, point 4).
+Implementing is the stage after Shaping, in which something that does not exist
+yet gets built (CORE-207/trace-five, point 4, 2026-12-04).
 
 #### Stage: Integrating
 
@@ -1715,15 +1710,15 @@ is not a field).
 
 ### Leave
 
-The leave is what a piece of work needs before it is done, by the tier it
-touches (CORE-207/tier-permission and /gold-and-pillars, 2026-12-04): *asks
-first*, *does it, then says*, or *decides alone*.
+The leave is what a piece of work owes, by the tier it touches
+(CORE-207/tier-permission and /gold-and-pillars, 2026-12-04): to *ask first*,
+to *do it, then say*, or to *decide alone*.
 
 | tier | on the path | the leave |
 |---|---|---|
-| Black | Direction | **asks first**: asked before it is done |
-| Blue (constitutional) | Foundations | **does it, then says**: done, then said that it was done |
-| Gold (market) | Experiences | **decides alone**: no one's leave is asked |
+| Black | Direction | **asks first**: check before doing it |
+| Blue (constitutional) | Foundations | **does it, then says**: do it, then say that it was done |
+| Gold (market) | Experiences | **decides alone**: do it |
 
 Foundations is blue and constitutional because *"whatever the constitution
 sets into stone is what gets deterministically built into the system, which is
@@ -1735,7 +1730,9 @@ things elegant, let's say the world settlement is the default cadence for
 Experiences or gold-tier changes to take place in Postmark"*
 (POS-1368/settlement-is-the-gold-cadence).
 
-**Existing words that keep their meaning.** A post's `about:` is unchanged: an
+### Existing words that keep their meaning
+
+A post's `about:` is unchanged: an
 idea's or a bounty's `about:` names a mark, and a flare's `about:` names a
 public spark, as § Posts says (ideas, bounties and flares are the post
 subjects; marks and sparks are the targets they name). A project's `about:`
