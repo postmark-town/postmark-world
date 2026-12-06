@@ -1586,13 +1586,6 @@ Shaping applies to Foundations-tier projects."* (POS-1363/project-is-experiences
 2026-12-05.) What the paper is, and what it carries, stands as § The four
 papers of record says.
 
-**The upkeep project — the one project that takes no stage.** The upkeep
-project (POS-1368/upkeep-not-ad-hoc, 2026-12-05) holds small work that has no
-finish line, **one per sub-initiative that needs one**, and never takes a
-stage. The finish-line rule above and the stage rule below **describe the
-path's staged projects; the upkeep project is their stated exception**, neither
-staged nor expected to finish.
-
 **Stage — where a project is on the path.** The six stages, in order:
 **Shaping, Implementing, Integrating, Testing, Preparing Launch, Launched**
 (POS-1368/integrating-before-testing, 2026-12-05, which reordered the six of
