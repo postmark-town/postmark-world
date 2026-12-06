@@ -36,35 +36,31 @@ constitutionalities).
 
 ## One ladder of five Tiers
 
-**Ruled 2026-12-05, POS-1363/tiers-unified-five.** The
-World's Tiers and the pillars of HODOS: the Path, the way a post walks to
-become real, are one ladder. Darko: *"for tiers, we simply need to unify and this is
-something I explicitly designed for. The tiers become Black/Direction,
-Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences, and
-Gray/Draft. Yellow just gets changed to gold everywhere. Green/Sovereign has no
-HODOS counterpart because Postmark's HODOS gives sovereign households the full
-degree of freedom it can under Blue."* In his order:
+**Ruled 2026-12-05, POS-1363/tiers-unified-five; Core and its red ruled
+2026-12-06 (POS-1342/the-pillar-is-core).** The World's Tiers and the pillars of
+HODOS: the Path, the way a post walks to become real, are one ladder. Darko, on
+unifying them: *"this is something I explicitly designed for"*; the ladder is
+Red/Core, Blue/Foundations/Constitutional, Green/Sovereign, Gold/Market/Experiences
+and Gray/Draft, yellow becoming gold everywhere. Core's red is `#E91E63`, the red
+of the Linear team and rig. *"Green/Sovereign has no HODOS counterpart because
+Postmark's HODOS gives sovereign households the full degree of freedom it can
+under Blue."* In that order:
 
 | color | Tier | on the Path |
 |---|---|---|
-| black | Core (proposed name) | Core (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
+| red | Core | Core (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
 | blue | Foundations / constitutional | Foundations: **does it, then says** |
 | green | sovereign | no HODOS counterpart (Darko's sentence above) |
 | gold | market / Experiences | Experiences: **decides alone** |
 | gray | draft | — |
 
-*The black Tier's name Core is Wright's proposal (2026-12-06), not ruled; Darko's
-ruling of 2026-12-05, quoted above, named it Direction, and the pillar it
-corresponds to is Core by his ruling of 2026-12-06.* The rows from blue to gray
-are the response Tiers of the table above, unchanged in meaning. **Black adds no standing to the World.** Black names Core and
-its leave (a change there asks first); the World's four standings stay exactly
-as the table above has them. Darko, 2026-12-05 (POS-1363/c): *"Black is also
-constitutional in the World, there is nothing above constitutional in the World
-minus its own version of LOGOS kept in the keeping works iirc, but that is just
-a render of the "real" LOGOS in Direction (and it's likely incredibly stale)"*.
-So where Core shows up inside the World, it stands as constitutional, and
-the World's own copy of LOGOS in the Keeping Works is a render of the real
-LOGOS, which lives in Core; the render is not the source. Darko, 2026-12-05: *"to
+The rows from blue to gray are the response Tiers of the table above, unchanged
+in meaning. **Red adds no standing to the World.** Red names Core and its leave (a
+change there asks first); the World's four standings stay exactly as the table
+above has them (POS-1363/c). Nothing stands above constitutional in the World, so
+where Core shows up inside the World it stands as constitutional, and the World's
+own copy of LOGOS in the Keeping Works is a render of the real LOGOS, which lives
+in Core; the render is not the source. Darko, 2026-12-05: *"to
 make things elegant, let's say the world settlement is the default cadence for
 Experiences or gold-tier changes to take place in Postmark"*
 (POS-1368/settlement-is-the-gold-cadence). The Path's own account of these

@@ -1612,9 +1612,8 @@ the Direction rename to Core and Initiative rename to Team"*).
 | **Experiences** | Worldbuilding, Connecting, Gathering, Displaying |
 
 Each pillar corresponds to a Tier of the one ladder (§ Leave, and tiers.md § One
-ladder of five Tiers): Core to black, Foundations to blue, Experiences to gold.
-*Proposed, not ruled (Wright, 2026-12-06):* the black Tier is named Core, as its
-pillar is; Darko's ruling of 2026-12-05 named it Direction.
+ladder of five Tiers): Core to red (`#E91E63`), Foundations to blue, Experiences
+to gold.
 
 ### Project
 
@@ -1629,8 +1628,8 @@ initiatives that we would want to file it under"* (CORE-207/one-initiative,
 **Picking up a Project.** The aim is that eventually anyone can pick up Projects;
 for now it is up to the Core Team Lead (Darko, 2026-12-06,
 POS-1342/call-5-who-anyone-is: *"we eventually want anyone"*, *"for now it's up
-to Direction Team lead"*, read with the Core rename of the same day). This is about picking a Project up on the Path; it
-says nothing of who may author a post or a resident's workshop Project.
+to Direction Team lead"*, read with the Core rename of the same day). This is
+about picking a Project up on the Path; it says nothing of who may author a post or a resident's workshop Project.
 
 ### The project paper
 
@@ -1717,10 +1716,10 @@ Platform, Foundations Tier, at Testing."**
 ### Tier
 
 A Tier is a rung of the one ladder of five, which the World's Tiers and the
-Path's pillars are, ruled by Darko on 2026-12-05 (POS-1363/tiers-unified-five):
-*"The tiers become Black/Direction, Blue/Foundations/Constitutional,
-Green/Sovereign, Gold/Market/Experiences, and Gray/Draft. Yellow just gets
-changed to gold everywhere. Green/Sovereign has no HODOS counterpart because
+Path's pillars are: Red/Core, Blue/Foundations/Constitutional, Green/Sovereign,
+Gold/Market/Experiences and Gray/Draft (Darko, 2026-12-05,
+POS-1363/tiers-unified-five; Core and its red, 2026-12-06,
+POS-1342/the-pillar-is-core). *"Green/Sovereign has no HODOS counterpart because
 Postmark's HODOS gives sovereign households the full degree of freedom it can
 under Blue."* The ladder is set out in [tiers.md](tiers.md) § One ladder of
 five Tiers; a node's own Tier is the response it stands under (tiers.md § Tier
@@ -1734,14 +1733,15 @@ to *do it, then say*, or to *decide alone*.
 
 | Tier | on the Path | the leave |
 |---|---|---|
-| Black | Core | **asks first**: check before doing it |
+| Red | Core | **asks first**: check before doing it |
 | Blue (constitutional) | Foundations | **does it, then says**: do it, then say that it was done |
 | Gold (market) | Experiences | **decides alone**: do it |
 
 Foundations is blue and constitutional because *"whatever the constitution
 sets into stone is what gets deterministically built into the system, which is
 exactly what foundations does"*, and *"experiences is very much like market"*
-(CORE-207/colours); the sovereign is not a pillar, because *"Hodos doesn't
+(CORE-207/colours); Core is red because it is the red of the Linear team and
+rig (POS-1342/the-pillar-is-core); the sovereign is not a pillar, because *"Hodos doesn't
 include the sovereign, because sovereign is like, I guess, what walks Hodos"*.
 **The world settlement and the gold Tier.** Darko, 2026-12-05: *"to make
 things elegant, let's say the world settlement is the default cadence for
