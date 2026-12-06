@@ -1,4 +1,4 @@
-# The tiers — response outcomes, worn as colors
+# The Tiers — response outcomes, worn as colors
 
 *Blue binds, green is someone's own ground, gold contests, gray drafts —
 and all four are readings of one response function.*
@@ -10,10 +10,10 @@ article dissolved into that clause's amendment (2026-08-09).
 
 ## Tier is not a field
 
-Nothing stores a tier (ruled 2026-08-12; the door refuses the word; the one
-walk derives the answer). A node's tier is **the response it stands under**:
+Nothing stores a Tier (ruled 2026-08-12; the door refuses the word; the one
+walk derives the answer). A node's Tier is **the response it stands under**:
 
-| color | tier | what it is, as response |
+| color | Tier | what it is, as response |
 |---|---|---|
 | blue | constitutional | the town's own — composed under the town's authorship, or (never yet) welcomed into law |
 | green | sovereign | conferred down a household — the holder's own ground and what it welcomes |
@@ -30,11 +30,11 @@ field keeps its name because it is the same ladder applied to values. A
 mark's own standing is still never stored (08-12): "Tier is not a field"
 above is about standing, and every node's standing is still the response it
 stands under, derived by the one walk. Where entry-law and exit-law compose
-scope and custody, the mapping onto these two tiers is OPEN, for part 2's
+scope and custody, the mapping onto these two Tiers is OPEN, for part 2's
 sitting (agreed 18:44; [classes.md](classes.md) § The two
 constitutionalities).
 
-## One ladder of five tiers
+## One ladder of five Tiers
 
 **Ruled 2026-12-05, POS-1363/tiers-unified-five.** The
 World's Tiers and the pillars of HODOS: the Path, the way a post walks to
@@ -47,20 +47,22 @@ degree of freedom it can under Blue."* In his order:
 
 | color | Tier | on the Path |
 |---|---|---|
-| black | Core (Tier name proposed by Wright, 2026-12-06, not ruled; Direction as ruled 2026-12-05) | Core (TELOS, NOMOS, HODOS, LOGOS; the pillar was named Direction until Darko's ruling of 2026-12-06): work touching it **asks first** |
+| black | Core (proposed name) | Core (TELOS, NOMOS, HODOS, LOGOS): work touching it **asks first** |
 | blue | Foundations / constitutional | Foundations: **does it, then says** |
 | green | sovereign | no HODOS counterpart (Darko's sentence above) |
 | gold | market / Experiences | Experiences: **decides alone** |
 | gray | draft | — |
 
-The rows from blue to gray are the response tiers of the table above, unchanged
-in meaning. **Black adds no standing to the World.** Black names Core and
+*The black Tier's name Core is Wright's proposal (2026-12-06), not ruled; Darko's
+ruling of 2026-12-05, quoted above, named it Direction, and the pillar it
+corresponds to is Core by his ruling of 2026-12-06.* The rows from blue to gray
+are the response Tiers of the table above, unchanged in meaning. **Black adds no standing to the World.** Black names Core and
 its leave (a change there asks first); the World's four standings stay exactly
 as the table above has them. Darko, 2026-12-05 (POS-1363/c): *"Black is also
 constitutional in the World, there is nothing above constitutional in the World
 minus its own version of LOGOS kept in the keeping works iirc, but that is just
 a render of the "real" LOGOS in Direction (and it's likely incredibly stale)"*.
-So where Core (Direction, in his word) shows up inside the World, it stands as constitutional, and
+So where Core shows up inside the World, it stands as constitutional, and
 the World's own copy of LOGOS in the Keeping Works is a render of the real
 LOGOS, which lives in Core; the render is not the source. Darko, 2026-12-05: *"to
 make things elegant, let's say the world settlement is the default cadence for
@@ -135,7 +137,7 @@ only the constitutional layer binds from above. Standing (whose ground) and
 rank (what binds) are computed by the same walk and are not the same number.
 
 **Scope (2026-08-13):** rank is a law of *geometry* — what may carry what —
-and never of governance. It confers nothing and regulates nothing; tier
+and never of governance. It confers nothing and regulates nothing; Tier
 questions are answered by response and conferral alone. (Reading it as a
 governance ceiling was a founder's over-extension, owned and retracted; this
 sentence exists so the class of error dies.)

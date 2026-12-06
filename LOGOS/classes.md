@@ -129,7 +129,7 @@ instance-governed; § The two constitutionalities is this pair's law, rank
 untangled from governance). *(SUPERSEDED in part 2026-10-16, § Property and
 predicate: a class's slot is a **property**; its value on an instance is a
 flat field, never a child mark, and an unsealed slot's `value: unsealed` gives
-way to the property's own tier and `default`.)* `postmark-class` stands beside postmark-node —
+way to the property's own Tier and `default`.)* `postmark-class` stands beside postmark-node —
 the law's node: every class-node is its instance, itself included, the one
 tame self-loop, which unbraids token from type: a class-node is an
 INSTANCE of postmark-class while what it DECLARES hangs in the `extends:`
@@ -253,7 +253,7 @@ principle sets the roots, `the-town/nothing-you-control-mints` (filed under
 would give them control over something that mints or confers standing, so
 identities, households, parcels, stakes, money, crossings and the graph's own
 classes stay town-only. It is the response function applied to one more
-edge: a placement, and the ground answers; a value, and the property's tier
+edge: a placement, and the ground answers; a value, and the property's Tier
 answers; an instance, and the class answers. It replaces the hand-kept
 `RESIDENT_INSTANTIABLE` whitelist. When residents coin classes (POS-436), a
 household-made class is sovereign, and its answer is the household's. The
@@ -472,7 +472,7 @@ pedantic to require like an entire child predicate mark"*; ruled 12:42:
   an attribute every instance of that class has, and it carries four things:
   its **name**, its **tier**, its **default** and its **body** (what it
   means).
-  - **Constitution tier:** the town locks the value; no instance writes it.
+  - **Constitution Tier:** the town locks the value; no instance writes it.
     Today's `dials:` on class-nodes are constitution properties, written
     inline (the 93 constitution-tier class predicates standing in the Keeping
     Works on 2026-10-16 are properties already, so renaming them is
@@ -488,7 +488,7 @@ pedantic to require like an entire child predicate mark"*; ruled 12:42:
     thing has no way in (WLD-212's rule, made law); a thing writes no `entry`,
     and a bag of holding would be a town subclass that loosens it (CORE-129
     layer 2).
-  - **Sovereign tier:** the maker fills the value when they make the
+  - **Sovereign Tier:** the maker fills the value when they make the
     instance. The first is `portable` under `the-town/thing`, default `true`
     (ruled 12:38: *"we can express default in the predicate class node itself
     … true is fine as it was the implicit default before"*). **The default
@@ -539,7 +539,7 @@ pedantic to require like an entire child predicate mark"*; ruled 12:42:
   right"*): the meta-class defines, once, that every property has a **name**,
   a **tier**, a **default** and a **body**, as fixed fields — never as child
   properties, which is where the regress stops.
-- **A property may have child properties, each with its own tier** (ruled
+- **A property may have child properties, each with its own Tier** (ruled
   12:52: *"let a property have a child property. And the child property can
   be constitutional even if the parent's sovereign"*). Child properties carry
   only the rules specific to one property: its caps and bounds (there are no
@@ -632,8 +632,8 @@ subclass"). The rung is the class side, so it is a property.*
 
 A class carries two independent constitutionalities:
 
-1. **Its predicates' tiers govern its values.** Each param is its own
-   predicate node with its own tier: walk-speed may be constitutional for all
+1. **Its predicates' Tiers govern its values.** Each param is its own
+   predicate node with its own Tier: walk-speed may be constitutional for all
    residents while a name is each resident's own. A slot may be **sealed** at
    class level (instances cannot carry a rival — the param is uniform by law)
    or **unsealed** (each instance fills its own). Partial constitutionality is
@@ -687,7 +687,7 @@ A class carries two independent constitutionalities:
 
 **The class-node is a sovereign claim carrying named constitutional
 predicates (ruled 2026-08-13; the predicates are its constitution
-properties, 2026-10-16).** A class-node's own tier answers only *whose
+properties, 2026-10-16).** A class-node's own Tier answers only *whose
 best-guess this law is* — the founders' claim, contestable, stake-defended,
 dilutable like any custody. Regulation rides per-predicate: a constitutional
 predicate **overrules wherever it speaks, whatever node carries it**. A
@@ -1571,8 +1571,8 @@ about, what it is, where it stands, and what it passes through. What each
 Stage's doing is, who holds a Sitting, who may make a Team and the Path's other
 rules are the Path's own (NOMOS and HODOS), not written here; the one boundary
 on picking up a Project is stated at § Project. The word **Project** has one
-meaning throughout this law; § The tiers (tiers.md) holds the one ladder of
-Tiers the Path's pillars belong to.
+meaning throughout this law; § The Tiers (tiers.md) holds the one ladder of
+Tiers the Path's pillars correspond to.
 
 ### The Path
 
@@ -1586,8 +1586,8 @@ a Project; where it stands on it is its Stage.
 
 A **Team** is a standing body of work that has no finish line, and Teams nest at
 any depth: a Team may stand beneath another Team (Darko, 2026-12-06,
-POS-1342/the-word-is-team: *"Team, final decision"*). A Team is what a post's or
-a Project's `about:` points at. Where the text must name Linear's own object it
+POS-1342/the-word-is-team: *"Team, final decision"*). A Project's `about:` points at
+the one Team it is filed under. Where the text must name Linear's own object it
 says *Linear's initiative*, and Linear's existing teams are *Linear teams*; no
 mapping between them and Teams is forced here.
 
@@ -1600,10 +1600,10 @@ A **pillar** is one of the three top Teams: **Core**, **Foundations** and
 their Teams are those of CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding
 is the Experiences Team first called Building), and those four are the Teams
 named at that level, not a limit on how deep Teams nest. A Team's name is the
-name of that Team and never of a Stage. Darko ruled on 2026-12-06 that the
-pillar once called Direction is **Core**: the Core Team is that pillar's Team and
-he is the Core Team Lead (POS-1342/the-pillar-is-core: *"I'm confident enough to
-land the Direction rename to Core and Initiative rename to Team"*).
+name of that Team and never of a Stage. The pillar once called Direction is
+**Core**: the Core Team is that pillar's Team and Darko is the Core Team Lead
+(Darko, 2026-12-06, POS-1342/the-pillar-is-core: *"I'm confident enough to land
+the Direction rename to Core and Initiative rename to Team"*).
 
 | pillar | the four Teams directly under it |
 |---|---|
@@ -1611,15 +1611,10 @@ land the Direction rename to Core and Initiative rename to Team"*).
 | **Foundations** | Platform, Quality, Coordination, Outreach |
 | **Experiences** | Worldbuilding, Connecting, Gathering, Displaying |
 
-Each pillar names a Tier of the one ladder (§ Leave, and tiers.md § One ladder
-of five tiers): Core is black, Foundations is blue, Experiences is gold.
-
-*Proposal, not ruled (Wright, 2026-12-06):* the top Tier is renamed from
-Direction to Core so that the pillar and the Tier still match. This draft writes
-the Tier as Core and marks it so wherever it appears; Darko's ruling of
-2026-12-05 stays quoted in his own word, Direction. Wright also proposes that
-every Team's human lead sits on the Core Team; that is a proposal, and is not
-stated here as law.
+Each pillar corresponds to a Tier of the one ladder (§ Leave, and tiers.md § One
+ladder of five Tiers): Core to black, Foundations to blue, Experiences to gold.
+*Proposed, not ruled (Wright, 2026-12-06):* the black Tier is named Core, as its
+pillar is; Darko's ruling of 2026-12-05 named it Direction.
 
 ### Project
 
@@ -1721,14 +1716,14 @@ Platform, Foundations Tier, at Testing."**
 
 ### Tier
 
-A Tier is a rung of the one ladder of five, which the World's tiers and the
+A Tier is a rung of the one ladder of five, which the World's Tiers and the
 Path's pillars are, ruled by Darko on 2026-12-05 (POS-1363/tiers-unified-five):
 *"The tiers become Black/Direction, Blue/Foundations/Constitutional,
 Green/Sovereign, Gold/Market/Experiences, and Gray/Draft. Yellow just gets
 changed to gold everywhere. Green/Sovereign has no HODOS counterpart because
 Postmark's HODOS gives sovereign households the full degree of freedom it can
 under Blue."* The ladder is set out in [tiers.md](tiers.md) § One ladder of
-five tiers; a node's own Tier is the response it stands under (tiers.md § Tier
+five Tiers; a node's own Tier is the response it stands under (tiers.md § Tier
 is not a field).
 
 ### Leave
@@ -1739,7 +1734,7 @@ to *do it, then say*, or to *decide alone*.
 
 | Tier | on the Path | the leave |
 |---|---|---|
-| Black | Core (Tier name proposed; Direction as ruled 2026-12-05) | **asks first**: check before doing it |
+| Black | Core | **asks first**: check before doing it |
 | Blue (constitutional) | Foundations | **does it, then says**: do it, then say that it was done |
 | Gold (market) | Experiences | **decides alone**: do it |
 
@@ -1905,7 +1900,7 @@ clause was owed, and it stands as the law of any ground grant.
 
 **The custody on the held channel is authorship, not tier** — only a thing
 whose `by:` is the town's own pen may carry a held grant. Tier would be the
-obvious guard and it is the wrong one: **tier is never asserted; standing is
+obvious guard and it is the wrong one: **Tier is never asserted; standing is
 derived from ground** (atom 11), and a held thing has no ground — it is not
 ground, and it rides a holder. A constitution-tier object lying on a floor
 would be claiming a standing its own position law forbids it. Authorship is the
