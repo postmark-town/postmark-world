@@ -1598,6 +1598,16 @@ HODOS: the Path is the way a Post from anyone in the town becomes real, *"by a
 path everyone can see"* (CORE-207/telos-sentence, 2026-12-03). What walks it is
 a Project; where it stands on it is its Stage.
 
+**HODOS has no text of its own.** It has no dedicated folder, document or page,
+because by definition it is the dynamics themselves: the processes by which Postmark
+runs and is lived in. To see the true HODOS, look at what actually happens in
+Postmark. What is written down is our best attempt to codify and understand it, in
+two parts: what its kinds are, here in LOGOS, and the rules it has to fit under, in
+NOMOS (the page *HODOS: the Path* there is NOMOS's view of it, not HODOS itself).
+(Darko, 2026-12-06: *"it is the literal, dynamics, the processes by which Postmark
+runs and is lived in … if you want to see the quote-unquote true Hodos, go and look
+at what actually happens in Postmark."*)
+
 ### Team
 
 <a id="initiative-and-sub-initiative"></a>
