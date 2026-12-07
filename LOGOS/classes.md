@@ -1652,6 +1652,13 @@ word was *initiative*, were *"the closest parent that umbrella covers all of the
 initiatives that we would want to file it under"* (CORE-207/one-initiative,
 2026-12-03). The Project's Stage, not its Team, says where it is on the Path.
 
+**An upkeep project is not a Project in this sense.** Each Team that needs one keeps
+an upkeep project to hold its hotfix issues that belong to no Project. It has no
+finish line, stands at no Stage and has no Tier; it exists because the tool that
+tracks the work cannot place an issue directly under a Team (Darko, 2026-12-06,
+POS-1368/upkeep-projects-organize-hotfix-issues: *"I think we actually need upkeep
+projects to organize hotfix issues"*).
+
 **Picking up a Project.** The aim is that eventually anyone can pick up Projects;
 for now it is up to the Core lead (Darko, 2026-12-06,
 POS-1342/call-5-who-anyone-is: *"we eventually want anyone"*, *"for now it's up
@@ -1680,6 +1687,13 @@ Stages say where a Project stands and never what a Team is called: **a Team's
 name is never used for a Stage** (CORE-207/about-tier-at). Each Stage is set
 out below.
 
+**Entering the Path.** A Project enters the Path at the Stage it needs first, and
+from there passes through every Stage after it; none is skipped (Darko, 2026-12-06,
+POS-1342: *"a project doesn't have to go through every stage from shaping. It can
+start wherever based on the project, but it needs to progress through all of the
+remaining steps."*). Where it enters sets its Tier (§ The three words that place a
+project).
+
 #### Stage: Shaping
 
 A Project is at Shaping when it was picked up from the Think Tank and is
@@ -1688,20 +1702,32 @@ four questions, TELOS, NOMOS, HODOS and LOGOS. **Shaping ends when all of its
 Doing is done**, and the Project's Stage then changes to Implementing
 (CORE-207/trace-five, point 2).
 
+The four questions, as Darko set them on 2026-12-06 (POS-1342/the-four-questions):
+**TELOS**, how does it further Postmark's vision? **NOMOS**, what allows it, and who
+decides? **HODOS**, how does it become real? **LOGOS**, how does it fit into the
+rest of Postmark? A Project answers as many of them as it needs.
+
 #### Stage: Implementing
 
 Implementing is the Stage after Shaping, in which something that does not exist
-yet gets built (CORE-207/trace-five, point 4, 2026-12-04).
+yet gets built (CORE-207/trace-five, point 4, 2026-12-04). Platform does its
+work.
 
 #### Stage: Integrating
 
 Integrating is the Stage after Implementing and before Testing
 (POS-1368/integrating-before-testing, 2026-12-05); with Testing, Preparing
 Launch and Implementing it is one of the Foundations Stages (CORE-207/stages).
+Coordination does its work: the thing is made usable by everyone who has to run it
+or use it, with its guide and its words written and its testers found (Darko,
+2026-12-04, said and not ruled: *"getting it seen by whoever we would call the key
+players or like maintainers … and designing the system by which the thing that got
+written down gets read and acted on"*).
 
 #### Stage: Testing
 
-Testing is the Stage after Integrating and before Preparing Launch. Testing may
+Testing is the Stage after Integrating and before Preparing Launch, and Quality
+does its work. Testing may
 change code, surgically, to fix a clear problem found in it; building something
 that does not exist yet is Implementing's (CORE-207/trace-five, point 4).
 
@@ -1709,6 +1735,13 @@ that does not exist yet is Implementing's (CORE-207/trace-five, point 4).
 
 Preparing Launch is the Stage after Testing and before Launched, one of the
 Foundations Stages (CORE-207/stages).
+Outreach does its work. It is more than the moment of launch: the new thing is given
+its story, so that the launch is an invitation and not only a notice, and everyone
+knows what it is, what it is for and why they would want to take part (Darko,
+2026-12-06: *"not only does everyone know that it exists, but like everyone knows
+what it's for and like why it's cool and why you would want to like … participate"*).
+The story is written from the day the Project's train opens and finished here
+(POS-1368/the-story-is-written-through-the-train).
 
 #### Stage: Launched
 
@@ -1740,6 +1773,20 @@ A Project is **about** one Team, it is at a **Tier**, and it is **at** a Stage
 the parent Team; *Tier* names only the Tier, of the one ladder below, and
 says what work owes there; *at* names only the Stage. An example: **"The Join is about
 Platform, Foundations Tier, at Testing."**
+
+**What sets a Project's Tier.** A Project's Tier is set by the highest Stage it has
+to pass through, which is where it enters the Path. A Project that needs Shaping is
+Core Tier. One that needs no Shaping but needs any of Implementing, Integrating,
+Testing or Preparing Launch is Foundations Tier. One that needs none of them,
+because a household decides it alone within the town's rules, is Experiences Tier.
+So a Project's Tier is not read off the Team it is about: its home can be in one
+Pillar and its Tier in another. Darko, 2026-12-06
+(POS-1342/tier-is-the-highest-stage-a-project-needs): *"a Project's Tier is
+determined by the highest impact stage it must go through in order to be completed.
+For example, a project that doesn't need Shaping, but needs Implementing onwards, is
+a Foundations-tier project, as is a project that only needs Preparing Launch. A
+project that needs Shaping is Core-tier."* This replaces the reading of 2026-12-04
+that Tier names the Pillar of what a Project is about.
 
 ### Tier
 
