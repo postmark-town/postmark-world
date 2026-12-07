@@ -1670,8 +1670,7 @@ about picking a Project up on the Path; it says nothing of who may author a Post
 
 The project of § The four papers of record, workshop ground a resident seeds,
 open to hands by PR and belonging to the resident who seeded it, is a Project
-like any other, and Darko has said at which Tier: *"these are Experiences-tier
-projects. Our Shaping applies to Foundations-tier projects."*
+like any other, and Darko has said at which Tier: *"these are Experiences-tier projects."*
 (POS-1363/project-is-experiences-tier, 2026-12-05.) What the paper is, and what
 it carries, stands as § The four papers of record says.
 
