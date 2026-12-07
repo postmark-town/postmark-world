@@ -1706,6 +1706,12 @@ The four questions, as Darko set them on 2026-12-06 (POS-1342/the-four-questions
 decides? **HODOS**, how does it become real? **LOGOS**, how does it fit into the
 rest of Postmark? A Project answers as many of them as it needs.
 
+Part of Shaping's Doing is to file the Sitting issue for each Stage the Project still
+has to pass through, saying how it becomes real there; each of those Stages then
+opens by holding its Sitting (Darko, 2026-12-06, POS-1342: *"a part of the HODOS
+Shaping means we need to create the Sitting issues for each of the Foundations
+stages"*; asked whether that holds for every Project: *"general rule"*).
+
 #### Stage: Implementing
 
 Implementing is the Stage after Shaping, in which something that does not exist
