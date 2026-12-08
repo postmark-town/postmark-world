@@ -1566,13 +1566,13 @@ derived family above).
 
 <a id="the-paths-kinds--initiative-project-stage-and-step-creating-hodos-core-207"></a>
 
-These are the kinds the Path walks and walks through: what a body of work is
-about, what it is, where it stands, and what it passes through. What each
-Stage's Doing is, who holds a Sitting, who may make a Team and the Path's other
-rules are the Path's own (NOMOS and HODOS), not written here; the one boundary
-on picking up a Project is stated at § Project. The word **Project** has one
-meaning throughout this law; § The Tiers (tiers.md) holds the one ladder of
-Tiers the Path's Pillars correspond to.
+These are the kinds the Path walks and walks through: what a body of work is about,
+what it is, where it stands, and what it passes through. LOGOS says what each kind is.
+Who may make a Team, who decides and what work owes are NOMOS's (the page *HODOS: the
+Path* there). How a Stage's work is done, how a Sitting is held and what happens next
+are HODOS's (postmark-blueprints `HODOS/`). The one boundary on picking up a Project
+is stated at § Project. The word **Project** has one meaning throughout this law; §
+The Tiers (tiers.md) holds the one ladder of Tiers the Path's Pillars correspond to.
 
 **How these words are written.** The Path's kinds take a capital wherever they are
 used in the sense defined here: Team, Pillar, Project, Stage and the six Stages' names,
@@ -1598,15 +1598,17 @@ HODOS: the Path is the way a Post from anyone in the town becomes real, *"by a
 path everyone can see"* (CORE-207/telos-sentence, 2026-12-03). What walks it is
 a Project; where it stands on it is its Stage.
 
-**HODOS has no text of its own.** It has no dedicated folder, document or page,
-because by definition it is the dynamics themselves: the processes by which Postmark
-runs and is lived in. To see the true HODOS, look at what actually happens in
-Postmark. What is written down is our best attempt to codify and understand it, in
-two parts: what its kinds are, here in LOGOS, and the rules it has to fit under, in
-NOMOS (the page *HODOS: the Path* there is NOMOS's view of it, not HODOS itself).
-(Darko, 2026-12-06: *"it is the literal, dynamics, the processes by which Postmark
-runs and is lived in … if you want to see the quote-unquote true Hodos, go and look
-at what actually happens in Postmark."*)
+**HODOS is written as skills.** The truest HODOS is what actually happens in Postmark:
+the processes by which it runs and is lived in. What is written down is our best
+attempt to capture it, in three places, each answering its own question. **What a
+thing is** is written here, in LOGOS: the Path's kinds. **Who may, and who decides**
+is NOMOS's (the page *HODOS: the Path* there). **How the work is done, and what
+happens next** is HODOS's own folder (postmark-blueprints `HODOS/`): the written ways
+the work is done, each one a skill, and how the skills connect, as a tree. (Darko,
+2026-12-07, POS-1342/hodos-may-have-a-folder: *"Hodos is basically just like our
+Postmark skills folder … it should also say like how the skills connect. So it's
+almost like a tree of skills"*; 2026-12-06: *"if you want to see the quote-unquote
+true Hodos, go and look at what actually happens in Postmark."*)
 
 ### Team
 
@@ -1686,20 +1688,24 @@ Stages say where a Project stands and never what a Team is called: **a Team's
 name is never used for a Stage** (CORE-207/about-tier-at). Each Stage is set
 out below.
 
-**Entering the Path.** A Project enters the Path at the Stage it needs first, and
-from there passes through every Stage after it; none is skipped (Darko, 2026-12-06,
-POS-1342: *"a project doesn't have to go through every stage from shaping. It can
-start wherever based on the project, but it needs to progress through all of the
-remaining steps."*). Where it enters sets its Tier (§ The three words that place a
-project).
+**Every Project passes through every Stage.** A Project passes through all six Stages,
+in order; none is skipped. A Stage that has little to decide for a Project is short. A
+Foundations Tier Project's Shaping touches nothing in Core and takes a few lines:
+picking the Project up is its TELOS answer, giving it a Tier its NOMOS answer, its
+lead and its discussion its HODOS answer, and the kinds and code it concerns its LOGOS
+answer (Darko, 2026-12-07, POS-1342/every-project-passes-through-every-stage; this
+replaces the ruling of 2026-12-06 that a Project enters the Path at the Stage it needs
+first). Where a Project stands on the Path does not set its Tier (§ The three words
+that place a project).
 
 #### Stage: Shaping
 
-A Project is at Shaping when it was picked up from the Think Tank and is
-actively being shaped (CORE-207/stages, 2026-12-03). Shaping's Steps are its
-four questions, TELOS, NOMOS, HODOS and LOGOS. **Shaping ends when all of its
-Doing is done**, and the Project's Stage then changes to Implementing
-(CORE-207/trace-five, point 2).
+A Project is at Shaping when it was picked up from the Think Tank and is actively
+being shaped (CORE-207/stages, 2026-12-03). Shaping's Sitting answers four questions,
+TELOS, NOMOS, HODOS and LOGOS; they are what that one Sitting decides, not Steps with
+a Sitting each (Darko, 2026-12-07, POS-1342). **Shaping ends when all of its Doing is
+done**, and the Project's Stage then changes to Implementing (CORE-207/trace-five,
+point 2).
 
 The four questions, as Darko set them on 2026-12-06 (POS-1342/the-four-questions):
 **TELOS**, how does it further Postmark's vision? **NOMOS**, what allows it, and who
@@ -1757,53 +1763,59 @@ had the intended effect there (CORE-207/stages).
 ### Step
 
 A Step is a milestone inside a Stage, the Project's own and not the Team's
-(CORE-207/milestones, 2026-12-03). A Step is made of **a Sitting and then its
-Doing**. Shaping's four questions and their Doing are **not** the Implementing
-Stage's Sitting: the Sitting for the Shaping is held, the Shaping is applied to
-the governance surfaces, the Project's Stage then changes to Implementing, and
-the Implementing Sitting is held separately (CORE-207/trace-five, point 2).
+(CORE-207/milestones, 2026-12-03). A Stage's Steps are left open, so a Stage may name
+its own. The default is two: its **Sitting**, which decides, and then its **Doing**,
+which carries out what was decided. So each Stage has one Sitting. (Darko, 2026-12-07,
+POS-1342/a-stages-steps-are-open: *"I wanted to keep the exact Steps open ended for
+different Stages. Sitting and Doing are about as generic as you can get, but I think
+it's a fine default."*) A Stage's Sitting is held separately from the next Stage's,
+with the Doing in between: Shaping's Sitting is held, its Doing is carried out, the
+Project's Stage then changes to Implementing, and the Implementing Sitting is held
+(CORE-207/trace-five, point 2).
 
 ### Sitting
 
-A Sitting is the deciding half of a Step: it is held on its own Sitting issue
-(CORE-207/sitting-issue, 2026-12-04), and what it decides is what the Step's
-Doing then applies (CORE-207/trace-five, point 2). A Sitting is not the Doing:
-Shaping's Sitting is held, and the Shaping is then applied to the governance
-surfaces.
+A Sitting is the first of a Stage's two default Steps, the one that decides. It is
+held on its own Sitting issue (CORE-207/sitting-issue, 2026-12-04), one for each Stage
+of each Project, and what it delivers is the issues that track that Stage's Doing
+(Darko, 2026-12-07, CORE-207/how-a-sitting-is-held). A Sitting is not the Doing. How a
+Sitting is held, and who is in it, is HODOS's to say (postmark-blueprints
+`HODOS/SITTING.md`), not LOGOS's.
 
 ### The three words that place a project
 
 A Project is **about** one Team, it is at a **Tier**, and it is **at** a Stage
-(CORE-207/about-tier-at, 2026-12-04); each word has one job. *About* names only
-the parent Team; *Tier* names only the Tier, of the one ladder below, and
-says what work owes there; *at* names only the Stage. An example: **"The Join is about
-Platform, Foundations Tier, at Testing."**
+(CORE-207/about-tier-at, 2026-12-04); each word has one job. *About* names only the
+parent Team; *Tier* names only the most upstream Team the work touches, most often by
+its Pillar, and says what work owes there; *at* names only the Stage. An example:
+**"The Join is about Platform, Foundations Tier, at Testing."**
 
-**What sets a Project's Tier.** A Project's Tier is set by the highest Stage it has
-to pass through, which is where it enters the Path. A Project that needs Shaping is
-Core Tier. One that needs no Shaping but needs any of Implementing, Integrating,
-Testing or Preparing Launch is Foundations Tier. One that needs none of them,
-because a household decides it alone within the town's rules, is Experiences Tier.
-So a Project's Tier is not read off the Team it is about: its home can be in one
-Pillar and its Tier in another. Darko, 2026-12-06
-(POS-1342/tier-is-the-highest-stage-a-project-needs): *"a Project's Tier is
-determined by the highest impact stage it must go through in order to be completed.
-For example, a project that doesn't need Shaping, but needs Implementing onwards, is
-a Foundations-tier project, as is a project that only needs Preparing Launch. A
-project that needs Shaping is Core-tier."* This replaces the reading of 2026-12-04
-that Tier names the Pillar of what a Project is about.
+**What sets a Project's Tier.** A Project's Tier is the most upstream Team its work
+touches. Touches, not passes through: a Tier is not read off the Stages a Project goes
+through, and not off the Team it is about, so its home can be in one Pillar and its
+Tier in another. Any Team may be named as a Tier. In practice a Tier is most often
+named by Pillar (Core, Foundations or Experiences), because that is the line at which
+what work owes changes (§ What work owes, by its Tier). Darko, 2026-12-07
+(POS-1342/tier-is-the-most-upstream-team-a-project-touches): *"you can name any Team
+as the Tier of a project; it just means that's the highest/most-upstream level that
+the project touches, not passes through. In practice we mostly refer to Pillar-tiers
+because that's the line by which NOMOS changes a lot of the risk-requirements"*. This
+replaces the reading of 2026-12-06 that a Project's Tier is set by the highest Stage
+it has to pass through.
 
 ### Tier
 
-A Tier is a rung of the one ladder of five, which the World's Tiers and the
-Path's Pillars are: Black/Core, Blue/Foundations/Constitutional, Green/Sovereign,
+A Tier is a rung of the one ladder of five, which the World's Tiers and the Path's
+Pillars are: Black/Core, Blue/Foundations/Constitutional, Green/Sovereign,
 Gold/Market/Experiences and Gray/Draft (Darko, 2026-12-05,
 POS-1363/tiers-unified-five; Core, keeping black, 2026-12-06,
-POS-1342/the-pillar-is-core, POS-1363/core-keeps-black). *"Green/Sovereign has no HODOS counterpart because
-Postmark's HODOS gives sovereign households the full degree of freedom it can
-under Blue."* The ladder is set out in [tiers.md](tiers.md) § One ladder of
-five Tiers; a node's own Tier is the response it stands under (tiers.md § Tier
-is not a field).
+POS-1342/the-pillar-is-core, POS-1363/core-keeps-black). *"Green/Sovereign has no
+HODOS counterpart because Postmark's HODOS gives sovereign households the full degree
+of freedom it can under Blue."* A Project's Tier may be named by any Team (§ The three
+words that place a project); the Pillar that Team stands under is what places the
+Project on this ladder. The ladder is set out in [tiers.md](tiers.md) § One ladder of
+five Tiers; a node's own Tier is the response it stands under (tiers.md § Tier is not
+a field).
 
 ### What work owes, by its Tier
 
