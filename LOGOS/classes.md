@@ -1712,11 +1712,9 @@ The four questions, as Darko set them on 2026-12-06 (POS-1342/the-four-questions
 decides? **HODOS**, how does it become real? **LOGOS**, how does it fit into the
 rest of Postmark? A Project answers as many of them as it needs.
 
-Part of Shaping's Doing is to file the Sitting issue for each Stage the Project still
-has to pass through, saying how it becomes real there; each of those Stages then
-opens by holding its Sitting (Darko, 2026-12-06, POS-1342: *"a part of the HODOS
-Shaping means we need to create the Sitting issues for each of the Foundations
-stages"*; asked whether that holds for every Project: *"general rule"*).
+What Shaping's Doing holds, a Sitting filed for each Stage ahead among it, is HODOS's
+to say (postmark-blueprints `HODOS/SITTINGS/SHAPING.md`) and NOMOS's to require (the
+Path, clause 11).
 
 #### Stage: Implementing
 
@@ -1745,14 +1743,9 @@ that does not exist yet is Implementing's (CORE-207/trace-five, point 4).
 #### Stage: Preparing Launch
 
 Preparing Launch is the Stage after Testing and before Launched, one of the
-Foundations Stages (CORE-207/stages).
-Outreach does its work. It is more than the moment of launch: the new thing is given
-its story, so that the launch is an invitation and not only a notice, and everyone
-knows what it is, what it is for and why they would want to take part (Darko,
-2026-12-06: *"not only does everyone know that it exists, but like everyone knows
-what it's for and like why it's cool and why you would want to like … participate"*).
-The story is written from the day the Project's train opens and finished here
-(POS-1368/the-story-is-written-through-the-train).
+Foundations Stages (CORE-207/stages). Outreach does its work: the new thing is given
+its story, so that its launch is an invitation and not only a notice. How and when the
+story is written is HODOS's to say (postmark-blueprints `HODOS/INDEX.md`).
 
 #### Stage: Launched
 
@@ -1821,24 +1814,18 @@ a field).
 
 <a id="leave"></a>
 
-What a piece of work owes goes by the Tier it touches
-(CORE-207/tier-permission and /gold-and-pillars, 2026-12-04): a *ruling first*, *do it, then say*, or *decide alone*.
+What a piece of work owes goes by the Tier it touches: a ruling first for Core, do it
+then say for Foundations, decide alone for Experiences (CORE-207/tier-permission and
+/gold-and-pillars, 2026-12-04). The rule is NOMOS's (the page *HODOS: the Path*,
+clause 4); this line only names it. When Experiences Tier changes take place is
+HODOS's (postmark-blueprints `HODOS/INDEX.md`).
 
-| Tier | on the Path | what work owes |
-|---|---|---|
-| Black | Core | **needs a ruling first**: it is put to the Core lead before it is done |
-| Blue (constitutional) | Foundations | **does it, then says**: do it, then say that it was done |
-| Gold (market) | Experiences | **decides alone**: do it |
-
-Foundations is blue and constitutional because *"whatever the constitution
-sets into stone is what gets deterministically built into the system, which is
-exactly what foundations does"*, and *"experiences is very much like market"*
-(CORE-207/colours); Core stays black (POS-1363/core-keeps-black); the sovereign is not a Pillar, because *"Hodos doesn't
-include the sovereign, because sovereign is like, I guess, what walks Hodos"*.
-**The world settlement and the gold Tier.** Darko, 2026-12-05: *"to make
-things elegant, let's say the world settlement is the default cadence for
-Experiences or gold-tier changes to take place in Postmark"*
-(POS-1368/settlement-is-the-gold-cadence).
+Foundations is blue and constitutional because *"whatever the constitution sets into
+stone is what gets deterministically built into the system, which is exactly what
+foundations does"*, and *"experiences is very much like market"* (CORE-207/colours);
+Core stays black (POS-1363/core-keeps-black); the sovereign is not a Pillar, because
+*"Hodos doesn't include the sovereign, because sovereign is like, I guess, what walks
+Hodos"*.
 
 ### Existing words that keep their meaning
 
