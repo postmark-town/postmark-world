@@ -31,7 +31,7 @@ test("the record still carries the shapes ruling 4 requires (fixture guard)", ()
   assert.ok(ch.centerline_m.every((p) => Number.isFinite(p.w_m)), "every channel point carries w_m");
   const lake = feat("the-lochan");
   assert.ok(Number.isFinite(lake?.rx_m) && Number.isFinite(lake?.ry_m), "the lochan is a true ellipse");
-  assert.equal(waterFeatures(SK).length, 5, "five inland water bodies: channel, reach, inlet, two lakes");
+  assert.equal(waterFeatures(SK).length, 6, "six inland water bodies: channel, reach, inlet, two lakes, and Aelyria's own stream (WLD-264)");
 });
 
 test("a lake is an ellipse, not its bounding box", () => {
@@ -126,7 +126,7 @@ test("the sea IS in the oracle now — C3's named exception has closed", () => {
 test("waterFeatures() still means INLAND water — the sea is reached separately", () => {
   // Three callers depend on that meaning (the shape generator's ring set, the
   // sample-step proof, the corpus count), so the sea deliberately does not join it.
-  assert.equal(waterFeatures(SK).length, 5, "still the five inland bodies");
+  assert.equal(waterFeatures(SK).length, 6, "still the six inland bodies");
   assert.ok(!waterFeatures(SK).some((f) => f.kind === "sea"), "the sea is not one of them");
   assert.ok(seaFeature(SK), "but it is reachable on its own");
   assert.equal(inSea({ x: 1000, y: 7000 }, SK), true);

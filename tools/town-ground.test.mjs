@@ -326,7 +326,7 @@ test("A FLOOR UNDER OMISSION: every skeleton feature that has geometry is ON the
   // Presence is a different question from provenance and needs its own floor.
   //
   // THE RULE HAS TWO SPELLINGS, and stating only the first would be wrong about
-  // six of the thirteen. A feature whose outline lives on a mark's `points:` is
+  // seven of the fourteen. A feature whose outline lives on a mark's `points:` is
   // drawn by the WATER pass and sourced `mark:<mark id>` with the feature named
   // in `data-feature`; the rest are drawn from the skeleton's own geometry and
   // sourced `feature:<id>`. Both are "on the ground"; neither is optional.
@@ -355,7 +355,7 @@ test("A FLOOR UNDER OMISSION: every skeleton feature that has geometry is ON the
 
   // the count is stated so a feature vanishing from the SKELETON is also visible
   const geometric = (skeleton.features ?? []).filter(hasGeometry);
-  assert.equal(geometric.length, 12, `twelve of the thirteen features have a shape (${geometric.length})`);
+  assert.equal(geometric.length, 13, `thirteen of the fourteen features have a shape (${geometric.length})`);
 });
 
 test("…and the floor CAN fail: a feature dropped from the filter is caught", () => {

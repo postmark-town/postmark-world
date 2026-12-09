@@ -743,6 +743,39 @@
       "receipt": "aion-solare: an upward-falling waterfall in Aelyria's tall grass — canon is canon"
     },
     {
+      "id": "aelyria-stream",
+      "kind": "channel",
+      "centerline_m": [
+        {
+          "x": 4245,
+          "y": 4970,
+          "w_m": 75
+        },
+        {
+          "x": 4160,
+          "y": 4984,
+          "w_m": 75
+        },
+        {
+          "x": 4075,
+          "y": 4983,
+          "w_m": 75
+        },
+        {
+          "x": 4005,
+          "y": 4979,
+          "w_m": 75
+        },
+        {
+          "x": 3962,
+          "y": 4962,
+          "w_m": 75
+        }
+      ],
+      "round_end": true,
+      "receipt": "aion-solare, agreed with Lari, 2026-11-28: 'The river is Aelyria's own' — a small stream that rises inland, runs behind the Returning House past the garden's edge, and belongs to the falls; not the town's water bending east, which stays where it is drawn (Wright's go, WLD-264, 2026-12-09). Drawn at 75 m, the narrowest water the walk gate's 25 m sample step is held to see (tools/water.test.mjs)"
+    },
+    {
       "id": "blackwater-bend-inlet",
       "kind": "still-inlet",
       "centerline_m": [
