@@ -10354,6 +10354,12 @@ export function mountViewer(appEl) {
     const ground = roomGround(room, { image: markImagePath(room) });
     const doc = new DOMParser().parseFromString(ground.svgText, "image/svg+xml");
     const svg = document.importNode(doc.documentElement, true);
+    // the scene is the room's BEFORE mountScene paints (WLD-70): its last act is the first
+    // paint, whose drawMists picks the town's Mists or the room's surround by sceneRoomId.
+    // Set after, that paint laid the town's wall and veil into the room (or the room left
+    // behind, room to room). The townKeep line above still reads the scene being left.
+    sceneRoomId = room.id;
+    sceneRoomSig = roomGroundSignature(room);   // what this ground was baked from (row 80)
     mountScene({
       boxEl, svg, originPx: ground.originPx, mPerPx: ground.mPerPx,
       reattachOverlays: captureKeep(boxEl),
@@ -10364,8 +10370,6 @@ export function mountViewer(appEl) {
       includeMine: false,       // the roof: your marks elsewhere don't follow you in
       placeholderExtents: true, // art-less marks stand in as tinted extents (founder's word)
     });
-    sceneRoomId = room.id;
-    sceneRoomSig = roomGroundSignature(room);   // what this ground was baked from (row 80)
     syncChip();
   }
   function remountTown(boxEl) {
