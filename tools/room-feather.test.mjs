@@ -9,7 +9,11 @@
 // The page is driven the way a resident meets it: signed in, the Mists on (crossing
 // 247), standing inside a room by the enter ledger, and the page asked to read the
 // record again (the handle every host page uses), so the room mounts while the
-// town's Mists are being painted. Taking the guard out of paintSheetFeather reds it.
+// town's Mists are being painted. Until WLD-70 (2026-12-10), taking the guard out of
+// paintSheetFeather redded this page: the room's own first paint took the town's arm and
+// queued the feather. A room now mounts as itself, so this page passes with the guard in
+// or out; the guard is pinned on the race it still answers (a town paint's feather task
+// pending when a room mounts) in tools/room-scene-order.test.mjs.
 //
 // THE ORDER IS SET, NOT RACED (S112, 2026-10-16). The page first opens in the town
 // (the ledger it is served holds no enter yet), so the town's Mists wall is drawn;
