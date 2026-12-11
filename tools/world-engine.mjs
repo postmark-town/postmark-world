@@ -759,7 +759,7 @@ const LOS_MEMO_STANDPOINTS = 256;
 const LOS_MEMO = new WeakMap();
 export function lineOfSight(args) {
   if (!LOS_MEMO_ON || !args.heightfield) return lineOfSightUnkept(args);
-  const { from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m } = args;
+  const { from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m, firstBlock = false } = args;
   let byFrom = LOS_MEMO.get(heightfield);
   if (!byFrom) { byFrom = new Map(); LOS_MEMO.set(heightfield, byFrom); }
   const fk = from.x + "," + from.y + "," + eyeH + "," + step + "," + clearanceM;
@@ -768,12 +768,18 @@ export function lineOfSight(args) {
     if (byFrom.size >= LOS_MEMO_STANDPOINTS) byFrom.delete(byFrom.keys().next().value);
     byTo = new Map(); byFrom.set(fk, byTo);
   }
-  const tk = to.x + "," + to.y + "," + targetTopM;
+  const tk = to.x + "," + to.y + "," + targetTopM + (firstBlock ? ",f" : "");
   let r = byTo.get(tk);
   if (!r) { r = lineOfSightUnkept(args); byTo.set(tk, r); }
   return r;
 }
-function lineOfSightUnkept({ from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m }) {
+// PROTOTYPE (campaign-scale-look, POS-1523; not for merge): `firstBlock` stops the walk at the
+// first sample that blocks the line. `visible` is the same either way; `clearance` and
+// `occludeAt` are then the first block's, not the closest call's, so a caller that reports
+// them (the explain read; a signal whose footing is hidden) must not ask for it.
+// LOS_EARLY=0 in the environment switches it off, for measuring against.
+const LOS_EARLY_ON = typeof process === "undefined" || process.env?.LOS_EARLY !== "0";
+function lineOfSightUnkept({ from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m, firstBlock = false }) {
   const gx0 = heightfield.elevationAt(from.x, from.y);
   const gx1 = heightfield.elevationAt(to.x, to.y);
   const eye = gx0 + eyeH;
@@ -790,6 +796,7 @@ function lineOfSightUnkept({ from, to, heightfield, eyeH = DIALS.eye_height_m, t
     const ground = heightfield.elevationAt(sx, sy);
     const clear = sightLine - ground;            // +ve: ground is below the line
     if (clear < minClear) { minClear = clear; occludeAt = { x: Math.round(sx), y: Math.round(sy), ground: +ground.toFixed(1) }; }
+    if (firstBlock && LOS_EARLY_ON && clear < clearanceM) break;
   }
   const visible = minClear >= clearanceM;
   return { visible, clearance: +minClear.toFixed(1), occludeAt: visible ? null : occludeAt, dist };
@@ -931,7 +938,7 @@ export function fieldOfView(observer, world, { crossing = 0, budget = DIALS.cont
 
     // terrain occlusion (the FOV over the heightfield) — every lean honored from
     // `dials` so a dev-pane override changes the sightline too, not just the ranking
-    const los = lineOfSight({ from: observer, to: seenAt, heightfield, eyeH: dials.eye_height_m, targetTopM: markTop(mk, dials), step: dials.los_step_m, clearanceM: dials.los_clearance_m });
+    const los = lineOfSight({ from: observer, to: seenAt, heightfield, eyeH: dials.eye_height_m, targetTopM: markTop(mk, dials), step: dials.los_step_m, clearanceM: dials.los_clearance_m, firstBlock: !why && !isSignal });
 
     const score = lodScore({ extentM, distM, weight: mk.weight, dials, dimming: rankDimming });
     bareScore.set(mk.id, lodScore({ extentM, distM, weight: 0, dials, dimming: rankDimming }));
