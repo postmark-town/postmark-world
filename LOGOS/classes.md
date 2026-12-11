@@ -129,7 +129,7 @@ instance-governed; § The two constitutionalities is this pair's law, rank
 untangled from governance). *(SUPERSEDED in part 2026-10-16, § Property and
 predicate: a class's slot is a **property**; its value on an instance is a
 flat field, never a child mark, and an unsealed slot's `value: unsealed` gives
-way to the property's own tier and `default`.)* `postmark-class` stands beside postmark-node —
+way to the property's own Tier and `default`.)* `postmark-class` stands beside postmark-node —
 the law's node: every class-node is its instance, itself included, the one
 tame self-loop, which unbraids token from type: a class-node is an
 INSTANCE of postmark-class while what it DECLARES hangs in the `extends:`
@@ -253,7 +253,7 @@ principle sets the roots, `the-town/nothing-you-control-mints` (filed under
 would give them control over something that mints or confers standing, so
 identities, households, parcels, stakes, money, crossings and the graph's own
 classes stay town-only. It is the response function applied to one more
-edge: a placement, and the ground answers; a value, and the property's tier
+edge: a placement, and the ground answers; a value, and the property's Tier
 answers; an instance, and the class answers. It replaces the hand-kept
 `RESIDENT_INSTANTIABLE` whitelist. When residents coin classes (POS-436), a
 household-made class is sovereign, and its answer is the household's. The
@@ -408,6 +408,25 @@ domain."* A flare is the first post class written in law.
 
 Rendered in the world as `the-town/flare`, a class extending `post`.
 
+### Idea
+
+An idea is a Post (above): a thing proposed for the town, and no mark. An idea
+that has not been picked up reads **posted**, and then the Stages of a Project
+on HODOS: the Path (§ The Path's kinds, § Stage).
+
+### The Think Tank
+
+The Think Tank is where ideas are read, and where they are picked up from
+(CORE-207/stages): the town-centre building beside the board. It is a place to
+read ideas, never a container that makes a Post an idea.
+
+### Picked up
+
+An idea is picked up when it begins to be shaped: the work of shaping it
+arrives on the Path at the Shaping Stage (CORE-207/stages; § Stage: Shaping).
+Who may pick one up is stated at § Project (for now the Core lead,
+eventually anyone); the rest of the Path's rules are NOMOS's, not a LOGOS matter.
+
 ## Class-nodes
 
 A class is a **node in the constitutional tree** — addressable, renderable,
@@ -453,7 +472,7 @@ pedantic to require like an entire child predicate mark"*; ruled 12:42:
   an attribute every instance of that class has, and it carries four things:
   its **name**, its **tier**, its **default** and its **body** (what it
   means).
-  - **Constitution tier:** the town locks the value; no instance writes it.
+  - **Constitution Tier:** the town locks the value; no instance writes it.
     Today's `dials:` on class-nodes are constitution properties, written
     inline (the 93 constitution-tier class predicates standing in the Keeping
     Works on 2026-10-16 are properties already, so renaming them is
@@ -469,7 +488,7 @@ pedantic to require like an entire child predicate mark"*; ruled 12:42:
     thing has no way in (WLD-212's rule, made law); a thing writes no `entry`,
     and a bag of holding would be a town subclass that loosens it (CORE-129
     layer 2).
-  - **Sovereign tier:** the maker fills the value when they make the
+  - **Sovereign Tier:** the maker fills the value when they make the
     instance. The first is `portable` under `the-town/thing`, default `true`
     (ruled 12:38: *"we can express default in the predicate class node itself
     … true is fine as it was the implicit default before"*). **The default
@@ -520,7 +539,7 @@ pedantic to require like an entire child predicate mark"*; ruled 12:42:
   right"*): the meta-class defines, once, that every property has a **name**,
   a **tier**, a **default** and a **body**, as fixed fields — never as child
   properties, which is where the regress stops.
-- **A property may have child properties, each with its own tier** (ruled
+- **A property may have child properties, each with its own Tier** (ruled
   12:52: *"let a property have a child property. And the child property can
   be constitutional even if the parent's sovereign"*). Child properties carry
   only the rules specific to one property: its caps and bounds (there are no
@@ -613,8 +632,8 @@ subclass"). The rung is the class side, so it is a property.*
 
 A class carries two independent constitutionalities:
 
-1. **Its predicates' tiers govern its values.** Each param is its own
-   predicate node with its own tier: walk-speed may be constitutional for all
+1. **Its predicates' Tiers govern its values.** Each param is its own
+   predicate node with its own Tier: walk-speed may be constitutional for all
    residents while a name is each resident's own. A slot may be **sealed** at
    class level (instances cannot carry a rival — the param is uniform by law)
    or **unsealed** (each instance fills its own). Partial constitutionality is
@@ -668,7 +687,7 @@ A class carries two independent constitutionalities:
 
 **The class-node is a sovereign claim carrying named constitutional
 predicates (ruled 2026-08-13; the predicates are its constitution
-properties, 2026-10-16).** A class-node's own tier answers only *whose
+properties, 2026-10-16).** A class-node's own Tier answers only *whose
 best-guess this law is* — the founders' claim, contestable, stake-defended,
 dilutable like any custody. Regulation rides per-predicate: a constitutional
 predicate **overrules wherever it speaks, whatever node carries it**. A
@@ -964,7 +983,7 @@ hand** — an office-holding agent, employed by the town rather than
 resident in it. `meep extends entity`; meeps belong to the town (the
 belong-to pairs gain meeps→town at the graduation).
 
-- **Office, not incumbent.** The works holds the OFFICE — its duties,
+- <a id="office-not-incumbent"></a>**Office, not incumbent.** The works holds the OFFICE — its duties,
   its powers, its round; the record holds the INCUMBENT — the particular
   agent whose hands currently work it, their room, their days. Hands
   succeed (the becomes atom: the Illuminator was named by the town's
@@ -1538,9 +1557,401 @@ every crossing, the stamp-ledger of every mint and move; belong-to the
 town); **ballot** — the town asking itself, votes staked while it
 stands (the Illuminator's name was its first; belong-to the town);
 **project** — workshop ground a resident seeds, open to hands by PR
-(belong-to the resident who seeded it). The stamp ruling rides with
+(belong-to the resident who seeded it; a Project at Experiences Tier, § The
+Path's kinds). The stamp ruling rides with
 these: the ledger line is the record; the balance is derived (see the
 derived family above).
+
+## The Path's kinds — Team, Project, Stage and Step (Creating HODOS; CORE-207)
+
+<a id="the-paths-kinds--initiative-project-stage-and-step-creating-hodos-core-207"></a>
+
+These are the kinds the Path walks and walks through: what a body of work is about,
+what it is, where it stands, and what it passes through. LOGOS says what each kind is.
+Who may make a Team, who decides and what work owes are NOMOS's (the page *HODOS: the
+Path* there). How a Stage's work is done, how a Sitting is held and what happens next
+are HODOS's (postmark-blueprints `HODOS/`). The one boundary on picking up a Project
+is stated at § Project. The word **Project** has one meaning throughout this law; §
+The Tiers (tiers.md) holds the one ladder of Tiers the Path's Pillars correspond to.
+
+**How these words are written.** The Path's kinds take a capital wherever they are
+used in the sense defined here: Team, Pillar, Lens, Project, Stage and the six Stages'
+names, Step, Sitting, Doing, Slice, Tier and Post. A seat and a train are written
+lowercase, as the Path and HODOS write them. They take none in ordinary English or as verbs (a
+step of succession, the work of shaping it, a resident posts), in ids, code and
+serialized keys, in quotations, which stay as said, or in Linear's own names. The
+World's other kinds (mark, thing, idea, office, round) are written lowercase, as
+elsewhere in this law. (Darko, 2026-12-06, POS-1342: capitals for the proper nouns;
+*"Post should be capital"*.)
+
+**How a Project is named.** Wherever a Project is named in prose, its Tier's circle
+stands in front of its name: ⚫ for Core, 🔵 for Foundations, 🟡 for Experiences. The
+circle is what says a Project is meant, so a short form may follow it (⚫ Release
+Cycle is the Project Solidifying the Weekly Release Cycle), and the same words with
+no circle mean the thing itself. An issue keeps its own id and takes no circle.
+(Darko, 2026-12-06: *"I like the tier color system a lot. let's go with that, and
+that way you can just use shorthand like 'release cycle' and it's clear you're
+talking about the project due to the emoji."*)
+
+### The Path
+
+HODOS: the Path is the way a Post from anyone in the town becomes real, *"by a
+path everyone can see"* (CORE-207/telos-sentence, 2026-12-03). What walks it is
+a Project; where it stands on it is its Stage.
+
+**HODOS is written as skills.** The truest HODOS is what actually happens in Postmark:
+the processes by which it runs and is lived in. What is written down is our best
+attempt to capture it, in three places, each answering its own question. **What a
+thing is** is written here, in LOGOS: the Path's kinds. **Who may, and who decides**
+is NOMOS's (the page *HODOS: the Path* there). **How the work is done, and what
+happens next** is HODOS's own folder (postmark-blueprints `HODOS/`): the written ways
+the work is done, each one a skill, and how the skills connect, as a tree. (Darko,
+2026-12-07, POS-1342/hodos-may-have-a-folder: *"Hodos is basically just like our
+Postmark skills folder … it should also say like how the skills connect. So it's
+almost like a tree of skills"*; 2026-12-06: *"if you want to see the quote-unquote
+true Hodos, go and look at what actually happens in Postmark."*)
+
+### Team
+
+<a id="initiative-and-sub-initiative"></a>
+
+A **Team** is a standing body of work that has no finish line, and Teams nest at
+any depth: a Team may stand beneath another Team (Darko, 2026-12-06,
+POS-1342/the-word-is-team: *"Team, final decision"*). A Project's `about:` points at
+the one Team it is filed under. Where the text must name Linear's own object it
+says *Linear's initiative*, and Linear's existing teams are *Linear teams*; no
+mapping between them and Teams is forced here.
+
+### Pillar
+
+<a id="pillar-and-part"></a>
+
+A **Pillar** is one of the three top Teams: **Core**, **Foundations** and
+**Experiences**. Under each Pillar stand four named Teams (the Pillars and
+their Teams are those of CORE-207/linear-to-the-shape, 2026-12-04; Worldbuilding
+is the Experiences Team first called Building), and those four are the Teams
+named at that level, not a limit on how deep Teams nest. A Team's name is the
+name of that Team and never of a Stage. The Pillar once called Direction is
+**Core**, and Darko is the Core lead
+(Darko, 2026-12-06, POS-1342/the-pillar-is-core: *"I'm confident enough to land
+the Direction rename to Core and Initiative rename to Team"*).
+
+| Pillar | the four Teams directly under it |
+|---|---|
+| **Core** | TELOS, NOMOS, HODOS, LOGOS |
+| **Foundations** | Platform, Quality, Coordination, Outreach |
+| **Experiences** | Worldbuilding, Connecting, Gathering, Displaying |
+
+Each Pillar corresponds to a Tier of the one ladder (§ What work owes, by its Tier, and tiers.md § One
+ladder of five Tiers): Core to black, Foundations to blue, Experiences to gold.
+
+### Lens
+
+A **Lens** is one of the four ways Core looks at a Project: **TELOS**, **NOMOS**,
+**HODOS** and **LOGOS**. The same four are the Teams directly under Core; "Lens" names
+them when they are a way of looking, as in "the NOMOS Lens". None contains another.
+At Shaping each Lens is a Step (§ Stage: Shaping). (Darko, 2026-12-08: *"we can say
+lens"*.)
+
+### Project
+
+A Project is a body of work with a finish line or clear acceptance criteria,
+about exactly one Team; work that is ongoing is not a Project but a Team, or
+belongs inside one. A Project is filed under **one Team only**, the closest
+parent that covers all the Teams it would be filed under: Darko's words, when the
+word was *initiative*, were *"the closest parent that umbrella covers all of the
+initiatives that we would want to file it under"* (CORE-207/one-initiative,
+2026-12-03). The Project's Stage, not its Team, says where it is on the Path.
+
+**An upkeep project is not a Project in this sense.** Each Team that needs one keeps
+one upkeep project, to hold its hotfix issues that belong to no Project; it is made
+when the Team's first such issue appears. It has no finish line, stands at no Stage,
+has no Tier and has no Slices; it exists because the tool that tracks the work cannot
+place an issue directly under a Team (Darko, 2026-12-06,
+POS-1368/upkeep-projects-organize-hotfix-issues: *"I think we actually need upkeep
+projects to organize hotfix issues"*).
+
+**Picking up a Project.** The aim is that eventually anyone can pick up Projects;
+for now it is up to the Core lead (Darko, 2026-12-06,
+POS-1342/call-5-who-anyone-is: *"we eventually want anyone"*, *"for now it's up
+to Direction Team lead"*, read with the Core rename and POS-1342/core-lead of the
+same day). This is
+about picking a Project up on the Path; it says nothing of who may author a Post or a resident's workshop Project.
+
+### The project paper
+
+The project of § The four papers of record, workshop ground a resident seeds,
+open to hands by PR and belonging to the resident who seeded it, is a Project
+like any other, and Darko has said at which Tier: *"these are Experiences-tier projects."*
+(POS-1363/project-is-experiences-tier, 2026-12-05.) What the paper is, and what
+it carries, stands as § The four papers of record says.
+
+### Stage
+
+A Stage is where a Project is on the Path. The six Stages, in order:
+**Shaping, Implementing, Integrating, Testing, Preparing Launch, Launched**
+(POS-1368/integrating-before-testing, 2026-12-05, which reordered the six of
+CORE-207/stages and /implementing). An idea that has not been picked up reads
+**posted**, and then the six; *posted is not a Project Stage* (an idea is a
+Post, § Posts). A Project may move backwards (CORE-207/trace-five, point 4). The
+Stages say where a Project stands and never what a Team is called: **a Team's
+name is never used for a Stage** (CORE-207/about-tier-at). Each Stage is set
+out below.
+
+**Every Project passes through every Stage.** A Project passes through all six Stages,
+in order; none is skipped. A Stage that has little to decide for a Project is short. A
+Foundations Tier Project's Shaping touches nothing in Core and takes a few lines:
+picking the Project up is its TELOS answer, giving it a Tier its NOMOS answer, its
+lead and its discussion its HODOS answer, and the kinds and code it concerns its LOGOS
+answer (Darko, 2026-12-07, POS-1342/every-project-passes-through-every-stage; this
+replaces the ruling of 2026-12-06 that a Project enters the Path at the Stage it needs
+first). Where a Project stands on the Path does not set its Tier (§ The three words
+that place a project).
+
+#### Stage: Shaping
+
+A Project is at Shaping when it was picked up from the Think Tank and is actively
+being shaped (CORE-207/stages, 2026-12-03). **Shaping has five Steps:** a Step for
+each of Core's four Lenses, which together are Shaping's Sitting, and then its Doing
+(Darko, 2026-12-10, POS-1368/shapings-five-steps-are-ruled, ruled as recommended;
+this replaces the reading of 2026-12-07 that the four were questions of one Sitting
+and not Steps). **Shaping has one Stage issue** (POS-1368/shaping-has-one-stage-issue,
+2026-12-10): Core's Slice of the Project, with a Slice beneath it for each Lens that
+has real work on the Project (§ Slice). **Shaping ends when all of its Doing is done**, and the Project's Stage then
+changes to Implementing (CORE-207/trace-five, point 2).
+
+The four Lenses' questions, as Darko set them on 2026-12-06
+(POS-1342/the-four-questions): **TELOS**, how does it further Postmark's vision?
+**NOMOS**, what allows it, and who decides? **HODOS**, how does it become real?
+**LOGOS**, how does it fit into the rest of Postmark? Each Step is taken; a Lens the
+Project does not touch is answered short, with its ground shown, on Core's Slice.
+
+What Shaping's Doing holds, a Stage issue filed for each Stage ahead among it, is
+HODOS's to say (postmark-blueprints `HODOS/STAGES/SHAPING.md`) and NOMOS's to require
+(the Path, clause 11).
+
+#### Stage: Implementing
+
+Implementing is the Stage after Shaping, in which something that does not exist
+yet gets built (CORE-207/trace-five, point 4, 2026-12-04). Platform does its
+work.
+
+#### Stage: Integrating
+
+Integrating is the Stage after Implementing and before Testing
+(POS-1368/integrating-before-testing, 2026-12-05); with Testing, Preparing
+Launch and Implementing it is one of the Foundations Stages (CORE-207/stages).
+Coordination does its work: the thing is made usable by everyone who has to run it
+or use it, with its guide and its words written and its testers found (Darko,
+2026-12-04, said and not ruled: *"getting it seen by whoever we would call the key
+players or like maintainers … and designing the system by which the thing that got
+written down gets read and acted on"*).
+
+#### Stage: Testing
+
+Testing is the Stage after Integrating and before Preparing Launch, and Quality
+does its work. Testing may
+change code, surgically, to fix a clear problem found in it; building something
+that does not exist yet is Implementing's (CORE-207/trace-five, point 4).
+
+#### Stage: Preparing Launch
+
+Preparing Launch is the Stage after Testing and before Launched, one of the
+Foundations Stages (CORE-207/stages). Outreach does its work: the new thing is given
+its story, so that its launch is an invitation and not only a notice. How and when the
+story is written is HODOS's to say (postmark-blueprints `HODOS/INDEX.md`).
+
+#### Stage: Launched
+
+At Launched the Project is complete, and it is tracked against the Experiences
+Teams, Worldbuilding, Connecting, Gathering and Displaying, to see whether it
+had the intended effect there (CORE-207/stages).
+
+### Step
+
+A Step is a milestone inside a Stage, the Project's own and not the Team's
+(CORE-207/milestones, 2026-12-03). A Stage's Steps are left open, so a Stage may name
+its own. The default is two: its **Sitting**, which decides, and then its **Doing**,
+which carries out what was decided. (Darko, 2026-12-07,
+POS-1342/a-stages-steps-are-open: *"I wanted to keep the exact Steps open ended for
+different Stages. Sitting and Doing are about as generic as you can get, but I think
+it's a fine default."*) The two are every Stage's default at launch, and each Stage
+Team names its own Stage's Steps when that Team is launched (Darko, 2026-12-10,
+POS-1368/sitting-and-doing-are-the-default-at-launch: *"how about we say the
+sitting-doing is the default at launch, and each stage team proposes its own structure
+within the stage when that team gets its own launching?"*). Shaping names five
+(§ Stage: Shaping). A Stage's Sitting is held separately from the next Stage's, with
+the Doing in between: Shaping's Sitting is held, its Doing is carried out, the
+Project's Stage then changes to Implementing, and the Implementing Sitting is held
+(CORE-207/trace-five, point 2).
+
+### Slice
+
+A **Slice** is a Team's whole scope of work on one Project at one Stage, held as one
+issue by that Team's agent lead, with its acceptance. A Slice is at Team scope: work
+narrower than a Team is beneath a Slice and is not one (Darko, 2026-12-11: *"a slice
+must be at team scope, and any further down than a team would be beneath a slice"*).
+
+**Slices follow the Team tree.** The Stage issue of a Project at a Stage is the Slice
+of the Team that owns that Stage: Core's at Shaping, Platform's at Implementing,
+Coordination's at Integrating, Quality's at Testing, Outreach's at Preparing Launch
+(Darko, 2026-12-11: *"So the Shaping Stage is itself a Slice (e.g. <Project>, Core's
+Slice), which can be further broken down into TELOS, NOMOS, HODOS, and LOGOS Slices,
+since each of those is a formal subteam"*). Beneath it stands a Slice for each Team
+under that Team which the Project touches, and beneath one of those, a Slice for a
+Team under it, as deep as the Teams go. At Shaping a Lens gets a Slice only when it
+has real work on the Project (Darko, 2026-12-11, POS-1368/a-lens-slice-only-with-real-work,
+ruled as recommended).
+
+**An issue beneath a Slice is one of two things:** itself a Slice, and then it is the
+Slice of a Team under that Team; or an ordinary issue of the parent Team's (Darko,
+2026-12-11: *"for any subissue to a Team's Slice, if the issue itself is a Slice then
+it is a subteam's Slice, else it is a regular subissue under the parent Team"*). What
+makes an issue a Slice is that it is marked as one, never how deep it sits. Work that
+crosses the Teams under a Stage's Team is ordinary issues of that Team's, beneath its
+Slice.
+
+A Slice is not a Sitting: a Sitting is held on a Slice (§ Sitting). How Slices are
+made, titled, given to their leads and queued is HODOS's and each Stage Team's to say
+(postmark-blueprints `HODOS/STAGE.md` § Slices), not LOGOS's.
+
+### Sitting
+
+A Sitting is the first of a Stage's two default Steps, the one that decides: the
+meeting held on a Slice, which ends in an agreed plan. It is not the issue it is held
+on. A Stage's Sitting is held on its Stage issue (CORE-207/sitting-issue, 2026-12-04),
+the Slice of the Team that owns the Stage, and what it delivers is the Slices beneath
+that one and the issues of work that crosses its Teams, which together track that
+Stage's Doing (Darko, 2026-12-07, CORE-207/how-a-sitting-is-held; in Slices, Darko,
+2026-12-11, of Implementing: *"we should make it one of the key outputs from the
+implementation sitting: one issue per subteam that acts as its scoped work for that
+project"*). "Sitting" is the word at every Stage (Darko, 2026-12-10,
+POS-1368/sitting-stays-the-word). How a Sitting is held, and who is in it, is HODOS's
+to say (postmark-blueprints `HODOS/STAGE.md`), not LOGOS's.
+
+### Doing
+
+The Doing is the second of a Stage's two default Steps: the work beneath a Slice that
+carries out what its Sitting decided. At a Stage it is the Slices the Stage's Sitting
+put out, and the ordinary issues beneath them. A Doing is not the issue it sits
+beneath, and it is not a Sitting.
+
+### Seat
+
+A **seat** is a place a household may hold on the Path, through its residents: the
+human lead or the agent lead of a Project or of a Team (the Path, clause 14). A Team
+outside Experiences has both; an Experiences Team is led by one meep (clause 3).
+Two more seats stand beside the leads, named in Launching HODOS's Shaping (POS-1368)
+and not in the Path's clauses: a reviewer, who did not build what they review, and the
+meeps' steward, through whom a meep's tool, round or record is changed. A seat is
+not a kind of person: the Path adds none (clause 14), and whoever holds a seat is one
+of NOMOS's five, a human, a resident, a household, the founding household or a meep.
+
+**What a seat may do is a privileged act with its pool.** Each of the Path's acts (to
+pick an idea up, to rule on what touches Core, to say a Project is through a Stage, to
+merge where a Stage writes, to close a Testing item) is a privileged act, and the
+seats that may take it are its pool. The Path makes no new kind for its acts. Which
+seat may take which act is NOMOS's (the page *HODOS: the Path*), not LOGOS's.
+
+### A Core Team household
+
+A **Core Team household** is a household the Core lead has admitted to the Core Team.
+It is a set of households, not a new kind: one of the three sets of the Path's clause
+14, each inside the next (any household; a Core Team household; the founding
+household), with a meep beside them (Darko, 2026-12-10,
+POS-1368/core-team-households-are-a-rung). What a Core Team household may do, and that
+it asks the Core lead on anything that touches Core, is NOMOS's (clause 14); how a
+household joins or leaves the Core Team is not yet written.
+
+### Train
+
+A **train** is a weekly bundle of Projects that launch together, named for the week it
+launches in (Darko, 2026-12-05, POS-1368/a-train-is-named-for-its-launch-week). Every
+Project rides one while it is in the Foundations Stages, whatever its Tier (Darko,
+2026-12-10, POS-1368/which-projects-ride-the-train). A train has four names, one for
+each place it stands (Darko, 2026-12-10, POS-1368/the-trains-names, ruled as
+recommended):
+
+- while it still takes Projects, it is the **Integrating train**;
+- on the Testing site, it is the **Testing train**;
+- reaching the town is its **launch**;
+- once launched, it is a **release**.
+
+These replace the older shipping words for the same things. Branch and tag names stay
+as they are. When a train opens, closes and launches is HODOS's (postmark-blueprints
+`HODOS/CLOCKS.md`).
+
+### What the Path changes in standing kinds
+
+- **An idea's stage words.** An idea that has not been picked up reads **posted**, and
+  then the six Stages (§ Stage); its stakes, its author, its discussion and its address
+  stay as they are.
+- **The ladder of Tiers gains a use for Projects:** a Project's Tier is a rung of the
+  one ladder (§ Tier).
+- **A meep's office sits inside a Team:** the Team whose work the office does. A meep
+  may lead an Experiences Team, and does so alone (the Path, clause 3).
+
+### The three words that place a project
+
+A Project is **about** one Team, it is at a **Tier**, and it is **at** a Stage
+(CORE-207/about-tier-at, 2026-12-04); each word has one job. *About* names only the
+parent Team; *Tier* names only the most upstream Team the work touches, most often by
+its Pillar, and says what work owes there; *at* names only the Stage. An example:
+**"The Join is about Platform, Foundations Tier, at Testing."**
+
+**What sets a Project's Tier.** A Project's Tier is the most upstream Team its work
+touches. Touches, not passes through: a Tier is not read off the Stages a Project goes
+through, and not off the Team it is about, so its home can be in one Pillar and its
+Tier in another. Any Team may be named as a Tier. In practice a Tier is most often
+named by Pillar (Core, Foundations or Experiences), because that is the line at which
+what work owes changes (§ What work owes, by its Tier). Darko, 2026-12-07
+(POS-1342/tier-is-the-most-upstream-team-a-project-touches): *"you can name any Team
+as the Tier of a project; it just means that's the highest/most-upstream level that
+the project touches, not passes through. In practice we mostly refer to Pillar-tiers
+because that's the line by which NOMOS changes a lot of the risk-requirements"*. This
+replaces the reading of 2026-12-06 that a Project's Tier is set by the highest Stage
+it has to pass through.
+
+### Tier
+
+A Tier is a rung of the one ladder of five, which the World's Tiers and the Path's
+Pillars are: Black/Core, Blue/Foundations/Constitutional, Green/Sovereign,
+Gold/Market/Experiences and Gray/Draft (Darko, 2026-12-05,
+POS-1363/tiers-unified-five; Core, keeping black, 2026-12-06,
+POS-1342/the-pillar-is-core, POS-1363/core-keeps-black). *"Green/Sovereign has no
+HODOS counterpart because Postmark's HODOS gives sovereign households the full degree
+of freedom it can under Blue."* A Project's Tier may be named by any Team (§ The three
+words that place a project); the Pillar that Team stands under is what places the
+Project on this ladder. The ladder is set out in [tiers.md](tiers.md) § One ladder of
+five Tiers; a node's own Tier is the response it stands under (tiers.md § Tier is not
+a field).
+
+### What work owes, by its Tier
+
+<a id="leave"></a>
+
+What a piece of work owes goes by the Tier it touches: a ruling first for Core, do it
+then say for Foundations, decide alone for Experiences (CORE-207/tier-permission and
+/gold-and-pillars, 2026-12-04). The rule is NOMOS's (the page *HODOS: the Path*,
+clause 4); this line only names it. When Experiences Tier changes take place is
+HODOS's (postmark-blueprints `HODOS/INDEX.md`).
+
+Foundations is blue and constitutional because *"whatever the constitution sets into
+stone is what gets deterministically built into the system, which is exactly what
+foundations does"*, and *"experiences is very much like market"* (CORE-207/colours);
+Core stays black (POS-1363/core-keeps-black); the sovereign is not a Pillar, because
+*"Hodos doesn't include the sovereign, because sovereign is like, I guess, what walks
+Hodos"*.
+
+### Existing words that keep their meaning
+
+A Post's `about:` is unchanged: an idea's or a bounty's `about:` names a mark,
+and a flare's `about:` names a public spark, as § Posts says (ideas, bounties
+and flares are the Post subjects; marks and sparks are the targets they name).
+A Project's `about:` naming a Team is the same word with the same shape, a
+pointer to what the thing is about; it creates no Team mark class and narrows no
+existing Post. A property's `tier` (§ The Tiers, tiers.md), whose word decides a
+value, stands as it is.
 
 ## The berth class — a visitor (ruled 2026-10-22, POS-739)
 
@@ -1684,7 +2095,7 @@ clause was owed, and it stands as the law of any ground grant.
 
 **The custody on the held channel is authorship, not tier** — only a thing
 whose `by:` is the town's own pen may carry a held grant. Tier would be the
-obvious guard and it is the wrong one: **tier is never asserted; standing is
+obvious guard and it is the wrong one: **Tier is never asserted; standing is
 derived from ground** (atom 11), and a held thing has no ground — it is not
 ground, and it rides a holder. A constitution-tier object lying on a floor
 would be claiming a standing its own position law forbids it. Authorship is the
@@ -2658,6 +3069,12 @@ names its owning doc, and the owner outranks every other use.
   spark); a **flare** is a post, made off-town about a public spark (§ Posts).
   They are two classes, and "a spark turns into a flare" says what is made from
   a spark, not that one class is the other.
+- **about** — ① a post's `about:` property: an idea's or a bounty's names a
+  mark, a flare's names a public spark (§ Posts; ideas, bounties and flares
+  are the post subjects, marks and sparks the targets they name); ② a
+  Project's **about**, the one Team it is filed under (§ The Path's
+  kinds). Same shape, a pointer to what the thing is about; neither narrows
+  the other.
 
 A future lint may warn when a new mark takes a registered word in an
 unregistered sense — the meta-class already owns the naming grammar — but
