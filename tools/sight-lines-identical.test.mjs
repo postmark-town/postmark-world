@@ -16,8 +16,13 @@
 //   2. the explain read, `why` rows and their closest calls included;
 //   3. a look under moved dials (the step, the default top, the eye and the clearance);
 //   4. signals, on the published world and on an invented ridge;
-//   5. the pieces: the stop's `visible` is the whole walk's; every input is in the key; the kept answer is frozen;
-//      a second heightfield never sees the first's lines; the budget of lines holds.
+//   5. the pieces: a mark hidden by fog and by land is still counted behind the ground; the stop's `visible` is the
+//      whole walk's; every input is in the key; the kept answer is frozen; a second heightfield never sees the
+//      first's lines; the budget of lines holds.
+//
+// WHAT THE COMPARISON CANNOT SEE. Both sides of it are this engine, with the seam off and on. A change to fieldOfView
+// that the seam does not switch moves both sides alike. The pieces in 5 are there for that: they hold the answers
+// themselves (the counts, the first block, the closest call), not one walk against the other.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -217,8 +222,41 @@ test("a signal behind a ridge: its row and the explain read carry the closest ca
   }
 });
 
-test("the stop's `visible` is the whole walk's for every line, and a seen line is the same answer whole", () => {
-  const { heightfield, asked } = counted(hillsHF(7));
+test("a mark the fog hides and the land hides too is counted behind the ground: its line is still walked", () => {
+  // the counts tell "behind the ground" from "lost to fog" by the sight line, so the line is walked even for a mark the
+  // fog has already hidden. Skipping it there would tell the same marks and change the counts line of the telling.
+  const heightfield = buildHeightfield({ controlPoints: [{ x: 0, y: 0, h: 5 }, { x: 0, y: 3000, h: 200 }, { x: 0, y: 6000, h: 5 },
+    { x: 3000, y: 0, h: 5 }, { x: 6000, y: 0, h: 5 }, { x: -6000, y: 0, h: 5 }, { x: 0, y: -6000, h: 5 }] });
+  const w = worldOf([
+    { id: "far/behind", kind: "sited", household: "far", at: { x: 0, y: 6000 }, extent: { w: 4, h: 4 }, weight: 5, top_m: 0 },      // a 200 m ridge stands between
+    { id: "far/open", kind: "sited", household: "open", at: { x: 6000, y: 0 }, extent: { w: 4, h: 4 }, weight: 5, top_m: 3000 },     // a top no ground reaches
+  ], heightfield);
+  let thick = 1, clear = 1, most = 0, least = 1;   // the thickest and the thinnest fog of the first 200 crossings
+  for (let c = 1; c < 200; c += 1) { const t = sight(WHOLE, () => fieldOfView({ x: 0, y: 0 }, w, { crossing: c })).fog.thickness; if (t > most) { most = t; thick = c; } if (t < least) { least = t; clear = c; } }
+  for (const [name, seam] of [["the whole walk", WHOLE], ["the build, a first look", BUILT], ["the build, a repeat look", BUILT]]) {
+    const open = sight(seam, () => fieldOfView({ x: 0, y: 0 }, w, { crossing: clear }));
+    assert.deepEqual(open.carried.map((m) => m.id), ["far/open"], `${name}, clear air: the land hides one mark and not the other`);
+    assert.deepEqual([open.counts.occluded, open.counts.fogHidden], [1, 0], `${name}, clear air: one behind the ground`);
+    const fogged = sight(seam, () => fieldOfView({ x: 0, y: 0 }, w, { crossing: thick }));
+    assert.deepEqual(fogged.carried.map((m) => m.id), [], `${name}, thick fog: neither is told`);
+    assert.deepEqual([fogged.counts.occluded, fogged.counts.fogHidden], [1, 1], `${name}, thick fog: the one the land hides too is still behind the ground, the other is lost to fog`);
+  }
+});
+
+/** The first sample along a line that blocks it, found the plain way: `at` is its index, `occludeAt` what the walk reports for it. Null: none blocks. */
+function firstBlockOf({ from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m }) {
+  const eye = heightfield.elevationAt(from.x, from.y) + eyeH, top = heightfield.elevationAt(to.x, to.y) + targetTopM;
+  const n = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / step);
+  for (let i = 1; i < n; i += 1) {
+    const x = from.x + (to.x - from.x) * (i / n), y = from.y + (to.y - from.y) * (i / n), g = heightfield.elevationAt(x, y);
+    if (eye + (top - eye) * (i / n) - g < clearanceM) return { at: i, occludeAt: { x: Math.round(x), y: Math.round(y), ground: +g.toFixed(1) } };
+  }
+  return null;
+}
+
+test("the stop's `visible` is the whole walk's for every line; a seen line is the same answer whole, a blocked one stops at its first block", () => {
+  const hills = hillsHF(7);
+  const { heightfield, asked } = counted(hills);
   const u = mulberry32(11);
   let seen = 0, blocked = 0, stoppedShort = 0, wholeAsked = 0, stopAsked = 0;
   sight(WHOLE, () => {
@@ -227,10 +265,17 @@ test("the stop's `visible` is the whole walk's for every line, and a seen line i
       for (let k = 0; k < 120; k += 1) {
         const args = { from, to: { x: (u() - 0.5) * 3600, y: (u() - 0.5) * 3600 }, heightfield, targetTopM: u() < 0.5 ? 4 : 0, eyeH: 1.7 + (s % 3) * 20 };
         let n = asked(); const whole = lineOfSight(args); wholeAsked += asked() - n;
-        n = asked(); const stop = lineOfSight({ ...args, firstBlock: true }); stopAsked += asked() - n;
+        n = asked(); const stop = lineOfSight({ ...args, firstBlock: true }); const reads = asked() - n; stopAsked += reads;
         assert.equal(stop.visible, whole.visible, `standpoint ${s}, line ${k}`);
+        const first = firstBlockOf({ ...args, heightfield: hills });
+        assert.equal(first === null, whole.visible, `standpoint ${s}, line ${k}: a line is seen exactly when no sample blocks it`);
         if (whole.visible) { seen += 1; assert.deepEqual(stop, whole, `standpoint ${s}, line ${k}: a seen line is the same answer in every field`); }
-        else { blocked += 1; if (stop.occludeAt.x !== whole.occludeAt.x || stop.occludeAt.y !== whole.occludeAt.y) stoppedShort += 1; }
+        else {
+          blocked += 1;
+          assert.deepEqual(stop.occludeAt, first.occludeAt, `standpoint ${s}, line ${k}: the stopped line reports its first block`);
+          assert.equal(reads, 2 + first.at, `standpoint ${s}, line ${k}: and read the ground no further (the two ends, then the samples up to it)`);
+          if (stop.occludeAt.x !== whole.occludeAt.x || stop.occludeAt.y !== whole.occludeAt.y) stoppedShort += 1;
+        }
       }
     }
   });
