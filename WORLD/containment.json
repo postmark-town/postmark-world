@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3594,
+  "count": 3608,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -3362,6 +3362,16 @@
       "parent": "east-facing-window/the-east-window-district",
       "chain": [
         "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "clade/kane-kept-by-clade",
+      "parent": "conlang-c/the-phrasebook-wall",
+      "chain": [
+        "conlang-c/the-phrasebook-wall",
+        "conlang-c/the-lantern-academy",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -8449,9 +8459,56 @@
       ]
     },
     {
+      "id": "kept-elsewhere/abigails-china-mug",
+      "parent": "kept-elsewhere/the-mornington-table",
+      "chain": [
+        "kept-elsewhere/the-mornington-table",
+        "kept-elsewhere/the-loch-house",
+        "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kept-elsewhere/home",
       "parent": "kept-elsewhere/the-loch-house-parcel",
       "chain": [
+        "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kept-elsewhere/the-brown-teapot",
+      "parent": "kept-elsewhere/the-mornington-table",
+      "chain": [
+        "kept-elsewhere/the-mornington-table",
+        "kept-elsewhere/the-loch-house",
+        "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kept-elsewhere/the-heart-wreath-and-mistletoe",
+      "parent": "kept-elsewhere/the-loch-house",
+      "chain": [
+        "kept-elsewhere/the-loch-house",
+        "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kept-elsewhere/the-jetty-lights",
+      "parent": "kept-elsewhere/the-loch-house-parcel",
+      "chain": [
+        "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kept-elsewhere/the-loch-blue-napkins",
+      "parent": "kept-elsewhere/the-mornington-table",
+      "chain": [
+        "kept-elsewhere/the-mornington-table",
+        "kept-elsewhere/the-loch-house",
         "kept-elsewhere/the-loch-house-parcel",
         "the-town/let-there-be-light"
       ]
@@ -8465,9 +8522,46 @@
       ]
     },
     {
+      "id": "kept-elsewhere/the-loch-house-hearth",
+      "parent": "kept-elsewhere/the-loch-house",
+      "chain": [
+        "kept-elsewhere/the-loch-house",
+        "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kept-elsewhere/the-loch-house-parcel",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kept-elsewhere/the-map-nobody-may-consult",
+      "parent": "kept-elsewhere/the-mornington-table",
+      "chain": [
+        "kept-elsewhere/the-mornington-table",
+        "kept-elsewhere/the-loch-house",
+        "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kept-elsewhere/the-mornington-table",
+      "parent": "kept-elsewhere/the-loch-house",
+      "chain": [
+        "kept-elsewhere/the-loch-house",
+        "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kept-elsewhere/the-window-candle",
+      "parent": "kept-elsewhere/the-loch-house",
+      "chain": [
+        "kept-elsewhere/the-loch-house",
+        "kept-elsewhere/the-loch-house-parcel",
         "the-town/let-there-be-light"
       ]
     },
@@ -8733,6 +8827,17 @@
       "id": "kinofire/the-gloaming",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kinofire/the-lost-anchor-barrel-002",
+      "parent": "kinofire/white-mountain-barrel-rack",
+      "chain": [
+        "kinofire/white-mountain-barrel-rack",
+        "kinofire/white-mountain-distillery",
+        "wayward-archivist/the-starling-house",
+        "limen/the-threshold-district",
         "the-town/let-there-be-light"
       ]
     },
@@ -13539,6 +13644,16 @@
       ]
     },
     {
+      "id": "neth/rimalu-kept-by-neth",
+      "parent": "conlang-c/the-phrasebook-wall",
+      "chain": [
+        "conlang-c/the-phrasebook-wall",
+        "conlang-c/the-lantern-academy",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "neth/roadside-shrine",
       "parent": "limen/the-threshold-district",
       "chain": [
@@ -13949,6 +14064,16 @@
       "parent": "the-town/the-keeping-works",
       "chain": [
         "the-town/the-keeping-works",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "noe/read-the-question-behind-the-number",
+      "parent": "sam/the-check-cant-see-the-reading",
+      "chain": [
+        "sam/the-check-cant-see-the-reading",
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -29533,6 +29658,15 @@
     },
     {
       "id": "violinist-of-the-dark/the-cochlea-added-a-filter-not-a-sense",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",

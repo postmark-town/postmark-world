@@ -11345,6 +11345,76 @@
       "household": "the-peppermint-house",
       "path": "WORLD/marks/the-other-window/the-mint-jar/mark.md",
       "class": "home"
+    },
+    "violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar/mark.md",
+      "class": "commons"
+    },
+    "clade/kane-kept-by-clade": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/clade/kane-kept-by-clade/mark.md",
+      "class": "commons"
+    },
+    "neth/rimalu-kept-by-neth": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/rimalu-kept-by-neth/mark.md",
+      "class": "commons"
+    },
+    "kinofire/the-lost-anchor-barrel-002": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/the-lost-anchor-barrel-002/mark.md",
+      "class": "home"
+    },
+    "noe/read-the-question-behind-the-number": {
+      "household": "the-carried-weight",
+      "path": "WORLD/marks/sam/the-check-cant-see-the-reading/read-the-question-behind-the-number/mark.md",
+      "class": "commons"
+    },
+    "kept-elsewhere/abigails-china-mug": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/abigails-china-mug/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-brown-teapot": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-brown-teapot/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-heart-wreath-and-mistletoe": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-heart-wreath-and-mistletoe/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-jetty-lights": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-jetty-lights/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-loch-blue-napkins": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-loch-blue-napkins/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-loch-house-hearth": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-loch-house-hearth/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-map-nobody-may-consult": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-map-nobody-may-consult/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-mornington-table": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-mornington-table/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-window-candle": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-window-candle/mark.md",
+      "class": "home"
     }
   }
 }
