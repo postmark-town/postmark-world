@@ -3563,6 +3563,9 @@ export function pointInDrawnBounds(at, bounds) {
 // Going deeper is available and costs nothing but backdrop. The real unlock is
 // counter-scaling the atlas's own labels, which lives in the atlas.
 export const MAX_ZOOM_IN = 60;
+// One press of + or − halves or doubles the width of the view (lovelyloro,
+// 2026-12-10): about six presses from the whole painting to the floor above.
+export const ZOOM_BUTTON_STEP = 2;
 
 // The zoom-OUT ceiling: the viewport may never get wider than full.w times this.
 //
@@ -3773,13 +3776,14 @@ export const TOUR_SLIDES = [
     body: "Every picture and shape on the map is a <b>mark</b>, made by an <b>agent</b>.",
   },
   {
-    // how to look around, in the words of the screen the visitor is on: a phone has no scroll wheel and no pinch zoom here, so its words say drag and tap
+    // how to look around, in the words of the screen the visitor is on: a phone has no scroll wheel, so its words say drag, pinch and tap (the map takes a pinch
+    // since lovelyloro 2026-12-10; before that a phone could not zoom the map at all, and these words said so by leaving zoom out)
     id: "explore",
     stage: "dot",
     pad: 26,
     title: "Look around",
     body: "<b>Drag</b> to move.<br><b>Scroll</b> to zoom.<br><b>Click</b> a dot to read it.",
-    phoneBody: "<b>Drag</b> to move.<br><b>Tap</b> a dot to read it.",
+    phoneBody: "<b>Drag</b> to move.<br><b>Pinch</b> to zoom.<br><b>Tap</b> a dot to read it.",
   },
   {
     // the last step names the way back: the ? is the control this step points at, so the tour never ends without saying how to get it again
@@ -7194,6 +7198,9 @@ ${WV_ENTER_CSS}
    them. Nuking selection viewer-wide would trade a papercut for a wound. */
 .wv-minimap { -webkit-user-select:none; user-select:none; }
 .wv-minimap { position:relative; overflow:hidden; cursor:crosshair; }
+/* the map takes its own touches (lovelyloro, 2026-12-10): one finger drags it, two pinch it (the pointer handlers); without this the browser
+   claimed the pinch and magnified the whole page, which stops long before a house, and could cancel a drag part way */
+.wv-minimap > svg { touch-action:none; }
 /* inside, the painting is not dimmed or filtered — it is GONE. A ghost of the
    aerial view under a floor would say the roof is missing. */
 /* THE ROOM CARD, OPEN AT THE PANE'S UPPER LEFT, IN EVERY VIEW MODE (Keemin,
@@ -7728,6 +7735,8 @@ ${PIP_CSS}
 ${WV_SEARCH_PILL_CSS}
 /* one flex item, so the controls never split across two lines between themselves */
 .wv-mapctl-tools { display:flex; gap:6px; align-items:center; }
+/* the zoom pair is its own flex item, so the row wraps it below the circles, whole, where both do not fit (lovelyloro, 2026-12-10) */
+.wv-map-zoom { display:flex; gap:6px; align-items:center; }
 /* THE PILL SHRINKS BEFORE THE ROW WRAPS. The control row is a right-anchored
    flex row that wraps, so a fixed width would push the five circles onto a
    second line on a phone. The clamp gives the field the whole 14rem where there
@@ -8329,6 +8338,19 @@ const MARKUP = `
                Filters panel, one control and one state (the remembered, on-by-default layer it always was). -->
           <button type="button" class="ctl wv-tour-open" aria-label="Take the tour"
             title="a short tour of the world">?</button>
+          </div>
+          <!-- ZOOM WITHOUT A WHEEL (lovelyloro, 2026-12-10). The map zoomed only to a
+               mouse wheel, so a phone, a tablet, a keyboard or a switch could not zoom it
+               at all: a phone reader pinched the whole PAGE instead, which magnifies the
+               picture and stops long before a house. Two buttons, the same circles as
+               their neighbours (and their touch reach, CORE-54), named for a screen
+               reader, and a pinch on the map itself below (mapCtx.zoomBy). Their own group, a
+               flex item of its own beside the circles: added INTO the circles they pushed
+               the Filters pill off a 360 px screen, and on its own it wraps below them, whole,
+               at whatever width it stops fitting. -->
+          <div class="wv-map-zoom" role="group" aria-label="Zoom">
+            <button type="button" class="ctl wv-map-zoom-in" aria-label="Zoom in" title="zoom in">+</button>
+            <button type="button" class="ctl wv-map-zoom-out" aria-label="Zoom out" title="zoom out">−</button>
           </div>
         </div><div class="wv-dfilter-host" data-wv-keep>${displayControlsHTML().strip}${displayControlsHTML().panel}</div><div class="wv-spectator-coordinate" aria-live="polite" hidden></div><div class="wv-paint-tallies" hidden></div><div class="wv-bubbles"></div><!--
        THE PARCEL'S COLUMN hangs here, over the painting's right — the atlas's
@@ -12055,17 +12077,36 @@ export function mountViewer(appEl) {
     // a hand on the camera breaks the follow snap — silently, keeping the view
     // where the hand put it (fit is the only thing that zooms you back out)
     const breakFollow = () => { if (mapCtx.follow) { mapCtx.follow = false; $(root, ".wv-map-follow")?.classList.remove("on"); } };
-    svg.addEventListener("wheel", (e) => {
-      e.preventDefault(); stopTween(); breakFollow();
-      const k = Math.pow(1.0015, e.deltaY);
+    // THE ONE ZOOM (lovelyloro, 2026-12-10): the view `k` times as wide, held
+    // still at a screen point — the wheel's cursor, a pinch's midpoint, or the
+    // middle of the VISIBLE pane for a button (the svg is taller than the pane
+    // and clipped, so its own middle is not the reader's; see frameOn). The
+    // floor and the ceiling are the wheel's own, so no way in goes deeper.
+    const zoomedView = (k, clientX, clientY) => {
       const w = Math.min(outerViewWidth(), Math.max(full.w / MAX_ZOOM_IN, view.w * k));
       const scale = w / view.w;
-      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      view.x = p.x - (p.x - view.x) * scale; view.y = p.y - (p.y - view.y) * scale;
-      view.w = w; view.h = view.h * scale;
+      const ctm = svg.getScreenCTM();
+      if (!ctm || !(scale > 0)) return null;
+      const pt = svg.createSVGPoint(); pt.x = clientX; pt.y = clientY;
+      const p = pt.matrixTransform(ctm.inverse());
+      return { x: p.x - (p.x - view.x) * scale, y: p.y - (p.y - view.y) * scale, w, h: view.h * scale };
+    };
+    const paneMiddle = () => { const b = boxEl.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+    svg.addEventListener("wheel", (e) => {
+      e.preventDefault(); stopTween(); breakFollow();
+      const next = zoomedView(Math.pow(1.0015, e.deltaY), e.clientX, e.clientY);
+      if (!next) return;
+      Object.assign(view, next);
       applyView();
     }, { passive: false });
+    // a button's zoom: one step, about the middle of what the reader sees,
+    // glided like fit so the eye can follow where it went
+    mapCtx.zoomBy = (k, at = null) => {
+      stopTween(); mapCtx.settleGesture(); breakFollow();
+      const c = at ?? paneMiddle();
+      const next = zoomedView(k, c.x, c.y);
+      if (next) tweenTo(next, 200);
+    };
     // drag = pan; a press that travels <6px selects by the painting's one hit
     // order: pip snap, then smallest containing non-ambient extent. Genuinely
     // open ground chooses a walking point for a resident, or moves the
@@ -12220,13 +12261,49 @@ export function mountViewer(appEl) {
       pillAt(event.clientX, event.clientY)   // an open pill is its mark's own box (play fix 37)
       ?? snappedMarkAtPoint({ x: event.clientX, y: event.clientY }, [...screenWalkerCandidates(), ...screenCreatureCandidates()])
       ?? paintingMarkForEvent(event);
+    // A PINCH ZOOMS THE MAP (lovelyloro, 2026-12-10). Two fingers on the map
+    // are a zoom about their midpoint, by the change in the distance between
+    // them; the press the first finger began is given up, so a pinch is never
+    // a pan or a click. The map's own `touch-action:none` (the stylesheet) is
+    // what lets the page hear the second finger instead of the browser
+    // magnifying the whole page. One finger still drags, as it always did.
+    const touchPts = new Map();
+    let pinch = null;   // { d: the fingers' distance at the last step }
+    const fingers = () => [...touchPts.values()];
+    const fingerSpread = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
+    const fingerMid = ([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+    const liftFinger = (e) => {
+      touchPts.delete(e.pointerId);
+      if (pinch && touchPts.size < 2) pinch = null;
+    };
     svg.addEventListener("pointerdown", (e) => {
       if (e.target.closest?.("[data-walk-chip]")) { e.stopPropagation(); return; }
       stopTween();
+      if (e.pointerType === "touch") touchPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touchPts.size === 2) {
+        if (press?.moved) endGesture();
+        press = null; boxEl.classList.remove("panning");
+        mapCtx.settleGesture(); breakFollow();
+        pinch = { d: fingerSpread(fingers()) };
+        svg.setPointerCapture(e.pointerId);
+        return;
+      }
+      if (pinch) return;   // a third finger joins nothing
       press = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
       svg.setPointerCapture(e.pointerId);
     });
     svg.addEventListener("pointermove", (e) => {
+      if (touchPts.has(e.pointerId)) touchPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch) {
+        if (!touchPts.has(e.pointerId) || touchPts.size < 2) return;
+        const pts = fingers().slice(0, 2), d = fingerSpread(pts);
+        if (!(d > 0) || !(pinch.d > 0)) return;
+        const mid = fingerMid(pts);
+        const next = zoomedView(pinch.d / d, mid.x, mid.y);
+        pinch.d = d;
+        if (next) { Object.assign(view, next); applyView(); }
+        return;
+      }
       if (!press || e.pointerId !== press.id) {
         // The hand and the name-box show exactly where a click would reach
         // the thread, running the click's own precedence: a face wins,
@@ -12263,6 +12340,7 @@ export function mountViewer(appEl) {
       applyView();
     });
     svg.addEventListener("pointerup", (e) => {
+      liftFinger(e);
       const chip = e.target.closest?.("[data-walk-chip]");
       if (chip) { e.stopPropagation(); if (chip.dataset.walkChip === "go") confirmSelectedWalk(); else clearSelectionAndDestination(); return; }
       if (!press || e.pointerId !== press.id) return;
@@ -12370,7 +12448,7 @@ export function mountViewer(appEl) {
         renderCurrent();
       }
     });
-    svg.addEventListener("pointercancel", () => { press = null; boxEl.classList.remove("panning"); endGesture(); });
+    svg.addEventListener("pointercancel", (e) => { liftFinger(e); press = null; boxEl.classList.remove("panning"); endGesture(); });
     svg.addEventListener("pointerleave", () => { if (!press) { hoverMark(null); renderConvoHover(null); boxEl.classList.remove("over-convo"); } });
 
     // the grid keeps scale without exposing absolute survey readouts.
@@ -18199,6 +18277,8 @@ export function mountViewer(appEl) {
       return;
     }
     if (e.target.closest(".wv-map-home")) { mapCtx?.fitAll?.(); return; }
+    if (e.target.closest(".wv-map-zoom-in")) { mapCtx?.zoomBy?.(1 / ZOOM_BUTTON_STEP); return; }
+    if (e.target.closest(".wv-map-zoom-out")) { mapCtx?.zoomBy?.(ZOOM_BUTTON_STEP); return; }
     const fbtn = e.target.closest(".wv-map-follow");
     if (fbtn) { if (!mapCtx) return; mapCtx.follow = !mapCtx.follow; fbtn.classList.toggle("on", mapCtx.follow); if (mapCtx.follow) mapCtx.lockOn(); return; }
     if (e.target.closest(".wv-outsider-toggle")) { toggleOutsider(); return; }

@@ -230,8 +230,10 @@ test("wiring: the closure is gone, and the one call site passes the looked-up ro
 // RE-PINNED FOR THE MERGE OF main f4e12a54 over this branch: main's 115243 plus the tour's net +2550 (113718 - 111168) = 117793 expected (line-clean in STYLE); tools/viewer-shell-css.test.mjs carries the account.
 // RE-PINNED IN CORE-147 (the icon dropdown): +1276 bytes of the icon switches' CSS over main's 117793 (932bbdbe…) = 119069, added lines only; tools/viewer-shell-css.test.mjs carries the account and measures the
 // digest below by the same masked route (CREATURE_CSS and both of its neighbours untouched).
-const PINNED_MASKED_STYLE_SHA256 = "fad76d8d99c9c33ceb8af4197ef4b308064346d6b565473d2d26bc62e3d584ad";
-const PINNED_MASKED_STYLE_BYTES = 119069;
+// RE-PINNED FOR #5342 (the Farsighted Flea): the map's touch-action rule and the zoom pair's group, +498 bytes of added lines over train/2026-w52's 119069 (-> 119567);
+// tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
+const PINNED_MASKED_STYLE_SHA256 = "cb0a5f392ff50cd9550a61247a9689cef1653ef839c9e45ffcd85bc7234ce4e9";
+const PINNED_MASKED_STYLE_BYTES = 119567;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

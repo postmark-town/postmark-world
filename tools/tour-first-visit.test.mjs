@@ -304,8 +304,9 @@ async function onThePage(t, { viewport, phone }) {
   assert.equal(s2.backDisabled, false);
   contained(s2, "step 4");
   if (phone) {
-    assert.match(s2.text, /^Drag to move\.Tap a dot to read it\.$/);
-    assert.doesNotMatch(s2.text, /scroll|zoom|click|hover/i, "a phone is not told a wheel or a cursor");
+    // the map takes a pinch since lovelyloro 2026-12-10 (before it, a phone could not zoom the map at all)
+    assert.match(s2.text, /^Drag to move\.Pinch to zoom\.Tap a dot to read it\.$/);
+    assert.doesNotMatch(s2.text, /scroll|click|hover/i, "a phone is not told a wheel or a cursor");
   } else {
     assert.match(s2.text, /^Drag to move\.Scroll to zoom\.Click a dot to read it\.$/);
   }
@@ -400,11 +401,11 @@ async function onAShortScreen(t, { viewport, phone }) {
     assert.ok(s.type.title >= 22 && s.type.body >= 17, `step ${i + 1}: the words stay large (${s.type.title}px / ${s.type.body}px)`);
     if (viewport.width < 640) assert.ok(s.geometry.card.w <= viewport.width - 10 + 0.5, `step ${i + 1}: the card is the phone column (${Math.round(s.geometry.card.w)}px of ${viewport.width})`);
     if (i >= 1 && i <= 3) assertLit(s, `step ${i + 1} at ${viewport.width} x ${viewport.height}`, phone);
-    // THE TOUR'S INPUT MODE, in words, whatever the width: a touch screen is told drag and tap (844 x 390 and 360 x 560), a mouse its wheel (1440 x 480)
+    // THE TOUR'S INPUT MODE, in words, whatever the width: a touch screen is told drag, pinch and tap (844 x 390 and 360 x 560), a mouse its wheel (1440 x 480)
     if (i === 3) {
       if (phone) {
-        assert.match(s.text, /^Drag to move\.Tap a dot to read it\.$/, "a touch screen is told drag and tap");
-        assert.doesNotMatch(s.text, /scroll|zoom|click|hover/i);
+        assert.match(s.text, /^Drag to move\.Pinch to zoom\.Tap a dot to read it\.$/, "a touch screen is told drag, pinch and tap");
+        assert.doesNotMatch(s.text, /scroll|click|hover/i);
       } else assert.match(s.text, /^Drag to move\.Scroll to zoom\.Click a dot to read it\.$/, "a cursor keeps its wheel and click");
     }
     if (i === 0) welcomeW = s.geometry.card.w;
@@ -427,7 +428,7 @@ async function onAShortScreen(t, { viewport, phone }) {
   await ctx.close();
 }
 
-test("the page, on a phone (390 x 844, touch): five steps, the examples lit on the live map, each control whole on the screen, drag and tap, done / ? / skip", async (t) => {
+test("the page, on a phone (390 x 844, touch): five steps, the examples lit on the live map, each control whole on the screen, drag, pinch and tap, done / ? / skip", async (t) => {
   await onThePage(t, { viewport: { width: 390, height: 844 }, phone: true });
 });
 
@@ -435,11 +436,11 @@ test("the page, on a desktop (1440 x 900): the same five steps in the cursor's w
   await onThePage(t, { viewport: { width: 1440, height: 900 }, phone: false });
 });
 
-test("the page, on a phone on its side (844 x 390, touch): every step contained and reachable, the examples still lit, told drag and tap", async (t) => {
+test("the page, on a phone on its side (844 x 390, touch): every step contained and reachable, the examples still lit, told drag, pinch and tap", async (t) => {
   await onAShortScreen(t, { viewport: { width: 844, height: 390 }, phone: true });
 });
 
-test("the page, on a NARROW short phone (360 x 560, touch): every step reachable and legible, the examples still lit, told drag and tap", async (t) => {
+test("the page, on a NARROW short phone (360 x 560, touch): every step reachable and legible, the examples still lit, told drag, pinch and tap", async (t) => {
   await onAShortScreen(t, { viewport: { width: 360, height: 560 }, phone: true });
 });
 

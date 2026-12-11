@@ -126,8 +126,12 @@ import { MARK_ICON_CSS } from "../spectator/mark-icons.mjs";
 // RE-PINNED IN CORE-147 (the icon dropdown, Darko 2026-11-21; accepted pin 6aaf9552), an INTENDED change to STYLE over main's 117793 (digest 932bbdbe…): the icon switches' CSS (`.wv-dlayers`, `.wv-dlayer*`,
 // the phone sheet's three columns) adds 1276 bytes of added lines (the 💬 button was markup, not STYLE): 117793 + 1276 = 119069 expected (the merge of main b4e1fa53 is line-clean in STYLE). The digest below is
 // the one this test's own masked-emission route printed for the merged tree (run through run-heavy on b4e1fa53 + this branch; full output /var/tmp/core-147-integrate/measure.out); not copied from either side.
-const PINNED_MASKED_STYLE_SHA256 = "fad76d8d99c9c33ceb8af4197ef4b308064346d6b565473d2d26bc62e3d584ad";
-const PINNED_MASKED_STYLE_BYTES = 119069;
+// RE-PINNED FOR #5342 (the Farsighted Flea: the World map zooms without a wheel), knowingly, an INTENDED change to STYLE over train/2026-w52's 119069 (fad76d8d…):
+// two added rules and their comments, nothing removed or moved: `.wv-minimap > svg { touch-action:none; }` after `.wv-minimap`'s own rules (the map takes its
+// own pinch), and `.wv-map-zoom` (the Zoom in / Zoom out pair's own flex group) after `.wv-mapctl-tools`; +498 bytes (119069 -> 119567). The digest below is the
+// one this test's own masked-emission route printed for the branch. (On main, which also carries #5056's +265, the same two rules make 119334 -> 119832.)
+const PINNED_MASKED_STYLE_SHA256 = "cb0a5f392ff50cd9550a61247a9689cef1653ef839c9e45ffcd85bc7234ce4e9";
+const PINNED_MASKED_STYLE_BYTES = 119567;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

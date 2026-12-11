@@ -1316,7 +1316,9 @@ test("WLD-220: a phone is told only what a phone has (drag, tap, what is drawn);
   const [welcome, parcels, marks, explore, next] = TOUR_SLIDES;
   // the phone's own words exist for the one step that names an input (Look around), and say drag and tap, never a wheel, a hover or a click
   assert.equal(typeof explore.phoneBody, "string", "Look around carries the phone's words");
-  assert.doesNotMatch(TOUR_TEXT(explore.phoneBody), /scroll|zoom|hover|rest on|click|wheel/i, "a phone has none of these");
+  assert.doesNotMatch(TOUR_TEXT(explore.phoneBody), /scroll|hover|rest on|click|wheel/i, "a phone has none of these");
+  // …but it does zoom, by a pinch on the map (lovelyloro, 2026-12-10: the map took no pinch, and a phone could not zoom it at all)
+  assert.match(TOUR_TEXT(explore.phoneBody), /\bPinch\b.*\bzoom\b/);
   assert.match(TOUR_TEXT(explore.phoneBody), /\bTap\b/);
   assert.match(TOUR_TEXT(explore.phoneBody), /\bDrag\b/);
   assert.match(TOUR_TEXT(explore.body), /\bScroll\b.*\bzoom\b/i, "the desktop is told its wheel");
