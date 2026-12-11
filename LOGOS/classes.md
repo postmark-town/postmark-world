@@ -1716,15 +1716,15 @@ each of Core's four Lenses, which together are Shaping's Sitting, and then its D
 (Darko, 2026-12-10, POS-1368/shapings-five-steps-are-ruled, ruled as recommended;
 this replaces the reading of 2026-12-07 that the four were questions of one Sitting
 and not Steps). **Shaping has one Stage issue** (POS-1368/shaping-has-one-stage-issue,
-2026-12-10): Core's Slice of the Project, with a Slice beneath it for each Lens
-(§ Slice). **Shaping ends when all of its Doing is done**, and the Project's Stage then
+2026-12-10): Core's Slice of the Project, with a Slice beneath it for each Lens that
+has real work on the Project (§ Slice). **Shaping ends when all of its Doing is done**, and the Project's Stage then
 changes to Implementing (CORE-207/trace-five, point 2).
 
 The four Lenses' questions, as Darko set them on 2026-12-06
 (POS-1342/the-four-questions): **TELOS**, how does it further Postmark's vision?
 **NOMOS**, what allows it, and who decides? **HODOS**, how does it become real?
 **LOGOS**, how does it fit into the rest of Postmark? Each Step is taken; a Lens the
-Project does not touch is answered short, with its ground shown.
+Project does not touch is answered short, with its ground shown, on Core's Slice.
 
 What Shaping's Doing holds, a Stage issue filed for each Stage ahead among it, is
 HODOS's to say (postmark-blueprints `HODOS/STAGES/SHAPING.md`) and NOMOS's to require
@@ -1799,7 +1799,9 @@ Coordination's at Integrating, Quality's at Testing, Outreach's at Preparing Lau
 Slice), which can be further broken down into TELOS, NOMOS, HODOS, and LOGOS Slices,
 since each of those is a formal subteam"*). Beneath it stands a Slice for each Team
 under that Team which the Project touches, and beneath one of those, a Slice for a
-Team under it, as deep as the Teams go.
+Team under it, as deep as the Teams go. At Shaping a Lens gets a Slice only when it
+has real work on the Project (Darko, 2026-12-11, POS-1368/a-lens-slice-only-with-real-work,
+ruled as recommended).
 
 **An issue beneath a Slice is one of two things:** itself a Slice, and then it is the
 Slice of a Team under that Team; or an ordinary issue of the parent Team's (Darko,
@@ -1839,8 +1841,9 @@ beneath, and it is not a Sitting.
 A **seat** is a place a household may hold on the Path, through its residents: the
 human lead or the agent lead of a Project or of a Team (the Path, clause 14). A Team
 outside Experiences has both; an Experiences Team is led by one meep (clause 3).
-Beside the leads the Path names a reviewer, who did not build what they review, and
-the meeps' steward, through whom a meep's tool, round or record is changed. A seat is
+Two more seats stand beside the leads, named in Launching HODOS's Shaping (POS-1368)
+and not in the Path's clauses: a reviewer, who did not build what they review, and the
+meeps' steward, through whom a meep's tool, round or record is changed. A seat is
 not a kind of person: the Path adds none (clause 14), and whoever holds a seat is one
 of NOMOS's five, a human, a resident, a household, the founding household or a meep.
 
