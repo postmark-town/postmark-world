@@ -22,7 +22,9 @@
 //
 // WHAT THE COMPARISON CANNOT SEE. Both sides of it are this engine, with the seam off and on. A change to fieldOfView
 // that the seam does not switch moves both sides alike. The pieces in 5 are there for that: they hold the answers
-// themselves (the counts, the first block, the closest call), not one walk against the other.
+// themselves (the counts, the first block, the closest call), not one walk against the other. And the limit was checked
+// once from outside, by an independent reviewer, against origin/main's own engine at 500253176: 386 looks and 12,000
+// sight lines asked directly, no difference (PERF/look/BENCH.md § Beyond the test).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

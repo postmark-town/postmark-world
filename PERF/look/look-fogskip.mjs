@@ -1,4 +1,5 @@
 // look-fogskip.mjs — does skipping the sight line for a mark the fog already hides change an answer? (POS-1523)
+// A trial that was NOT built.
 //
 // It does: see BENCH.md § Why the fog skip is not answer-identical. This is the script that showed it. It needs a
 // SCRATCH, UNCOMMITTED edit in the engine's fieldOfView that answers { visible: true } without walking the line when

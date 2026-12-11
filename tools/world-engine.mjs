@@ -772,10 +772,13 @@ export function statusAt({ x, y, groundH, eyeH, heightfield, light, fog, fogCeil
 //
 // The answer is a function of what this reads and nothing else: the ground, the
 // two points, the eye, the target's top, the step, the clearance and whether the
-// stop was asked. No crossing, no fog, no light. A look walks about 2,000 of
-// these lines (one for every mark in range) to tell 12 marks, and that walk is
-// most of what a look costs, so each answer is kept and a second look from the
-// same place asks the ground almost nothing.
+// stop was asked. No crossing, no fog, no light. A look asks for about 2,000 of
+// these lines (one for every mark in range) to tell 12 marks, and walking them
+// is most of what a look costs, so each answer is kept and a second look from
+// the same place asks the ground almost nothing. A first look gains a little
+// too: about a fifth of its lines are to a point and a top an earlier mark in
+// the same look already had (marks that share a place), and those are answered
+// from the line the first of them kept.
 //
 // It is kept per heightfield OBJECT (a WeakMap: a new settlement assembles a new
 // heightfield, which starts with nothing kept, and the old one's lines go when
@@ -797,9 +800,20 @@ export function statusAt({ x, y, groundH, eyeH, heightfield, light, fog, fogCeil
 //     remembered beside the lines: a heightfield whose `elevationAt` has been
 //     replaced in place (a bench wraps it to count the lookups) starts again
 //     with nothing kept.
-// What this still rests on is the contract buildHeightfield already rests on
-// (its grid is built once): a heightfield's ground does not change after it is
-// built. A caller that means to change the ground builds a new one.
+//
+// THE RULE THIS ADDS: A BUILT HEIGHTFIELD'S GROUND IS NOT EDITED IN PLACE. Part
+// of it stood already: past GRID_MIN_POINTS control points buildHeightfield
+// files them in a grid once, so moving one's x or y afterwards already gave a
+// wrong answer. The rest is new. `heightfield.controlPoints` is the very array
+// `elevationAt` reads each height from, so a control point's `h` changed after
+// the build used to change the next answer, and with a line kept it no longer
+// does. The guard above sees only a replaced `elevationAt`; it cannot see an
+// edited height. Neither is done today outside a bench and a test (read on 10
+// December 2026 in this repo, the Office and the site: no control point of a
+// built heightfield is written anywhere; the one in-place replacement of
+// `elevationAt` is PERF/look/look-grid.mjs, on a fresh heightfield before any
+// look, and the one test that swaps it is the guard's own). A caller that
+// means to change the ground builds a new heightfield.
 //
 // THE ANSWER IS FROZEN, the object and its `occludeAt`, because a kept answer is
 // handed out again by reference and fieldOfView puts that `occludeAt` on rows
@@ -880,17 +894,30 @@ const SIGHT_LINES = new WeakMap();
 // that, the standpoints longest unlooked-from go, whole, until it fits; a
 // standpoint that alone fills the budget keeps what it has and walks the rest.
 //
-// MEASURED on the published world of 10 December 2026 (3,582 marks, 2,188 of
-// them with a place; Node 25, the heap read after a forced collection with each
-// look's own result let go, beside a control with nothing kept, which moved it
-// by 0.1 MB or less). A look keeps a median of 1,967 lines from one standpoint
-// (the most, 1,974), and they hold a median of 0.42 MB (the most, 0.55 MB):
-// about 220 bytes a line. An explain read from the same standpoint asks every
-// line again without the stop, and adds a median of 0.35 MB (the most, 0.50 MB):
-// about 190 bytes a line. With the budget full, the lines held 15.3 MB after
-// plain looks and 13.3 MB after explain reads. So 60,000 lines stays under
-// about 20 MB for one heightfield, with room for keys longer than this world's.
-// On this world that is about the last 30 standpoints of plain looks.
+// MEASURED on the published world of 10 December 2026 (3,582 marks; 2,188 of
+// them have a place, at 1,771 different points), with the lines COUNTED IN THE
+// MEMORY ITSELF, not taken from the look's own counts (Node 25, the heap read
+// after a forced collection with each look's result let go, beside a control
+// with nothing kept, which moved it by 0.01 MB).
+//   • A look ASKS for a median of 1,968 lines from one standpoint and KEEPS a
+//     median of 1,598 (the most, 1,603): marks that share a point and a top
+//     share a line.
+//   • Those hold a median of 0.39 MB (the most, 0.57 MB): about 260 bytes a line.
+//   • An explain read from the same standpoint asks every line again without
+//     the stop. It adds about as many lines again (a median of 1,591) and a
+//     median of 0.31 MB (the most, 0.50 MB): about 220 bytes a line.
+//   • 60,000 lines at 260 bytes is 15.6 MB, and at 220 bytes 13.2 MB. Measured
+//     with the budget full: 15.2 MB after plain looks (58,758 lines held) and
+//     13.3 MB after explain reads alone (58,650).
+// So 60,000 lines stays under about 20 MB for one heightfield, with room for
+// keys longer than this world's. A full budget held 42 standpoints of plain
+// looks here: about 37 at 1,600 lines each, and more where a standpoint out of
+// town sees fewer marks.
+//
+// THE BUDGET IS PER HEIGHTFIELD OBJECT, PER ISOLATE. This module's memory is its
+// own in every worker thread and every browser tab that loads it. A server that
+// holds one assembled world and looks at it from several workers holds up to
+// this much in each of them, not once.
 //
 // WHY LINES. A count of standpoints does not bound the memory. What one
 // standpoint holds grows with the marks in range, so a count chosen for this
