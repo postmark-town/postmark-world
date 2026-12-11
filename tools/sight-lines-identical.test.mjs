@@ -108,7 +108,7 @@ const where = (at, crossing) => `(${at.x}, ${at.y}) at crossing ${crossing}`;
 
 test("the published world: 12 standpoints, an evening and a morning crossing, a first look and repeats tell what the whole walk tells", () => {
   assert.equal(STANDPOINTS.length, 12, "premise: the record holds 12 sited marks at 12 different points");
-  let wholeAsked = 0, firstAsked = 0, wholeAskedLater = 0, keptAsked = 0, crossingsDiffer = 0;
+  let wholeAsked = 0, firstAsked = 0, againAsked = 0, wholeAskedLater = 0, keptAsked = 0, crossingsDiffer = 0;
   STANDPOINTS.forEach((at, i) => {
     // which crossing is looked at first alternates, so the first look (nothing kept yet) is an evening at one standpoint and a morning at the next
     const [c1, c2] = i % 2 === 0 ? [EVENING, MORNING] : [MORNING, EVENING];
@@ -124,12 +124,13 @@ test("the published world: 12 standpoints, an evening and a morning crossing, a 
     identical(later, whole2, `a look from ${where(at, c2)}, its lines kept from crossing ${c1}`);
     identical(laterAgain, whole2, `a repeat look from ${where(at, c2)}`);
     if (whole1.telling !== whole2.telling) crossingsDiffer += 1;
-    wholeAsked += whole1.asked; firstAsked += first.asked;
+    wholeAsked += whole1.asked; firstAsked += first.asked; againAsked += again.asked;
     wholeAskedLater += whole1.asked + whole2.asked + whole2.asked; keptAsked += again.asked + later.asked + laterAgain.asked;
   });
-  // the controls: the comparison above is of two different walks, and of walked lines against kept ones
+  // the controls: the comparison above is of two different walks, of lines walked for the first time, and of kept ones
   assert.ok(crossingsDiffer > 0, "premise: the evening and the morning are different tellings");
   assert.ok(firstAsked < wholeAsked, `the stop was asked: the first looks read the ground ${firstAsked} times, the whole walks ${wholeAsked}`);
+  assert.ok(againAsked * 20 < firstAsked, `the first looks were first looks: they read the ground ${firstAsked} times, their repeats ${againAsked}`);
   assert.ok(keptAsked * 20 < wholeAskedLater, `the lines were kept: the repeat looks read the ground ${keptAsked} times, the whole walks ${wholeAskedLater}`);
 });
 
