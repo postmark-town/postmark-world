@@ -11,7 +11,7 @@ The condition on both was identical answers. `tools/sight-lines-identical.test.m
 
 ## What was measured
 
-**All of it is the engine alone** (`openYourEyes` or `fieldOfView` called directly on the published world), on one core of a Windows desktop, Node 25, on 10 December 2026. The world is `WORLD/world-state.json` as of `500253176` (3,582 marks, 2,188 with a place); the engine is as of `aaba03b7c`. **Read the milliseconds as ratios between rows.** None of it has run inside an Office.
+**All of it is the engine alone** (`openYourEyes` or `fieldOfView` called directly on the published world), on one core of a Windows desktop, Node 25, on 10 December 2026. The world is `WORLD/world-state.json` as of `500253176` (3,582 marks, 2,188 with a place); the engine's code is as of `aaba03b7c` (what has changed in it since is one comment). **Read the milliseconds as ratios between rows.** None of it has run inside an Office.
 
 `look-memo.mjs`, 23 standpoints, medians. The four ways are taken in turn at every standpoint, in one process:
 
@@ -48,7 +48,14 @@ A look there walked a mean of 1,676 sight lines and told 12 marks. A repeat look
 
 The whole walk costs the mark count to a power of about 1.5 across these rows (6.5 times the marks, 17 times the look). The early stop takes between a third and a half off it at every size, and a first look still grows faster than the marks do. A repeat look grows about in step with them (3 ms to 19 ms).
 
-**What the kept lines cost in memory** (the heap after a forced collection, beside a control with nothing kept): a look keeps a median of 1,967 lines from one standpoint, about 0.4 MB. One heightfield keeps at most 60,000 lines (`SIGHT_LINES_KEPT`), which measured 15.3 MB when full of plain looks and 13.3 MB when full of explain reads. On this world that is about the last 30 standpoints. The standpoint longest unlooked-from goes first. The reasoning is in the comment above the constant.
+**What the kept lines cost in memory** (the heap after a forced collection with each look's own result let go, beside a control with nothing kept, which moved it by 0.1 MB or less):
+
+| | Lines kept from one standpoint | Heap they hold | A line |
+|---|---|---|---|
+| A look | median 1,967, the most 1,974 | median 0.42 MB, the most 0.55 MB | about 220 bytes |
+| An explain read from the same standpoint, on top (every line asked again without the stop) | about as many again | median 0.35 MB, the most 0.50 MB | about 190 bytes |
+
+One heightfield keeps at most 60,000 lines (`SIGHT_LINES_KEPT`), which measured 15.3 MB when full of plain looks and 13.3 MB when full of explain reads. On this world that is about the last 30 standpoints of plain looks. The standpoint longest unlooked-from goes first, whole; a standpoint that alone fills the budget keeps what it has and walks the rest. Why the budget counts lines and not standpoints is in the comment above the constant.
 
 **Beyond the test, once:** the build was run beside `origin/main`'s engine (an untouched copy of `tools/` at `500253176`) over 132 looks: 24 standpoints at two crossings, a first and a repeat look each, plus explain reads, looks with no budget and looks under moved dials. All 132 were identical in the marks told and their order, the radial, the telling and the whole field of view.
 

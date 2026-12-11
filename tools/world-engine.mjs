@@ -881,13 +881,16 @@ const SIGHT_LINES = new WeakMap();
 // standpoint that alone fills the budget keeps what it has and walks the rest.
 //
 // MEASURED on the published world of 10 December 2026 (3,582 marks, 2,188 of
-// them with a place; Node 25, the heap read after a forced collection, beside a
-// control with nothing kept, which moved it by 0.1 MB). A look keeps a median of
-// 1,967 lines from one standpoint (the most, 1,974), and they hold a median of
-// 0.39 MB (the most, 0.59 MB): about 215 bytes a line. With the budget full, the
-// lines held 15.3 MB after plain looks and 13.3 MB after explain reads. So
-// 60,000 lines stays under about 20 MB for one heightfield, with room for keys
-// longer than this world's. On this world that is about the last 30 standpoints.
+// them with a place; Node 25, the heap read after a forced collection with each
+// look's own result let go, beside a control with nothing kept, which moved it
+// by 0.1 MB or less). A look keeps a median of 1,967 lines from one standpoint
+// (the most, 1,974), and they hold a median of 0.42 MB (the most, 0.55 MB):
+// about 220 bytes a line. An explain read from the same standpoint asks every
+// line again without the stop, and adds a median of 0.35 MB (the most, 0.50 MB):
+// about 190 bytes a line. With the budget full, the lines held 15.3 MB after
+// plain looks and 13.3 MB after explain reads. So 60,000 lines stays under
+// about 20 MB for one heightfield, with room for keys longer than this world's.
+// On this world that is about the last 30 standpoints of plain looks.
 //
 // WHY LINES. A count of standpoints does not bound the memory. What one
 // standpoint holds grows with the marks in range, so a count chosen for this

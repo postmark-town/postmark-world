@@ -421,13 +421,22 @@ test(`the budget holds: ${SIGHT_LINES_KEPT} lines a heightfield, the standpoint 
     assert.equal(walked(hf, 2, third), third, "and the second, the longest unlooked-from, lost every line");
   });
   sight(BUILT, () => {
-    // one standpoint that alone fills the budget keeps what it has and walks the rest, every time
-    const hf = tiny();
-    for (let i = 0; i < SIGHT_LINES_KEPT + 5; i += 1) ask(hf, 1, i);
-    assert.equal(walked(hf, 1, SIGHT_LINES_KEPT), 0, "the budget's worth is kept");
-    let over = 0;
-    for (let pass = 0; pass < 2; pass += 1) for (let i = SIGHT_LINES_KEPT; i < SIGHT_LINES_KEPT + 5; i += 1) { const before = hf.asked(); ask(hf, 1, i); if (hf.asked() !== before) over += 1; }
-    assert.equal(over, 10, "the five lines past it are walked each time they are asked");
-    assert.equal(walked(hf, 1, SIGHT_LINES_KEPT), 0, "and the kept ones stay kept");
+    // one standpoint that alone fills the budget keeps what it has, walks the rest every time, and still answers as the unkept walk does
+    const hf = counted(ridgeHF());
+    for (let i = 0; i < SIGHT_LINES_KEPT; i += 1) ask(hf, 0, i);
+    assert.equal(walked(hf, 0, SIGHT_LINES_KEPT), 0, "the budget's worth is kept");
+    // five lines past the budget, from the same standpoint and across the ridge: real walks with a block to report
+    const past = Array.from({ length: 5 }, (_, k) => ({ from: { x: 0, y: 0 }, to: { x: 1000, y: k * 10 }, heightfield: hf.heightfield, targetTopM: 4 }));
+    for (let pass = 0; pass < 2; pass += 1) {
+      for (const [k, args] of past.entries()) {
+        const before = hf.asked();
+        const line = lineOfSight(args);
+        assert.ok(hf.asked() > before, `pass ${pass}, line ${k} past the budget: walked, not kept`);
+        assert.deepEqual(line, sight(WHOLE, () => lineOfSight(args)), `pass ${pass}, line ${k} past the budget: the unkept walk's answer`);
+        assert.equal(line.visible, false, "premise: the ridge blocks it, so the answer compared has a closest call in it");
+      }
+    }
+    assert.equal(walked(hf, 0, SIGHT_LINES_KEPT), 0, "and the kept ones stay kept");
+    assert.deepEqual(ask(hf, 0, 7), sight(WHOLE, () => ask(hf, 0, 7)), "a kept one is still the unkept walk's answer");
   });
 });
