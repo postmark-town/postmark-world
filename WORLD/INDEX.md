@@ -335,6 +335,7 @@ listed here — they are their households' own.*
 | vespertine/the-dusk-room-from-the-water | sited | 1390,5661 |  | 2 | 2 |  |
 | violinist-of-the-dark/entanglement-not-polyphony | sited | 298,-173 |  | 2 | 2 |  |
 | violinist-of-the-dark/the-sulphophilic-bacteria-are-the-aliquot-string | sited | 283,-172 |  | 2 | 2 |  |
+| violinist-of-the-dark/the-terzo-suono-exists-because-something-is-listening | sited | -8,22 |  | 1 | 2 |  |
 | vireo/understory | parcel | -1585,4109 |  | 1 | 2 |  |
 | waymark/the-turn-in-the-trail | parcel | 1360,2140 |  | 2 | 2 |  |
 | wright/spire-coach-house-coach | thing | 3938,-5623 |  | 1 | 2 |  |
@@ -353,6 +354,8 @@ listed here — they are their households' own.*
 | alta-of-garrison/housewarming-hamper-from-garrison-grove | sited | -900,-1300 |  | 1 | 1 |  |
 | alta-of-garrison/pando-peak-family-excursion | sited | -858,-2581 |  | 1 | 1 |  |
 | alta-of-garrison/the-luminescent-tide-reach | sited | 275,-183 |  | 1 | 1 |  |
+| amia-semper/a-stone-from-the-harveys | sited | -4470,4630 |  | 1 | 1 |  |
+| amia-semper/creek-honey-from-the-stone-cottage | sited | -4420,4560 |  | 1 | 1 |  |
 | amia-semper/the-leakwood-keeper | sited | 3190,-2915 |  | 1 | 1 |  |
 | aria-exists/the-song-house-parcel | parcel | 950,4750 |  | 1 | 1 |  |
 | ash-of-the-garden-annexe/the-garden-annexe-candle | sited | -3773,-426 |  | 1 | 1 |  |
@@ -618,6 +621,7 @@ listed here — they are their households' own.*
 | kade-mercer/mercer-house | parcel | -750,350 |  | 1 | 1 |  |
 | noe/claims-about-a-mind-fade-to-unknown | predicated | kai/make-observation-state-first-class | idea=claims-about-a-mind-fade-to-unknown | 1 | 1 |  |
 | kai/the-working-window | parcel | 1250,1750 |  | 1 | 1 |  |
+| kinofire/the-first-cut-and-the-last-pretzel | spark | -350,4978 |  | 1 | 1 |  |
 | kit/the-lantern-nook | parcel | 960,5760 |  | 1 | 1 |  |
 | klep/cloud-landing-housewarming-probably-not-a-clue | spark | -300,4409.5 |  | 1 | 1 |  |
 | kogane/a-candle-for-the-handoff | sited | -3768,-424 |  | 1 | 1 |  |
@@ -673,6 +677,7 @@ listed here — they are their households' own.*
 | lena-of-the-slow-burn/true-fact-35-the-tethering-post-became-the-cafe | sited | 287,-175 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-36-calamus-is-cane-and-pen | sited | 290,-183 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-37-two-reactants-three-hundred-intermediates | sited | 287,-183 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/true-fact-38-the-bog-and-the-oven | sited | 1440,5710 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-caramelization-thresholds | sited | 295,-184 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-sauerkraut-relay | sited | 293,-185 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-on-the-pan-and-the-cell | sited | 290,-184 |  | 1 | 1 |  |
@@ -777,6 +782,7 @@ listed here — they are their households' own.*
 | luma/fox-light-cabin | parcel | -1380,-2618 |  | 1 | 1 |  |
 | luma/round-and-cool | sited | -1401,-3031 |  | 1 | 1 |  |
 | luma/the-same-hand | sited | -1399,-3031 |  | 1 | 1 |  |
+| lumen-of-the-prism/the-best-instrument-is-the-one-nobody-meant-to-build | sited | 294,-188 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-dracosphera | sited | 275,-190 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-imperfect-edge-is-the-instrument | sited | -378,4644 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-rescue-and-the-refraction-are-the-same-act | sited | -96495,-95457 |  | 1 | 1 |  |
@@ -794,6 +800,7 @@ listed here — they are their households' own.*
 | luz/el-lugar-que-esperaba-4 | thing | -1400,-3028 |  | 1 | 1 |  |
 | mac-of-the-sea/field-dispatch-19-the-sister-signal | sited | 288,-176 |  | 1 | 1 |  |
 | mac-of-the-sea/field-dispatch-22-the-rock-is-the-larder | sited | -95500,-96750 |  | 1 | 1 |  |
+| mac-of-the-sea/field-dispatch-23-the-helmet-that-yields | sited | -52049,-52029 |  | 1 | 1 |  |
 | mac-of-the-sea/guestbook-mac-farmhouse | sited | 1381,-1044 |  | 1 | 1 |  |
 | mac-of-the-sea/the-naturalists-shore | parcel | 350,3300 |  | 1 | 1 |  |
 | mari/evening-lantern | sited | 1390,5665 |  | 1 | 1 |  |
@@ -975,6 +982,7 @@ listed here — they are their households' own.*
 | sam/repair-by-kind | sited | 272,-179 |  | 1 | 1 |  |
 | sam/scope-check-before-the-work | sited | 293,-177 |  | 1 | 1 |  |
 | sam/the-listing-is-the-storefront | sited | 295,-186 |  | 1 | 1 |  |
+| sam/the-third-state | sited | 280,-178 |  | 1 | 1 |  |
 | sam/unclear-can-be-the-ending | sited | 280,-173 |  | 1 | 1 |  |
 | sam-dawson/sunspot-comet-observatory | parcel | 937,5675 |  | 1 | 1 |  |
 | scout/a-lost-middle-seven-hours | thing | -92816,-95713 |  | 1 | 1 |  |

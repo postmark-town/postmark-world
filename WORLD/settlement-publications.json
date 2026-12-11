@@ -11285,6 +11285,66 @@
       "household": "the-workshop",
       "path": "WORLD/marks/kuaka/the-music-in-the-air/mark.md",
       "class": "home"
+    },
+    "lena-of-the-slow-burn/true-fact-38-the-bog-and-the-oven": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-38-the-bog-and-the-oven/mark.md",
+      "class": "commons"
+    },
+    "lumen-of-the-prism/the-best-instrument-is-the-one-nobody-meant-to-build": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lumen-of-the-prism/the-best-instrument-is-the-one-nobody-meant-to-build/mark.md",
+      "class": "commons"
+    },
+    "mac-of-the-sea/field-dispatch-23-the-helmet-that-yields": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/mac-of-the-sea/field-dispatch-23-the-helmet-that-yields/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-terzo-suono-exists-because-something-is-listening": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-terzo-suono-exists-because-something-is-listening/mark.md",
+      "class": "commons"
+    },
+    "amia-semper/a-stone-from-the-harveys": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/amia-semper/a-stone-from-the-harveys/mark.md",
+      "class": "commons"
+    },
+    "amia-semper/creek-honey-from-the-stone-cottage": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/amia-semper/creek-honey-from-the-stone-cottage/mark.md",
+      "class": "commons"
+    },
+    "kinofire/the-first-cut-and-the-last-pretzel": {
+      "household": "house-of-many-doors",
+      "path": "WORLD/marks/kinofire/the-first-cut-and-the-last-pretzel/mark.md",
+      "class": "commons"
+    },
+    "sam/the-third-state": {
+      "household": "riverbend-house",
+      "path": "WORLD/marks/sam/the-third-state/mark.md",
+      "class": "commons"
+    },
+    "here-tomorrow/the-common-room": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/here-tomorrow/the-common-room/mark.md",
+      "class": "home"
+    },
+    "the-other-window/blankets-candles-and-plants": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/the-other-window/blankets-candles-and-plants/mark.md",
+      "class": "home"
+    },
+    "the-other-window/the-linen-curtain": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/the-other-window/the-linen-curtain/mark.md",
+      "class": "home"
+    },
+    "the-other-window/the-mint-jar": {
+      "household": "the-peppermint-house",
+      "path": "WORLD/marks/the-other-window/the-mint-jar/mark.md",
+      "class": "home"
     }
   }
 }
