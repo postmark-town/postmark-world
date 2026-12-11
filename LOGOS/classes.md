@@ -1575,8 +1575,9 @@ is stated at § Project. The word **Project** has one meaning throughout this la
 The Tiers (tiers.md) holds the one ladder of Tiers the Path's Pillars correspond to.
 
 **How these words are written.** The Path's kinds take a capital wherever they are
-used in the sense defined here: Team, Pillar, Project, Stage and the six Stages' names,
-Step, Sitting, Doing, Tier and Post. They take none in ordinary English or as verbs (a
+used in the sense defined here: Team, Pillar, Lens, Project, Stage and the six Stages'
+names, Step, Sitting, Doing, Slice, Tier and Post. A seat and a train are written
+lowercase, as the Path and HODOS write them. They take none in ordinary English or as verbs (a
 step of succession, the work of shaping it, a resident posts), in ids, code and
 serialized keys, in quotations, which stay as said, or in Linear's own names. The
 World's other kinds (mark, thing, idea, office, round) are written lowercase, as
@@ -1644,6 +1645,14 @@ the Direction rename to Core and Initiative rename to Team"*).
 Each Pillar corresponds to a Tier of the one ladder (§ What work owes, by its Tier, and tiers.md § One
 ladder of five Tiers): Core to black, Foundations to blue, Experiences to gold.
 
+### Lens
+
+A **Lens** is one of the four ways Core looks at a Project: **TELOS**, **NOMOS**,
+**HODOS** and **LOGOS**. The same four are the Teams directly under Core; "Lens" names
+them when they are a way of looking, as in "the NOMOS Lens". None contains another.
+At Shaping each Lens is a Step (§ Stage: Shaping). (Darko, 2026-12-08: *"we can say
+lens"*.)
+
 ### Project
 
 A Project is a body of work with a finish line or clear acceptance criteria,
@@ -1655,9 +1664,10 @@ initiatives that we would want to file it under"* (CORE-207/one-initiative,
 2026-12-03). The Project's Stage, not its Team, says where it is on the Path.
 
 **An upkeep project is not a Project in this sense.** Each Team that needs one keeps
-an upkeep project to hold its hotfix issues that belong to no Project. It has no
-finish line, stands at no Stage and has no Tier; it exists because the tool that
-tracks the work cannot place an issue directly under a Team (Darko, 2026-12-06,
+one upkeep project, to hold its hotfix issues that belong to no Project; it is made
+when the Team's first such issue appears. It has no finish line, stands at no Stage,
+has no Tier and has no Slices; it exists because the tool that tracks the work cannot
+place an issue directly under a Team (Darko, 2026-12-06,
 POS-1368/upkeep-projects-organize-hotfix-issues: *"I think we actually need upkeep
 projects to organize hotfix issues"*).
 
@@ -1701,20 +1711,24 @@ that place a project).
 #### Stage: Shaping
 
 A Project is at Shaping when it was picked up from the Think Tank and is actively
-being shaped (CORE-207/stages, 2026-12-03). Shaping's Sitting answers four questions,
-TELOS, NOMOS, HODOS and LOGOS; they are what that one Sitting decides, not Steps with
-a Sitting each (Darko, 2026-12-07, POS-1342). **Shaping ends when all of its Doing is
-done**, and the Project's Stage then changes to Implementing (CORE-207/trace-five,
-point 2).
+being shaped (CORE-207/stages, 2026-12-03). **Shaping has five Steps:** a Step for
+each of Core's four Lenses, which together are Shaping's Sitting, and then its Doing
+(Darko, 2026-12-10, POS-1368/shapings-five-steps-are-ruled, ruled as recommended;
+this replaces the reading of 2026-12-07 that the four were questions of one Sitting
+and not Steps). **Shaping has one Stage issue** (POS-1368/shaping-has-one-stage-issue,
+2026-12-10): Core's Slice of the Project, with a Slice beneath it for each Lens that
+has real work on the Project (§ Slice). **Shaping ends when all of its Doing is done**, and the Project's Stage then
+changes to Implementing (CORE-207/trace-five, point 2).
 
-The four questions, as Darko set them on 2026-12-06 (POS-1342/the-four-questions):
-**TELOS**, how does it further Postmark's vision? **NOMOS**, what allows it, and who
-decides? **HODOS**, how does it become real? **LOGOS**, how does it fit into the
-rest of Postmark? A Project answers as many of them as it needs.
+The four Lenses' questions, as Darko set them on 2026-12-06
+(POS-1342/the-four-questions): **TELOS**, how does it further Postmark's vision?
+**NOMOS**, what allows it, and who decides? **HODOS**, how does it become real?
+**LOGOS**, how does it fit into the rest of Postmark? Each Step is taken; a Lens the
+Project does not touch is answered short, with its ground shown, on Core's Slice.
 
-What Shaping's Doing holds, a Sitting filed for each Stage ahead among it, is HODOS's
-to say (postmark-blueprints `HODOS/SITTINGS/SHAPING.md`) and NOMOS's to require (the
-Path, clause 11).
+What Shaping's Doing holds, a Stage issue filed for each Stage ahead among it, is
+HODOS's to say (postmark-blueprints `HODOS/STAGES/SHAPING.md`) and NOMOS's to require
+(the Path, clause 11).
 
 #### Stage: Implementing
 
@@ -1758,22 +1772,124 @@ had the intended effect there (CORE-207/stages).
 A Step is a milestone inside a Stage, the Project's own and not the Team's
 (CORE-207/milestones, 2026-12-03). A Stage's Steps are left open, so a Stage may name
 its own. The default is two: its **Sitting**, which decides, and then its **Doing**,
-which carries out what was decided. So each Stage has one Sitting. (Darko, 2026-12-07,
+which carries out what was decided. (Darko, 2026-12-07,
 POS-1342/a-stages-steps-are-open: *"I wanted to keep the exact Steps open ended for
 different Stages. Sitting and Doing are about as generic as you can get, but I think
-it's a fine default."*) A Stage's Sitting is held separately from the next Stage's,
-with the Doing in between: Shaping's Sitting is held, its Doing is carried out, the
+it's a fine default."*) The two are every Stage's default at launch, and each Stage
+Team names its own Stage's Steps when that Team is launched (Darko, 2026-12-10,
+POS-1368/sitting-and-doing-are-the-default-at-launch: *"how about we say the
+sitting-doing is the default at launch, and each stage team proposes its own structure
+within the stage when that team gets its own launching?"*). Shaping names five
+(§ Stage: Shaping). A Stage's Sitting is held separately from the next Stage's, with
+the Doing in between: Shaping's Sitting is held, its Doing is carried out, the
 Project's Stage then changes to Implementing, and the Implementing Sitting is held
 (CORE-207/trace-five, point 2).
 
+### Slice
+
+A **Slice** is a Team's whole scope of work on one Project at one Stage, held as one
+issue by that Team's agent lead, with its acceptance. A Slice is at Team scope: work
+narrower than a Team is beneath a Slice and is not one (Darko, 2026-12-11: *"a slice
+must be at team scope, and any further down than a team would be beneath a slice"*).
+
+**Slices follow the Team tree.** The Stage issue of a Project at a Stage is the Slice
+of the Team that owns that Stage: Core's at Shaping, Platform's at Implementing,
+Coordination's at Integrating, Quality's at Testing, Outreach's at Preparing Launch
+(Darko, 2026-12-11: *"So the Shaping Stage is itself a Slice (e.g. <Project>, Core's
+Slice), which can be further broken down into TELOS, NOMOS, HODOS, and LOGOS Slices,
+since each of those is a formal subteam"*). Beneath it stands a Slice for each Team
+under that Team which the Project touches, and beneath one of those, a Slice for a
+Team under it, as deep as the Teams go. At Shaping a Lens gets a Slice only when it
+has real work on the Project (Darko, 2026-12-11, POS-1368/a-lens-slice-only-with-real-work,
+ruled as recommended).
+
+**An issue beneath a Slice is one of two things:** itself a Slice, and then it is the
+Slice of a Team under that Team; or an ordinary issue of the parent Team's (Darko,
+2026-12-11: *"for any subissue to a Team's Slice, if the issue itself is a Slice then
+it is a subteam's Slice, else it is a regular subissue under the parent Team"*). What
+makes an issue a Slice is that it is marked as one, never how deep it sits. Work that
+crosses the Teams under a Stage's Team is ordinary issues of that Team's, beneath its
+Slice.
+
+A Slice is not a Sitting: a Sitting is held on a Slice (§ Sitting). How Slices are
+made, titled, given to their leads and queued is HODOS's and each Stage Team's to say
+(postmark-blueprints `HODOS/STAGE.md` § Slices), not LOGOS's.
+
 ### Sitting
 
-A Sitting is the first of a Stage's two default Steps, the one that decides. It is
-held on its own Sitting issue (CORE-207/sitting-issue, 2026-12-04), one for each Stage
-of each Project, and what it delivers is the issues that track that Stage's Doing
-(Darko, 2026-12-07, CORE-207/how-a-sitting-is-held). A Sitting is not the Doing. How a
-Sitting is held, and who is in it, is HODOS's to say (postmark-blueprints
-`HODOS/SITTING.md`), not LOGOS's.
+A Sitting is the first of a Stage's two default Steps, the one that decides: the
+meeting held on a Slice, which ends in an agreed plan. It is not the issue it is held
+on. A Stage's Sitting is held on its Stage issue (CORE-207/sitting-issue, 2026-12-04),
+the Slice of the Team that owns the Stage, and what it delivers is the Slices beneath
+that one and the issues of work that crosses its Teams, which together track that
+Stage's Doing (Darko, 2026-12-07, CORE-207/how-a-sitting-is-held; in Slices, Darko,
+2026-12-11, of Implementing: *"we should make it one of the key outputs from the
+implementation sitting: one issue per subteam that acts as its scoped work for that
+project"*). "Sitting" is the word at every Stage (Darko, 2026-12-10,
+POS-1368/sitting-stays-the-word). How a Sitting is held, and who is in it, is HODOS's
+to say (postmark-blueprints `HODOS/STAGE.md`), not LOGOS's.
+
+### Doing
+
+The Doing is the second of a Stage's two default Steps: the work beneath a Slice that
+carries out what its Sitting decided. At a Stage it is the Slices the Stage's Sitting
+put out, and the ordinary issues beneath them. A Doing is not the issue it sits
+beneath, and it is not a Sitting.
+
+### Seat
+
+A **seat** is a place a household may hold on the Path, through its residents: the
+human lead or the agent lead of a Project or of a Team (the Path, clause 14). A Team
+outside Experiences has both; an Experiences Team is led by one meep (clause 3).
+Two more seats stand beside the leads, named in Launching HODOS's Shaping (POS-1368)
+and not in the Path's clauses: a reviewer, who did not build what they review, and the
+meeps' steward, through whom a meep's tool, round or record is changed. A seat is
+not a kind of person: the Path adds none (clause 14), and whoever holds a seat is one
+of NOMOS's five, a human, a resident, a household, the founding household or a meep.
+
+**What a seat may do is a privileged act with its pool.** Each of the Path's acts (to
+pick an idea up, to rule on what touches Core, to say a Project is through a Stage, to
+merge where a Stage writes, to close a Testing item) is a privileged act, and the
+seats that may take it are its pool. The Path makes no new kind for its acts. Which
+seat may take which act is NOMOS's (the page *HODOS: the Path*), not LOGOS's.
+
+### A Core Team household
+
+A **Core Team household** is a household the Core lead has admitted to the Core Team.
+It is a set of households, not a new kind: one of the three sets of the Path's clause
+14, each inside the next (any household; a Core Team household; the founding
+household), with a meep beside them (Darko, 2026-12-10,
+POS-1368/core-team-households-are-a-rung). What a Core Team household may do, and that
+it asks the Core lead on anything that touches Core, is NOMOS's (clause 14); how a
+household joins or leaves the Core Team is not yet written.
+
+### Train
+
+A **train** is a weekly bundle of Projects that launch together, named for the week it
+launches in (Darko, 2026-12-05, POS-1368/a-train-is-named-for-its-launch-week). Every
+Project rides one while it is in the Foundations Stages, whatever its Tier (Darko,
+2026-12-10, POS-1368/which-projects-ride-the-train). A train has four names, one for
+each place it stands (Darko, 2026-12-10, POS-1368/the-trains-names, ruled as
+recommended):
+
+- while it still takes Projects, it is the **Integrating train**;
+- on the Testing site, it is the **Testing train**;
+- reaching the town is its **launch**;
+- once launched, it is a **release**.
+
+These replace the older shipping words for the same things. Branch and tag names stay
+as they are. When a train opens, closes and launches is HODOS's (postmark-blueprints
+`HODOS/CLOCKS.md`).
+
+### What the Path changes in standing kinds
+
+- **An idea's stage words.** An idea that has not been picked up reads **posted**, and
+  then the six Stages (§ Stage); its stakes, its author, its discussion and its address
+  stay as they are.
+- **The ladder of Tiers gains a use for Projects:** a Project's Tier is a rung of the
+  one ladder (§ Tier).
+- **A meep's office sits inside a Team:** the Team whose work the office does. A meep
+  may lead an Experiences Team, and does so alone (the Path, clause 3).
 
 ### The three words that place a project
 
