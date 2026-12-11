@@ -749,14 +749,110 @@ export function statusAt({ x, y, groundH, eyeH, heightfield, light, fog, fogCeil
 // Samples the heightfield along the ray; the target is occluded if the ground
 // between rises above the straight eye→target sight line. Flat-earth (curvature
 // negligible at town scale). Returns clearance in metres (>0 clear, <0 blocked).
-export function lineOfSight({ from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m }) {
+//
+// `clearance` and `occludeAt` are the CLOSEST CALL: the sample where the ground
+// comes nearest the line (or rises furthest above it), found by walking the
+// whole ray.
+//
+// ── THE EARLY STOP: `firstBlock` (POS-1523) ──
+//
+// A caller that only needs `visible` may ask the walk to stop at the first
+// sample that blocks the line. `visible` is what the whole walk gives, and the
+// reason it cannot differ is in the loop: the stop fires only on a sample whose
+// clearance is under `clearanceM`, and one such sample is enough to put the
+// whole walk's lowest clearance under it too; when no sample is, the stop never
+// fires and the two are the same walk. A line that is seen is therefore the
+// same answer in every field. A line that is blocked differs in the two fields
+// the caller did not need: `clearance` and `occludeAt` are then the FIRST
+// block's, not the closest call's. So a caller that reports either of them must
+// not ask (fieldOfView: the explain read, and a signal, whose row is carried
+// with its `occludeAt` when its footing is hidden).
+//
+// ── THE KEPT SIGHT LINE (POS-1523) ──
+//
+// The answer is a function of what this reads and nothing else: the ground, the
+// two points, the eye, the target's top, the step, the clearance and whether the
+// stop was asked. No crossing, no fog, no light. A look walks about 2,000 of
+// these lines (one for every mark in range) to tell 12 marks, and that walk is
+// most of what a look costs, so each answer is kept and a second look from the
+// same place asks the ground almost nothing.
+//
+// It is kept per heightfield OBJECT (a WeakMap: a new settlement assembles a new
+// heightfield, which starts with nothing kept, and the old one's lines go when
+// it does), then per standpoint and the dials a whole look shares (from x and y,
+// eye height, step, clearance), then per target (to x and y, the target's top,
+// and whether the stop was asked). How much is kept is bounded below, at
+// SIGHT_LINES_KEPT. Every input the walk reads is in one of the three keys, so
+// two calls share a kept answer only when the walk would be given the same
+// numbers. Three things keep that true rather than hoped:
+//   • Only NUMBERS are keyed. A number's text names it exactly, so the joined
+//     text is the inputs. A call carrying anything else for a keyed input (a
+//     string would join to the same text as its number and walk differently) is
+//     walked and not kept, as it always was.
+//   • 0 and −0 share their text, and share their answer: the walk, and
+//     buildHeightfield's search under it, add, multiply and compare them, where
+//     the sign of a zero is lost. The step is the one input the walk DIVIDES
+//     by, so only a step above zero is kept.
+//   • The ground is read through `heightfield.elevationAt`, so the function is
+//     remembered beside the lines: a heightfield whose `elevationAt` has been
+//     replaced in place (a bench wraps it to count the lookups) starts again
+//     with nothing kept.
+// What this still rests on is the contract buildHeightfield already rests on
+// (its grid is built once): a heightfield's ground does not change after it is
+// built. A caller that means to change the ground builds a new one.
+//
+// THE ANSWER IS FROZEN, the object and its `occludeAt`, because a kept answer is
+// handed out again by reference and fieldOfView puts that `occludeAt` on rows
+// that travel out of the engine. It is frozen whether or not it is kept, so a
+// caller that would alter one finds out on its first call, not on the first
+// repeat.
+export function lineOfSight({ from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m, firstBlock = false }) {
+  const stop = !!firstBlock;
+  if (!SIGHT.keep || !sightLineKeyed(heightfield, from, to, eyeH, targetTopM, step, clearanceM)) return walkSightLine(from, to, heightfield, eyeH, targetTopM, step, clearanceM, stop);
+  let kept = SIGHT_LINES.get(heightfield);
+  if (!kept || kept.elevationAt !== heightfield.elevationAt) {
+    kept = { elevationAt: heightfield.elevationAt, standpoints: new Map(), count: 0, latest: null };
+    SIGHT_LINES.set(heightfield, kept);
+  }
+  const standpoint = from.x + "," + from.y + "," + eyeH + "," + step + "," + clearanceM;
+  const target = to.x + "," + to.y + "," + targetTopM + (stop ? ",first" : "");
+  let lines = kept.standpoints.get(standpoint);
+  // looked from again: it is the newest standpoint now (a Map keeps the order its
+  // keys were added in, so taking it out and putting it back moves it to the end)
+  if (lines && lines !== kept.latest) { kept.standpoints.delete(standpoint); kept.standpoints.set(standpoint, lines); kept.latest = lines; }
+  const known = lines?.get(target);
+  if (known) return known;
+  const line = walkSightLine(from, to, heightfield, eyeH, targetTopM, step, clearanceM, stop);
+  // room for one more: the standpoints longest unlooked-from go, whole. This one
+  // is the newest, so it is reached only when it alone holds the whole budget,
+  // and then the line is answered and not kept.
+  while (kept.count >= SIGHT_LINES_KEPT) {
+    const [oldest, its] = kept.standpoints.entries().next().value;
+    if (its === lines) return line;
+    kept.standpoints.delete(oldest);
+    kept.count -= its.size;
+  }
+  if (!lines) { lines = new Map(); kept.standpoints.set(standpoint, lines); kept.latest = lines; }
+  lines.set(target, line);
+  kept.count += 1;
+  return line;
+}
+// Whether a call is one to keep: a heightfield a WeakMap can hold, a step above
+// zero, and a number for every other keyed input (see THE KEPT SIGHT LINE).
+function sightLineKeyed(heightfield, from, to, eyeH, targetTopM, step, clearanceM) {
+  return typeof heightfield === "object" && heightfield !== null
+    && typeof step === "number" && step > 0
+    && typeof from.x === "number" && typeof from.y === "number" && typeof to.x === "number" && typeof to.y === "number"
+    && typeof eyeH === "number" && typeof targetTopM === "number" && typeof clearanceM === "number";
+}
+function walkSightLine(from, to, heightfield, eyeH, targetTopM, step, clearanceM, stop) {
   const gx0 = heightfield.elevationAt(from.x, from.y);
   const gx1 = heightfield.elevationAt(to.x, to.y);
   const eye = gx0 + eyeH;
   const tgt = gx1 + targetTopM;
   const dx = to.x - from.x, dy = to.y - from.y;
   const dist = Math.hypot(dx, dy);
-  if (dist < step) return { visible: true, clearance: Infinity, dist };
+  if (dist < step) return Object.freeze({ visible: true, clearance: Infinity, dist });
   let minClear = Infinity, occludeAt = null;
   const n = Math.ceil(dist / step);
   for (let i = 1; i < n; i++) {
@@ -766,9 +862,56 @@ export function lineOfSight({ from, to, heightfield, eyeH = DIALS.eye_height_m, 
     const ground = heightfield.elevationAt(sx, sy);
     const clear = sightLine - ground;            // +ve: ground is below the line
     if (clear < minClear) { minClear = clear; occludeAt = { x: Math.round(sx), y: Math.round(sy), ground: +ground.toFixed(1) }; }
+    // the first block: every sample before it cleared the line, so it is the
+    // lowest so far and `occludeAt` above is this very sample
+    if (stop && clear < clearanceM) break;
   }
   const visible = minClear >= clearanceM;
-  return { visible, clearance: +minClear.toFixed(1), occludeAt: visible ? null : occludeAt, dist };
+  return Object.freeze({ visible, clearance: +minClear.toFixed(1), occludeAt: visible ? null : Object.freeze(occludeAt), dist });
+}
+
+// heightfield → { elevationAt, standpoints: Map(standpoint → Map(target → the frozen answer)), count, latest }
+// `count` is the lines held across every standpoint; `latest` is the newest standpoint's Map.
+const SIGHT_LINES = new WeakMap();
+
+// ── HOW MUCH IS KEPT: A BUDGET OF LINES, NOT OF STANDPOINTS (POS-1523) ──
+//
+// One heightfield keeps at most SIGHT_LINES_KEPT lines. When one more would pass
+// that, the standpoints longest unlooked-from go, whole, until it fits; a
+// standpoint that alone fills the budget keeps what it has and walks the rest.
+//
+// MEASURED on the published world of 10 December 2026 (3,582 marks, 2,188 of
+// them with a place; Node 25, the heap read after a forced collection, beside a
+// control with nothing kept, which moved it by 0.1 MB). A look keeps a median of
+// 1,967 lines from one standpoint (the most, 1,974), and they hold a median of
+// 0.39 MB (the most, 0.59 MB): about 215 bytes a line. With the budget full, the
+// lines held 15.3 MB after plain looks and 13.3 MB after explain reads. So
+// 60,000 lines stays under about 20 MB for one heightfield, with room for keys
+// longer than this world's. On this world that is about the last 30 standpoints.
+//
+// WHY LINES. A count of standpoints does not bound the memory. What one
+// standpoint holds grows with the marks in range, so a count chosen for this
+// town is ten times too generous at ten times the town. And a standpoint does
+// not hold one line a mark: the target's top is part of a line's key, and the
+// viewer's dev pane has a slider for the default top (`default_mark_top_m`), so
+// every value it passes adds a look's worth of lines under the same standpoint.
+// The budget counts what the memory is made of, so it holds whatever the town's
+// size and whatever a reader does with the dials; what gives is how many
+// standpoints fit.
+export const SIGHT_LINES_KEPT = 60000;
+
+// A TEST SEAM, not a dial: the two savings above change no answer, and the test
+// that holds them to that (sight-lines-identical.test.mjs) has to look both
+// ways. `keep: false` walks every line and keeps none; `firstBlock: false` makes
+// fieldOfView ask for the whole walk for every mark. Returns what was set
+// before, to hand back when done. Nothing in the engine, the verbs or the
+// viewer calls it, and it reads no environment: the engine is browser-pure.
+const SIGHT = { keep: true, firstBlock: true };
+export function __sightSeam({ keep = SIGHT.keep, firstBlock = SIGHT.firstBlock } = {}) {
+  const was = { ...SIGHT };
+  SIGHT.keep = !!keep;
+  SIGHT.firstBlock = !!firstBlock;
+  return was;
 }
 
 // ───────────────────────── LOD score ───────────────────────────────────────
@@ -907,7 +1050,17 @@ export function fieldOfView(observer, world, { crossing = 0, budget = DIALS.cont
 
     // terrain occlusion (the FOV over the heightfield) — every lean honored from
     // `dials` so a dev-pane override changes the sightline too, not just the ranking
-    const los = lineOfSight({ from: observer, to: seenAt, heightfield, eyeH: dials.eye_height_m, targetTopM: markTop(mk, dials), step: dials.los_step_m, clearanceM: dials.los_clearance_m });
+    //
+    // THE WALK STOPS AT THE FIRST BLOCK WHERE THE CLOSEST CALL IS NEVER TOLD
+    // (POS-1523). `occludeAt` leaves this function in two places only: the explain
+    // read's `why` rows, and the row of a signal, which is carried even where its
+    // footing is hidden. For every other mark a blocked line makes a row that is
+    // not `visible`, and such a row is counted below and never returned. So the
+    // stop is asked exactly when the explain read is off and the mark is not a
+    // signal. The line is still walked for a mark the fog already hides: the
+    // counts tell "behind the ground" apart from "lost to fog" by it.
+    const los = lineOfSight({ from: observer, to: seenAt, heightfield, eyeH: dials.eye_height_m, targetTopM: markTop(mk, dials), step: dials.los_step_m, clearanceM: dials.los_clearance_m,
+      firstBlock: SIGHT.firstBlock && !why && !isSignal });
 
     const score = lodScore({ extentM, distM, weight: mk.weight, dials, dimming: rankDimming });
     bareScore.set(mk.id, lodScore({ extentM, distM, weight: 0, dials, dimming: rankDimming }));
