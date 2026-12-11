@@ -749,7 +749,31 @@ export function statusAt({ x, y, groundH, eyeH, heightfield, light, fog, fogCeil
 // Samples the heightfield along the ray; the target is occluded if the ground
 // between rises above the straight eye→target sight line. Flat-earth (curvature
 // negligible at town scale). Returns clearance in metres (>0 clear, <0 blocked).
-export function lineOfSight({ from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m }) {
+// PROTOTYPE (campaign-scale-look, POS-1523; not for merge): a sight line between two
+// points over one heightfield never changes, so it is kept. Keyed on the heightfield
+// object (a new settlement is a new heightfield, and the old memory goes with it), then
+// on the standpoint, then on the target. The last LOS_MEMO_STANDPOINTS standpoints are
+// kept. LOS_MEMO=0 in the environment switches it off, for measuring against.
+const LOS_MEMO_ON = typeof process === "undefined" || process.env?.LOS_MEMO !== "0";
+const LOS_MEMO_STANDPOINTS = 256;
+const LOS_MEMO = new WeakMap();
+export function lineOfSight(args) {
+  if (!LOS_MEMO_ON || !args.heightfield) return lineOfSightUnkept(args);
+  const { from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m } = args;
+  let byFrom = LOS_MEMO.get(heightfield);
+  if (!byFrom) { byFrom = new Map(); LOS_MEMO.set(heightfield, byFrom); }
+  const fk = from.x + "," + from.y + "," + eyeH + "," + step + "," + clearanceM;
+  let byTo = byFrom.get(fk);
+  if (!byTo) {
+    if (byFrom.size >= LOS_MEMO_STANDPOINTS) byFrom.delete(byFrom.keys().next().value);
+    byTo = new Map(); byFrom.set(fk, byTo);
+  }
+  const tk = to.x + "," + to.y + "," + targetTopM;
+  let r = byTo.get(tk);
+  if (!r) { r = lineOfSightUnkept(args); byTo.set(tk, r); }
+  return r;
+}
+function lineOfSightUnkept({ from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m }) {
   const gx0 = heightfield.elevationAt(from.x, from.y);
   const gx1 = heightfield.elevationAt(to.x, to.y);
   const eye = gx0 + eyeH;
