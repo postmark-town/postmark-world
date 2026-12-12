@@ -7,7 +7,7 @@
 //   2. the bag inside names what it holds, each thing a way on, however deep
 //   3. "held by" a resident opens the resident
 //   4. the office not answering is said, never a blank or a dead press
-//   5. the keyboard keeps its place, and a screen reader hears which list a name is in
+//   5. your own parcel lists what stands on it; a neighbour's does not (2026-09-11: a landmark, not a window)
 //   6. nothing off the map is drawn on it
 //   7. "held by" a resident the page has no body for is said plainly, never a button that does nothing
 //
@@ -83,7 +83,7 @@ const TAKE = { read: "take", holdings: { handle: ACTOR, count: 3, shown: 3, limi
 const child = (id) => ({ id, kind: "sited", body: "" });
 const INSPECT = { [HOUSE]: { id: HOUSE, predicates: [], parents: [], children: [child(TABLE)], more: { children: 0, predicates: 0 } },
   [NEXT]: { id: NEXT, predicates: [], parents: [], children: [child(STOOL)], more: { children: 0, predicates: 0 } } };
-const EXPLAIN = {};
+const EXPLAIN = { candy: { explains: "candy", what: "Rig Fudge: soft, and the corner is yours.\n\nAsked for by Rig Ash.", extends: [] } };
 const CONVERSATIONS = { now: "2026-12-08T03:00:00.000Z", earshot_m: 60, fade_minutes: 15, close_minutes: 30, live: [], closed: [] };
 
 async function bootStubOffice() {
@@ -232,7 +232,9 @@ test("2. a bag names what is inside it, each a way on, and the way back is the w
   if (!chromium) return t.skip(skipReason);
   const bag = await press(BAG, "things inside");
   assert.deepEqual(bag.relations.find((r) => r.label === "things inside")?.items, [DISH]);
-  assert.equal(bag.facts["by kind"], "2 candies", "a counted kind stays a line");
+  assert.match(bag.facts["by kind"], /^2 candies/);
+  await page.locator(".wv-homecol-fact-more summary").first().click();
+  assert.match((await columnNow("Rig Fudge")).text, /Rig Fudge: soft[\s\S]*Asked for by Rig Ash/, "and a counted kind opens to the town's words for it");
   const dish = await press(DISH, "A shallow dish.");
   assert.match(dish.meta, /^inside /, "inside its bag: " + dish.meta);
   assert.deepEqual(dish.relations.find((r) => r.label === "held by")?.items, [BAG]);
@@ -257,6 +259,28 @@ test("4. a thing the office will not open says so", async (t) => {
   assert.match(col.text, /the office could not open this one/);
 });
 
+test("5. your own ground lists what stands on it, each a way on; a neighbour's stays a landmark", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const mine = await columnFor(HOUSE, { until: "on this ground" });
+  assert.deepEqual(mine.relations.find((r) => r.label === "on this ground")?.items, [TABLE]);
+  assert.ok(await page.evaluate(() => {
+    const body = document.querySelector(".wv-homecol-body"), list = document.querySelector(".wv-homecol .wv-homecol-rel");
+    return !!(list.compareDocumentPosition(body) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }), "above the words: a home's are a whole page long");
+  assert.match((await press(TABLE, "A table.")).text, /A table\./);
+  const theirs = await columnFor(NEXT);
+  await page.waitForTimeout(800);
+  assert.ok(theirs.open, "the neighbour's column opens");
+  assert.equal((await columnNow()).relations.find((r) => r.label === "on this ground"), undefined);
+  assert.ok(!office.asked.some((p) => p.startsWith("/world/investigate") && p.includes(encodeURIComponent(NEXT))), "and what is in it is not even asked");
+});
+
+test("5b. through the outsider lens even your own house is a landmark", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const src = readFileSync(join(ROOT, "spectator/viewer.mjs"), "utf8");
+  assert.match(src, /const mayLookIn = \(!state\.outsider && isOwnHandle\(/);
+});
+
 test("5c. a spectator, with no key, opens a carried thing too", async (t) => {
   if (!chromium) return t.skip(skipReason);
   const p = await machinePage(browser, { viewport: { width: 1400, height: 900 } });
@@ -274,7 +298,7 @@ test("5c. a spectator, with no key, opens a carried thing too", async (t) => {
   await p.close();
 });
 
-test("5d. the keyboard keeps its place: Enter on a name lands on the new column's name; a repaint of it keeps the scroll", async (t) => {
+test("5d. the keyboard keeps its place: Enter on a name lands on the new column's name; a repaint of it keeps the scroll and what was opened", async (t) => {
   if (!chromium) return t.skip(skipReason);
   await columnFor(me, { until: "whole things" });
   await page.locator(`.wv-homecol [data-homecol-go="${BAG}"]`).focus();
@@ -283,6 +307,7 @@ test("5d. the keyboard keeps its place: Enter on a name lands on the new column'
   assert.equal(await page.evaluate(() => document.activeElement?.closest(".wv-homecol-title")?.textContent ?? document.activeElement?.tagName), "A Satchel", "never thrown to the top of the page");
   assert.equal(await page.getByRole("group", { name: "things inside" }).getByRole("button", { name: "A Dish" }).count(), 1, "and a screen reader hears which list a name is in");
   await page.setViewportSize({ width: 1400, height: 320 });
+  await page.locator(".wv-homecol-fact-more summary").first().click();
   await page.evaluate(() => { document.querySelector(".wv-homecol-scroll").scrollTop = 90; });
   const was = await page.evaluate(() => document.querySelector(".wv-homecol-scroll").scrollTop);
   assert.ok(was > 0, "premise: it scrolls");
@@ -295,6 +320,7 @@ test("5d. the keyboard keeps its place: Enter on a name lands on the new column'
   FOCUS[BAG].holds = kept;
   assert.match(after.text, /6 things/, "premise: the column was told again");
   assert.equal(await page.evaluate(() => document.querySelector(".wv-homecol-scroll").scrollTop), was);
+  assert.equal(await page.evaluate(() => document.querySelector(".wv-homecol-fact-more").open), true);
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("data-homecol-go")), DISH);
   await page.setViewportSize({ width: 1400, height: 900 });
 });
