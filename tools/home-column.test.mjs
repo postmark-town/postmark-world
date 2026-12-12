@@ -622,7 +622,7 @@ function residentViewFor(card, handle = "rig-ash") {
     faceOf: (h) => residentFace(h, { name: h === "rig-ash" ? "Rig Ash" : h, household: "rig-house" }),
     walkerPlace: () => "in the Town Centre", residentCloseLook: () => null, residentCard: () => card,
     worldEpoch: 1, state: { handle: "someone-else" }, onResidentPath: () => false, allMarks: () => FOLD,
-    residentColumnParts, closeLooks: new Map(), asWho: () => "", markIdentity: (m) => m.id, byId: new Map(),
+    residentColumnParts, kindWords: () => null, kindWordsOut: 0, closeLooks: new Map(), asWho: () => "", markIdentity: (m) => m.id, byId: new Map(),
   });
   vm.runInContext(bodyOf("residentColumnView"), context);
   const made = context.residentColumnView(walkerHoverId(handle));
@@ -897,7 +897,7 @@ function markViewFor(mark) {
     state: { palette: { entries: [] }, handle: null }, standpointKey: () => null, enterExitLedger: { acts: [] }, occupancyClock: () => 0,
     occupantsOf: () => new Map(), liveOccupancy: () => ({}), faceOf: (h) => ({ name: h }), entryLawOf: () => null,
     markCloseLook: () => null, noteThingKind: () => {}, holderLines: () => null, heldBy: () => null, heldLine: () => null,
-    offMapRecord: () => null, loadCloseLook: () => null,
+    offMapRecord: () => null, loadCloseLook: () => null, kindWords: () => null, kindWordsOut: 0,
     isThingId: () => false, iconsOf: () => [], instanceClassOf: () => null, ownedBy: () => null, hands: { for: null }, thingClasses: () => new Set(),
     markColumnParts, liveCreatures: new Map(), pointInsideMark: () => false,
     silhouetteURL: () => "", bubbleTrail: [], worldEpoch: 1, enterExitEpoch: 1, sceneRoomId: null, canAct: () => false, loadAgentRead: () => null,
