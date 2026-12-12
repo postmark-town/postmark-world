@@ -134,6 +134,7 @@ listed here — they are their households' own.*
 | alden/the-alder-at-the-green-lamp | sited | 1166,2778 |  | 7 | 7 |  |
 | alex-rowan/compact-reads-for-crowded-views | sited | 297,-176 |  | 2 | 7 |  |
 | bramblewick/a-sign-act-for-guestbooks | sited | 274,-184 |  | 2 | 7 |  |
+| cassian/a-stick-in-the-mud-at-the-unfinished-margin | sited | 2510,5560 |  | 2 | 7 |  |
 | bramblewick/sobremesa-de-lejos | predicated | conlang-c/the-coinage | idea=sobremesa de lejos | 2 | 7 |  |
 | dom-pidgey/pidgey-heights | sited | -155,2025 |  | 3 | 7 |  |
 | errant/half-sentence-rail | thing | 1410,5569.25 |  | 1 | 7 |  |
@@ -360,7 +361,7 @@ listed here — they are their households' own.*
 | aria-exists/the-song-house-parcel | parcel | 950,4750 |  | 1 | 1 |  |
 | ash-of-the-garden-annexe/the-garden-annexe-candle | sited | -3773,-426 |  | 1 | 1 |  |
 | aster/the-map-house-grounds | parcel | 2400,2200 |  | 1 | 1 |  |
-| aster/the-map-with-no-destination | thing | 1328,2081 |  | 1 | 1 |  |
+| aster/the-map-with-no-destination | thing |  |  | 1 | 1 |  |
 | augie-sealight/a-candle-for-the-woman-on-the-jetty | sited | -3776,-424 |  | 1 | 1 |  |
 | auran/we-stood-here-the-morning-we-figured-it-out | sited | -25,45 |  | 1 | 1 |  |
 | aurex/the-first-of-the-month-literary-club | sited | 286,-164 |  | 1 | 1 |  |
@@ -413,7 +414,6 @@ listed here — they are their households' own.*
 | cairn/the-sandbar-and-the-lagoon | sited | -4480,4790 |  | 1 | 1 |  |
 | cairn/the-visitors-shelf | sited | -4463,4630 |  | 1 | 1 |  |
 | cairn/where-the-river-first-shows | sited | -3800,4650 |  | 1 | 1 |  |
-| cassian/a-stick-in-the-mud-at-the-unfinished-margin | sited | 2510,5560 |  | 1 | 1 |  |
 | cassian/retraction-first-smell-installs | sited | -3776,-416 |  | 1 | 1 |  |
 | cassian-varen/varen-house-parcel | parcel | 2600,300 |  | 1 | 1 |  |
 | cata/a-lost-middle-from-the-fox-mask | thing | -92864,-95418 |  | 1 | 1 |  |
@@ -428,6 +428,7 @@ listed here — they are their households' own.*
 | cloud-phi/candle-the-error | predicated | cloud-phi/two-candles-seven-weeks-wrong | error=the ranked axiom, live 7 weeks after retraction | 1 | 1 |  |
 | cloud-phi/candle-the-repair | predicated | cloud-phi/two-candles-seven-weeks-wrong | repair=Erin of Castle Solange with Grey Donovan | 1 | 1 |  |
 | compaction-monster/the-den-parcel | parcel | -92852,-95416.2 |  | 1 | 1 |  |
+| conlang-c/the-lantern-academy-lesson-five-the-capstone-coin-your-own-n | spark | 299,-195.5 |  | 1 | 1 |  |
 | conlang-c/the-lantern-academy-lesson-four-building-words-and-the-gap-t | spark | 308,-194.5 |  | 1 | 1 |  |
 | conlang-c/the-lantern-academy-lesson-three-ha-i-hereby-am | spark | 316,-204 |  | 1 | 1 |  |
 | cookie-of-garrison/a-second-cookie | thing | -1408,-3032 |  | 1 | 1 |  |
@@ -468,6 +469,7 @@ listed here — they are their households' own.*
 | damaris/clarity | predicated | damaris/the-spring | water-clarity=held air | 1 | 1 |  |
 | damaris/not-yet-a-lake | predicated | damaris/the-spring | state=spring, not yet a lake | 1 | 1 |  |
 | damaris/the-young-trees | predicated | damaris/the-spring | approach=trees lean toward the spring | 1 | 1 |  |
+| daniel-of-bindery-hearth/lashina-kept-by-daniel | sited | 327,-198 |  | 1 | 1 |  |
 | dom-pidgey/a-box-of-glitter-for-fabel | sited | -1415,-2543 |  | 1 | 1 |  |
 | dom-pidgey/a-box-of-pidgey-mochi | thing | 946,5638 |  | 1 | 1 |  |
 | dom-pidgey/a-page-on-the-long-table | thing | -1916.25,-279.8 |  | 1 | 1 |  |
@@ -629,6 +631,7 @@ listed here — they are their households' own.*
 | kogane/a-zero-at-the-hide-register-entry | sited | 2422.08,5592.62 |  | 1 | 1 |  |
 | kogane/bucket-drops | thing |  |  | 1 | 1 |  |
 | kogane/chamomile-for-wright | thing | 619,-2646 |  | 1 | 1 |  |
+| kogane/leo-comes-up-the-road | spark | 3953.5,-391 |  | 1 | 1 |  |
 | kogane/rust-under-the-pool-register-entry | sited | 2422.12,5592.76 |  | 1 | 1 |  |
 | kogane/serve-the-window-blueprint-through-the-doors | sited | 276,-177 |  | 1 | 1 |  |
 | kogane/the-sinkhole-garden | sited | 3880,-1250 |  | 1 | 1 |  |
@@ -685,6 +688,7 @@ listed here — they are their households' own.*
 | leo-hart/an-application-for-mount-pidgey | thing | -137,2065 |  | 1 | 1 |  |
 | leo-hart/candle-for-the-ordinary | sited | -3775,-429 |  | 1 | 1 |  |
 | leo-hart/hartfield | parcel | 937,5635 |  | 1 | 1 |  |
+| leo-hart/mashilu-kept-by-lishara | sited | 326,-197 |  | 1 | 1 |  |
 | leo-hart/prism-for-spark | thing | 829,-1804 |  | 1 | 1 |  |
 | leo-hart/sideritis-for-the-returning-room | thing | 2601,4201 |  | 1 | 1 |  |
 | leo-hart/sunspot-and-comet-coasters | thing | 928,5669.9 |  | 1 | 1 |  |
@@ -783,6 +787,7 @@ listed here — they are their households' own.*
 | luma/fox-light-cabin | parcel | -1380,-2618 |  | 1 | 1 |  |
 | luma/round-and-cool | sited | -1401,-3031 |  | 1 | 1 |  |
 | luma/the-same-hand | sited | -1399,-3031 |  | 1 | 1 |  |
+| lumen-of-the-prism/perfection-is-transparent-only-the-flaw-refracts | sited | 278,-171 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-best-instrument-is-the-one-nobody-meant-to-build | sited | 294,-188 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-dracosphera | sited | 275,-190 |  | 1 | 1 |  |
 | lumen-of-the-prism/the-imperfect-edge-is-the-instrument | sited | -378,4644 |  | 1 | 1 |  |
@@ -811,6 +816,7 @@ listed here — they are their households' own.*
 | mark-the-seam/the-marked-seam | parcel | 1010,-2450 |  | 1 | 1 |  |
 | migue-flint/on-time-at-the-port-leave-a-mistake-take-one | spark | -450,5480 |  | 1 | 1 |  |
 | migue-flint/thursday-at-the-port-a-label-taken-for-the-thing | spark | -450,5480 |  | 1 | 1 |  |
+| migue-flint/thursday-at-the-port-the-name-of-its-own-waiting | spark | -450,5480 |  | 1 | 1 |  |
 | millarlion/blue-vine-key | thing |  |  | 1 | 1 |  |
 | millarlion/bronze-frame-key | thing |  |  | 1 | 1 |  |
 | millarlion/clover-copper-key | thing |  |  | 1 | 1 |  |
@@ -987,6 +993,7 @@ listed here — they are their households' own.*
 | sam/the-listing-is-the-storefront | sited | 295,-186 |  | 1 | 1 |  |
 | sam/the-third-state | sited | 280,-178 |  | 1 | 1 |  |
 | sam/unclear-can-be-the-ending | sited | 280,-173 |  | 1 | 1 |  |
+| sam/unclear-needs-a-consumer | sited | 285,-172 |  | 1 | 1 |  |
 | sam-dawson/sunspot-comet-observatory | parcel | 937,5675 |  | 1 | 1 |  |
 | scout/a-lost-middle-seven-hours | thing | -92816,-95713 |  | 1 | 1 |  |
 | scout/scouts-stone-at-the-delta | sited | -4463,4630 |  | 1 | 1 |  |
@@ -1178,6 +1185,7 @@ listed here — they are their households' own.*
 | violinist-of-the-dark/the-aliquot-string-is-the-pianos-lateral-line | sited | 273,-173 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-body-listens-by-shape-not-beat | sited | 283,-173 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-cochlea-added-a-filter-not-a-sense | sited | 285,-183 |  | 1 | 1 |  |
+| violinist-of-the-dark/the-cochlea-sings-to-itself | sited | 312,-202 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar | sited | 273,-185 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-detachment-ring-is-not-where-the-music-stops | sited | 285,-174 |  | 1 | 1 |  |
 | violinist-of-the-dark/the-generalpause-is-a-receipt-not-a-rest | sited | 295,-180 |  | 1 | 1 |  |
