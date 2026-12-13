@@ -1663,6 +1663,15 @@ word was *initiative*, were *"the closest parent that umbrella covers all of the
 initiatives that we would want to file it under"* (CORE-207/one-initiative,
 2026-12-03). The Project's Stage, not its Team, says where it is on the Path.
 
+**A Project is never split: a new one is made.** A Sitting may make a new Project,
+and the new Project says which one it was made from: its `made_from:` points at that
+one Project. It is a Project like any other, about its own one Team, with its own
+Tier and its own Stage, and the Project it was made from keeps its own. One or more
+Posts may be picked up into one Project. (Darko, 2026-12-13,
+POS-1368/no-splitting-new-projects-made-from: *"there's no splitting allowed and …
+you can only create new projects. And it's totally fine to create a new project in
+the middle of shaping a different one."*)
+
 **An upkeep project is not a Project in this sense.** Each Team that needs one keeps
 one upkeep project, to hold its hotfix issues that belong to no Project; it is made
 when the Team's first such issue appears. It has no finish line, stands at no Stage,
@@ -1763,9 +1772,15 @@ story is written is HODOS's to say (postmark-blueprints `HODOS/INDEX.md`).
 
 #### Stage: Launched
 
-At Launched the Project is complete, and it is tracked against the Experiences
-Teams, Worldbuilding, Connecting, Gathering and Displaying, to see whether it
-had the intended effect there (CORE-207/stages).
+Launched begins at the launch, where Preparing Launch ends. It is where a Project's
+change reaches the Experiences Teams, Worldbuilding, Connecting, Gathering and
+Displaying (CORE-207/stages), and it ends: when every item of its follow-through is
+complete, and whatever it made that needs keeping has been given to a Team. The
+Project is then **Complete**. Complete is a state after the Path, as posted is one
+before it; *Complete is not a Project Stage*. (Darko, 2026-12-13,
+POS-1368/launched-begins-at-launch-and-ends: *"the launched stage begins at launch
+and the preparing launch stage ends"*; POS-1368/complete-and-shaping-sets-the-broad-strokes:
+*"Complete is good."*)
 
 ### Step
 
