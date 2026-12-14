@@ -1570,7 +1570,7 @@ These are the kinds the Path walks and walks through: what a body of work is abo
 what it is, where it stands, and what it passes through. LOGOS says what each kind is.
 Who may make a Team, who decides and what work owes are NOMOS's (the page *HODOS: the
 Path* there). How a Stage's work is done, how a Sitting is held and what happens next
-are HODOS's (postmark-blueprints `HODOS/`). The one boundary on picking up a Project
+are HODOS's (postmark-blueprints `CORE/HODOS/`). The one boundary on picking up a Project
 is stated at § Project. The word **Project** has one meaning throughout this law; §
 The Tiers (tiers.md) holds the one ladder of Tiers the Path's Pillars correspond to.
 
@@ -1604,7 +1604,7 @@ the processes by which it runs and is lived in. What is written down is our best
 attempt to capture it, in three places, each answering its own question. **What a
 thing is** is written here, in LOGOS: the Path's kinds. **Who may, and who decides**
 is NOMOS's (the page *HODOS: the Path* there). **How the work is done, and what
-happens next** is HODOS's own folder (postmark-blueprints `HODOS/`): the written ways
+happens next** is HODOS's own folder (postmark-blueprints `CORE/HODOS/`): the written ways
 the work is done, each one a skill, and how the skills connect, as a tree. (Darko,
 2026-12-07, POS-1342/hodos-may-have-a-folder: *"Hodos is basically just like our
 Postmark skills folder … it should also say like how the skills connect. So it's
@@ -1736,7 +1736,7 @@ The four Lenses' questions, as Darko set them on 2026-12-06
 Project does not touch is answered short, with its ground shown, on Core's Slice.
 
 What Shaping's Doing holds, a Stage issue filed for each Stage ahead among it, is
-HODOS's to say (postmark-blueprints `HODOS/STAGES/SHAPING.md`) and NOMOS's to require
+HODOS's to say (postmark-blueprints `CORE/HODOS/STAGES/SHAPING.md`) and NOMOS's to require
 (the Path, clause 11).
 
 #### Stage: Implementing
@@ -1768,7 +1768,7 @@ that does not exist yet is Implementing's (CORE-207/trace-five, point 4).
 Preparing Launch is the Stage after Testing and before Launched, one of the
 Foundations Stages (CORE-207/stages). Outreach does its work: the new thing is given
 its story, so that its launch is an invitation and not only a notice. How and when the
-story is written is HODOS's to say (postmark-blueprints `HODOS/INDEX.md`).
+story is written is HODOS's to say (postmark-blueprints `CORE/HODOS/INDEX.md`).
 
 #### Stage: Launched
 
@@ -1828,7 +1828,7 @@ Slice.
 
 A Slice is not a Sitting: a Sitting is held on a Slice (§ Sitting). How Slices are
 made, titled, given to their leads and queued is HODOS's and each Stage Team's to say
-(postmark-blueprints `HODOS/STAGE.md` § Slices), not LOGOS's.
+(postmark-blueprints `CORE/HODOS/STAGE.md` § Slices), not LOGOS's.
 
 ### Sitting
 
@@ -1842,7 +1842,7 @@ Stage's Doing (Darko, 2026-12-07, CORE-207/how-a-sitting-is-held; in Slices, Dar
 implementation sitting: one issue per subteam that acts as its scoped work for that
 project"*). "Sitting" is the word at every Stage (Darko, 2026-12-10,
 POS-1368/sitting-stays-the-word). How a Sitting is held, and who is in it, is HODOS's
-to say (postmark-blueprints `HODOS/STAGE.md`), not LOGOS's.
+to say (postmark-blueprints `CORE/HODOS/STAGE.md`), not LOGOS's.
 
 ### Doing
 
@@ -1894,7 +1894,7 @@ recommended):
 
 These replace the older shipping words for the same things. Branch and tag names stay
 as they are. When a train opens, closes and launches is HODOS's (postmark-blueprints
-`HODOS/CLOCKS.md`).
+`CORE/HODOS/CLOCKS.md`).
 
 ### What the Path changes in standing kinds
 
@@ -1949,7 +1949,7 @@ What a piece of work owes goes by the Tier it touches: a ruling first for Core, 
 then say for Foundations, decide alone for Experiences (CORE-207/tier-permission and
 /gold-and-pillars, 2026-12-04). The rule is NOMOS's (the page *HODOS: the Path*,
 clause 4); this line only names it. When Experiences Tier changes take place is
-HODOS's (postmark-blueprints `HODOS/INDEX.md`).
+HODOS's (postmark-blueprints `CORE/HODOS/INDEX.md`).
 
 Foundations is blue and constitutional because *"whatever the constitution sets into
 stone is what gets deterministically built into the system, which is exactly what
