@@ -232,6 +232,29 @@ as first derived, the funded fraction of each stake burned and split at σ betwe
 the stakers and the payers as holo — the mechanism ECONOMY-DIALS.json
 § law_side.keeping now records as history. No close ever ran under it.)*
 
+*(Qualified 2026-12-17 at the founder's word, POS-1305; the words above stand as
+they were amended. "At close, every stake comes home whole" now reads: whole, at
+the close its household chose. At stake, a household chooses for each stake
+whether it comes home at the pot's next close or stays in the pot from close to
+close, and a stake with no choice comes home at the next close, as before. A
+staying stake may be changed to come home at the next close, and it still counts
+in full for that close; changing it takes nothing out between closes, and no household
+act takes a pot stake out by hand. Unchanged: a once-only pot's one close returns
+every stake on it, whatever was chosen; a stake comes home whole and nothing
+burns; and what the stakes lent sizes the fresh mint to the payers, as above. It
+holds from the first close after it is live, January 2027's close at the start of
+February; December 2026's close returns every stake as before. The founder's
+words and the rest are in [classes.md](classes.md), in the stay-or-return
+paragraph under the stake taxonomy.)*
+
+*(Qualified 2026-12-18 at the founder's word, CORE-307/b: retiring a pot is its
+own act, and it sends home the stakes set to stay in it.)*
+
+*(Qualified 2026-12-18 at the founder's word, CORE-307/c, "retire happens at a
+close": a retire takes effect at one of the pot's closes, and that close counts as
+any close does. A stake changed to come home comes home at it, counted in full as
+promised, and the stakes set to stay go home by the retire at that same close.)*
+
 **Filter 4 is the load-bearing one, and it is the design's sharpest idea: there
 is no exchange rate anywhere in this system.** Nobody can look up what a dollar
 buys, because the answer is a fact about the town's demonstrated wanting, at that
@@ -256,6 +279,8 @@ is sized by the town's stakes and priced against the posted need, never against
 the dollars, so an exchange rate set by free signals still cannot be farmed.
 *(The tri-law as first written — voice returns · public-good rewards mint fresh ·
 currency conversion burns — stands in this file's history.)*
+*(Qualified 2026-12-17: a pot stake comes home whole at the close its household
+chose, as the qualification above says; it still comes home, and still whole.)*
 
 ## 10 · Holo, and the millionaire test
 
