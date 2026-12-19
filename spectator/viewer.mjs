@@ -14241,6 +14241,37 @@ export function mountViewer(appEl) {
     circle: (circleId, after) => convoReaderRead(`/world/conversations?circle=${encodeURIComponent(circleId)}${after !== undefined && after !== null ? `&after=${encodeURIComponent(after)}` : ""}`),
   };
   const convoWhen = (iso) => { const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(String(iso ?? "")); return m ? `${m[1]} ${m[2]}Z` : ""; };
+  // THE HEADER COUNTS THE ROOM THE READER SHOWS (POS-1623; Shard House, week 52 H6: "It said '3 statements · 2 speakers · began … · latest …' with four
+  // lines listed under it … It still said 3 a minute later"). The column's lines are the reader's own room read (`?room=`); the header was the map's list
+  // read (`voice_count`), read first on each beat, so a say landing between the two reads was offered by the reader and, taken, listed under the list's
+  // count until the next beat. The reader now tells its host the counts of the room it DREW (circle-reader.mjs § shownOf), and the header says those.
+  // THE COUNTS ARE THE READER'S OWN: they are held with the reader that reported them, and used only while that reader is the column's live one, so a
+  // re-opened room's new reader owns its heading from its own first draw, and a closed or replaced reader supplies nothing. Until the live reader has
+  // drawn, after it could not read the room, and from an office that sends no room counts, the header says what the list says, as before.
+  let convoShown = null;   // { reader, roomId, says, people, started, latest }: the room the reporting reader drew
+  // the column's key for a conversation (convoColumnView's `key`): a word counts only while the column showing is that conversation's
+  const convoColumnKey = (roomId) => [`${CONVO_CHOICE_PREFIX}${roomId}`, "circles"].join("|");
+  const convoColumnShows = (roomId) => homeColumn.shownKey?.() === convoColumnKey(roomId);
+  const convoLiveReader = (reader) => !!reader && homeColumn.reader?.() === reader;
+  function convoReaderState(roomId, st, detail, reader) {
+    const rid = String(roomId);
+    // a reader of a conversation already closed, another one's, or one the column has replaced: not this header's
+    if (!convoColumnShows(rid) || !convoLiveReader(reader)) return;
+    const mine = convoShown?.reader === reader ? convoShown : null;
+    let next = mine;
+    if (st === "room") {
+      const s = detail?.summary;
+      next = s && Number.isFinite(s.says) && Number.isFinite(s.people) ? { reader, roomId: rid, says: s.says, people: s.people, started: s.started ?? null, latest: s.latest ?? null } : null;
+    } else if (st === "unavailable") {
+      next = null;                                    // the reader cleared the room for its notice: nothing of it is shown
+    } else return;                                    // loading, or a circle opened inside the room: the room's counts stand
+    // nothing new from THIS reader: the header has it already (a previous reader's counts are never compared, and never used: see convoColumnView)
+    const same = next === mine || (next && mine && ["roomId", "says", "people", "started", "latest"].every((k) => next[k] === mine[k]));
+    if (same) return;
+    convoShown = next;
+    // told after the reader's draw has finished, never inside it
+    Promise.resolve().then(() => refreshConvoColumn()).catch(() => {});
+  }
   function convoColumnView(id) {
     if (!isConvoChoiceId(id)) return null;
     const tid = id.slice(CONVO_CHOICE_PREFIX.length);
@@ -14263,6 +14294,10 @@ export function mountViewer(appEl) {
     }
     // WLD-219: the header's speakers name a human as their own lines do (the presentation served on this thread's voices for that handle), with pronouns for a hover
     const shownAs = speakersShownAs(voices);
+    // POS-1623: the header's counts and times are the drawn room's when the column's live reader has drawn THIS room; the list's otherwise (above)
+    const drawn = convoShown?.roomId === String(tid) && convoColumnShows(tid) && convoLiveReader(convoShown.reader) ? convoShown : null;
+    const hn = drawn ? drawn.says : n, hp = drawn ? drawn.people : people.length;
+    const began = convoWhen(drawn?.started ?? t.started), latestAt = convoWhen(drawn?.latest ?? t.latest);
     return {
       // THE KEY DOES NOT MOVE WITH THE TALK (CORE-82): the column repaints when the key changes, and a repaint would rebuild the circle reader
       // under the reader's cursor. The reader refreshes itself in place (homeColumn.refreshReader), keeping scroll, focus and open circles.
@@ -14279,13 +14314,14 @@ export function mountViewer(appEl) {
       reader: { roomId: tid, source: convoReaderSource, canReply: canAct(), onReply: (target) => setReplyTarget(target), hrefForCircle: (c) => `/conversations/#circle-${encodeURIComponent(c)}`,
         hostOwnsHeader: true, faceForSpeaker: (h) => { const f = faceOf(h); return speakerFaceEl(document, { name: f.name, monogram: f.monogram, color: f.color, picture: f.avatar ?? null }, (u) => markImagePath({ image: u })); },   // the same gate the occupant tokens' pictures pass (the column's own imagePath)
         identityForSpeaker,   // WLD-249: the host's whole identity when it set one for this viewer (null without: the face above and the name, as ever)
-        pronounsForSpeaker: heldPronouns },   // WLD-219 (point 2): a resident's pronouns as this page already holds them (a card it read); never a read of its own
+        pronounsForSpeaker: heldPronouns,   // WLD-219 (point 2): a resident's pronouns as this page already holds them (a card it read); never a read of its own
+        onState: (st, detail, reader) => convoReaderState(tid, st, detail, reader) },   // POS-1623: the reader tells the header the counts of the room it drew
       handle: "the-town", residentLink: false,
       kicker: live ? "a conversation · live" : "a conversation · gone quiet",
       // the old "now" row's meaning, kept where "live" is said
       kickerTitle: live ? "live: a conversation lasts the settlement" : "gone quiet: an earlier settlement's",
       title: String(t.place ?? "somewhere"),
-      region: [`${n} statement${n === 1 ? "" : "s"} · ${people.length} speaker${people.length === 1 ? "" : "s"}`, convoWhen(t.started) ? `began ${convoWhen(t.started)}` : "", convoWhen(t.latest) ? `latest ${convoWhen(t.latest)}` : ""].filter(Boolean).join(" · "),
+      region: [`${hn} statement${hn === 1 ? "" : "s"} · ${hp} speaker${hp === 1 ? "" : "s"}`, began ? `began ${began}` : "", latestAt ? `latest ${latestAt}` : ""].filter(Boolean).join(" · "),
       speakers: people.map((h) => { const f = faceOf(String(h)); const as = shownAs.get(String(h)); return { handle: String(h), name: as?.name ?? String(h), look: f.avatar || f.color || "", ...(as?.pronouns ? { pronouns: as.pronouns } : {}) }; }),
       leadImage: null,
       door: { blocks },
