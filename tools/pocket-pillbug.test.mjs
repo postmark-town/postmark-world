@@ -88,7 +88,7 @@ const TAKE = { read: "take", holdings: { handle: ACTOR, count: 3, shown: 3, limi
 const child = (id) => ({ id, kind: "sited", body: "" });
 const INSPECT = { [HOUSE]: { id: HOUSE, predicates: [], parents: [], children: [child(TABLE)], more: { children: 0, predicates: 0 } },
   [NEXT]: { id: NEXT, predicates: [], parents: [], children: [child(STOOL)], more: { children: 0, predicates: 0 } } };
-const EXPLAIN = {};
+const EXPLAIN = { candy: { explains: "candy", what: "Rig Fudge: soft, and the corner is yours.\n\nAsked for by Rig Ash.", extends: [] } };
 const CONVERSATIONS = { now: "2026-12-08T03:00:00.000Z", earshot_m: 60, fade_minutes: 15, close_minutes: 30, live: [], closed: [] };
 
 async function bootStubOffice() {
@@ -237,7 +237,10 @@ test("2. a bag names what is inside it, each a way on, and the way back is the w
   if (!chromium) return t.skip(skipReason);
   const bag = await press(BAG, "things inside");
   assert.deepEqual(bag.relations.find((r) => r.label === "things inside")?.items, [DISH]);
-  assert.equal(bag.facts["by kind"], "2 candies", "a counted kind stays a line");
+  assert.match(bag.facts["by kind"], /^2 candies/);
+  const opened = await page.evaluate(() => [...document.querySelectorAll(".wv-homecol-fact-more")].findIndex((d) => /2 candies/.test(d.textContent)));
+  await page.locator(".wv-homecol-fact-more summary").nth(opened).click();
+  assert.match((await columnNow("Rig Fudge")).text, /Rig Fudge: soft[\s\S]*Asked for by Rig Ash/, "and a counted kind opens to the town's words for it");
   const dish = await press(DISH, "A shallow dish.");
   assert.match(dish.meta, /^inside /, "inside its bag: " + dish.meta);
   assert.deepEqual(dish.relations.find((r) => r.label === "held by")?.items, [BAG]);

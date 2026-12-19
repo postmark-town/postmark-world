@@ -1336,7 +1336,7 @@ export const HOME_COLUMN_CSS = `
 .wv-homecol-fact-more[open] > .wv-homecol-fact-line::after { transform:rotate(90deg); }
 .wv-homecol-fact-line:hover, .wv-homecol-fact-line:focus-visible { border-bottom-color:var(--dim); }
 .wv-homecol-fact-line:focus-visible { outline:2px solid var(--amber, #e8c56a); outline-offset:2px; }
-.wv-homecol-fact-detail { margin:.3rem 0 .2rem; color:var(--dim); font-size:.8rem; line-height:1.5; font-style:italic; }
+.wv-homecol-fact-detail { margin:.3rem 0 .2rem; color:var(--dim); font-size:.8rem; line-height:1.5; font-style:italic; white-space:pre-line; }
 .wv-homecol-rel { margin:1rem 0 0; display:flex; flex-direction:column; gap:.3rem; }
 .wv-homecol-plain { padding:5px 9px; color:var(--paper); font-size:.84rem; }
 .wv-homecol-rel-label { color:var(--dim); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; }
