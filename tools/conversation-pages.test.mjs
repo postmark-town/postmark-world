@@ -68,6 +68,8 @@ const columnThreads = () => ({
 function conversationsBody() {
   const base = { now: new Date(OFFICE.now()).toISOString(), earshot_m: 45, fade_minutes: 20, hearable_since: "2026-11-04T10:00:00.000Z", close_minutes: null };
   if (OFFICE.mode === "column") return { ...base, ...columnThreads() };
+  // POS-1623: live-a as the list counts it NOW (OFFICE.listSays); its room read is roomRead(OFFICE.roomSays), below
+  if (OFFICE.mode === "rooms") { const c = columnThreads(); const a = c.live[0]; a.voice_count = OFFICE.listSays; a.latest = roomAt(OFFICE.listSays); return { ...base, ...c }; }
   if (OFFICE.mode === "days") return { ...base, live: liveThreads(1, { latestAgo: 6 * 3600_000 }), closed: [closedThread("closed-recent", 3 * 3600_000), closedThread("closed-old", 30 * 3600_000)] };
   return { ...base, live: liveThreads(12), closed: [] };
 }
@@ -81,6 +83,21 @@ async function bootStubOffice() {
     res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
     if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
     const send = (code, b) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(b)); };
+    // POS-1623 (the "rooms" mode only): the reader's own read of live-a (?room=), the room as it stands when asked, answered after OFFICE.roomDelayMs
+    // (a slow read); every other room read stays a door the rig doesn't have. The other modes answer every read as before, below
+    if (url.pathname === "/world/conversations" && OFFICE.mode === "rooms" && url.searchParams.get("room") === "live-a") {
+      OFFICE.asked.push(url.search);
+      const body = roomRead(OFFICE.roomSays);
+      return OFFICE.roomDelayMs ? void setTimeout(() => send(200, body), OFFICE.roomDelayMs) : send(200, body);
+    }
+    if (url.pathname === "/world/conversations" && OFFICE.mode === "rooms" && url.searchParams.has("room")) { OFFICE.asked.push(url.search); return send(404, { error: "bounce", defect: "no such room in the rig" }); }
+    if (url.pathname === "/world/conversations" && OFFICE.mode === "rooms" && !url.search) {
+      OFFICE.asked.push("(list)"); send(200, conversationsBody());
+      // a say that lands just after this list read, before the reader's own room read that follows it in the same beat (the office counts one room the
+      // same way in both reads at the moment each is read; this is how they come apart)
+      if (OFFICE.sayAfterList) { OFFICE.sayAfterList = false; OFFICE.roomSays += 1; }
+      return;
+    }
     if (url.pathname === "/world/conversations") { OFFICE.asked.push(url.search); return send(200, conversationsBody()); }
     if (url.pathname === "/ops/whoami") return send(200, { principal: false, household: null, handles: [] });
     res.writeHead(404, { "content-type": "application/json" });
@@ -114,9 +131,9 @@ before(async () => {
 const skipReason = "playwright is absent, so the mounted conversation badges go unguarded: run npm ci here (playwright is this package's devDependency)";
 
 /** a fresh page on the real viewer, the stub office as its office; `storage` runs before the viewer does */
-async function openViewer({ mode, storage = null, wait = true } = {}) {
+async function openViewer({ mode, storage = null, wait = true, viewport = { width: 1400, height: 900 } } = {}) {
   OFFICE.mode = mode; OFFICE.asked.length = 0;
-  const page = await machinePage(browser, { viewport: { width: 1400, height: 900 } });
+  const page = await machinePage(browser, { viewport });
   page.on("pageerror", (e) => errors.push(e.message.slice(0, 200)));
   await page.addInitScript((base) => { try { localStorage.setItem("pm.office.base", base); } catch {} }, "http://127.0.0.1:" + office.port);
   // the old click opened a new tab: spy on it, and on any popup, so "no new tab" is measured and not assumed
@@ -332,6 +349,146 @@ test("8. a cooling thread's wash is the dotted one, and its column says it has g
   await page.waitForFunction(() => /gone quiet/.test(document.querySelector(".wv-homecol-kicker")?.textContent ?? ""), null, { timeout: 10_000 }).catch(() => {});
   assert.match((await columnOf(page))?.kicker ?? "", /a conversation · gone quiet/);
   await page.close();
+});
+
+// ── POS-1623 (week 52): the conversation column's heading counts the room the reader draws ────────────────────────────────────────────────
+// Shard House, week 52 H6: "It said '3 statements · 2 speakers · began … · latest …' with four lines listed under it … It still said 3 a minute later."
+// Asked: "The World page's conversation panel heading counts the lines it lists, updating with them." Each beat (every other 30 s tick) reads the list,
+// rewrites the heading, then refreshes the reader with its own room read: a say landing between the two is offered by the reader ("1 new — show") and,
+// taken, was listed under the list's count until the next beat. POS1623_SHOTS=<folder> saves the decisive frame (tagged POS1623_SHOT_TAG).
+const ROOM_SAYS = [["rig-ash", "good evening from the porch", 0], ["rig-cleo", "the tide is in", 5], ["rig-ash", "the last word", 10], ["rig-cleo", "and one said at 00:48", 48], ["rig-ash", "and a fifth", 52]];
+const roomAt = (n) => new Date(Date.parse("2026-11-06T14:00:00.000Z") + ROOM_SAYS[n - 1][2] * 60_000).toISOString();
+function roomRead(n) {
+  const elsewhere = ROOM_SAYS.slice(0, n).map(([handle, said, m], i) => {
+    const at = new Date(Date.parse("2026-11-06T14:00:00.000Z") + m * 60_000).toISOString();
+    return { circle: 61001 + i, handle, opener: said, says: 1, people: 1, started: at, latest: at, read: null };
+  });
+  return { find: {
+    room: { id: "live-a", live: true, place: "the Far-Bank Porch", started: roomAt(1), latest: roomAt(n), participants: ["rig-ash", "rig-cleo"], voice_count: n },
+    history: "complete", source: "record",
+    circles: { room: { says: n, people: 2, top_circles: n }, yours: null, lines: [], folded: [], elsewhere, counts: { lines: 0, folded_branches: 0, folded_says: 0, elsewhere: n } },
+  } };
+}
+const colState = (page) => page.evaluate(() => {
+  const c = document.querySelector(".wv-homecol");
+  const rows = [...(c?.querySelectorAll(".wv-homecol-reader [data-circle]") ?? [])].filter((r) => { const b = r.getBoundingClientRect(); return b.width > 0 && b.height > 0; });
+  return { open: !!c && !c.hidden, title: c?.querySelector(".wv-homecol-title")?.textContent.trim() ?? null, meta: c?.querySelector(".wv-homecol-meta")?.textContent.trim() ?? null,
+    rows: rows.length, offer: c?.querySelector(".wv-homecol-reader [data-new]")?.textContent.trim() ?? null };
+});
+const pressConvo = async (page, id) => { const at = await discOf(page, id); await page.mouse.move(at.x, at.y); await page.mouse.down(); await page.mouse.up(); };
+const drawnRows = (page, n, ms = 15_000) => page.waitForFunction((want) => document.querySelectorAll(".wv-homecol .wv-homecol-reader [data-circle]").length === want, n, { timeout: ms });
+// the heading as it reads within 2 s of a draw (the list's next beat is ~60 s away, so it cannot be what rescued it)
+const metaSoon = async (page, re) => {
+  await page.waitForFunction((src) => new RegExp(src).test(document.querySelector(".wv-homecol .wv-homecol-meta")?.textContent.trim() ?? ""), re.source, { timeout: 2_000 }).catch(() => {});
+  return page.evaluate(() => document.querySelector(".wv-homecol .wv-homecol-meta")?.textContent.trim() ?? null);
+};
+const shot = async (page, name) => {
+  if (!process.env.POS1623_SHOTS) return;
+  await page.screenshot({ path: join(process.env.POS1623_SHOTS, `pos1623-w52-${process.env.POS1623_SHOT_TAG || "shot"}-${name}.png`) });
+};
+const rooms = (listSays, roomSays) => { OFFICE.listSays = listSays; OFFICE.roomSays = roomSays; OFFICE.roomDelayMs = 0; OFFICE.sayAfterList = false; };
+
+test("10. POS-1623: a statement that lands between the beat's list read and the reader's own read is offered, the heading keeping the count shown; taken, the heading counts the four it lists at once", { timeout: 180_000 }, async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  rooms(3, 3);
+  const page = await openViewer({ mode: "rooms" });
+  await waitBadges(page, 4);
+  await pressConvo(page, "live-a");
+  await drawnRows(page, 3);
+  assert.match(await metaSoon(page, /^3 statements/), /^3 statements · 2 speakers/, "opened: three drawn, three counted");
+  OFFICE.sayAfterList = true;   // the next beat: the list is read (3), the say lands, the reader reads the room (4)
+  await page.waitForFunction(() => !!document.querySelector(".wv-homecol .wv-homecol-reader [data-new]"), null, { timeout: 75_000 });
+  let s = await colState(page);
+  assert.equal(s.rows, 3, "the fourth is offered, not drawn");
+  assert.match(s.offer ?? "", /^1 new/);
+  assert.match(s.meta ?? "", /^3 statements · 2 speakers/, "the heading counts the three shown, not the offered four");
+  await page.click(".wv-homecol .wv-homecol-reader [data-new]");
+  await drawnRows(page, 4, 5_000);
+  const taken = await metaSoon(page, /^4 statements/);
+  await shot(page, "taken-1400");
+  // THE FALSIFIER (H6): four statements listed under "3 statements", which held until the next beat
+  assert.equal((await colState(page)).rows, 4, "four statements listed, visible in the selected column");
+  assert.equal(taken, "4 statements · 2 speakers · began 2026-11-06 14:00Z · latest 2026-11-06 14:48Z", `taken: the heading counts the four it lists at once: ${taken}`);
+  await page.close();
+});
+
+test("11. POS-1623: back to a room already drawn (A, an unreadable B, then A again with the same counts), the heading says what A's new reader draws, without waiting for the list's beat", { timeout: 120_000 }, async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  rooms(3, 4);   // the list's 3 and the room's 4 disagree, so a heading that fell back to the list is seen
+  const page = await openViewer({ mode: "rooms" });
+  await waitBadges(page, 4);
+  await pressConvo(page, "live-a");
+  await drawnRows(page, 4);
+  assert.match(await metaSoon(page, /^4 statements/), /^4 statements · 2 speakers/, "first visit: the drawn four");
+  await pressConvo(page, "live-b");
+  await page.waitForFunction(() => /seed gardens/.test(document.querySelector(".wv-homecol-title")?.textContent ?? ""), null, { timeout: 10_000 });
+  assert.match(await metaSoon(page, /^1 statement/), /^1 statement · 1 speaker/, "an unreadable room: the list's counts, nothing carried over");
+  await pressConvo(page, "live-a");
+  await drawnRows(page, 4);
+  assert.match(await metaSoon(page, /^4 statements/), /^4 statements · 2 speakers/, "back on live-a: the new reader's four, not the list's 3");
+  await page.close();
+});
+
+test("12. POS-1623: closing a drawn room and opening it again, the heading counts the new reader's draw", { timeout: 120_000 }, async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  rooms(3, 4);
+  const page = await openViewer({ mode: "rooms" });
+  await waitBadges(page, 4);
+  await pressConvo(page, "live-a");
+  await drawnRows(page, 4);
+  assert.match(await metaSoon(page, /^4 statements/), /^4 statements/);
+  await page.click(".wv-homecol-close");
+  await page.waitForFunction(() => { const c = document.querySelector(".wv-homecol"); return !c || c.hidden; }, null, { timeout: 5_000 });
+  await pressConvo(page, "live-a");
+  await drawnRows(page, 4);
+  assert.match(await metaSoon(page, /^4 statements/), /^4 statements · 2 speakers/, "re-opened: the new reader's four, not the list's 3");
+  await page.close();
+});
+
+test("13. POS-1623: re-opening a room whose counts changed, behind a slow read: while the new reader loads, no earlier visit's counts are shown, even when the column is recomputed; then rows and heading arrive together", { timeout: 120_000 }, async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  rooms(3, 4);
+  const page = await openViewer({ mode: "rooms" });
+  await waitBadges(page, 4);
+  await pressConvo(page, "live-a");
+  await drawnRows(page, 4);
+  assert.match(await metaSoon(page, /^4 statements/), /^4 statements/);
+  await pressConvo(page, "live-b");
+  await page.waitForFunction(() => /seed gardens/.test(document.querySelector(".wv-homecol-title")?.textContent ?? ""), null, { timeout: 10_000 });
+  OFFICE.roomSays = 5; OFFICE.roomDelayMs = 3_000;
+  await pressConvo(page, "live-a");
+  await page.waitForFunction(() => /Far-Bank Porch/.test(document.querySelector(".wv-homecol-title")?.textContent ?? ""), null, { timeout: 10_000 });
+  // the column recomputed while the new reader is still loading: the Telling's own toggle, pressed and pressed back, re-renders the bubbles and with them
+  // the selected column (selecting the same conversation again changes nothing, and a badge's hover is its own path, not the selection's)
+  await page.click(".wv-telling-toggle"); await page.waitForTimeout(250);
+  await page.click(".wv-telling-toggle"); await page.waitForTimeout(250);
+  const loading = await colState(page);
+  assert.equal(loading.rows, 0, "the slow read has not answered yet");
+  assert.doesNotMatch(loading.meta ?? "", /^4 statements/, `no earlier visit's counts over a room still loading: ${loading.meta}`);
+  assert.match(loading.meta ?? "", /^3 statements/, "until the new reader draws, the list's counts, as before");
+  await drawnRows(page, 5);
+  assert.match(await metaSoon(page, /^5 statements/), /^5 statements · 2 speakers · began 2026-11-06 14:00Z · latest 2026-11-06 14:52Z/, "the new draw's rows and heading together");
+  OFFICE.roomDelayMs = 0;
+  await page.close();
+});
+
+test("10b. POS-1623's phone frame (POS1623_SHOTS only): test 10's scene at 390 px, the room opened by the viewer's select (as a click would, not a tap), the offer taken", { timeout: 180_000 }, async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  if (!process.env.POS1623_SHOTS) return t.skip("no POS1623_SHOTS: the phone frame is a picture, not a check");
+  rooms(3, 3);
+  const phone = await openViewer({ mode: "rooms", viewport: { width: 390, height: 844 } });
+  await waitBadges(phone, 4);
+  await phone.evaluate(() => window.__pmViewer.select("convo:live-a"));
+  await drawnRows(phone, 3);
+  OFFICE.sayAfterList = true;
+  await phone.waitForFunction(() => !!document.querySelector(".wv-homecol .wv-homecol-reader [data-new]"), null, { timeout: 75_000 });
+  await phone.click(".wv-homecol .wv-homecol-reader [data-new]");
+  await drawnRows(phone, 4, 5_000);
+  await metaSoon(phone, /^4 statements/);
+  await phone.evaluate(() => document.querySelector(".wv-homecol-meta")?.scrollIntoView({ block: "start" }));
+  console.log(`[pos1623 w52 390] taken: ${JSON.stringify(await colState(phone))}`);
+  await shot(phone, "taken-390");
+  await phone.close();
 });
 
 test("9. no page exception across the page tests", (t) => {
