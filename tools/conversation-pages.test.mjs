@@ -83,14 +83,14 @@ async function bootStubOffice() {
     res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
     if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
     const send = (code, b) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(b)); };
-    // POS-1623: the reader's own read of live-a (?room=), the room as it stands when asked, answered after OFFICE.roomDelayMs (a slow read); every other
-    // room read stays a door the rig doesn't have
+    // POS-1623 (the "rooms" mode only): the reader's own read of live-a (?room=), the room as it stands when asked, answered after OFFICE.roomDelayMs
+    // (a slow read); every other room read stays a door the rig doesn't have. The other modes answer every read as before, below
     if (url.pathname === "/world/conversations" && OFFICE.mode === "rooms" && url.searchParams.get("room") === "live-a") {
       OFFICE.asked.push(url.search);
       const body = roomRead(OFFICE.roomSays);
       return OFFICE.roomDelayMs ? void setTimeout(() => send(200, body), OFFICE.roomDelayMs) : send(200, body);
     }
-    if (url.pathname === "/world/conversations" && url.searchParams.has("room")) { OFFICE.asked.push(url.search); return send(404, { error: "bounce", defect: "no such room in the rig" }); }
+    if (url.pathname === "/world/conversations" && OFFICE.mode === "rooms" && url.searchParams.has("room")) { OFFICE.asked.push(url.search); return send(404, { error: "bounce", defect: "no such room in the rig" }); }
     if (url.pathname === "/world/conversations" && OFFICE.mode === "rooms" && !url.search) {
       OFFICE.asked.push("(list)"); send(200, conversationsBody());
       // a say that lands just after this list read, before the reader's own room read that follows it in the same beat (the office counts one room the
@@ -98,6 +98,7 @@ async function bootStubOffice() {
       if (OFFICE.sayAfterList) { OFFICE.sayAfterList = false; OFFICE.roomSays += 1; }
       return;
     }
+    if (url.pathname === "/world/conversations") { OFFICE.asked.push(url.search); return send(200, conversationsBody()); }
     if (url.pathname === "/ops/whoami") return send(200, { principal: false, household: null, handles: [] });
     res.writeHead(404, { "content-type": "application/json" });
     res.end(JSON.stringify({ error: "bounce", defect: "no such door in the rig" }));
