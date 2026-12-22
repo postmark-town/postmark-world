@@ -1585,8 +1585,8 @@ elsewhere in this law. (Darko, 2026-12-06, POS-1342: capitals for the proper nou
 *"Post should be capital"*.)
 
 **How a Project is named.** Wherever a Project is named in prose, its Tier's circle
-stands in front of its name: ⚫ for Core, 🔵 for Foundations, 🟡 for Experiences. The
-circle is what says a Project is meant, so a short form may follow it (⚫ Release
+stands in front of its name: 🔴 for Core, 🔵 for Foundations, 🟡 for Experiences. The
+circle is what says a Project is meant, so a short form may follow it (🔴 Release
 Cycle is the Project Solidifying the Weekly Release Cycle), and the same words with
 no circle mean the thing itself. An issue keeps its own id and takes no circle.
 (Darko, 2026-12-06: *"I like the tier color system a lot. let's go with that, and
@@ -1672,13 +1672,19 @@ POS-1368/no-splitting-new-projects-made-from: *"there's no splitting allowed and
 you can only create new projects. And it's totally fine to create a new project in
 the middle of shaping a different one."*)
 
-**An upkeep project is not a Project in this sense.** Each Team that needs one keeps
-one upkeep project, to hold its hotfix issues that belong to no Project; it is made
-when the Team's first such issue appears. It has no finish line, stands at no Stage,
-has no Tier and has no Slices; it exists because the tool that tracks the work cannot
-place an issue directly under a Team (Darko, 2026-12-06,
-POS-1368/upkeep-projects-organize-hotfix-issues: *"I think we actually need upkeep
-projects to organize hotfix issues"*).
+**An upkeep project is not a Project in this sense.** Every live Team keeps one
+upkeep project, to hold its hotfix issues that belong to no Project. It has no finish
+line, has no Tier and has no Slices; it stands at Launched for good and never becomes
+Complete. It exists because the tool that tracks the work cannot place an issue
+directly under a Team: it is a project only to that tool, and for the town it is the
+Team itself (Darko, 2026-12-06, POS-1368/upkeep-projects-organize-hotfix-issues: *"I
+think we actually need upkeep projects to organize hotfix issues"*; 2026-12-15,
+POS-1358/upkeeps-stand-at-launched: *"let's move all of the upkeep projects to
+Launched"*, *"the upkeep projects are just for projects that launched, and have an
+upkeep (ongoing maintenance, as a new team)"*; 2026-12-16,
+CORE-207/every-team-has-an-upkeep-with-members: *"give every initiative an upkeep
+project, and put members there"*, *"they are only projects as far as linear taxonomy
+is concerned; for us they are NOMOS Teams"*).
 
 **Picking up a Project.** The aim is that eventually anyone can pick up Projects;
 for now it is up to the Core lead (Darko, 2026-12-06,
@@ -1742,8 +1748,14 @@ HODOS's to say (postmark-blueprints `CORE/HODOS/STAGES/SHAPING.md`) and NOMOS's 
 #### Stage: Implementing
 
 Implementing is the Stage after Shaping, in which something that does not exist
-yet gets built (CORE-207/trace-five, point 4, 2026-12-04). Platform does its
-work.
+yet gets built (CORE-207/trace-five, point 4, 2026-12-04). The Team that best
+understands what is being built does its work, most often Platform; where the
+Project has not named its builder, finding one is that Team's job (Darko,
+2026-12-19, POS-1368/implementing-is-owned-by-the-team-that-knows-the-domain: *"the
+Implementing stage should be owned by whichever Team has the best understanding of
+the build's domain. That tends to be Platform in the majority of cases, but it could
+be Security"*; POS-1368/implementing-finds-its-builder: *"if the builder has not been
+specified, it is officially their job to find that"*).
 
 #### Stage: Integrating
 
@@ -1802,33 +1814,12 @@ Project's Stage then changes to Implementing, and the Implementing Sitting is he
 
 ### Slice
 
-A **Slice** is a Team's whole scope of work on one Project at one Stage, held as one
-issue by that Team's agent lead, with its acceptance. A Slice is at Team scope: work
-narrower than a Team is beneath a Slice and is not one (Darko, 2026-12-11: *"a slice
-must be at team scope, and any further down than a team would be beneath a slice"*).
-
-**Slices follow the Team tree.** The Stage issue of a Project at a Stage is the Slice
-of the Team that owns that Stage: Core's at Shaping, Platform's at Implementing,
-Coordination's at Integrating, Quality's at Testing, Outreach's at Preparing Launch
-(Darko, 2026-12-11: *"So the Shaping Stage is itself a Slice (e.g. <Project>, Core's
-Slice), which can be further broken down into TELOS, NOMOS, HODOS, and LOGOS Slices,
-since each of those is a formal subteam"*). Beneath it stands a Slice for each Team
-under that Team which the Project touches, and beneath one of those, a Slice for a
-Team under it, as deep as the Teams go. At Shaping a Lens gets a Slice only when it
-has real work on the Project (Darko, 2026-12-11, POS-1368/a-lens-slice-only-with-real-work,
-ruled as recommended).
-
-**An issue beneath a Slice is one of two things:** itself a Slice, and then it is the
-Slice of a Team under that Team; or an ordinary issue of the parent Team's (Darko,
-2026-12-11: *"for any subissue to a Team's Slice, if the issue itself is a Slice then
-it is a subteam's Slice, else it is a regular subissue under the parent Team"*). What
-makes an issue a Slice is that it is marked as one, never how deep it sits. Work that
-crosses the Teams under a Stage's Team is ordinary issues of that Team's, beneath its
-Slice.
-
-A Slice is not a Sitting: a Sitting is held on a Slice (§ Sitting). How Slices are
-made, titled, given to their leads and queued is HODOS's and each Stage Team's to say
-(postmark-blueprints `CORE/HODOS/STAGE.md` § Slices), not LOGOS's.
+A **Slice** is an everyday word for one Team's share of a Stage's work on a Project,
+not a locked kind: an issue or a line in the Stage's plan, each with a holder. No mark
+makes something a Slice, and how a Stage's work is split and held is HODOS's and each
+Stage Team's to say (postmark-blueprints `CORE/HODOS/STAGE.md` § Slices), not LOGOS's
+(Darko, 2026-12-20, CORE-237/slices-everyday-story-10-new-shape-story-6-dropped:
+*"slices or lines, call them whatever you want. no locked taxonomy"*).
 
 ### Sitting
 
