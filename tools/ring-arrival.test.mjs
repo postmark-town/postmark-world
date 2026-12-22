@@ -168,4 +168,21 @@ test("a ring whose ANCHOR is off its own ground has no middle to walk to — and
       `${mode} ends on the ell's own ground, not in its notch`);
     assert.equal(t.targetExtent, null);
   }
+
+  // #5545: even the entire approach to the anchor stays in the empty notch.
+  const notch = { x: 80, y: 80 };
+  for (const mode of ["rim", "center"]) {
+    const target = walkTargetFor(L, notch, mode);
+    assert.ok(target, mode);
+    assert.equal(target.targetExtent, null);
+    // The widest span's midpoint is (50,20). Stop just past y=40 on the way there.
+    assert.deepEqual(target.toward, { x: 59.6, y: 39.1 });
+    const dep = { ...target, from: notch, at: 100, targetMarkId: L.id, pace: 60 };
+    const start = positionAt(dep, 100);
+    assert.ok(start.legM > 0);
+    assert.equal(start.arrived, false);
+    const end = positionAt(dep, 999);
+    assert.equal(end.arrived, true);
+    assert.ok(pointWithinMark(end, L));
+  }
 });

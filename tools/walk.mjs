@@ -268,13 +268,40 @@ export function walkTargetFor(mark, from, arrival = WALK_ARRIVAL_DEFAULT) {
 
   const hit = ringEntryAlong(ring, { x: fx, y: fy }, { x: ax, y: ay }, RING_ARRIVAL_INSET_M);
   if (hit) return point(hit.x, hit.y);
-  // The road never met the ring at all (a degenerate ring, or an anchor the
-  // road cannot reach). The anchor is still the mark's own ground if it is
-  // inside; otherwise this mark has no answer and the caller keeps the box.
-  // (A ring whose anchor is off its own ground, a long bent river, therefore
-  // still arrives off the water: where such a walk should end is a design
-  // call of its own, filed for Darko with the measurement, 2026-10-14.)
-  return anchorInside ? point(ax, ay) : null;
+  if (anchorInside) return point(ax, ay);
+
+  // #5545: both ends may lie in the same hollow. Aim through the ring
+  // instead, keeping the usual first crossing and inset on this new road.
+  const inside = ringInteriorPoint(ring);
+  if (!inside) return null;
+  const entry = ringEntryAlong(ring, { x: fx, y: fy }, inside, RING_ARRIVAL_INSET_M) ?? inside;
+  return point(entry.x, entry.y);
+}
+
+// Scan between vertex heights so no ray passes through a vertex. Crossings
+// come in pairs. Prefer the widest span, keeping the first on ties so the
+// destination is independent of the ring's starting vertex and winding.
+function ringInteriorPoint(ring) {
+  const heights = [...new Set(ring.map(p => p.y))].sort((a, b) => a - b);
+  let best = null, width = 0;
+  for (let i = 1; i < heights.length; i++) {
+    const y = (heights[i - 1] + heights[i]) / 2;
+    const xs = [];
+    for (let j = 0; j < ring.length; j++) {
+      const a = ring[j], b = ring[(j + 1) % ring.length];
+      if ((a.y > y) === (b.y > y)) continue;
+      const [lo, hi] = a.y < b.y ? [a, b] : [b, a];
+      xs.push(lo.x + (y - lo.y) * (hi.x - lo.x) / (hi.y - lo.y));
+    }
+    xs.sort((a, b) => a - b);
+    for (let j = 1; j < xs.length; j += 2) {
+      const span = xs[j] - xs[j - 1];
+      if (span <= width) continue;
+      width = span;
+      best = { x: (xs[j - 1] + xs[j]) / 2, y };
+    }
+  }
+  return best && pointInPolygon(best.x, best.y, ring) ? best : null;
 }
 
 /**
