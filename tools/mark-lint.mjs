@@ -162,7 +162,7 @@ const CLASS_ROSTER = new Set(marks.filter(isClassDeclaration).map((m) => String(
 // and a later lane moves them there (settled 2026-10-17, WLD-73 G7), so a
 // `kind:` naming a post class is refused.
 const CLASS_IDX = classIndex(marks.filter((m) => !m._error));
-// a standalone spark's locked radius, read off the class (null where the works are not in hand)
+// a standalone spark's radius, read off the class (null where the works are not in hand): twice it is the most a spark with no room may be (POS-1743)
 const SPARK_RADIUS_M = sparkRadiusM(CLASS_IDX);
 const chainOf = (name) => classChain(CLASS_IDX, String(name)).map((c) => String(c.class));
 const isPostClass = (name) => name !== undefined && chainOf(name).includes("post");

@@ -1,0 +1,89 @@
+# settlement-candle.yml — THE SETTLEMENT'S CANDLE, ON A GITHUB RUNNER (POS-1732).
+#
+# RULED (Darko, 22 December 2026, "1 and 2 are yeses"): "The settlement's tests move off the box … the same tests, all of
+# them, on GitHub's machines instead. If the result doesn't come back right, the box runs them itself as it does today. No
+# new secret is needed."
+#
+# The settlement pushes World main (office deploy/settlement-auto.sh); that push starts this job on exactly the commit it
+# pushed. The office reads this run's PUBLIC metadata back, unauthenticated (office deploy/settlement-candle-remote.mjs), and
+# takes a green only from THIS file, a `push`, this repository, that commit, the newest run and attempt, the job named
+# `candle`, and its two steps named "the box's profile" and "npm run test:candle" both completed success. Rename the job or
+# either step and the office reads no green at all and runs the whole candle itself — safe, but the load comes back.
+# Anything else, a red included, is the box's whole local candle, unchanged.
+#
+# THE SAME TESTS AS THE BOX, NOT suite.yml's. The box runs `npm run test:candle` (no pretest, `[pin]` tests withheld) in a
+# plain `git clone` of the World: no install, so no playwright, so the viewer suites skip by name there (suite.yml § THE
+# BROWSER IS CI'S, NOT THE BOX'S). This job does the same and installs nothing; its profile step FAILS if playwright
+# resolves, because a browser here would be a different selection from the box's. History is whole (fetch-depth 0), as the
+# box's clone is, and the scratch is fresh, as the box's TMPDIR is.
+#
+# PULL REQUESTS TOO, FOR ITS OWN TIMING. A pull request into main or a train runs the same job on the PR's merge commit, so a
+# change to the candle (this file included) shows its Actions time and its verdict before it lands. The office never takes a
+# pull_request run as the settlement's green (it reads `push` only); a PR's superseded runs cancel, a push's never do.
+#
+# SECURITY. `pull_request`, not `pull_request_target`; read-only contents, no secrets, no token used.
+
+name: settlement-candle
+on:
+  push:
+    branches: [main, 'train/**']
+  pull_request:
+    branches: [main, 'train/**']
+
+concurrency:
+  group: settlement-candle-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  candle:
+    name: candle
+    if: github.repository == 'postmark-town/postmark-world'
+    runs-on: ubuntu-latest
+    # Under the office's wait (45 minutes by default): a run still going when the box stops waiting is the box's candle.
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The settlement suites build scratch repos and commit in them as whoever the environment says; on the box that is
+      # the keeper. Present, as there; no private identity.
+      - name: a committer identity, as the box has
+        run: |
+          git config --global user.name "the settlement (Actions)"
+          git config --global user.email "postmark-settlement@users.noreply.github.com"
+
+      # THE PROFILE, MEASURED AND HELD (the office requires this step to have run and passed). It prints what the candle
+      # will run on and refuses when this is not the box's shape: another commit than the push, a shallow history, no
+      # identity, or a playwright the box does not have.
+      - name: the box's profile
+        run: |
+          set -eu
+          echo "commit    $(git rev-parse HEAD)   (pushed: $GITHUB_SHA)"
+          echo "node      $(node --version)   npm $(npm --version)"
+          echo "git       $(git --version)"
+          echo "history   $(git rev-list --count HEAD) commits, shallow=$(git rev-parse --is-shallow-repository), $(git tag | wc -l) tags"
+          echo "identity  $( [ -n "$(git config user.name)" ] && [ -n "$(git config user.email)" ] && echo present || echo ABSENT)"
+          if node -e 'import("playwright").then(() => process.exit(0), () => process.exit(1))'; then pw=present; else pw=absent; fi
+          echo "playwright $pw (the box: absent)"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "::error::checked out another commit than the push"; exit 1; }
+          test "$(git rev-parse --is-shallow-repository)" = false || { echo "::error::a shallow history; the box's clone is whole"; exit 1; }
+          test -n "$(git config user.name)" || { echo "::error::no committer identity"; exit 1; }
+          test "$pw" = absent || { echo "::error::playwright resolves here and not on the box: a different selection"; exit 1; }
+
+      # THE CANDLE, exactly as the box runs it: the same command, in the checkout, with a fresh scratch.
+      - name: npm run test:candle
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/candle-tmp"
+          TMPDIR="$RUNNER_TEMP/candle-tmp" TMP="$RUNNER_TEMP/candle-tmp" TEMP="$RUNNER_TEMP/candle-tmp" \
+            npm run test:candle --silent 2>&1 | tee "$RUNNER_TEMP/candle.tap"
+          echo "skipped by name: $(grep -cE '# SKIP' "$RUNNER_TEMP/candle.tap" || true)"

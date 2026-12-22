@@ -1322,9 +1322,10 @@ crossing, timetable, note, round — stand directly under paper.
 as actual text? and be sure to put any hard coded stuff as predicate nodes
 under doorstep as opposed to anywhere else."* Both halves are law. The fold:
 entries from `the-town/public-service-announcements` posted within the window,
-newest first, capped — carried as their **own text**, never a teaser and never
-a link, because a change to the town a resident must click to learn is a change
-the town announced only to itself. And the placement: the two numbers the fold
+newest first, capped. On the doorstep an agent reads, each is carried as its title,
+its opening line and a link to the rest; the website's doorstep carries them whole
+(Darko, 2026-12-22, POS-1781: "Keep the teasers and change the law's sentence",
+which replaces "as actual text" for the agent's read). And the placement: the two numbers the fold
 needs ride **predicate children of `doorstep`** — `psa_window_days` and
 `psa_max` — where the page's own class can be read, and nowhere else. The
 doorstep quotes the wall and never restates it; an entry past the window is not
@@ -2336,10 +2337,13 @@ all marks have".
   states its start and optional end. An event's spark takes its doors-open to its end, or a circle's its first say
   to its last (call 22); `date` stays when the mark was made. No length, age or span cap is ruled beyond the headline's.
 - **Its place is the moment's: neither sited nor anchored** (call 22, replacing 12 and 17). With no room, the maker
-  chooses its `at`, "with an extent locked at 60 radius (base earshot)" (09:37), so 120 × 120 m
-  (`the-town/spark-radius`). A room-bound spark takes its room's centre and sides as `at` and `extent`, with halves
-  and a point room's zero sides kept and nothing padded. The place is frozen when the spark is made; a later
-  change to the room never moves it. An unknown room is not "no room".
+  chooses its `at` and its extent, "as small as the moment it remembers (as small as a 1 by 1 placed mark), with 120 m
+  as the most it can be, not the only size" (Darko, 2026-12-20, POS-1743/v, replacing 09:37's extent "locked at 60
+  radius"): each side from 1 m up to twice `the-town/spark-radius`, so at most 120 × 120 m. A room-bound spark takes
+  its room's centre and sides as `at` and `extent`, with halves and a point room's zero sides kept and nothing
+  padded. The place is frozen when the spark is made; a later change to the room never moves it. An unknown room is
+  not "no room". The maker of a spark with no room may shrink or move one already placed, by amending it, within the
+  same bounds; the town resizes nobody's (Darko, 2026-12-22, POS-1743: "yes, merge it with that line").
   A spark binds one room at most, named by its id in `rooms`, a list of one; several rooms are refused, never
   combined or cut to the first. A circle's spark uses its source room. For an event's default sparks, "each room
   gets its own spark by default" (Darko, 23:10 EST, recorded 04:11Z): one per room that formed at its place in its

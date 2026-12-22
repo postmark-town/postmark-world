@@ -7,4 +7,4 @@ name: place_radius_m
 default: 60
 ---
 
-With no conversation, a spark stands in a circle of this radius about its at, in metres: the earshot.
+With no conversation, a spark's extent about its at: each side from 1 m up to twice this radius, in metres (the earshot).
