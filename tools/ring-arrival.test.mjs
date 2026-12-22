@@ -186,3 +186,35 @@ test("a ring whose ANCHOR is off its own ground has no middle to walk to — and
     assert.ok(pointWithinMark(end, L));
   }
 });
+
+test("#5545: no departure on an unusable ring at initial aim or retarget", () => {
+  const broken = { ...TERRACE, points: [[0, 0], [10, 10], [20, 20]], at: { x: 10, y: 10 } };
+  const ledger = [];
+  // Model the Office write boundary: no line until the final aim succeeds.
+  // Give the retarget a good first answer to catch reuse of that stale aim.
+  function depart(mode, initial, afterDeposit) {
+    let from = FROM;
+    let target = walkTargetFor(initial, from, mode);
+    if (afterDeposit) {
+      from = { x: 15, y: 12 };
+      target = walkTargetFor(afterDeposit, from, mode);
+    }
+    const mark = afterDeposit ?? initial;
+    ledger.push(formatDeparture({
+      handle: "wright", from, at: 100, pace: 60, targetMarkId: mark.id,
+      toward: target?.toward ?? mark.at, targetExtent: target ? null : mark.extent,
+      iso: "2026-09-11T12:00:00.000Z",
+    }));
+  }
+  const refusal = { code: 422, defect: /no verified interior/ };
+  for (const mode of ["rim", "center"]) {
+    assert.throws(() => depart(mode, broken), refusal);
+    assert.throws(() => depart(mode, TERRACE, broken), refusal);
+    assert.throws(() => depart(mode, { ...broken, points: [[0, 0], [1, 1]] }), refusal);
+    assert.throws(() => depart(mode, { ...broken, points: [[0, 0], null, [2, 1]] }), refusal);
+  }
+  assert.deepEqual(ledger, []);
+  depart("rim", TERRACE);
+  depart("rim", { ...TERRACE, points: undefined });
+  assert.equal(ledger.length, 2);
+});

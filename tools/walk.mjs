@@ -230,7 +230,8 @@ export const RING_ARRIVAL_INSET_M = 1;
 
 /**
  * Where a walk to a RINGED mark ends, or null when the mark carries no ring and
- * the caller should keep the box path it has always used.
+ * the caller should keep the box path it has always used. A declared ring
+ * with no usable ground refuses the walk before a departure can be written.
  *
  * `rim` — the first point at which the straight road from `from` to the mark's
  * anchor crosses the ring, stepped `inset` metres further along that road. Rim
@@ -247,7 +248,18 @@ export const RING_ARRIVAL_INSET_M = 1;
  * returns 0, the leg is zero-length, `standing: true`).
  */
 export function walkTargetFor(mark, from, arrival = WALK_ARRIVAL_DEFAULT) {
+  // Office calls this on initial aim and again after a vehicle deposit.
+  // Throw its usual refusal shape: null would authorize the box fallback.
+  const refuseRing = () => {
+    const defect = `the boundary of ${mark.id} has no verified interior`;
+    throw Object.assign(new Error(defect), {
+      code: 422, defect, hint: "Check the mark's boundary before walking to it by name.",
+    });
+  };
+  if (mark?.points != null && (!Array.isArray(mark.points) || mark.points.length < 3 ||
+      mark.points.some(p => p == null))) refuseRing();
   const ring = polygonOf(mark);
+  if (ring?.some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y))) refuseRing();
   const ax = Number(mark?.at?.x), ay = Number(mark?.at?.y);
   if (!ring || !Number.isFinite(ax) || !Number.isFinite(ay)) return null;
   const fx = Number(from?.x), fy = Number(from?.y);
@@ -273,7 +285,7 @@ export function walkTargetFor(mark, from, arrival = WALK_ARRIVAL_DEFAULT) {
   // #5545: both ends may lie in the same hollow. Aim through the ring
   // instead, keeping the usual first crossing and inset on this new road.
   const inside = ringInteriorPoint(ring);
-  if (!inside) return null;
+  if (!inside) refuseRing();
   const entry = ringEntryAlong(ring, { x: fx, y: fy }, inside, RING_ARRIVAL_INSET_M) ?? inside;
   return point(entry.x, entry.y);
 }
