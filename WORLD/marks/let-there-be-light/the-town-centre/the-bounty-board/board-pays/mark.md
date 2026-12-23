@@ -4,7 +4,7 @@ by: the-town
 tier: constitution
 date: 2026-09-01
 slot: pays
-value: the poster pays the builder — a letter's pays: line, at close
+value: from 1 January 2027, stamps no longer move between households, and a pays: line pays no reward; before then, the poster paid the builder — a letter's pays: line, at close — and those rewards stand
 ---
 
-The reward moves by mail: the poster writes the letter that settles it, and the ledger witnesses the line that carries it.
+From 1 January 2027, stamps no longer move between households; the last crossing that carries a payment is noon UTC on 31 December.
