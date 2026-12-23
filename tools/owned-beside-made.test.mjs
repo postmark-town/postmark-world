@@ -17,7 +17,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  MINE_PAGE_SIZE, OWNED_UNREAD_NOTE, draftMarkIds, markColumnParts, minePageCount, ownedRowAsRecord, portfolioIdSets,
+  MINE_PAGE_SIZE, OWNED_UNREAD_NOTE, draftMarkIds, markColumnParts, mineForSight, minePageCount, ownedRowAsRecord, portfolioIdSets, servedOwnerOf,
   residentById, residentMineMarks, walkMinePages,
 } from "../spectator/viewer.mjs";
 import { markIcons } from "../spectator/mark-icons.mjs";
@@ -79,18 +79,71 @@ test("drawable rows: a received thing carries its served owner in the record's o
   const received = mine.marks.get(RECEIVED.id);
   assert.ok(received, "a placed received thing is drawable");
   assert.equal(received.by, "reed-warbler", "its maker is unchanged");
-  assert.equal(ownedBy(received), "moss-tern", "its owner reads as the record's `owned_by`, from the row the office served");
+  assert.equal(servedOwnerOf(received), "moss-tern", "it keeps the owner the office served");
+  assert.equal(ownedBy(residentById({}, mine.marks).get(RECEIVED.id)), "moss-tern", "and is said with it, as the record's `owned_by`");
   assert.ok(mine.unplaced.includes(RECEIVED_HELD.id), "a thing made in hand and held has no place: named, not drawn");
-  // the maker's own rows gain no owner: nothing is worked out from a maker
-  assert.equal(ownedBy(mine.marks.get(GIVEN.id)), null);
-  assert.equal(ownedBy(mine.marks.get(KEPT.id)), null);
+  // the maker's own rows carry no served owner: nothing is worked out from a maker
+  for (const id of [GIVEN.id, KEPT.id]) {
+    assert.equal(servedOwnerOf(mine.marks.get(id)), null);
+    assert.equal(ownedBy(residentById({}, mine.marks).get(id)), null);
+  }
   // a thing owned AND backed is on both shelves; its owned row is the one drawn, so it says whose it is
   const both = { ...RECEIVED, id: "reed-warbler/a-shared-bell" };
   const twice = residentMineMarks({ backed: [{ ...both, yours: false }], owned: [both] });
-  assert.equal(ownedBy(twice.marks.get(both.id)), "moss-tern");
+  assert.equal(ownedBy(residentById({}, twice.marks).get(both.id)), "moss-tern");
   // the projection is pure and conservative
   assert.deepEqual(ownedRowAsRecord({ id: "x/y", by: "x" }), { id: "x/y", by: "x" }, "no owner served: nothing gained");
-  assert.equal(ownedRowAsRecord({ id: "x/y", by: "x", owner: "a", owned_by: "b" }).owned_by, "b", "a printed owner is kept");
+  assert.equal(ownedRowAsRecord({ id: "x/y", by: "x", owned_by: "b" }, "a").owned_by, "a", "the served (current) owner says whose it is now");
+  assert.equal(ownedBy(ownedRowAsRecord({ id: "x/y", by: "x" }, "x")), null, "a served owner who is its maker prints nothing (the record's convention)");
+});
+
+test("A THING GIVEN SINCE THE SETTLEMENT, IN SIGHT: the read's record keeps everything it says but who owns it now, which the served owner says", () => {
+  // the read's records: one printed with a PREVIOUS owner (Lantern Row's pica, before it came here), one printed with NONE (given by its
+  // maker since the settlement) — both now owned by this household, as the owned shelf served
+  const CUP = { id: "reed-warbler/a-green-cup", by: "reed-warbler", household: "reed-warbler", kind: "thing", tier: "market", body: "a green cup", at: { x: 40, y: 2 }, extent: { w: 1, h: 1 }, owned_by: "pica" };
+  const BOWL = { id: "reed-warbler/a-clay-bowl", by: "reed-warbler", household: "reed-warbler", kind: "thing", tier: "market", body: "a clay bowl", at: { x: -3, y: 22 }, extent: { w: 1, h: 1 } };
+  const KEPT_RECORD = { ...KEPT, household: "moss-tern", extent: { w: 1, h: 1 } };
+  const records = { [CUP.id]: CUP, [BOWL.id]: BOWL, [KEPT.id]: KEPT_RECORD };
+  const frozen = JSON.stringify(records);
+  const portfolio = { published: [KEPT], owned: [
+    { id: CUP.id, by: "reed-warbler", owner: "ink-wren", kind: "thing", body: "a green cup", at: { x: 40, y: 2 }, stamps: 0 },
+    { id: BOWL.id, by: "reed-warbler", owner: "moss-tern", kind: "thing", body: "a clay bowl", at: { x: -3, y: 22 }, stamps: 0 },
+  ] };
+  const mine = residentMineMarks(portfolio).marks;
+  const byId = residentById({ records }, mine);
+  const cup = byId.get(CUP.id), bowl = byId.get(BOWL.id);
+  assert.equal(ownedBy(cup), "ink-wren", "a previous printed owner gives way to the served current one");
+  assert.equal(ownedBy(bowl), "moss-tern", "no printed owner: the served current one");
+  for (const [said, record] of [[cup, CUP], [bowl, BOWL]]) {
+    const { owned_by: _o, ...rest } = record;
+    const { owned_by: _p, ...kept } = said;
+    assert.deepEqual(kept, rest, `${record.id}: its maker, words, place and footprint are the record's, untouched`);
+    assert.equal(said.by, "reed-warbler", "the maker never moves");
+  }
+  assert.equal(JSON.stringify(records), frozen, "the read's records are never mutated");
+  assert.equal(byId.get(KEPT.id), KEPT_RECORD, "a record with no served owner is the record itself, the same object");
+  // THE OUTSIDER LENS: what a stranger sees carries no household-only title — its rows lose the served owner, and the record says what it printed
+  const seen = new Set([CUP.id, BOWL.id, KEPT.id]);
+  const lensed = residentById({ records }, mineForSight(true, mine, seen));
+  assert.equal(ownedBy(lensed.get(CUP.id)), "pica", "under the lens: the printed owner, never the household's served one");
+  assert.equal(ownedBy(lensed.get(BOWL.id)), null);
+  for (const row of mineForSight(true, mine, seen).values()) assert.equal(servedOwnerOf(row), null);
+  assert.equal(mineForSight(false, mine, seen), mine, "without the lens: the household's own rows, as they are");
+  // A DOOR BEFORE THE SHELF: no owned rows, no served owner, every record exactly the record
+  const legacy = residentById({ records }, residentMineMarks({ published: [KEPT] }).marks);
+  for (const id of Object.keys(records)) assert.equal(legacy.get(id), records[id], `${id}: the record itself`);
+});
+
+test("on a phone, the unread owner record is said where the reader is: the map's own line, and an open column that says whose a thing is", () => {
+  // the map's side line (paintLensNote) takes the note whenever the Telling cannot be seen, whatever the owned shelf holds
+  assert.match(VIEWER, /function ownedUnreadQualifies\(\) \{\s*\n\s*return !!state\.portfolio\?\.owned_unavailable && !tellingShows\(\);/);
+  assert.match(VIEWER, /const line = \[lensNoteOf\(readCache\.get\(residentStandpointKey\(null, state\.handle\)\)\), ownedUnreadQualifies\(\) \? OWNED_UNREAD_NOTE : ""\]/);
+  // and an open column says it beside the title it states, and repaints when that changes
+  assert.match(VIEWER, /const ownedQualified = ownedUnreadQualifies\(\) && \(icons\.some\(\(i\) => i\.key === "yours"\) \|\| facts\.some\(\(f\) => f\.label === "owned by"\)\);/);
+  assert.match(VIEWER, /if \(ownedQualified\) facts\.push\(\{ label: "owner record", value: OWNED_UNREAD_NOTE \}\);/);
+  assert.match(VIEWER, /where\.detail, ownedQualified \? "owner-unread" : "",/);
+  // the desk keeps its note in the Telling, unchanged
+  assert.match(VIEWER, /if \(state\.portfolio\?\.owned_unavailable\)\s*\n\s*notes\.push\(OWNED_UNREAD_NOTE\);/);
 });
 
 test("the column says whose it is: a received thing 'owned by you', a given one by its new owner, a kept one says nothing", () => {

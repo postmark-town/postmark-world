@@ -61,6 +61,10 @@ const FAR = "rig-reed/a-far-bell";
 const GIVEN = "rig-wren/a-reed-chair";
 const KEPT = "rig-moss/a-tern-lamp";
 const BACKED = "rig-pica/an-arch";
+// GIVEN SINCE THE SETTLEMENT, IN SIGHT (the FIX round): the read's record prints a PREVIOUS owner, or none, while the owned shelf serves the
+// household's current one — the cup was Lantern Row's (rig-pica) at the settlement and is rig-wren's now; the bowl was given by its maker since
+const CUP = "rig-reed/a-green-cup";
+const BOWL = "rig-reed/a-clay-bowl";
 const near = (dx, dy) => ({ x: HERE.x + dx, y: HERE.y + dy });
 const thing = (id, by, at, body, extra = {}) => ({ id, by, household: by, kind: "thing", tier: "market", at, extent: { w: 1, h: 1 }, body, ...extra });
 // the read's records: the settlement prints `owned_by` only where the owner is not the maker (tools/mark-kind.mjs § ownedBy)
@@ -69,6 +73,8 @@ const RECORDS = {
   [GIVEN]: thing(GIVEN, HOUSEMATE, near(-8, 5), "A reed chair, given to Lantern Row.", { owned_by: OTHER }),
   [KEPT]: thing(KEPT, ACTOR, near(3, -7), "A tern lamp, kept."),
   [BACKED]: thing(BACKED, OTHER, near(-5, -6), "An arch Tern Hollow stamped."),
+  [CUP]: thing(CUP, GIVER, near(11, -3), "A green cup, given twice.", { owned_by: OTHER }),
+  [BOWL]: thing(BOWL, GIVER, near(-11, -2), "A clay bowl, given since the settlement."),
 };
 // ── THE WORLD IS INVENTED TOO (tools/mine-stands-out.test.mjs § WLD-119 B1): a frame, one region ring around the yard (the ground the
 // read's records need), and the things above, served through the server's WORLD_DIR seam with empty ledgers, so no real house, walk
@@ -99,7 +105,7 @@ const READ = {
   handle: ACTOR,
   standpoint: { x: HERE.x, y: HERE.y, name: "the rig's yard", stance: "embodied", handle: ACTOR },
   within: [],
-  nearby: [nearbyRow(RECEIVED, "NE"), nearbyRow(GIVEN, "SW"), nearbyRow(KEPT, "N"), nearbyRow(BACKED, "NW")],
+  nearby: [nearbyRow(RECEIVED, "NE"), nearbyRow(GIVEN, "SW"), nearbyRow(KEPT, "N"), nearbyRow(BACKED, "NW"), nearbyRow(CUP, "E"), nearbyRow(BOWL, "W")],
   records: { ...Object.fromEntries(townRegionMarks(MARKS).map((m) => [m.id, m])), ...RECORDS },
   present: { radius_m: 120, residents: [] },
   actions: [],
@@ -112,13 +118,13 @@ const PORTFOLIO = {
   drafts: [], docket: [],
   published: [row(GIVEN), row(KEPT)],
   backed: [row(BACKED, { yours: false, stamps: 3 })],
-  owned: [row(RECEIVED, { owner: ACTOR }), row(FAR, { by: GIVER, owner: ACTOR })],
-  counts: { drafts: 0, docket: 0, published: 2, backed: 1, owned: 2 }, complete: true,
+  owned: [row(RECEIVED, { owner: ACTOR }), row(FAR, { by: GIVER, owner: ACTOR }), row(CUP, { owner: HOUSEMATE }), row(BOWL, { owner: ACTOR })],
+  counts: { drafts: 0, docket: 0, published: 2, backed: 1, owned: 4 }, complete: true,
 };
 const OWNED_UNREAD = "the office's record of who owns what now could not be read, so `owned` is what the last settlement printed (`owned_by`), and a thing made in hand is not on it: this is not an answer that nothing else was given to you";
 const CONVERSATIONS = { now: "2026-12-23T03:00:00.000Z", earshot_m: 45, fade_minutes: 20, close_minutes: 30, live: [], closed: [] };
 
-let ownerRecordUnread = false;
+let ownerRecordUnread = false, ownedEmpty = false;
 async function bootStubOffice() {
   const port = await freePort();
   const asked = [];
@@ -144,7 +150,10 @@ async function bootStubOffice() {
     // nobody has walked in the rig: the window's shape as tools/lately-more-on-the-page.test.mjs's stub answers it, empty
     if (url.pathname === "/world2/walks") return send({ what: "the departures the record holds inside the window you asked for, oldest first", order: "the record's own append order",
       count: 0, window: { since: url.searchParams.get("since") ?? "", last: null, count_all: 0, note: "a window FILTERS; it never re-sorts" }, evaluated_at: new Date().toISOString(), walks: [] });
-    if (url.pathname === "/world/my-marks") return send({ ...PORTFOLIO, ...(ownerRecordUnread ? { owned_unavailable: OWNED_UNREAD } : {}) });
+    if (url.pathname === "/world/my-marks") return send({ ...PORTFOLIO,
+      // the empty fallback: an unread owner record with nothing printed on the shelf
+      ...(ownedEmpty ? { owned: [], counts: { ...PORTFOLIO.counts, owned: 0 } } : {}),
+      ...(ownerRecordUnread ? { owned_unavailable: OWNED_UNREAD } : {}) });
     if (url.pathname === `/stamps/${ACTOR}`) return send({ handle: ACTOR, balance: 5 });
     res.writeHead(404, { "content-type": "application/json" });
     res.end(JSON.stringify({ error: "bounce", defect: "no such door in the rig" }));
@@ -229,6 +238,8 @@ async function columnFor(page, id, { until = null } = {}) {
     for (const dt of col?.querySelectorAll(".wv-homecol-facts dt") ?? []) facts[dt.textContent.trim()] = dt.nextElementSibling?.textContent.replace(/\s+/g, " ").trim() ?? "";
     return {
       open: !!col && !col.hidden,
+      kicker: col?.querySelector(".wv-homecol-kicker")?.textContent.trim() ?? "",
+      description: col?.textContent.replace(/\s+/g, " ").trim() ?? "",
       title: col?.querySelector(".wv-homecol-title")?.textContent.trim() ?? "",
       icons: [...(col?.querySelectorAll(".wv-homecol-icon .wv-ic") ?? [])].map((e) => [...e.classList].find((c) => c.startsWith("ic-"))),
       meanings: [...(col?.querySelectorAll(".wv-homecol-icon-meaning") ?? [])].map((e) => e.textContent.trim()),
@@ -241,6 +252,18 @@ const shot = async (page, name) => {
   mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: join(SHOTS, `${name}.png`) });
 };
+/** Is an element holding `words` ON SCREEN: laid out, visible, inside the viewport, and the topmost thing at its centre (nothing covers it)? */
+const onScreen = (page, selector, words) => page.evaluate(([sel, w]) => {
+  const el = [...document.querySelectorAll(sel)].find((e) => e.textContent.includes(w));
+  if (!el) return { found: false };
+  const r = el.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + Math.min(r.height / 2, 10);
+  const hit = document.elementFromPoint(x, y);
+  return { found: true, hidden: el.closest("[hidden]") !== null, visible: getComputedStyle(el).visibility === "visible" && r.width > 0 && r.height > 0,
+    inViewport: r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, topmost: !!hit && (hit === el || el.contains(hit)),
+    rect: [r.left, r.top, r.width, r.height].map(Math.round) };
+}, [selector, words]);
+const seen = (s) => s.found && !s.hidden && s.visible && s.inViewport && s.topmost;
 const drawn = (page, id) => page.evaluate((x) => !!document.querySelector(`#wv-overlay [data-id="${x}"]`), id);
 
 for (const vp of [{ name: "desktop", width: 1400, height: 900 }, { name: "phone", width: 390, height: 844 }]) {
@@ -276,6 +299,18 @@ for (const vp of [{ name: "desktop", width: 1400, height: 900 }, { name: "phone"
       assert.equal(kept.facts["owned by"], undefined, `kept by its maker: no owner line: ${JSON.stringify(kept.facts)}`);
       const far = await columnFor(page, FAR, { until: "bell" });
       assert.equal(far.facts["owned by"], "you", `out of sight, its owner is the portfolio row's: ${JSON.stringify(far.facts)}`);
+
+      // GIVEN SINCE THE SETTLEMENT, IN SIGHT: the read's record keeps its maker, words and place; who owns it now is the served owner's
+      for (const id of [CUP, BOWL]) assert.ok(await drawn(page, id), `${id} is drawn where its record places it`);
+      const cup = await columnFor(page, CUP, { until: "green cup" });
+      assert.equal(cup.facts["owned by"], HOUSEMATE, `the printed previous owner (rig-pica) gives way to the current one: ${JSON.stringify(cup.facts)}`);
+      assert.equal(cup.kicker.toLowerCase(), GIVER, "its maker is still the column's kicker");
+      assert.ok(cup.description.includes("A green cup, given twice."), "and its words are its maker's: " + cup.description);
+      assert.ok(cup.icons.includes("ic-yours"), "the household's own now");
+      await shot(page, `${vp.name}-in-sight-current-owner`);
+      const bowl = await columnFor(page, BOWL, { until: "clay bowl" });
+      assert.equal(bowl.facts["owned by"], "you", `printed with no owner, owned by you now: ${JSON.stringify(bowl.facts)}`);
+      assert.equal(bowl.kicker.toLowerCase(), GIVER);
       assert.deepEqual(errors, [], "the page threw: " + errors.join(" | "));
     } finally { await page.close(); }
   });
@@ -290,8 +325,16 @@ test("1400: an office that could not read who owns what now says so on the page,
       .catch(() => {});
     const tallies = await page.evaluate(() => [...document.querySelectorAll(".wv-tallies")].map((e) => e.textContent));
     assert.ok(tallies.some((t) => t.includes(OWNED_UNREAD_NOTE)), `the Telling says the owner record was unread: ${JSON.stringify(tallies)}`);
-    // and it is ON SCREEN: at a desk the Telling opens folded, so a reader opens it with its toggle (a real click), as a person does
-    if (await page.evaluate(() => !!document.querySelector(".wv-main")?.classList.contains("is-telling-collapsed"))) await page.click(".wv-telling-toggle");
+    // WHILE THE TELLING IS FOLDED (a desk opens it folded) its note cannot be seen, so the map's own line says it, on screen
+    const folded = await page.evaluate(() => !!document.querySelector(".wv-main")?.classList.contains("is-telling-collapsed"));
+    if (folded) {
+      await page.waitForFunction((w) => [...document.querySelectorAll(".wv-lens-note")].some((e) => !e.hidden && e.textContent.includes(w)), OWNED_UNREAD_NOTE, { timeout: 15_000 }).catch(() => {});
+      const line = await onScreen(page, ".wv-map .wv-lens-note", OWNED_UNREAD_NOTE);
+      assert.ok(seen(line), `the folded desk shows the unread line at the map's side: ${JSON.stringify(line)}`);
+      await shot(page, "desktop-owner-record-unread-folded");
+    }
+    // and in the Telling ON SCREEN: a reader opens it with its toggle (a real click), as a person does
+    if (folded) await page.click(".wv-telling-toggle");
     await page.waitForFunction((note) => [...document.querySelectorAll(".wv-telling-pane:not([hidden]) .wv-tallies")].some((e) => {
       const r = e.getBoundingClientRect();
       return e.textContent.includes(note) && r.width > 0 && r.height > 0 && getComputedStyle(e).visibility === "visible" && r.left < innerWidth && r.right > 0;
@@ -301,7 +344,67 @@ test("1400: an office that could not read who owns what now says so on the page,
     await page.evaluate((note) => [...document.querySelectorAll(".wv-telling-pane:not([hidden]) .wv-tallies")].find((e) => e.textContent.includes(note))?.scrollIntoView({ block: "center" }), OWNED_UNREAD_NOTE);
     await page.waitForTimeout(300);
     assert.ok((await page.evaluate((id) => window.__pmViewer.iconsOf(id), RECEIVED)).includes("yours"), "and what the office did print is still the household's");
+    // the Telling open, its note is the one place it is said: the map's line no longer repeats it
+    assert.equal(await page.evaluate((w) => [...document.querySelectorAll(".wv-lens-note")].some((e) => !e.hidden && e.textContent.includes(w)), OWNED_UNREAD_NOTE), false,
+      "with the Telling shown, the note is not said twice");
     await shot(page, "desktop-owner-record-unread");
     assert.deepEqual(errors, [], "the page threw: " + errors.join(" | "));
   } finally { await page.close(); ownerRecordUnread = false; }
+});
+
+// ── ON A PHONE (the FIX round): below 720px the viewer hides the Telling (`.wv-nav, .wv-view { display:none }`), so its note is never
+// seen there. The unread owner record is said on the phone's own presentation instead: the map's side line, and an open column that
+// states whose a thing is (the open column covers the map). Text in hidden DOM does not count: each is asserted ON SCREEN.
+test("390: an unread owner record is said on the phone's map line, and in an open column that says whose a thing is", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  ownerRecordUnread = true;
+  const { page, errors } = await openPage({ width: 390, height: 844 });
+  try {
+    assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".wv-view")).display), "none", "the phone layout hides the Telling");
+    await page.waitForFunction((w) => [...document.querySelectorAll(".wv-lens-note")].some((e) => !e.hidden && e.textContent.includes(w)), OWNED_UNREAD_NOTE, { timeout: 30_000 }).catch(() => {});
+    const line = await onScreen(page, ".wv-map .wv-lens-note", OWNED_UNREAD_NOTE);
+    assert.ok(seen(line), `the map's line says it, on screen: ${JSON.stringify(line)}`);
+    await shot(page, "phone-owner-record-unread-map-line");
+    // an open column (the page's own selection instrument, not a map press) covers the map: it says it too, beside its title
+    const col = await columnFor(page, RECEIVED, { until: "blue jug" });
+    assert.equal(col.facts["owned by"], "you");
+    assert.equal(col.facts["owner record"], OWNED_UNREAD_NOTE, `the column qualifies the title it states: ${JSON.stringify(col.facts)}`);
+    // brought into view inside the column as a reader scrolls it (a scroll, not a press), then on screen
+    await page.evaluate(() => [...document.querySelectorAll(".wv-homecol-facts dt")].find((dt) => dt.textContent.trim() === "owner record")?.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(300);
+    const fact = await onScreen(page, ".wv-homecol-facts dd", OWNED_UNREAD_NOTE);
+    assert.ok(seen(fact), `the column's qualification is on screen: ${JSON.stringify(fact)}`);
+    await shot(page, "phone-owner-record-unread-column");
+    // a thing whose title the column does not state (the backed arch: not yours, no owner line) gains no such line
+    const arch = await columnFor(page, BACKED, { until: "arch" });
+    assert.equal(arch.facts["owner record"], undefined, `no title stated, nothing to qualify: ${JSON.stringify(arch.facts)}`);
+    assert.deepEqual(errors, [], "the page threw: " + errors.join(" | "));
+  } finally { await page.close(); ownerRecordUnread = false; }
+});
+
+test("390: the empty fallback — an unread owner record with nothing on the shelf is still said, on screen", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  ownerRecordUnread = true; ownedEmpty = true;
+  const { page, errors } = await openPage({ width: 390, height: 844 });
+  try {
+    await page.waitForFunction((w) => [...document.querySelectorAll(".wv-lens-note")].some((e) => !e.hidden && e.textContent.includes(w)), OWNED_UNREAD_NOTE, { timeout: 30_000 }).catch(() => {});
+    const line = await onScreen(page, ".wv-map .wv-lens-note", OWNED_UNREAD_NOTE);
+    assert.ok(seen(line), `an empty shelf read unread still says so, on screen: ${JSON.stringify(line)}`);
+    assert.ok(!(await page.evaluate((id) => window.__pmViewer.iconsOf(id), FAR)).includes("yours"), "nothing was served, so nothing out of sight is made the household's");
+    await shot(page, "phone-owner-record-unread-empty");
+    assert.deepEqual(errors, [], "the page threw: " + errors.join(" | "));
+  } finally { await page.close(); ownerRecordUnread = false; ownedEmpty = false; }
+});
+
+test("390: a read owner record says nothing extra on the phone (the line is the outsider lens's alone, and it is off)", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  ownerRecordUnread = false;
+  const { page, errors } = await openPage({ width: 390, height: 844 });
+  try {
+    await page.waitForTimeout(1500);
+    assert.equal(await page.evaluate((w) => [...document.querySelectorAll(".wv-lens-note")].some((e) => !e.hidden && e.textContent.includes(w)), OWNED_UNREAD_NOTE), false, "no unread line when it was read");
+    const col = await columnFor(page, RECEIVED, { until: "blue jug" });
+    assert.equal(col.facts["owner record"], undefined, `no qualification when it was read: ${JSON.stringify(col.facts)}`);
+    assert.deepEqual(errors, [], "the page threw: " + errors.join(" | "));
+  } finally { await page.close(); }
 });

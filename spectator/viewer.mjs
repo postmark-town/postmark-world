@@ -8639,22 +8639,48 @@ export function residentMineMarks(portfolio = {}) {
       const at = row.at;
       if (!at || !Number.isFinite(at.x) || !Number.isFinite(at.y)) { unplaced.push(row.id); continue; }
       if (Math.abs(at.x) > MINE_SENTINEL_M || Math.abs(at.y) > MINE_SENTINEL_M) { sentinel.push(row.id); continue; }
-      marks.set(row.id, list === "owned" ? ownedRowAsRecord(row) : { ...row });
+      marks.set(row.id, list === "owned" ? withServedOwner(row) : { ...row });
     }
   }
   return { marks, unplaced, sentinel, complete: portfolio.complete !== false };
 }
 
 /**
- * AN OWNED ROW, IN THE RECORD'S OWN WORDS (CORE-351). The office's owned row names its maker (`by`, unchanged) and its `owner`
- * beside it, one of this household's residents (office world.mjs § ownedRowOf). The record says the same fact as `owned_by`,
- * printed only when the owner is not the maker (tools/mark-kind.mjs § ownedBy), which an owned row never is. So the row carries
- * its served owner under that name, and the column's existing "owned by" line reads it; nothing is worked out from the maker. A
- * row that already carries `owned_by` keeps it; one with no `owner` gains nothing. Pure.
+ * WHO OWNS IT NOW, AS THE OFFICE SERVED IT (CORE-351). The office's owned row names its maker (`by`, unchanged) and its `owner`
+ * beside it, one of this household's residents, judged by the office's kept record of who owns what (office world.mjs §
+ * ownedRowOf). That is the CURRENT owner; the record's printed `owned_by` is the last settlement's, and a gift since then is not on
+ * it yet. So an owned row keeps its served owner under SERVED_OWNER (a mark of the household's own read, never a record field),
+ * and residentById lays it over the read's record of the same thing, in sight or not. Only the `owned` shelf carries it: nothing is
+ * worked out from a maker, and the maker's own rows carry none. Under the outsider lens it is stripped (mineForSight), because it
+ * is the household's own read of its title and a stranger has no such read.
  */
-export function ownedRowAsRecord(row = {}) {
+export const SERVED_OWNER = "served_owner";
+/** An owned row with its served owner kept under SERVED_OWNER; a row with no `owner` gains nothing. Pure. */
+export function withServedOwner(row = {}) {
   const owner = typeof row?.owner === "string" ? row.owner.trim() : "";
-  return owner && !ownedBy(row) ? { ...row, owned_by: owner } : { ...row };
+  return owner ? { ...row, [SERVED_OWNER]: owner } : { ...row };
+}
+/** The served owner a row carries (only an owned row does), or null. */
+export const servedOwnerOf = (row) => {
+  const v = row?.[SERVED_OWNER];
+  return typeof v === "string" && v.trim() ? v.trim() : null;
+};
+/** A row without its served owner: the same object when it carries none (so an outsider's rows are the rows they always were). Pure. */
+export const withoutServedOwner = (row) => {
+  if (!row || !Object.hasOwn(row, SERVED_OWNER)) return row;
+  const { [SERVED_OWNER]: _served, ...rest } = row;
+  return rest;
+};
+/**
+ * A RECORD, SAID AS THE HOUSEHOLD'S OWN READ HAS ITS TITLE (CORE-351). With a served owner, a copy with `owned_by` set to it (the
+ * record's own word, which the column's "owned by" line reads) and every other field the record's own: its maker, words, place
+ * and geometry are untouched, and the input is never mutated. The record's convention holds: `owned_by` is printed only when the
+ * owner is not the maker. Without one, the record as it is. Pure.
+ */
+export function ownedRowAsRecord(record = {}, served = servedOwnerOf(record)) {
+  const base = withoutServedOwner(record) ?? {};
+  if (!served || served === base.by || ownedBy(base) === served) return base === record ? { ...record } : base;
+  return { ...base, owned_by: served };
 }
 
 /** The page's words when the office says its owner record was unread (`owned_unavailable`): what was given may be missing some. */
@@ -8822,7 +8848,8 @@ export const mineForSight = (outsider, mine, seen = null) => {
   if (!outsider) return mine;
   const kept = new Map();
   if (!seen) return kept;
-  for (const [id, row] of mine ?? []) if (seen.has(id)) kept.set(id, row);
+  // a kept row loses its served owner (CORE-351): who owns it now is the household's own read, and a stranger has none
+  for (const [id, row] of mine ?? []) if (seen.has(id)) kept.set(id, withoutServedOwner(row));
   return kept;
 };
 /** The ids a sight of the town's record holds, for mineForSight; null with no record in hand. Pure. */
@@ -8846,8 +8873,14 @@ export const foldForSight = ({ trueWorld = null, myWorld = null } = {}, outsider
 
 export function residentById(read = {}, mine = new Map()) {
   const byId = new Map();
-  for (const [id, row] of mine) byId.set(id, row);
-  for (const [id, record] of Object.entries(read.records ?? {})) byId.set(id, record);
+  // a row of the household's own read, said with its served owner when it has one (CORE-351); every other row exactly as it was
+  for (const [id, row] of mine) byId.set(id, servedOwnerOf(row) ? ownedRowAsRecord(row) : row);
+  // THE READ'S RECORD WINS — and keeps winning for everything it says but who owns the thing now (CORE-351): where the household's
+  // own owned row served a current owner for the same thing, a copy of the record says that owner; nothing else of it changes
+  for (const [id, record] of Object.entries(read.records ?? {})) {
+    const served = servedOwnerOf(mine.get(id));
+    byId.set(id, served ? ownedRowAsRecord(record, served) : record);
+  }
   return byId;
 }
 
@@ -16478,6 +16511,10 @@ export function mountViewer(appEl) {
       ownedWord: (owner) => (owner === hands.for ? "you" : owner),
       ambient: isAmbientMark(mark, byId), thingLinks: true,
     });
+    // CORE-351: a thing whose title this column says ("yours", or "owned by") is qualified in the column itself while the owner
+    // record is unread and the Telling cannot be seen: on a phone the open column covers the map, and its line, from view
+    const ownedQualified = ownedUnreadQualifies() && (icons.some((i) => i.key === "yours") || facts.some((f) => f.label === "owned by"));
+    if (ownedQualified) facts.push({ label: "owner record", value: OWNED_UNREAD_NOTE });
     const tokens = [
       ...(occupantsOf(liveOccupancy()).get(id) ?? []).map((h) => {
         const f = faceOf(h);
@@ -16495,7 +16532,7 @@ export function mountViewer(appEl) {
     return {
       // the key carries everything that changes what the column says, so a
       // repaint happens exactly when one is owed (the column's own law)
-      key: [id, d ? "read" : unread ?? "-", worldEpoch, enterExitEpoch, cameFrom ?? "", enter ?? "", inside.join(","), where.detail,
+      key: [id, d ? "read" : unread ?? "-", worldEpoch, enterExitEpoch, cameFrom ?? "", enter ?? "", inside.join(","), where.detail, ownedQualified ? "owner-unread" : "",
         icons.map((i) => `${i.key}${i.count ?? ""}`).join(","),
         holding ? `${holding.count}/${holding.capacity}/${holding.open}/${holding.kinds.map((k) => k.shows).join(",")}/${(holding.things ?? []).map((x) => holding.names?.get(x) ?? x).join(",")}` : "-", carriedBy ?? "", heldIn ?? "",
         // whether a resident holder has a body on the page decides button or plain text, so it is part of what was painted
@@ -18244,11 +18281,18 @@ export function mountViewer(appEl) {
   function tellingShows() {
     return !state.paintingOnly && !onPhone();
   }
+  /** CORE-351: the owner record was unread (the office's `owned_unavailable`) and the Telling, which says so, cannot be seen. */
+  function ownedUnreadQualifies() {
+    return !!state.portfolio?.owned_unavailable && !tellingShows();
+  }
   function paintLensNote() {
     const el = root.querySelector(".wv-lens-note");
     if (!el) return;
-    const line = lensNoteOf(readCache.get(residentStandpointKey(null, state.handle)));
     const inHead = tellingShows();
+    // CORE-351: where the Telling cannot be seen (a phone, or the Telling folded) its note that the owner record was unread cannot
+    // be read there either, so it rides this line at the map's side: whenever the office said so, given things listed or none
+    const line = [lensNoteOf(readCache.get(residentStandpointKey(null, state.handle))), ownedUnreadQualifies() ? OWNED_UNREAD_NOTE : ""]
+      .filter(Boolean).join(" · ");
     const host = inHead ? root.querySelector(".wv-viewhead") : root.querySelector(".wv-map .wv-sticky");
     if (host && el.parentElement !== host) (inHead ? host.append(el) : host.prepend(el));
     el.textContent = line;
