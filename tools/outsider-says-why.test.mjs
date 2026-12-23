@@ -86,6 +86,7 @@ function pageHarness() {
   const hosts = { ".wv-lens-note": note, ".wv-viewhead": head, ".wv-map .wv-sticky": mapSide };
   const context = vm.createContext({
     residentReadKey, lensQuery, mineForSight, lensAnswered, readStillWanted, OUTSIDER_LENS, lensNoteOf: viewer.lensNoteOf,
+    OWNED_UNREAD_NOTE: viewer.OWNED_UNREAD_NOTE,   // the painter's other line (CORE-351); no portfolio here, so it never shows
     requests, rendered, note, phone, resized,
     fetch: (url) => new Promise((resolve) => { requests.push({ url, answer: (j) => resolve({ ok: true, json: async () => j }) }); }),
     authHeaders: () => ({}), residentById: () => new Map(),
@@ -115,6 +116,7 @@ function pageHarness() {
     ${bodyOf("residentStandpointKey")}
     ${bodyOf("loadResidentRead")}
     ${bodyOf("tellingShows")}
+    ${bodyOf("ownedUnreadQualifies")}
     ${bodyOf("paintLensNote")}
     ${bodyOf("renderCurrent")}
     ${bodyOf("applyPaintingOnly")}

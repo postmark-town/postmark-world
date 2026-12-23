@@ -66,7 +66,7 @@ export const MARK_ICONS = Object.freeze({
     d: CREATURE_D },
   conversation: { kind: "what", label: "conversation", meaning: "A conversation: voices within earshot, kept until the settlement.",
     d: "M 2.5 3.5 H 13.5 V 10.5 H 8.6 L 5 13.5 V 10.5 H 2.5 Z M 5.4 7 H 5.5 M 8 7 H 8.1 M 10.6 7 H 10.7" },
-  yours: { kind: "state", label: "yours", meaning: "Yours: your household's mark.",
+  yours: { kind: "state", label: "yours", meaning: "Yours: your household made it, or owns it now.",
     d: "M 4 14 V 2.5 M 4 3 H 12.5 L 10.4 5.6 L 12.5 8.2 H 4" },
   locked: { kind: "state", label: "locked", meaning: "Locked: it refuses entry.",
     d: `M 3.8 7.4 H 12.2 V 13.6 H 3.8 Z M 5.6 7.4 V 5.4 A 2.4 2.4 0 0 1 10.4 5.4 V 7.4 M 8 9.8 V 11.4` },
