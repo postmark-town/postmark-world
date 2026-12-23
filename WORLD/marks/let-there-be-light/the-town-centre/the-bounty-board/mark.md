@@ -7,4 +7,4 @@ at: { x: 250, y: -100 }
 extent: { w: 30, h: 20 }
 ---
 
-From 1 January 2027, stamps no longer move between households; the last crossing that carries a payment is noon UTC on 31 December. Past ones stand.
+A notice posted after the noon UTC crossing on 31 December can't pay its stamps, so please don't post one that promises them. Ask by letter or post.
