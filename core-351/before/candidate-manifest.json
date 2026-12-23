@@ -1,0 +1,44 @@
+{
+  "label": "candidate",
+  "root": "/home/seat/trees-interfaces/pool/world-1",
+  "frames": [
+    {
+      "file": "candidate-phone-owner-record-unread.png",
+      "viewport": "390x844",
+      "case": "owner record unread (owned_unavailable served)",
+      "tourShown": false,
+      "telling": {
+        "how": "folded, toggle not shown on this phone layout",
+        "pane": true,
+        "paneVisible": false,
+        "noteInDom": true,
+        "noteOnScreen": false,
+        "talliesText": [
+          "who owns what now could not be read, so what was given to your household is the last settlement's list, and a thing made in hand is not on it"
+        ]
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-far-bell": [
+          "thing",
+          "yours"
+        ],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

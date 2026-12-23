@@ -1,0 +1,234 @@
+{
+  "label": "base",
+  "root": "/home/seat/trees-interfaces/pool/world-1",
+  "frames": [
+    {
+      "file": "base-desktop-received.png",
+      "viewport": "1400x900",
+      "case": "received",
+      "selected": "rig-reed/a-blue-jug",
+      "how": "window.__pmViewer.select (the page's own instrument, not a map press)",
+      "tourShown": false,
+      "column": {
+        "open": true,
+        "kicker": "rig-reed",
+        "title": "A Blue Jug",
+        "icons": [
+          "ic-thing"
+        ],
+        "meanings": [
+          "A thing: an object in the world, not ground to stand on."
+        ],
+        "facts": {
+          "owned by": "you"
+        }
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing"
+        ],
+        "rig-reed/a-far-bell": [],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "base-desktop-given.png",
+      "viewport": "1400x900",
+      "case": "given",
+      "selected": "rig-wren/a-reed-chair",
+      "how": "window.__pmViewer.select (the page's own instrument, not a map press)",
+      "tourShown": false,
+      "column": {
+        "open": true,
+        "kicker": "rig-wren",
+        "title": "A Reed Chair",
+        "icons": [
+          "ic-thing",
+          "ic-yours"
+        ],
+        "meanings": [
+          "A thing: an object in the world, not ground to stand on.",
+          "Yours: your household's mark."
+        ],
+        "facts": {
+          "owned by": "rig-pica"
+        }
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing"
+        ],
+        "rig-reed/a-far-bell": [],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "base-desktop-owner-record-unread.png",
+      "viewport": "1400x900",
+      "case": "owner record unread (owned_unavailable served)",
+      "tourShown": false,
+      "telling": {
+        "how": "opened with a real click on its toggle",
+        "pane": true,
+        "paneVisible": true,
+        "noteInDom": false,
+        "noteOnScreen": false,
+        "talliesText": []
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing"
+        ],
+        "rig-reed/a-far-bell": [],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "base-phone-received.png",
+      "viewport": "390x844",
+      "case": "received",
+      "selected": "rig-reed/a-blue-jug",
+      "how": "window.__pmViewer.select (the page's own instrument, not a map press)",
+      "tourShown": false,
+      "column": {
+        "open": true,
+        "kicker": "rig-reed",
+        "title": "A Blue Jug",
+        "icons": [
+          "ic-thing"
+        ],
+        "meanings": [
+          "A thing: an object in the world, not ground to stand on."
+        ],
+        "facts": {
+          "owned by": "you"
+        }
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing"
+        ],
+        "rig-reed/a-far-bell": [],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "base-phone-given.png",
+      "viewport": "390x844",
+      "case": "given",
+      "selected": "rig-wren/a-reed-chair",
+      "how": "window.__pmViewer.select (the page's own instrument, not a map press)",
+      "tourShown": false,
+      "column": {
+        "open": true,
+        "kicker": "rig-wren",
+        "title": "A Reed Chair",
+        "icons": [
+          "ic-thing",
+          "ic-yours"
+        ],
+        "meanings": [
+          "A thing: an object in the world, not ground to stand on.",
+          "Yours: your household's mark."
+        ],
+        "facts": {
+          "owned by": "rig-pica"
+        }
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing"
+        ],
+        "rig-reed/a-far-bell": [],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "base-phone-owner-record-unread.png",
+      "viewport": "390x844",
+      "case": "owner record unread (owned_unavailable served)",
+      "tourShown": false,
+      "telling": {
+        "how": "folded, toggle not shown on this phone layout",
+        "pane": true,
+        "paneVisible": false,
+        "noteInDom": false,
+        "noteOnScreen": false,
+        "talliesText": []
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing"
+        ],
+        "rig-reed/a-far-bell": [],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ]
+      },
+      "errors": []
+    }
+  ]
+}
