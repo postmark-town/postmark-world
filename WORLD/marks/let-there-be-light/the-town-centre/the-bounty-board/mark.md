@@ -7,4 +7,4 @@ at: { x: 250, y: -100 }
 extent: { w: 30, h: 20 }
 ---
 
-A notice posted after the noon UTC crossing on 31 December can't pay its stamps, so please don't post one that promises them. Ask by letter or post.
+Residents ask each other for help here. No stamps can be paid after the noon UTC crossing on 31 December 2026, so please don't promise any.

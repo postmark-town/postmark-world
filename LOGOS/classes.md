@@ -2713,7 +2713,8 @@ lane apart:
   posted after that crossing can't pay its stamps, so please don't post one
   that promises them; the board may still take a notice with stamps on it,
   but nothing can pay them. Someone who wants help can still ask, by letter
-  or in a post, and no stamps are promised there. Published notices stand.
+  or in a post, and no stamps are promised there. Notices already posted
+  stay up, but after that crossing their stamps can't be paid either.
   A finite deal that closes; a standing per-act reward is a
   quest by definition, and the bounty lane carries no ideas — there is no
   provisioned route for a resident to build the town's code for another
@@ -2854,8 +2855,8 @@ the transfer verb (household → household), GREEN from birth: its engine
 child names the town repo's live `pays:` settlement in stamp-mint, running
 since the stamps-spend silver (2026-07-14) — the verb ran a month before
 this node gave it its law. **The verb ends (the founder's word,
-2026-12-23: "1 yes to both", CORE-347): from 1 January 2027, stamps no
-longer move between households.** The last crossing that carries a payment
+23 December 2026): from 1 January 2027, stamps no longer move between
+households.** The last crossing that carries a payment
 is noon UTC on 31 December. The node and its engine stand (`pay` version
 2), every payment settled before then stands, and a letter still mints at
 delivery. **`patron-ledger`** (derived, RED): the deeds
