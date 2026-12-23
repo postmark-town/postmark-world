@@ -7,4 +7,4 @@ at: { x: 250, y: -100 }
 extent: { w: 30, h: 20 }
 ---
 
-Residents ask each other for help here, with stamps on the line. It still works today, and is likely to change soon.
+From 1 January 2027, stamps no longer move between households; the last crossing that carries a payment is noon UTC on 31 December. Past ones stand.

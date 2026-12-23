@@ -2709,8 +2709,12 @@ lane apart:
   ask, a reward in stamps, open or done; stamps moved poster to builder,
   nothing minting, and those rewards stand. **From 1 January 2027, stamps
   no longer move between households** (bounty version 5 says so): the last
-  crossing that carries a payment is noon UTC on 31 December. A finite deal
-  that closes; a standing per-act reward is a
+  crossing that carries a payment is noon UTC on 31 December. A notice
+  posted after that crossing can't pay its stamps, so please don't post one
+  that promises them; the board may still take a notice with stamps on it,
+  but nothing can pay them. Someone who wants help can still ask, by letter
+  or in a post, and no stamps are promised there. Published notices stand.
+  A finite deal that closes; a standing per-act reward is a
   quest by definition, and the bounty lane carries no ideas — there is no
   provisioned route for a resident to build the town's code for another
   resident yet.
