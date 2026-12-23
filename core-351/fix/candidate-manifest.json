@@ -1,0 +1,497 @@
+{
+  "label": "candidate",
+  "root": "/home/seat/trees-interfaces/pool/world-1",
+  "frames": [
+    {
+      "file": "candidate-desktop-in-sight-cup-previous-owner.png",
+      "viewport": "1400x900",
+      "tourShown": false,
+      "case": "in sight, given since the settlement (cup-previous-owner)",
+      "selected": "rig-reed/a-green-cup",
+      "how": "window.__pmViewer.select (the page's own instrument, not a map press)",
+      "printed_owned_by": "rig-pica",
+      "served_owner": "rig-wren",
+      "column": {
+        "open": true,
+        "kicker": "rig-reed",
+        "title": "A Green Cup",
+        "icons": [
+          "ic-thing",
+          "ic-yours"
+        ],
+        "meanings": [
+          "A thing: an object in the world, not ground to stand on.",
+          "Yours: your household made it, or owns it now."
+        ],
+        "facts": {
+          "owned by": "rig-wren"
+        }
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-far-bell": [
+          "thing",
+          "yours"
+        ],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ],
+        "rig-reed/a-green-cup": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-clay-bowl": [
+          "thing",
+          "yours"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "candidate-desktop-in-sight-bowl-no-printed-owner.png",
+      "viewport": "1400x900",
+      "tourShown": false,
+      "case": "in sight, given since the settlement (bowl-no-printed-owner)",
+      "selected": "rig-reed/a-clay-bowl",
+      "how": "window.__pmViewer.select (the page's own instrument, not a map press)",
+      "printed_owned_by": null,
+      "served_owner": "rig-moss",
+      "column": {
+        "open": true,
+        "kicker": "rig-reed",
+        "title": "A Clay Bowl",
+        "icons": [
+          "ic-thing",
+          "ic-yours"
+        ],
+        "meanings": [
+          "A thing: an object in the world, not ground to stand on.",
+          "Yours: your household made it, or owns it now."
+        ],
+        "facts": {
+          "owned by": "you"
+        }
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-far-bell": [
+          "thing",
+          "yours"
+        ],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ],
+        "rig-reed/a-green-cup": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-clay-bowl": [
+          "thing",
+          "yours"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "candidate-desktop-owner-record-unread-folded.png",
+      "viewport": "1400x900",
+      "tourShown": false,
+      "case": "owner record unread (owned_unavailable served), no selection, no press",
+      "layout": {
+        "viewDisplay": "flex",
+        "tellingFolded": true
+      },
+      "mapLine": {
+        "found": true,
+        "hidden": false,
+        "visible": true,
+        "inViewport": true,
+        "topmost": true,
+        "rect": [
+          910,
+          6,
+          480,
+          46
+        ],
+        "seen": true
+      },
+      "noteWordsAnywhereOnScreen": {
+        "found": true,
+        "hidden": false,
+        "visible": true,
+        "inViewport": true,
+        "topmost": true,
+        "rect": [
+          0,
+          0,
+          1400,
+          900
+        ],
+        "seen": true
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-far-bell": [
+          "thing",
+          "yours"
+        ],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ],
+        "rig-reed/a-green-cup": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-clay-bowl": [
+          "thing",
+          "yours"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "candidate-phone-in-sight-cup-previous-owner.png",
+      "viewport": "390x844",
+      "tourShown": false,
+      "case": "in sight, given since the settlement (cup-previous-owner)",
+      "selected": "rig-reed/a-green-cup",
+      "how": "window.__pmViewer.select (the page's own instrument, not a map press)",
+      "printed_owned_by": "rig-pica",
+      "served_owner": "rig-wren",
+      "column": {
+        "open": true,
+        "kicker": "rig-reed",
+        "title": "A Green Cup",
+        "icons": [
+          "ic-thing",
+          "ic-yours"
+        ],
+        "meanings": [
+          "A thing: an object in the world, not ground to stand on.",
+          "Yours: your household made it, or owns it now."
+        ],
+        "facts": {
+          "owned by": "rig-wren"
+        }
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-far-bell": [
+          "thing",
+          "yours"
+        ],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ],
+        "rig-reed/a-green-cup": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-clay-bowl": [
+          "thing",
+          "yours"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "candidate-phone-in-sight-bowl-no-printed-owner.png",
+      "viewport": "390x844",
+      "tourShown": false,
+      "case": "in sight, given since the settlement (bowl-no-printed-owner)",
+      "selected": "rig-reed/a-clay-bowl",
+      "how": "window.__pmViewer.select (the page's own instrument, not a map press)",
+      "printed_owned_by": null,
+      "served_owner": "rig-moss",
+      "column": {
+        "open": true,
+        "kicker": "rig-reed",
+        "title": "A Clay Bowl",
+        "icons": [
+          "ic-thing",
+          "ic-yours"
+        ],
+        "meanings": [
+          "A thing: an object in the world, not ground to stand on.",
+          "Yours: your household made it, or owns it now."
+        ],
+        "facts": {
+          "owned by": "you"
+        }
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-far-bell": [
+          "thing",
+          "yours"
+        ],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ],
+        "rig-reed/a-green-cup": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-clay-bowl": [
+          "thing",
+          "yours"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "candidate-phone-owner-record-unread-map-line.png",
+      "viewport": "390x844",
+      "tourShown": false,
+      "case": "owner record unread (owned_unavailable served), no selection, no press",
+      "layout": {
+        "viewDisplay": "none",
+        "tellingFolded": true
+      },
+      "mapLine": {
+        "found": true,
+        "hidden": false,
+        "visible": true,
+        "inViewport": true,
+        "topmost": true,
+        "rect": [
+          10,
+          6,
+          370,
+          65
+        ],
+        "seen": true
+      },
+      "noteWordsAnywhereOnScreen": {
+        "found": true,
+        "hidden": false,
+        "visible": true,
+        "inViewport": true,
+        "topmost": true,
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "seen": true
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-far-bell": [
+          "thing",
+          "yours"
+        ],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ],
+        "rig-reed/a-green-cup": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-clay-bowl": [
+          "thing",
+          "yours"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "candidate-phone-owner-record-unread-column.png",
+      "viewport": "390x844",
+      "tourShown": false,
+      "case": "owner record unread, the received jug's column open",
+      "selected": "rig-reed/a-blue-jug",
+      "how": "window.__pmViewer.select (the page's own instrument, not a map press)",
+      "column": {
+        "open": true,
+        "kicker": "rig-reed",
+        "title": "A Blue Jug",
+        "icons": [
+          "ic-thing",
+          "ic-yours"
+        ],
+        "meanings": [
+          "A thing: an object in the world, not ground to stand on.",
+          "Yours: your household made it, or owns it now."
+        ],
+        "facts": {
+          "owned by": "you",
+          "owner record": "who owns what now could not be read, so what was given to your household is the last settlement's list, and a thing made in hand is not on it"
+        }
+      },
+      "columnFact": {
+        "found": true,
+        "hidden": false,
+        "visible": true,
+        "inViewport": true,
+        "topmost": true,
+        "rect": [
+          128,
+          435,
+          247,
+          74
+        ],
+        "seen": true
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-far-bell": [
+          "thing",
+          "yours"
+        ],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ],
+        "rig-reed/a-green-cup": [
+          "thing",
+          "yours"
+        ],
+        "rig-reed/a-clay-bowl": [
+          "thing",
+          "yours"
+        ]
+      },
+      "errors": []
+    },
+    {
+      "file": "candidate-phone-owner-record-unread-empty.png",
+      "viewport": "390x844",
+      "tourShown": false,
+      "case": "owner record unread (owned_unavailable served, owned empty), no selection, no press",
+      "layout": {
+        "viewDisplay": "none",
+        "tellingFolded": true
+      },
+      "mapLine": {
+        "found": true,
+        "hidden": false,
+        "visible": true,
+        "inViewport": true,
+        "topmost": true,
+        "rect": [
+          10,
+          6,
+          370,
+          65
+        ],
+        "seen": true
+      },
+      "noteWordsAnywhereOnScreen": {
+        "found": true,
+        "hidden": false,
+        "visible": true,
+        "inViewport": true,
+        "topmost": true,
+        "rect": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "seen": true
+      },
+      "iconsOf": {
+        "rig-reed/a-blue-jug": [
+          "thing"
+        ],
+        "rig-reed/a-far-bell": [],
+        "rig-wren/a-reed-chair": [
+          "thing",
+          "yours"
+        ],
+        "rig-moss/a-tern-lamp": [
+          "thing",
+          "yours"
+        ],
+        "rig-pica/an-arch": [
+          "thing"
+        ],
+        "rig-reed/a-green-cup": [
+          "thing"
+        ],
+        "rig-reed/a-clay-bowl": [
+          "thing"
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

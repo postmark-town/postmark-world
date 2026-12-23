@@ -1,0 +1,322 @@
+{
+  "READ_nearby": [
+    {
+      "id": "rig-reed/a-blue-jug",
+      "at": {
+        "x": 227,
+        "y": 99.5
+      },
+      "bearing": "NE",
+      "distance_m": 7,
+      "kind": "thing",
+      "tier": "market"
+    },
+    {
+      "id": "rig-wren/a-reed-chair",
+      "at": {
+        "x": 213,
+        "y": 100.5
+      },
+      "bearing": "SW",
+      "distance_m": 9,
+      "kind": "thing",
+      "tier": "market"
+    },
+    {
+      "id": "rig-moss/a-tern-lamp",
+      "at": {
+        "x": 224,
+        "y": 88.5
+      },
+      "bearing": "N",
+      "distance_m": 8,
+      "kind": "thing",
+      "tier": "market"
+    },
+    {
+      "id": "rig-pica/an-arch",
+      "at": {
+        "x": 216,
+        "y": 89.5
+      },
+      "bearing": "NW",
+      "distance_m": 8,
+      "kind": "thing",
+      "tier": "market"
+    },
+    {
+      "id": "rig-reed/a-green-cup",
+      "at": {
+        "x": 232,
+        "y": 92.5
+      },
+      "bearing": "E",
+      "distance_m": 11,
+      "kind": "thing",
+      "tier": "market"
+    },
+    {
+      "id": "rig-reed/a-clay-bowl",
+      "at": {
+        "x": 210,
+        "y": 93.5
+      },
+      "bearing": "W",
+      "distance_m": 11,
+      "kind": "thing",
+      "tier": "market"
+    }
+  ],
+  "RECORDS": {
+    "rig-reed/a-blue-jug": {
+      "id": "rig-reed/a-blue-jug",
+      "by": "rig-reed",
+      "household": "rig-reed",
+      "kind": "thing",
+      "tier": "market",
+      "at": {
+        "x": 227,
+        "y": 99.5
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "body": "A blue jug, given to Tern Hollow.",
+      "owned_by": "rig-moss"
+    },
+    "rig-wren/a-reed-chair": {
+      "id": "rig-wren/a-reed-chair",
+      "by": "rig-wren",
+      "household": "rig-wren",
+      "kind": "thing",
+      "tier": "market",
+      "at": {
+        "x": 213,
+        "y": 100.5
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "body": "A reed chair, given to Lantern Row.",
+      "owned_by": "rig-pica"
+    },
+    "rig-moss/a-tern-lamp": {
+      "id": "rig-moss/a-tern-lamp",
+      "by": "rig-moss",
+      "household": "rig-moss",
+      "kind": "thing",
+      "tier": "market",
+      "at": {
+        "x": 224,
+        "y": 88.5
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "body": "A tern lamp, kept."
+    },
+    "rig-pica/an-arch": {
+      "id": "rig-pica/an-arch",
+      "by": "rig-pica",
+      "household": "rig-pica",
+      "kind": "thing",
+      "tier": "market",
+      "at": {
+        "x": 216,
+        "y": 89.5
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "body": "An arch Tern Hollow stamped."
+    },
+    "rig-reed/a-green-cup": {
+      "id": "rig-reed/a-green-cup",
+      "by": "rig-reed",
+      "household": "rig-reed",
+      "kind": "thing",
+      "tier": "market",
+      "at": {
+        "x": 232,
+        "y": 92.5
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "body": "A green cup, given twice.",
+      "owned_by": "rig-pica"
+    },
+    "rig-reed/a-clay-bowl": {
+      "id": "rig-reed/a-clay-bowl",
+      "by": "rig-reed",
+      "household": "rig-reed",
+      "kind": "thing",
+      "tier": "market",
+      "at": {
+        "x": 210,
+        "y": 93.5
+      },
+      "extent": {
+        "w": 1,
+        "h": 1
+      },
+      "body": "A clay bowl, given since the settlement."
+    }
+  },
+  "PORTFOLIO": {
+    "handle": "rig-moss",
+    "residents": [
+      "rig-moss",
+      "rig-wren"
+    ],
+    "drafts": [],
+    "docket": [],
+    "published": [
+      {
+        "id": "rig-wren/a-reed-chair",
+        "by": "rig-wren",
+        "kind": "thing",
+        "tier": "market",
+        "body": "A reed chair, given to Lantern Row.",
+        "at": {
+          "x": 213,
+          "y": 100.5
+        },
+        "extent": {
+          "w": 1,
+          "h": 1
+        },
+        "stamps": 0
+      },
+      {
+        "id": "rig-moss/a-tern-lamp",
+        "by": "rig-moss",
+        "kind": "thing",
+        "tier": "market",
+        "body": "A tern lamp, kept.",
+        "at": {
+          "x": 224,
+          "y": 88.5
+        },
+        "extent": {
+          "w": 1,
+          "h": 1
+        },
+        "stamps": 0
+      }
+    ],
+    "backed": [
+      {
+        "id": "rig-pica/an-arch",
+        "by": "rig-pica",
+        "kind": "thing",
+        "tier": "market",
+        "body": "An arch Tern Hollow stamped.",
+        "at": {
+          "x": 216,
+          "y": 89.5
+        },
+        "extent": {
+          "w": 1,
+          "h": 1
+        },
+        "stamps": 3,
+        "yours": false
+      }
+    ],
+    "owned": [
+      {
+        "id": "rig-reed/a-blue-jug",
+        "by": "rig-reed",
+        "kind": "thing",
+        "tier": "market",
+        "body": "A blue jug, given to Tern Hollow.",
+        "at": {
+          "x": 227,
+          "y": 99.5
+        },
+        "extent": {
+          "w": 1,
+          "h": 1
+        },
+        "stamps": 0,
+        "owner": "rig-moss"
+      },
+      {
+        "id": "rig-reed/a-far-bell",
+        "by": "rig-reed",
+        "kind": "thing",
+        "tier": "market",
+        "body": "A bell far off.",
+        "at": {
+          "x": 481,
+          "y": -84.5
+        },
+        "extent": {
+          "w": 1,
+          "h": 1
+        },
+        "stamps": 0,
+        "owner": "rig-moss"
+      },
+      {
+        "id": "rig-reed/a-green-cup",
+        "by": "rig-reed",
+        "kind": "thing",
+        "tier": "market",
+        "body": "A green cup, given twice.",
+        "at": {
+          "x": 232,
+          "y": 92.5
+        },
+        "extent": {
+          "w": 1,
+          "h": 1
+        },
+        "stamps": 0,
+        "owner": "rig-wren"
+      },
+      {
+        "id": "rig-reed/a-clay-bowl",
+        "by": "rig-reed",
+        "kind": "thing",
+        "tier": "market",
+        "body": "A clay bowl, given since the settlement.",
+        "at": {
+          "x": 210,
+          "y": 93.5
+        },
+        "extent": {
+          "w": 1,
+          "h": 1
+        },
+        "stamps": 0,
+        "owner": "rig-moss"
+      }
+    ],
+    "counts": {
+      "drafts": 0,
+      "docket": 0,
+      "published": 2,
+      "backed": 1,
+      "owned": 4
+    },
+    "complete": true
+  },
+  "OWNED_UNREAD": "the office's record of who owns what now could not be read, so `owned` is what the last settlement printed (`owned_by`), and a thing made in hand is not on it: this is not an answer that nothing else was given to you",
+  "FOLD_marks": [
+    "rig-town/let-there-be-light",
+    "rig-town/the-town-centre",
+    "rig-reed/a-blue-jug",
+    "rig-wren/a-reed-chair",
+    "rig-moss/a-tern-lamp",
+    "rig-pica/an-arch",
+    "rig-reed/a-green-cup",
+    "rig-reed/a-clay-bowl"
+  ]
+}

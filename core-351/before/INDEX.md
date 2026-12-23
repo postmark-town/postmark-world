@@ -43,3 +43,14 @@ The candidate's after frames are the earlier set at `../` (from commit ed82aec6)
 - The received thing out of sight (the far bell): not drawable at the base, which has no row for it.
 - The kept lamp: unchanged.
 - The backed arch: not "yours" at either pin.
+
+## Added in the FIX round (candidate `9e27fbc8`)
+
+Everything above stays exactly as it was taken. The FIX round's evidence is in `../fix/` (see `../fix/INDEX.md`), with the same pins method and an identical input for both renderers:
+
+- **In sight, given since the settlement:** the cup prints an earlier owner and the bowl prints none, against the owner the household's row serves. Both are shown at 1400 and 390.
+- **Owner record unread where the Telling cannot be seen:**
+  - at 390 on the map line, in an open column, and with an empty shelf;
+  - at 1400 with the Telling folded.
+
+`candidate-phone-owner-record-unread.png` above shows the state at `bacd3b63` and is kept as taken. At `9e27fbc8` the phone shows the qualification on screen: see `../fix/candidate-phone-owner-record-unread-map-line.png`.

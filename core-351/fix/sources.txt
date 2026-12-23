@@ -1,0 +1,10 @@
+CORE-351 FIX round — source pins (git blob ids, read with git rev-parse <pin>:<path>)
+base      95ce117019ebfc720ff43d95078a038cd5abdc5c
+candidate 9e27fbc8c97c0c8644554ccbd999966d24bb1e50
+spectator/viewer.mjs  base 1a50bc6a6aae1b2dc2928b50ec4e663dfd17c6c4  candidate a6ba5a49f5979ae52d8317a5a160589452dfab6a  differs
+spectator/mark-icons.mjs  base 98389caaeade63ac1939361f2352b61be022502d  candidate ddc615b3aed075698eab7ce97374887480e8e406  differs
+spectator/server.mjs  base 56f76c34d8a66e23f066a9e1e8c2296373c655d7  candidate 56f76c34d8a66e23f066a9e1e8c2296373c655d7  identical
+tools/page-machine.mjs  base 7e5c1f0f9672f6467f11b0b979e14765a3a2b24a  candidate 7e5c1f0f9672f6467f11b0b979e14765a3a2b24a  identical
+tools/owned-beside-made-page.test.mjs  base (absent at base)  candidate b647a2cb100dff9ce99dd8225a7ceb9470f67762  differs
+input: base-payload.json and candidate-payload.json are byte-identical (sha256 fc09db9f630a0c16c1a3a2bd026206bf4eff059c7839b483e2bcf686c2ed8032)
+driver: capture-fix.mjs sha256 5047119318de169c7641adeb8b5912694f50a063d79cc04f1171f215a24de782; fixture CUP/BOWL rows identical to tools/owned-beside-made-page.test.mjs at the candidate
