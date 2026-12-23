@@ -512,7 +512,7 @@ export function viewerFilterControls(options = {}) {
 // geometry, hearing or sight; the record, the office and every other reader are untouched. RULED by Darko 2026-11-20 08:47 EST (picker): non-matches are
 // HIDDEN ("Hide them"), from the map and the list both (Wright 13:50:52Z); facilities and biomes are "left out for now" (no mark kind says what they are).
 //
-//   whose   my marks  — the household's owned OR backed marks: the existing "just mine" set (isMine), unchanged
+//   whose   my marks  — the household's made, given (CORE-351) OR backed marks: the existing "just mine" set (isMine)
 //           my drafts — the household's unpublished marks (state.draftIds, the grey ones)
 //   layers  (CORE-147, Darko 2026-11-21 09:18 EST: "make the filters a dropdown that's icon-based … let the user click icons on and off, corresponding to
 //           those on the map"; Wright 14:31Z: content only) one icon switch for each kind of world CONTENT the map draws as an icon or a shape: the mark kinds
@@ -8632,16 +8632,49 @@ export const MINE_SENTINEL_M = 50000;
 export function residentMineMarks(portfolio = {}) {
   const marks = new Map();
   const unplaced = [], sentinel = [];
-  for (const list of ["drafts", "docket", "published", "backed"]) {
+  // `owned` before `backed`: a thing the household owns and also backs is on both shelves, and its owned row is the one that says whose it is
+  for (const list of ["drafts", "docket", "published", "owned", "backed"]) {
     for (const row of portfolio[list] ?? []) {
       if (!row?.id || marks.has(row.id)) continue;
       const at = row.at;
       if (!at || !Number.isFinite(at.x) || !Number.isFinite(at.y)) { unplaced.push(row.id); continue; }
       if (Math.abs(at.x) > MINE_SENTINEL_M || Math.abs(at.y) > MINE_SENTINEL_M) { sentinel.push(row.id); continue; }
-      marks.set(row.id, { ...row });
+      marks.set(row.id, list === "owned" ? ownedRowAsRecord(row) : { ...row });
     }
   }
   return { marks, unplaced, sentinel, complete: portfolio.complete !== false };
+}
+
+/**
+ * AN OWNED ROW, IN THE RECORD'S OWN WORDS (CORE-351). The office's owned row names its maker (`by`, unchanged) and its `owner`
+ * beside it, one of this household's residents (office world.mjs § ownedRowOf). The record says the same fact as `owned_by`,
+ * printed only when the owner is not the maker (tools/mark-kind.mjs § ownedBy), which an owned row never is. So the row carries
+ * its served owner under that name, and the column's existing "owned by" line reads it; nothing is worked out from the maker. A
+ * row that already carries `owned_by` keeps it; one with no `owner` gains nothing. Pure.
+ */
+export function ownedRowAsRecord(row = {}) {
+  const owner = typeof row?.owner === "string" ? row.owner.trim() : "";
+  return owner && !ownedBy(row) ? { ...row, owned_by: owner } : { ...row };
+}
+
+/** The page's words when the office says its owner record was unread (`owned_unavailable`): what was given may be missing some. */
+export const OWNED_UNREAD_NOTE = "who owns what now could not be read, so what was given to your household is the last settlement's list, and a thing made in hand is not on it";
+
+/**
+ * THE TWO "YOURS" SETS, from the walked portfolio (CORE-351; Keemin 2026-09-13 for the split). Pure.
+ *   mineIds — what the page DRAWS as the household's and what "my marks" keeps: drafts, published, backed, and owned.
+ *   ownIds  — what is drawn LOUDLY and wears "yours": drafts, docket, published, and owned. A stake is still not ownership.
+ * ADDITIVE, NEVER A SWAP (Darko's one-pass ruling; the maker keeps a thing's words, amends and withdrawal): what the household
+ * MADE stays on both sets whoever owns it now, so a thing it gave away is not hidden from its maker; what it was GIVEN joins them
+ * beside it. Nothing here reads a maker as an owner, and the maker's own shelves (and the draft overlay built from `drafts`
+ * alone) are untouched, so a received thing gains no maker's standing.
+ */
+export function portfolioIdSets(portfolio = {}) {
+  const ids = (lists) => new Set(lists.flatMap((list) => (portfolio?.[list] ?? []).map((mark) => mark?.id ?? mark?.mark)).filter(Boolean));
+  return {
+    mineIds: ids(["drafts", "published", "backed", "owned"]),
+    ownIds: ids(["drafts", "docket", "published", "owned"]),
+  };
 }
 
 // How the portfolio door is paged, in the two numbers the walk needs.
@@ -8652,7 +8685,11 @@ export function residentMineMarks(portfolio = {}) {
 // stops walking and says so rather than paging forever.
 export const MINE_PAGE_SIZE = 20;
 export const MINE_PAGE_LIMIT = 12;
-const MINE_LISTS = ["drafts", "docket", "published", "backed"];
+// `owned` (CORE-351): what the household owns and did not make — given to it, taken out of an open holder, or a take its owner
+// welcomed. The office composes it before its counts and pages it in step with the rest (office world.mjs § portfolioTail, "six
+// since POS-1783"), so the walk counts and merges it like any list. A door that predates it carries no `owned` and no
+// `counts.owned`, and walks exactly as it always did.
+const MINE_LISTS = ["drafts", "docket", "published", "backed", "owned"];
 
 /**
  * How many pages the door's own `counts` implies — THE LONGEST LIST, NOT THE SUM.
@@ -8703,13 +8740,16 @@ export function minePageCount(counts, pageSize = MINE_PAGE_SIZE) {
  * that nothing was wrong.
  */
 export async function walkMinePages(fetchPage, { pageSize = MINE_PAGE_SIZE, pageLimit = MINE_PAGE_LIMIT } = {}) {
-  const merged = { drafts: [], docket: [], published: [], backed: [], complete: true };
+  const merged = { drafts: [], docket: [], published: [], backed: [], owned: [], complete: true };
   const seen = new Set();
   const pending = [];   // pages already asked for, in offset order
   let offset = 0, pages = 0, exhausted = false, counts = null, waved = false;
   for (;;) {
     const page = pending.length ? await pending.shift() : await fetchPage(offset);
     counts ??= page?.counts ?? null;
+    // AN UNREAD OWNER RECORD IS NOT AN EMPTY SHELF (CORE-351): when the office could not read who owns what now, `owned` is the
+    // last settlement's printout and says so beside it (`owned_unavailable`). The words ride the merge, so the page can say it too.
+    if (typeof page?.owned_unavailable === "string" && page.owned_unavailable.trim()) merged.owned_unavailable = page.owned_unavailable.trim();
     let added = 0;
     for (const list of MINE_LISTS)
       for (const row of page?.[list] ?? []) {
@@ -9328,7 +9368,7 @@ export function mountViewer(appEl) {
     displayOpen: false,                 // the Filters panel (a popover, a sheet on a phone)
     draftIds: new Set(),                // household marks the town has not published — grey
     portfolio: null,                    // authenticated world_my_marks response
-    mineIds: new Set(),                 // portfolio ids across drafts/published/backed
+    mineIds: new Set(),                 // portfolio ids across drafts/published/backed/owned (portfolioIdSets)
     // ── WHAT IS ACTUALLY YOURS (Keemin, 2026-09-13: "we need YOUR residents and
     // their parcels to stand out on the page, even at far zoom") ─────────────
     //
@@ -9339,7 +9379,7 @@ export function mountViewer(appEl) {
     // paid attention to. So standing out reads this narrower set, and the two
     // questions stay apart: `mineIds` decides what is drawn, `ownIds` decides
     // what is drawn LOUDLY.
-    ownIds: new Set(),                  // published + drafts + docket — a stake is not ownership
+    ownIds: new Set(),                  // published + drafts + docket + owned (what was given) — a stake is not ownership
     handle: "",
     actAs: SPECTATOR_ACTOR,
     actorBalance: null,                 // liquid stamps from keyless /stamps/{handle}; null while loading
@@ -9741,8 +9781,10 @@ export function mountViewer(appEl) {
   const markClasses = (m) => markStateClasses({ tier: tierOf(m), draft: isDraft(m), mark: byId.get(m?.id) ?? m });
   // ── "YOURS", ASKED TWO WAYS ────────────────────────────────────────────
   //
-  // A MARK is yours when the portfolio published or drafted it (never when you
-  // merely backed it — see `ownIds`). A BODY is yours when the key you are
+  // A MARK is yours when the portfolio published or drafted it, or (CORE-351) it
+  // is on the household's `owned` shelf, given to it — never when you merely
+  // backed it (see `ownIds`). What it made stays yours to the eye whoever owns it
+  // now; the column says who that is. A BODY is yours when the key you are
   // holding carries that handle: `whoami.handles` is the household's roster, so
   // acting as one resident still makes the whole household's people yours,
   // which is what "your residents" means to the man who has three of them.
@@ -10107,10 +10149,11 @@ export function mountViewer(appEl) {
     if (agg.hidden_by_budget) parts.push(`${agg.hidden_by_budget} more the eye doesn't sort out`);
     return parts.join(" · ");
   }
-  // "just mine" means the household portfolio's owned OR backed marks. That set is
+  // "just mine" means the household portfolio's made, given OR backed marks. That set is
   // server-derived at household grain: it includes private draft deltas, authored
-  // main marks, and every open escrow position. It deliberately does not infer
-  // ownership from a browser-visible author string.
+  // main marks, what the household owns and did not make (`owned`, CORE-351), and
+  // every open escrow position. It deliberately does not infer ownership from a
+  // browser-visible author string.
   function isMine(m) {
     return !!m?.id && state.mineIds.has(m.id);
   }
@@ -11179,6 +11222,10 @@ export function mountViewer(appEl) {
       notes.push(mineSet.exhausted
         ? `your marks ran past ${MINE_PAGE_LIMIT} pages — the map shows what was walked`
         : `your marks are still being counted`);
+    // CORE-351: the office could not read who owns what now (its `owned_unavailable`), so what was given to the household is the last
+    // settlement's printout; said, never left to read as "nothing else was given"
+    if (state.portfolio?.owned_unavailable)
+      notes.push(OWNED_UNREAD_NOTE);
     box.innerHTML = chips
       + occupancyChipHTML({ entered, alongside, nameOf })
       + (ladder ? `<div class="wv-section-lbl">${esc(standpointSectionLabel(key))}</div>`
@@ -19054,14 +19101,10 @@ export function mountViewer(appEl) {
     // state (world-framed by the office's delta) — the fold stays off the read.
     data.myWorld = composed ? composeDraftOverlay(composed.json, portfolio.drafts) : null;
     state.portfolio = portfolio;
-    state.mineIds = new Set(["drafts", "published", "backed"]
-      .flatMap((category) => (portfolio[category] ?? []).map((mark) => mark.id ?? mark.mark))
-      .filter(Boolean));
-    // the docket too: your own marks put forward (a set-down's re-site amend among
-    // them) are yours; only a stake on another's mark is not ownership
-    state.ownIds = new Set(["drafts", "docket", "published"]
-      .flatMap((category) => (portfolio[category] ?? []).map((mark) => mark.id ?? mark.mark))
-      .filter(Boolean));
+    // the docket is in ownIds too: your own marks put forward (a set-down's re-site amend among them) are yours; only a stake on
+    // another's mark is not ownership. What the household was GIVEN (`owned`, CORE-351) joins both sets beside what it made.
+    ({ mineIds: state.mineIds, ownIds: state.ownIds } = portfolioIdSets(portfolio));
+    // the maker's own: a draft is its maker's (never a thing received)
     state.draftIds = draftMarkIds(portfolio.drafts);
     applyWorldLayer();
   }
