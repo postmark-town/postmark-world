@@ -213,7 +213,7 @@ function townHarness({ outsider = true } = {}) {
     OUTSIDER_LENS, OUTSIDER_RECORD_UNREAD, requests, notes, drawn, asked,
     fetchWorldState: () => new Promise((resolve, reject) => { requests.push({ answer: (json) => resolve({ json }), fail: (e) => reject(e) }); }),
     recordSources: (path) => [{ url: `https://record.invalid${path}` }],
-    buildHomeSet: () => new Set(), drawOverlay: () => drawn.push(1),
+    buildHomeSet: () => new Set(), drawOverlay: () => drawn.push(1), syncActivityNames: () => {},
     walkNote: (el) => notes.push(el.textContent),
     document: { createElement: () => ({ textContent: "", classList: { add() {} } }) },
     console: { warn() {} },

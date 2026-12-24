@@ -97,7 +97,7 @@ function pageHarness() {
     renderModeControls: () => {}, renderSpectatorCoordinate: () => {}, renderEnterExitPanel: () => {}, syncScene: () => {},
     standpointKey: () => "k", loadMinimap: () => {},
     // and what applyPaintingOnly and the resize handler call
-    renderBubbles: () => {}, positionBubbles: () => resized.push("bubbles"), placeTour: () => {}, drawOverlay: () => {},
+    renderBubbles: () => {}, positionBubbles: () => resized.push("bubbles"), placeTour: () => {}, drawOverlay: () => {}, syncActivityNames: () => {},
     sizeSearchField: () => {}, seatRoomCard: () => {},
     setTimeout: () => 0, clearTimeout: () => {}, requestAnimationFrame: () => 0,
   });

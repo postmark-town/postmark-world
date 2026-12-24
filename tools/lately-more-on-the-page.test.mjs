@@ -174,9 +174,9 @@ before(async () => {
 // A SPECTATOR, so `allMarks()` is the fold's own marks and the rail carries
 // hundreds of rows behind the fourteen. 1500x950 is the width every Lately page
 // suite in this repo already reads at.
-async function openTheRail() {
+async function openTheRail(options = {}) {
   const askedBefore = office.asked.length;
-  const page = await machinePage(browser, { viewport: { width: 1500, height: 950 } });
+  const page = await machinePage(browser, { viewport: { width: 1500, height: 950 }, ...options });
   await page.addInitScript(
     (base) => { try { localStorage.setItem("pm.office.base", base); } catch {} },
     "http://127.0.0.1:" + office.port,
@@ -358,5 +358,216 @@ test("A PAGE PAST THE FORTNIGHT WIDENS THE WINDOW — it does not report the end
   assert.ok(logs.some((p) => /limit=200\b/.test(p)),
     "the stake fetch never reached the door's cap: " + JSON.stringify(logs));
 
+  await page.close();
+});
+
+// ════════════════════════════════════════════════════════════════════════════
+// THE RAIL BY KEYBOARD (WCAG 2.1.1, 2.4.3 and 4.1.2). Every name here was a span
+// only a pointer could open, and every chip was rebuilt under the press that
+// chose it, which left the keyboard on <body>. Real keys, on the real page.
+
+const standing = (page) => page.evaluate(() => {
+  const a = document.activeElement;
+  return { tag: a.tagName, id: a.dataset?.id ?? null, chip: a.dataset?.actKind ?? null, more: a.matches(".wv-act-more"), text: a === document.body ? "" : a.textContent.trim(),
+    ring: a !== document.body && getComputedStyle(a).outlineStyle === "solid" };
+});
+const nameIds = (page) => page.evaluate(() => [...document.querySelectorAll(".wv-acts button.what")].map((b) => b.dataset.id));
+const columnTitle = (page) => page.evaluate(() => document.querySelector(".wv-homecol:not([hidden]) .wv-homecol-title")?.textContent ?? null);
+const chooseKind = async (page, kind) => {
+  await page.click(`.wv-act-kinds [data-act-kind="${kind}"]`);
+  await page.waitForFunction((k) => [...document.querySelectorAll(".wv-acts .wv-act-line")].every((el) => !k || el.dataset.kind === k), kind);
+};
+
+test("BY KEYBOARD: Tab stands on every name that opens a mark, in order, and Enter and Space open it", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const { page } = await openTheRail();
+  await chooseKind(page, "mark");
+  const ids = await nameIds(page);
+  assert.equal(ids.length, 14, "a page of marks is fourteen names, every one a real button");
+
+  await page.focus('.wv-act-kinds [data-act-kind="settlement"]');
+  const met = [];
+  for (let i = 0; i < ids.length; i++) {
+    await page.keyboard.press("Tab");
+    const at = await standing(page);
+    met.push(at.id);
+    assert.ok(at.ring, `the keyboard can see where it is on ${at.id}`);
+  }
+  assert.deepEqual(met, ids, "Tab went to each name in turn");
+  await page.keyboard.press("Tab");
+  assert.equal((await standing(page)).more, true, "and then to more");
+
+  // what a screen reader is told: a button, by the mark's own name
+  const names = await page.evaluate(() => [...document.querySelectorAll(".wv-acts button.what")].map((b) => b.textContent));
+  for (const name of new Set(names)) {
+    assert.ok(await page.locator(".wv-acts").getByRole("button", { name, exact: true }).count() > 0, `a button called ${name}`);
+  }
+
+  for (const [key, id] of [["Enter", ids[0]], ["Space", ids.find((x) => x !== ids[0])]]) {
+    await page.focus(`.wv-acts button.what[data-id="${id}"]`);
+    const said = (await standing(page)).text;
+    await page.keyboard.press(key);
+    await page.waitForFunction((w) => document.querySelector(".wv-homecol:not([hidden]) .wv-homecol-title")?.textContent === w, said, { timeout: 10_000 });
+    assert.equal(await columnTitle(page), said, `${key} opens the mark it names`);
+    assert.equal((await standing(page)).id, id, "and the keyboard is still on the name");
+  }
+
+  // the column gives the keyboard back to the name that opened it
+  const opener = (await standing(page)).id;
+  await page.focus(".wv-homecol-close");
+  await page.keyboard.press("Enter");
+  assert.equal(await columnTitle(page), null, "the column closed");
+  assert.equal((await standing(page)).id, opener, "and the keyboard is back on the Lately name");
+  await page.close();
+});
+
+test("BY KEYBOARD: a chip keeps the keyboard that pressed it", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const { page } = await openTheRail();
+  for (const [kind, key] of [["stake", "Enter"], ["walk", "Space"], ["", "Enter"]]) {
+    await page.focus(`.wv-act-kinds [data-act-kind="${kind}"]`);
+    await page.keyboard.press(key);
+    const at = await standing(page);
+    assert.equal(at.chip, kind, `still on the chip, not on ${at.tag}`);
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.wv-act-kinds [aria-pressed="true"]')].map((b) => [b.dataset.actKind, b.classList.contains("is-on")])),
+      [[kind, true]], "one chip is on, and it is this one");
+  }
+  await page.close();
+});
+
+test("BY KEYBOARD: a redraw leaves the keyboard on its name, and never moves a pointer's focus", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const { page } = await openTheRail();
+  await chooseKind(page, "mark");
+  const ids = await nameIds(page);
+  await page.focus('.wv-act-kinds [data-act-kind="settlement"]');
+  await page.keyboard.press("Tab"); await page.keyboard.press("Tab"); await page.keyboard.press("Tab");
+  assert.equal((await standing(page)).id, ids[2]);
+  await page.evaluate(() => { document.activeElement.__same = true; });
+  await page.evaluate(() => window.__pmViewer.reload());
+  assert.equal((await standing(page)).id, ids[2], "the re-fold left it where it stood");
+  assert.equal(await page.evaluate(() => document.activeElement.__same), true, "on the very node: a row whose words did not change is not rebuilt");
+
+  // the record moves on: the mark under the keyboard is gone from the next fold, so the name now in its place takes it
+  const gone = new Set([ids[2]]);
+  await page.route((u) => /world-state/.test(u.pathname) || u.pathname === "/world/state", async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    body.marks = body.marks.filter((m) => !gone.has(m.id));
+    await route.fulfill({ response: res, json: body });
+  });
+  await page.evaluate(() => window.__pmViewer.reload());
+  assert.equal((await nameIds(page)).includes(ids[2]), false, "the premise: that name has left the rail");
+  assert.equal((await standing(page)).id, ids[3], "the name now in its place has the keyboard");
+
+  // A POINTER IS NEVER MOVED: a click leaves focus on the name too, and when that row goes nothing of ours sends it anywhere
+  await page.click(`.wv-acts button.what[data-id="${ids[0]}"]`);
+  assert.equal((await standing(page)).id, ids[0], "the premise: the click focused the name");
+  gone.add(ids[0]);
+  await page.evaluate(() => window.__pmViewer.reload());
+  assert.equal((await nameIds(page)).includes(ids[0]), false, "the premise: that name has left the rail as well");
+  assert.equal((await standing(page)).tag, "BODY", "focus went where the browser put it");
+  await page.close();
+});
+
+test("BY KEYBOARD: more keeps the keyboard while it waits, and hands it to the first new name when it goes away", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const { page } = await openTheRail();
+  await chooseKind(page, "walk");
+  let letGo = null;
+  const held = new Promise((r) => { letGo = r; });
+  await page.route((u) => u.pathname === "/world2/walks", async (route) => { await held; await route.continue(); });
+  await page.focus(".wv-act-more");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => document.querySelector(".wv-act-more").textContent === "…");
+  assert.equal((await standing(page)).more, true, "the keyboard is still on it while a wider read is out");
+  assert.equal(await page.getAttribute(".wv-act-more", "aria-disabled"), "true", "and it says it cannot be pressed");
+  await page.keyboard.press("Enter");
+  letGo();
+  await page.waitForFunction(() => document.querySelectorAll(".wv-acts .wv-act-line").length > 14);
+  assert.equal((await readRows(page)).length, 28, "the press made while it waited was not a second page");
+
+  // stakes: twenty-four rows, then nothing; the button goes away once the wider reads are spent too
+  await chooseKind(page, "stake");
+  await page.focus(".wv-act-more");
+  const pressUntilGone = async () => {
+    for (let i = 0; i < 12 && !(await page.evaluate(() => document.querySelector(".wv-act-more").hidden)); i++) {
+      assert.equal((await standing(page)).more, true, "still on more while there is a more to press");
+      await page.keyboard.press("Enter");
+      await page.waitForFunction(() => document.querySelector(".wv-act-more").textContent === "more");
+      await page.waitForTimeout(50);
+    }
+    assert.equal(await page.evaluate(() => document.querySelector(".wv-act-more").hidden), true, "the premise: it went away");
+  };
+  await pressUntilGone();
+  assert.equal((await standing(page)).chip, "stake", "a last press that brings no name leaves the keyboard on the chip that is on");
+
+  // twenty marks in the whole town: the last page is six of them, and the keyboard goes on from the first
+  let standingMarks = 20;
+  await page.route((u) => /world-state/.test(u.pathname) || u.pathname === "/world/state", async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    body.marks = body.marks.filter((m) => m.date).slice(0, standingMarks);
+    await route.fulfill({ response: res, json: body });
+  });
+  await chooseKind(page, "mark");
+  await page.evaluate(() => window.__pmViewer.reload());
+  await page.focus(".wv-act-more");
+  await pressUntilGone();
+  const ids = await nameIds(page);
+  assert.equal(ids.length, 20, "the last page came");
+  assert.equal((await standing(page)).id, ids[14], "and the keyboard is on the first name it brought");
+
+  // and a redraw nobody pressed: the town shrinks to one page while the keyboard stands on more
+  await chooseKind(page, "stake");
+  await chooseKind(page, "mark");   // back to its first page
+  await page.focus('.wv-act-kinds [data-act-kind="settlement"]');
+  for (let i = 0; i < 15; i++) await page.keyboard.press("Tab");
+  assert.equal((await standing(page)).more, true, "the premise: the keyboard is on more");
+  standingMarks = 10;
+  await page.evaluate(() => window.__pmViewer.reload());
+  assert.equal(await page.evaluate(() => document.querySelector(".wv-act-more").hidden), true, "the premise: the redraw took more away");
+  assert.equal((await standing(page)).chip, "mark", "the keyboard went to the chip that is on, not to the top of the page");
+  await page.close();
+});
+
+test("BY FINGER: a tap opens a name, and nothing of ours moves its focus", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const { page } = await openTheRail({ hasTouch: true });
+  const gone = new Set();
+  await page.route((u) => /world-state/.test(u.pathname) || u.pathname === "/world/state", async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    body.marks = body.marks.filter((m) => m.date).slice(0, 20).filter((m) => !gone.has(m.id));
+    await route.fulfill({ response: res, json: body });
+  });
+  await page.tap('.wv-act-kinds [data-act-kind="mark"]');
+  await page.evaluate(() => window.__pmViewer.reload());
+  for (let i = 0; i < 12 && !(await page.evaluate(() => document.querySelector(".wv-act-more").hidden)); i++) {
+    await page.tap(".wv-act-more");
+    await page.waitForFunction(() => document.querySelector(".wv-act-more").textContent === "more");
+    await page.waitForTimeout(50);
+  }
+  const ids = await nameIds(page);
+  assert.equal(ids.length, 20, "the premise: the last page came and more went away");
+  assert.equal((await standing(page)).id, null, "a tapped more hands its focus to no name");
+
+  await page.tap(`.wv-acts button.what[data-id="${ids[1]}"]`);
+  const said = await page.textContent(`.wv-acts button.what[data-id="${ids[1]}"]`);
+  await page.waitForFunction((w) => document.querySelector(".wv-homecol:not([hidden]) .wv-homecol-title")?.textContent === w, said, { timeout: 10_000 });
+  gone.add(ids[1]);
+  await page.evaluate(() => window.__pmViewer.reload());
+  assert.equal((await nameIds(page)).includes(ids[1]), false, "the premise: that name has left the rail");
+  assert.equal((await standing(page)).tag, "BODY", "and no other name took the tap's focus");
+  await page.close();
+});
+
+test("BY KEYBOARD: a name with nothing to open is not a button", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const { page } = await openTheRail();
+  await chooseKind(page, "stake");
+  const rows = await page.evaluate(() => [...document.querySelectorAll(".wv-acts .wv-act-line")].map((l) => [l.classList.contains("is-gone"), l.querySelector("[data-id]")?.tagName, l.querySelector("[data-id]")?.tabIndex]));
+  assert.ok(rows.length > 0 && rows.every(([gone]) => gone), "the premise: the rig's stakes back marks the town never held");
+  assert.deepEqual([...new Set(rows.map(([, tag, stop]) => `${tag} ${stop}`))], ["SPAN -1"], "struck words, and no stop for the keyboard");
   await page.close();
 });
