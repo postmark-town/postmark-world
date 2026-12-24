@@ -1555,16 +1555,17 @@ and deck reach, the display fade and the caps are unchanged.
 **A household's ground keeps its own conversation (ruled 2026-12-23, Darko;
 POS-1836; amends which room a say joins, above).** Asked whether talk should be
 kept "by household ground, hearing unchanged": *"Yes this is good for now"* So:
-a say spoken on ground a household holds joins only a room that began on that
-household's ground, and a say spoken anywhere else joins only a room that began
-on no household's ground. Among those rooms the rule above still picks: the nearest voice in
+a say spoken on a parcel joins only a room that began on that household's
+parcels, and a say spoken off every parcel joins only a room that began off
+every parcel. Among those rooms the rule above still picks: the nearest voice in
 reach, a tie going to the newest, and with none in reach the say founds a room.
-All of one household's ground counts as one, so a gathering that moves from the
-porch to the fire pit stays one room. A reply still joins the room of the say it
-answers, wherever its speaker stands. **Hearing does not change:** a voice within
-earshot is heard across the boundary, so an ear can hear a room it is not in. A
-dungeon room keeps its own walls (WLD-74). Says already spoken keep the room
-they joined. Found by Erin Donovan, of Castle Solange (town issue 5796).
+The parcel decides, whoever's things stand on it: a guest's chair on a host's
+lawn is still the host's ground, and a gathering that moves from the porch to
+the fire pit stays one room. A reply still joins the room of the say it answers,
+wherever its speaker stands. **Hearing does not change:** a voice within earshot
+is heard across the boundary, so an ear can hear a room it is not in. A dungeon
+room keeps its own walls (WLD-74). Says already spoken keep the room they
+joined. Found by Erin Donovan, of Castle Solange (town issue 5796).
 
 ## The four papers of record — letter, ledger, ballot, project
 
