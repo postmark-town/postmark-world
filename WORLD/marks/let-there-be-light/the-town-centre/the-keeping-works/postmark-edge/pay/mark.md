@@ -12,4 +12,4 @@ implements: []
 source: LOGOS/classes.md
 ---
 
-Transfer, ended: from 1 January 2027, stamps no longer move between households; the last crossing that carries a payment is noon UTC on 31 December. Before it, liquid moved hand to hand on a delivered letter's pays line — settled or void by name, supply untouched; nothing minted, nothing burned — and every settlement made stands. A letter still mints at delivery.
+Transfer, ended: stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026. Before it, liquid moved hand to hand on a delivered letter's pays line — settled or void by name, supply untouched; nothing minted, nothing burned — and every settlement made stands. A letter still mints at delivery.
