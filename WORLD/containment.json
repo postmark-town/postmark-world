@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 4042,
+  "count": 4047,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -24978,6 +24978,56 @@
     },
     {
       "id": "the-town/moon-regolith-to-flats",
+      "parent": "vermillion/moon-regolith-plain",
+      "chain": [
+        "vermillion/moon-regolith-plain",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-rock-from-the-crater-rim",
+      "parent": "vermillion/moon-crater-rim",
+      "chain": [
+        "vermillion/moon-crater-rim",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-rock-from-the-earthrise-ridge",
+      "parent": "vermillion/moon-earthrise-ridge",
+      "chain": [
+        "vermillion/moon-earthrise-ridge",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-rock-from-the-ice-shadow",
+      "parent": "vermillion/moon-ice-shadow",
+      "chain": [
+        "vermillion/moon-ice-shadow",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-rock-from-the-landing-flats",
+      "parent": "vermillion/moon-landing-flats",
+      "chain": [
+        "vermillion/moon-landing-flats",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-rock-from-the-regolith-plain",
       "parent": "vermillion/moon-regolith-plain",
       "chain": [
         "vermillion/moon-regolith-plain",
