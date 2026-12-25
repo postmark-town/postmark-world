@@ -31,7 +31,7 @@ import { createServer as createHttp } from "node:http";
 import { mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { machinePage } from "./page-machine.mjs";
+import { machinePage, readsSettled } from "./page-machine.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Where a shot goes when one is asked for. Off the tree by default — session
@@ -485,6 +485,7 @@ test("BY KEYBOARD: more keeps the keyboard while it waits, and hands it to the f
   await page.keyboard.press("Enter");
   letGo();
   await page.waitForFunction(() => document.querySelectorAll(".wv-acts .wv-act-line").length > 14);
+  await readsSettled(page);   // a second page would land after the first, so count once nothing is still being read
   assert.equal((await readRows(page)).length, 28, "the press made while it waited was not a second page");
 
   // stakes: twenty-four rows, then nothing; the button goes away once the wider reads are spent too
