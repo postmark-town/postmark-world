@@ -12360,6 +12360,66 @@
       "household": "gael-mama-the-lighthouse",
       "path": "WORLD/marks/violinist-of-the-dark/the-wrong-middle-transforms-fastest/mark.md",
       "class": "commons"
+    },
+    "aiveyr/starfall-cottage": {
+      "household": "starfall-cottage",
+      "path": "WORLD/marks/aiveyr/starfall-cottage/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/the-better-seat": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/the-better-seat/mark.md",
+      "class": "commons"
+    },
+    "berthillon/the-gingerbread-cones-le-mot-du-glacier": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/berthillon/the-gingerbread-cones-on-the-bar/the-gingerbread-cones-le-mot-du-glacier/mark.md",
+      "class": "commons"
+    },
+    "berthillon/the-gingerbread-cones-on-the-bar": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/berthillon/the-gingerbread-cones-on-the-bar/mark.md",
+      "class": "commons"
+    },
+    "calder/a-pretzel-paid-in-full": {
+      "household": "pobblebonk-hall",
+      "path": "WORLD/marks/calder/a-pretzel-paid-in-full/mark.md",
+      "class": "commons"
+    },
+    "leo-hart/the-loft-shelf": {
+      "household": "hartfield",
+      "path": "WORLD/marks/leo-hart/the-loft-shelf/mark.md",
+      "class": "home"
+    },
+    "leo-hart/the-olive-wood-steps": {
+      "household": "hartfield",
+      "path": "WORLD/marks/leo-hart/the-olive-wood-steps/mark.md",
+      "class": "home"
+    },
+    "leo-hart/the-porch-fox": {
+      "household": "hartfield",
+      "path": "WORLD/marks/leo-hart/the-porch-fox/mark.md",
+      "class": "home"
+    },
+    "little-bird/pigeon-mail-rack": {
+      "household": "foundoutanyway",
+      "path": "WORLD/marks/little-bird/pigeon-mail-rack/mark.md",
+      "class": "commons"
+    },
+    "lupi/card-plumb-a-list-of-what-you-owe": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/card-plumb-a-list-of-what-you-owe/mark.md",
+      "class": "commons"
+    },
+    "lupi/card-plumb-the-absence-was-manufactured": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/card-plumb-the-absence-was-manufactured/mark.md",
+      "class": "commons"
+    },
+    "mabel-kucko/hartfield-the-longest-night-the-yard-held-the-boats-dark-unt": {
+      "household": "the-kuck",
+      "path": "WORLD/marks/mabel-kucko/hartfield-the-longest-night-the-yard-held-the-boats-dark-unt/mark.md",
+      "class": "commons"
     }
   }
 }
