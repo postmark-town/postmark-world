@@ -65,6 +65,14 @@
 # escrow is not projected as taken, and a welcome this pull request writes for
 # itself counts for nothing. With no such printout the step cannot project.
 #
+# THE FIRST PRINTOUT, ONCE (POS-1795). Only a settlement writes that relation, and
+# main cannot take the tools that read it until this job passes, so the pull
+# request that brings them would wait on a file that waits on it. Until main's
+# history has carried the file, the job judges the merged tree with the projection
+# and the gate main itself runs today, taken from the merge's first parent and
+# never from the pull request. The first settlement that prints the file ends
+# this for good: from then on a printout without it stops the job, as above.
+#
 # WHAT IT CANNOT SAY. The households' pending claims are in the store, which a
 # `pull_request` token cannot reach, so nothing is laid as written or withdrawn;
 # and the escrow is main's as its last crossing committed it, not the town's
@@ -138,6 +146,25 @@ jobs:
       # and it fails the job on purpose.
       - name: the stake picture main's last crossing committed
         run: node tools/rehearsal-stakes.mjs --ref "$(cat "$RUNNER_TEMP/main-now")" --out "$RUNNER_TEMP/stakes.json"
+
+      # THE FIRST PRINTOUT, ONCE (the header says why). The question is asked of
+      # main's whole history, so it can be answered "never" only before the first
+      # settlement prints the file. A history that cannot be read whole is not
+      # "never": the step fails.
+      - name: whose projection and gate — main's own until a settlement has printed the ground welcomes
+        run: |
+          main_now=$(cat "$RUNNER_TEMP/main-now")
+          if [ "$(git rev-parse --is-shallow-repository)" != false ]; then echo "::error::this checkout is shallow, so whether main ever carried WORLD/ground-welcomes.json cannot be read" >&2; exit 1; fi
+          carried=$(git log --full-history --format=%H "$main_now" -- WORLD/ground-welcomes.json)
+          if [ -n "$carried" ]; then
+            echo "main has carried WORLD/ground-welcomes.json, so this tree's own projection and gate run, as written"
+          else
+            for tool in takes-projection harm-gate; do
+              git show "$main_now:tools/$tool.mjs" > "$RUNNER_TEMP/$tool.mjs"
+              cp "$RUNNER_TEMP/$tool.mjs" "tools/$tool.mjs"
+            done
+            echo "::notice::no settlement has printed WORLD/ground-welcomes.json on main yet, so this tree is judged by main's own takes-projection.mjs and harm-gate.mjs, from $main_now"
+          fi
 
       # THE SETTLEMENT'S TAKES, PROJECTED over this merge's tree (HEAD) at main's
       # escrow and main's ground welcomes: the acts the gate judges, and the
