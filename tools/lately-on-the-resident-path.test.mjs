@@ -70,6 +70,7 @@
 import { test, after, before } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { createServer as createHttp } from "node:http";
 import { dirname, join } from "node:path";
@@ -333,4 +334,45 @@ test("THE SPECTATOR'S LATELY IS UNTOUCHED — the same pane, no key, still the f
   assert.deepEqual(leaked, [],
     "the rig's invented marks reached a page that never signed in: " + JSON.stringify(leaked));
   assert.deepEqual(seen.errors, [], "the page threw: " + seen.errors.join(" | "));
+});
+
+// WHAT IS A BUTTON OPENS (WCAG 4.1.2). A resident's own read is partial, and the
+// click handler opens only a mark that is in it: a walk toward a mark outside it
+// wore the opening colour and did nothing when pressed. It is plain words now,
+// not struck (absence from a partial read is not death, #2913) and not a button.
+test("A SIGNED-IN READER'S LATELY: a name in the read is a button that opens it; a name outside it is plain words, and not struck", async (t) => {
+  if (!chromium) return t.skip("playwright is absent, so the signed-in names go unguarded");
+  const page = await machinePage(browser, { viewport: { width: 1500, height: 950 } });
+  await page.addInitScript((base) => { try {
+    localStorage.setItem("pm.office.base", base); localStorage.setItem("pm_key", "rig-key-not-a-secret"); localStorage.setItem("pm.world.act_as", "rei");
+  } catch {} }, "http://127.0.0.1:" + office.port);
+  const OUTSIDE = "rig-elsewhere/a-mark-outside-the-read";
+  // a real house, outside the read too: the town's houses join the index when the record lands, after the rail is drawn
+  const HOUSE = JSON.parse(readFileSync(join(ROOT, "WORLD", "world-state.json"), "utf8")).marks.find((m) => m.kind === "parcel" && m.tier !== "draft").id;
+  let letTheRecordLand = null;
+  const record = new Promise((r) => { letTheRecordLand = r; });
+  await page.route((u) => u.pathname.endsWith("/world-state.json"), async (route) => { await record; await route.continue(); });
+  await page.route((u) => u.pathname === "/world2/walks", (route) => route.fulfill({
+    headers: { "Access-Control-Allow-Origin": "*" },
+    json: { count: 3, evaluated_at: new Date().toISOString(), walks: [["rig-in", READ_IDS[1]], ["rig-out", OUTSIDE], ["rig-guest", HOUSE]].map(([handle, to], i) => ({
+      iso: new Date(Date.now() - 60_000 * (i + 1)).toISOString(), handle, from: { x: 0, y: 0 }, toward: { x: 40, y: 40 }, at: 100, within: null, to, pace: null, line: null,
+      era: "movement-store", act_id: String(9100 + i), line_derived: true })) },
+  }));
+  await page.goto("http://localhost:" + rig.port + "/", { waitUntil: "domcontentloaded", timeout: 90_000 });
+  await page.waitForFunction((id) => document.querySelector(`.wv-act-line.is-mark [data-id="${id}"]`) && document.querySelectorAll(".wv-act-line.is-walk [data-id]").length === 3, READ_IDS[1], { timeout: 60_000 });
+  await page.evaluate(() => { const el = document.querySelector(".wv-tour-skip"); if (el && el.offsetParent) el.click(); });
+
+  const read = (id) => page.evaluate((x) => { const n = document.querySelector(`.wv-act-line.is-walk [data-id="${x}"]`);
+    return { tag: n.tagName, stop: n.tabIndex, opens: n.matches(".what"), gone: n.closest("li").classList.contains("is-gone") }; }, id);
+  assert.deepEqual(await read(READ_IDS[1]), { tag: "BUTTON", stop: 0, opens: true, gone: false });
+  assert.deepEqual(await read(OUTSIDE), { tag: "SPAN", stop: -1, opens: false, gone: false });
+  assert.deepEqual(await read(HOUSE), { tag: "SPAN", stop: -1, opens: false, gone: false }, "the premise: the record has not landed");
+  letTheRecordLand();
+  await page.waitForFunction((x) => document.querySelector(`.wv-act-line.is-walk [data-id="${x}"]`)?.tagName === "BUTTON", HOUSE, { timeout: 30_000 });
+  assert.equal((await read(OUTSIDE)).tag, "SPAN", "and what the town has never held is still plain words");
+
+  await page.focus(`.wv-act-line.is-walk [data-id="${READ_IDS[1]}"]`);
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => document.querySelector(".wv-homecol:not([hidden]) .wv-homecol-title"), null, { timeout: 10_000 });
+  await page.close();
 });

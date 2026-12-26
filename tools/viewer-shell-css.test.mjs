@@ -179,8 +179,11 @@ import { MARK_ICON_CSS } from "../spectator/mark-icons.mjs";
 // (121488 -> 122492). Measured by a separate one-off route (/var/tmp/map-move/measure-style.mjs: each tree's own mountViewer under a stub DOM, the
 // two foreign interpolations masked, hashed), which reproduced 977ac38d…/121488 on the train at fb9977d0 itself; a line diff of the two masked
 // texts is exactly those ten lines.
-const PINNED_MASKED_STYLE_SHA256 = "982aa08e23401600c121192f347c4595c2577d2a6c459fac723279919eeac7b9";
-const PINNED_MASKED_STYLE_BYTES = 122492;
+// RE-PINNED FOR THE LATELY RAIL BY KEYBOARD (lovelyloro, tools/lately-more-on-the-page.test.mjs), knowingly, an INTENDED change to STYLE over
+// train/2026-w54 28a1dd0be's 122492 (982aa08e…): one selector, `.wv-act-more[disabled]` is `.wv-act-more[aria-disabled="true"]`, +12 bytes
+// (122492 -> 122504), because a disabled button lets go of the keyboard. The names wear the cards' own `.wv-pick`, so they add no CSS. Nothing else moved.
+const PINNED_MASKED_STYLE_SHA256 = "eb1cd9d4980bf5378fd9f1aea4d0e692c7086abf8ee4f55e132bd0e861d27827";
+const PINNED_MASKED_STYLE_BYTES = 122504;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

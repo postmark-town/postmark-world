@@ -252,8 +252,10 @@ test("wiring: the closure is gone, and the one call site passes the looked-up ro
 // masked text plus exactly the cap rule; tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
 // RE-PINNED FOR THE MAP THAT MOVES WITHOUT A DRAG: the move buttons' group and its dimmed rule, the map's own focus ring, and the control row's
 // empty space given back to the map; ten added lines, +1004 (121488 -> 122492); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
-const PINNED_MASKED_STYLE_SHA256 = "982aa08e23401600c121192f347c4595c2577d2a6c459fac723279919eeac7b9";
-const PINNED_MASKED_STYLE_BYTES = 122492;
+// RE-PINNED FOR THE LATELY RAIL BY KEYBOARD: one selector, `.wv-act-more[aria-disabled="true"]` for `[disabled]`, +12 bytes (122492 -> 122504);
+// tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
+const PINNED_MASKED_STYLE_SHA256 = "eb1cd9d4980bf5378fd9f1aea4d0e692c7086abf8ee4f55e132bd0e861d27827";
+const PINNED_MASKED_STYLE_BYTES = 122504;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";
