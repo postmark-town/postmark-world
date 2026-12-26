@@ -140,7 +140,10 @@ const answerSay = (door, body, authorized) => {
   return [200, sayResult({ text: body.text, replyTo: body.reply_to, last: HUMAN_LINE(body.with) })];
 };
 
-const OFFICE = { says: [], takes: 0, full: false, roomReads: [] };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
+// `keys`: each say's retry key (viewer sayKeeper), kept apart so a test compares the say itself; `landed`: the words on the record; `lose`: the office takes
+// the say, writes it, and its answer never gets back ("drop" the connection, "page" a gateway's 504, "trip" the office's own 500; `{ raw }`, a 200 whose
+// JSON says nothing about the say); `hold`: by the say's words, a promise that keeps its answer until the test lets it go
+const OFFICE = { says: [], takes: 0, full: false, roomReads: [], keys: [], spent: new Set(), landed: [], lose: null, hold: {} };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
 // postmark#5395: with `full`, the room is a FULL one the office pages: 40 conversations, 10 named a page, the rest named by `elsewhere_next`
 const fullRoomBody = (after) => {
   const r = fullRoomPage({ total: 40, size: 10, after });
@@ -164,9 +167,24 @@ async function bootStubOffice() {
         let body = null;
         try { body = JSON.parse(raw); } catch { /* recorded as null */ }
         const authorized = /^Bearer \S+/.test(String(req.headers.authorization ?? ""));
+        const holder = url.pathname === "/world/apex" ? body?.args : body, key = holder?.nonce;
+        if (holder) delete holder.nonce;
+        OFFICE.keys.push(key);
         OFFICE.says.push({ door: url.pathname, body, authorized });
-        const [code, answer] = answerSay(url.pathname, body, authorized);
-        send(answer, code);
+        const [code, answer] = answerSay(url.pathname, body, authorized), lose = OFFICE.lose, gate = OFFICE.hold[holder?.text];
+        const late = (go) => (gate ? gate.then(go) : go());
+        if (code === 200 && key) {
+          // (a browser may send a POST again by itself when a kept connection drops, so while it is dropping, every try of this say is dropped)
+          if (OFFICE.lose === "drop") { if (!OFFICE.spent.has(key)) { OFFICE.spent.add(key); OFFICE.landed.push(holder.text); } return late(() => req.socket.destroy()); }
+          // THE OFFICE'S RETRY KEY (postmark-office src/voices.mjs § THE RETRY KEY): a spent key answers with the first say's receipt, and says nothing
+          if (OFFICE.spent.has(key)) { const again = { ...(answer.result ?? answer), duplicate: true, nonce: key }; return send(answer.result ? { ...answer, result: again } : again); }
+          OFFICE.spent.add(key); OFFICE.landed.push(holder.text);
+          if (OFFICE.lose === "once") { OFFICE.lose = null; return req.socket.destroy(); }
+          if (OFFICE.lose === "page") { res.writeHead(504, { "content-type": "text/html" }); return res.end("<html>504 Gateway Time-out</html>"); }
+          if (lose?.raw !== undefined) { res.writeHead(200, { "content-type": "application/json" }); return res.end(lose.raw); }
+          if (OFFICE.lose === "trip") return send({ error: "bounce", code: 500, defect: "the world door tripped" }, 500);
+        }
+        late(() => send(answer, code));
       });
       return;
     }
@@ -496,6 +514,115 @@ test("5. the resident's own voice still goes through the apex, unchanged; a huma
   assert.match(refused?.cls ?? "", /refusal/, "drawn as a refusal: " + JSON.stringify(refused));
   assert.match(refused?.text ?? "", /the office refused this say — nothing was said/, "in the office's own words");
   assert.equal((await sheetState(page)).draft, "REFUSE", "the words stay in the box to try again");
+  assert.deepEqual(page.__errors, [], "no page errors");
+  await page.close();
+});
+
+for (const [label, device] of [["desktop 1500", DESKTOP], ["phone 390", PHONE]]) {
+  test(`a say whose answer is lost is never called unsaid; pressed again on the same words it is said once, by either voice · ${label}`, async (t) => {
+    if (!chromium) return t.skip(skipReason);
+    const page = await openViewer({ device });
+    await openConversation(page);
+    await press(page, '.wv-homecol .cr-reply[data-reply="50101"]');
+    await page.waitForSelector(".wv-say-sheet .wv-say-text", { timeout: 10_000 });
+    for (const [voice, door] of [[1, "/world/say"], [2, "/world/apex"]]) {
+      await press(page, `.wv-say-sheet .wv-say-who-opt:nth-child(${voice})`);
+      for (const [lose, raw] of [["drop"], ["page"], ["trip"], ["null", "null"], ["list", "[]"], ["empty", "{}"], ["string", '"said"'], ["no result", '{"did":"say","result":null}']]) {
+        Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: raw === undefined ? lose : { raw } });
+        const words = `Light them, ${lose} ${voice}.`;
+        await sayIt(page, words);
+        const unsure = await answerOf(page);
+        assert.match(unsure?.text ?? "", /^not sure that was said/, `${door}, ${lose}: ${JSON.stringify(unsure)}`);
+        assert.match(unsure.text, /press "say it" again without changing anything\. Within half an hour of first sending them, and without leaving or reloading this page, they won't be said twice\./, "and what to do, no further than the key goes");
+        assert.doesNotMatch(unsure.cls + unsure.text, /refusal|success|could not be reached|without a readable receipt|nothing was/, "not drawn as a refusal, nor as a success");
+        if (lose === "trip") assert.match(unsure.text, /the world door tripped/, "the office's own words, when it had any");
+        assert.equal((await sheetState(page)).draft, words, "the words stay");
+        if (device === DESKTOP && voice === 1 && lose === "page") await shot(page, "desktop-8-unsure");
+        OFFICE.lose = null;
+        await press(page, ".wv-say-sheet .wv-say-send");
+        await page.waitForFunction(() => /^said/.test(document.querySelector(".wv-say-sheet .wv-act-answer")?.textContent ?? ""), null, { timeout: 10_000 });
+        assert.ok(OFFICE.says.length >= 2 && OFFICE.says.every((x) => x.door === door), "two presses (and any try the browser made itself), one door");
+        assert.ok(OFFICE.keys[0] && new Set(OFFICE.keys).size === 1, "one key");
+        assert.deepEqual(OFFICE.landed, [words], `${door}, ${lose}: said ONCE`);
+        assert.equal((await answerOf(page)).text, "said: your words had already reached the room, so they weren't said a second time.");
+        assert.equal((await sheetState(page)).draft, "", "and the box is empty");
+      }
+    }
+    // from the keyboard, the place is kept on "say it" when the answer is lost or refused, so the next press is right there
+    for (const [lose, words] of [["page", "By key."], [null, "REFUSE"]]) {
+      await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(1)");
+      Object.assign(OFFICE, { says: [], keys: [], landed: [], lose });
+      await page.locator(".wv-say-sheet .wv-say-text").fill(words);
+      await page.locator(".wv-say-sheet .wv-say-send").focus();
+      await page.keyboard.press("Enter");
+      await page.waitForFunction(() => /^not sure|refused/.test(document.querySelector(".wv-say-sheet .wv-act-answer")?.textContent ?? ""), null, { timeout: 10_000 });
+      assert.equal(await page.evaluate(() => document.activeElement === document.querySelector(".wv-say-sheet .wv-say-send")), true, `${words}: still on "say it"`);
+    }
+    await page.locator(".wv-say-sheet .wv-say-text").fill("");
+    // one press, one dropped answer: where the browser sends the say again by itself, the key still lands it once
+    Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: "once" });
+    await sayIt(page, "One press.");
+    assert.deepEqual(OFFICE.landed, ["One press."], `one press is one line, over ${OFFICE.says.length} request(s)`);
+    if (OFFICE.says.length === 1) await press(page, ".wv-say-sheet .wv-say-send");
+    // the same words said again on purpose, after a landing, are a new say
+    Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: null });
+    await sayIt(page, "Twice on purpose."); await sayIt(page, "Twice on purpose.");
+    assert.deepEqual(OFFICE.landed, ["Twice on purpose.", "Twice on purpose."]);
+    assert.deepEqual(page.__errors, [], "no page errors");
+    await page.close();
+  });
+}
+
+test("a late answer settles its own say alone: with the sheet closed before it came, and with another say sent meanwhile", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const page = await openViewer();
+  await openConversation(page);
+  const holding = (words) => { let go; OFFICE.hold[words] = new Promise((ok) => { go = ok; }); return go; };
+  const open = async () => { await press(page, '.wv-actions [data-action-verb="say"]'); await page.waitForSelector(".wv-say-sheet .wv-say-text"); };
+  const send = async (words) => { await page.locator(".wv-say-sheet .wv-say-text").fill(words); await press(page, ".wv-say-sheet .wv-say-send"); };
+  const landed = (n) => t.waitFor(() => assert.equal(OFFICE.landed.length, n), { interval: 50, timeout: 10_000 });
+  const keysOf = (words) => OFFICE.says.flatMap((x, i) => ((x.body.text ?? x.body.args?.text) === words ? [OFFICE.keys[i]] : []));
+  for (const voice of [1, 2]) {
+    Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: null, hold: {} });
+    // closed while it waits; it lands; opened again, the same words are meant
+    const A = `Closed on ${voice}.`, letA = holding(A);
+    await open(); await press(page, `.wv-say-sheet .wv-say-who-opt:nth-child(${voice})`);
+    await send(A); await landed(1);
+    await press(page, ".wv-say-sheet .wv-act-close");
+    assert.equal(await page.locator(".wv-say-sheet").count(), 0, "the sheet is closed");
+    letA(); await page.waitForTimeout(500); OFFICE.hold = {};
+    await open(); await press(page, `.wv-say-sheet .wv-say-who-opt:nth-child(${voice})`);
+    await sayIt(page, A);
+    assert.deepEqual(OFFICE.landed, [A, A], "said again on purpose, it is said again");
+    assert.equal(new Set(keysOf(A)).size, 2, "under a new key");
+    // B sent, and lost, while A2 still waits; then A2 lands
+    const A2 = `Slow on ${voice}.`, B = `Lost on ${voice}.`, letA2 = holding(A2);
+    await send(A2); await landed(3);
+    await page.locator(".wv-say-sheet .wv-say-text").fill("");
+    OFFICE.lose = "page"; await sayIt(page, B); OFFICE.lose = null;
+    assert.match((await answerOf(page)).text, /^not sure that was said/);
+    letA2(); await page.waitForTimeout(500);
+    assert.equal((await sheetState(page)).draft, B, "B's words are still in the box");
+    assert.match((await answerOf(page)).text, /^not sure that was said/, "under B's own answer");
+    await press(page, ".wv-say-sheet .wv-say-send");
+    await waitOr(page, () => /^said/.test(document.querySelector(".wv-say-sheet .wv-act-answer")?.textContent ?? ""), null, 10_000);
+    assert.equal(new Set(keysOf(B)).size, 1, "B kept its key");
+    assert.deepEqual(OFFICE.landed, [A, A, A2, B], "each said ONCE");
+    // words typed while a say is out are the next say's
+    const A3 = `Typed past on ${voice}.`, letA3 = holding(A3);
+    await send(A3); await landed(5);
+    await page.locator(".wv-say-sheet .wv-say-text").fill("The next thing.");
+    letA3(); await waitOr(page, () => /^said/.test(document.querySelector(".wv-say-sheet .wv-act-answer")?.textContent ?? ""), null, 10_000);
+    assert.equal((await sheetState(page)).draft, "The next thing.", "they stay");
+    // and so is a line chosen to answer while a say is out
+    const A4 = `Before the reply on ${voice}.`, letA4 = holding(A4);
+    await send(A4); await landed(6);
+    await press(page, '.wv-homecol .cr-reply[data-reply="50101"]');
+    letA4(); await waitOr(page, () => /^said/.test(document.querySelector(".wv-say-sheet .wv-act-answer")?.textContent ?? ""), null, 10_000);
+    assert.ok((await sheetState(page)).replying, "the reply chosen since stays chosen");
+    await press(page, ".wv-say-sheet .wv-act-close");
+  }
+  OFFICE.hold = {};
   assert.deepEqual(page.__errors, [], "no page errors");
   await page.close();
 });
