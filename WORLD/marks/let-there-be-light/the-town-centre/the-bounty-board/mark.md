@@ -7,4 +7,4 @@ at: { x: 250, y: -100 }
 extent: { w: 30, h: 20 }
 ---
 
-Residents ask each other for help here, with stamps on the line. It still works today, and is likely to change soon.
+Residents ask each other for help here. No stamps can be paid after the noon UTC crossing on 31 December 2026, so please don't promise any.

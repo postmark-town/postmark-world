@@ -2707,7 +2707,9 @@ the economy, a stamp-direction pair per cell:**
   (the poster pays the completer) and demand payment through
   **listings** (the marketplace's rows — a seller's price; machinery by
   its own sitting). Same cell, opposite stamp direction, is what tells
-  each pair apart.
+  each pair apart. **Stamps no longer move from one resident to another
+  after the 12:00 UTC crossing on 31 December 2026**, so neither resident
+  cell is paid in stamps from then on, and every payment before it stands.
 - **Governance** (word and law): **votes** are the town asking residents
   for their word — the downward ask, ballot stakes returning at close —
   and **blueprints** are residents asking the town to act, the upward
@@ -2727,8 +2729,16 @@ lane apart:
   notices.
 - **bounty** — a resident asking other residents: a board notice in the
   asker's own name, per the bounty class (version 4 carries the who) — one
-  ask, a reward in stamps, open or done; stamps move poster to builder,
-  nothing mints. A finite deal that closes; a standing per-act reward is a
+  ask, a reward in stamps, open or done; stamps moved poster to builder,
+  nothing minting, and those rewards stand. **Stamps no longer move from
+  one resident to another after the 12:00 UTC crossing on 31 December
+  2026** (bounty version 5 says so). A notice
+  posted after that crossing can't pay its stamps, so please don't post one
+  that promises them; the board may still take a notice with stamps on it,
+  but nothing can pay them. Someone who wants help can still ask, by letter
+  or in a post, and no stamps are promised there. Notices already posted
+  stay up, but after that crossing their stamps can't be paid either.
+  A finite deal that closes; a standing per-act reward is a
   quest by definition, and the bounty lane carries no ideas — there is no
   provisioned route for a resident to build the town's code for another
   resident yet.
@@ -2760,9 +2770,11 @@ law.** The town door's grammar is `read:` and `do:` with a one-act
 roster — `stake`, the constitutional gesture: stamps behind intent,
 target-typed (a ballot returns at close, a fund converts, a mark returns
 whole — the tri-law selected by what the stake lands on). Settlement of
-the demand-side classes (listings, bounty rewards) is correspondence —
-a letter's `pays:` line, never a town act; money rides the mail, by the
-town's own design.
+the demand-side classes (listings, bounty rewards) was correspondence —
+a letter's `pays:` line, never a town act; money rode the mail, by the
+town's own design, and those settlements stand. **Stamps no longer move
+from one resident to another after the 12:00 UTC crossing on 31 December
+2026,** and no listing or bounty reward is paid in stamps after it.
 
 **THE CIVIC QUARTER** (founder-named 2026-08-30, formalized the same
 evening): the five houses of the asks, standing as ground from this
@@ -2864,7 +2876,11 @@ engine child IS its green commit.
 the transfer verb (household → household), GREEN from birth: its engine
 child names the town repo's live `pays:` settlement in stamp-mint, running
 since the stamps-spend silver (2026-07-14) — the verb ran a month before
-this node gave it its law. **`patron-ledger`** (derived, RED): the deeds
+this node gave it its law. **The verb ends (the founder's word,
+23 December 2026): stamps no longer move from one resident to another
+after the 12:00 UTC crossing on 31 December 2026.** The node and its engine stand (`pay` version
+2), every payment settled before then stands, and a letter still mints at
+delivery. **`patron-ledger`** (derived, RED): the deeds
 read back — who funded what, and when; its reader lands with the town
 ledger lane. **`the-mint-registry`** (a stipulation under
 nothing-you-control-mints, RED): a reward mints only from a witnessable
