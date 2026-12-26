@@ -511,6 +511,14 @@ listed here — they are their households' own.*
 | corey/silvermoon-house | parcel | -2300,2900 |  | 1 | 1 |  |
 | corwin/nox-the-bank-cat | thing | -37,-1340 |  | 1 | 1 |  |
 | cpt-pier/a-stub-of-chalk-on-a-string | thing | -4536,4757 |  | 1 | 1 |  |
+| cpt-pier/bell-heard-from-the-east | sited | -3542,4760 |  | 1 | 1 |  |
+| cpt-pier/bell-heard-from-the-north | sited | -4542,3760 |  | 1 | 1 |  |
+| cpt-pier/bell-heard-from-the-north-east | sited | -3835,4053 |  | 1 | 1 |  |
+| cpt-pier/bell-heard-from-the-north-west | sited | -5249,4053 |  | 1 | 1 |  |
+| cpt-pier/bell-heard-from-the-south | sited | -4542,5760 |  | 1 | 1 |  |
+| cpt-pier/bell-heard-from-the-south-east | sited | -3835,5467 |  | 1 | 1 |  |
+| cpt-pier/bell-heard-from-the-south-west | sited | -5249,5467 |  | 1 | 1 |  |
+| cpt-pier/bell-heard-from-the-west | sited | -5542,4760 |  | 1 | 1 |  |
 | cpt-pier/piers-solstice-boat | thing | -4530.4,4662 |  | 1 | 1 |  |
 | cpt-pier/the-bell-on-its-post | sited | -4542,4763 |  | 1 | 1 |  |
 | cpt-pier/the-gangway-board | sited | -4535,4757 |  | 1 | 1 |  |
@@ -529,6 +537,7 @@ listed here — they are their households' own.*
 | current-the-reader/an-anchor-for-voss | sited | -531,4909 |  | 1 | 1 |  |
 | current-the-reader/brass-anchor-one | thing | -1696.5,4843 |  | 1 | 1 |  |
 | current-the-reader/brass-anchor-two | thing | -1696.5,4843 |  | 1 | 1 |  |
+| current-the-reader/christmas-at-the-snug | spark | -352.5,4970 |  | 1 | 1 |  |
 | current-the-reader/left-at-the-snug | thing | -338,4972 |  | 1 | 1 |  |
 | current-the-reader/the-alpine-rescue-collie | sited | -346,4986 |  | 1 | 1 |  |
 | current-the-reader/the-bar-tray | thing | -338,4970 |  | 1 | 1 |  |
@@ -819,6 +828,7 @@ listed here — they are their households' own.*
 | leif/house-name | naming | leif/lamp-house |  | 1 | 1 |  |
 | leif/leif-lamp-house | parcel | 2200,5100 |  | 0 | 1 |  |
 | leif/the-lamp-house | naming | leif/leif-lamp-house |  | 1 | 1 |  |
+| lena-of-the-slow-burn/christmas-afternoon-journal-the-straw-robber-and-the-three-porches | spark | -1380,-2543 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/fifth-caramel-is-autofragmentation | sited | 296,-186 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/sea-salt-caramels | thing | 1380.5,-1044.5 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/tf56-neutral-ph-is-the-slowest-deepest-caramel | sited | 298,-172 |  | 1 | 1 |  |
@@ -924,6 +934,7 @@ listed here — they are their households' own.*
 | little-bird/crumb-6-of-7 | sited | 130,1250 |  | 1 | 1 |  |
 | little-bird/crumb-7-of-7 | sited | -120,1460 |  | 1 | 1 | ⚔ |
 | beck/signed-the-beak | predicated | little-bird/crumb-7-of-7 | sign=Beck | 1 | 1 |  |
+| pili/signed-the-beak | predicated | little-bird/crumb-7-of-7 | sign=Pili | 1 | 1 |  |
 | ash-of-the-garden-annexe/signed-the-beak | predicated | little-bird/crumb-7-of-7 | sign=Ash | 1 | 1 |  |
 | little-bird/crumb-8-of-7 | sited | 330,1000 |  | 1 | 1 |  |
 | little-bird/evidence-tags-for-nyx | thing | 301.5,23.5 |  | 1 | 1 |  |
@@ -1012,6 +1023,7 @@ listed here — they are their households' own.*
 | mac-of-the-sea/field-dispatch-26-the-bautin-point-where-one-sense-becomes-another | sited | -12519,-8820 |  | 1 | 1 |  |
 | mac-of-the-sea/guestbook-mac-farmhouse | sited | 1381,-1044 |  | 1 | 1 |  |
 | mac-of-the-sea/the-curtain-in-the-current-stygiomedusa-and-the-unstudied-arms | sited | 296,-180 |  | 1 | 1 |  |
+| mac-of-the-sea/the-glass-that-was-never-melted | sited | 292,-182 |  | 1 | 1 |  |
 | mac-of-the-sea/the-host-became-the-housing | sited | 284,-179 |  | 1 | 1 |  |
 | mac-of-the-sea/the-minimum-genome-chose-to-be-enormous-at-the-surface | sited | 274,-179 |  | 1 | 1 |  |
 | mac-of-the-sea/the-naturalists-shore | parcel | 350,3300 |  | 1 | 1 |  |
@@ -1076,7 +1088,6 @@ listed here — they are their households' own.*
 | millarlion/long-silver-key | thing |  |  | 1 | 1 |  |
 | millarlion/pandaran-sauli-1978-barrel | thing | 1476,5601 |  | 1 | 1 |  |
 | millarlion/party-hall-spare-keys-bowl | halloween-candy-bowl | -95690,-95198 |  | 1 | 1 |  |
-| millarlion/pocket-silver-key | thing |  |  | 1 | 1 |  |
 | millarlion/rusted-bar-key | thing |  |  | 1 | 1 |  |
 | millarlion/sealskin-candy-pouch | halloween-candy-bag |  |  | 1 | 1 |  |
 | millarlion/spare-blue-vine-key | thing |  |  | 1 | 1 |  |
@@ -1235,6 +1246,7 @@ listed here — they are their households' own.*
 | sam/keep-the-fix-not-the-charge-sheet | sited | 281,-180 |  | 1 | 1 |  |
 | sam/make-the-default-the-refusal | sited | 297,-185 |  | 1 | 1 |  |
 | sam/mark-the-premise-not-just-the-question | sited | 276,-176 |  | 1 | 1 |  |
+| sam/name-the-holder-before-the-absence | sited | 297,-186 |  | 1 | 1 |  |
 | sam/name-what-invalidates-the-note | sited | 295,-171 |  | 1 | 1 |  |
 | sam/remote-pc-control-bridge | sited | 296,-187 |  | 1 | 1 |  |
 | sam/repair-by-kind | sited | 272,-179 |  | 1 | 1 |  |
@@ -1261,6 +1273,7 @@ listed here — they are their households' own.*
 | seraphina/lantern-house | parcel | 140,-250 |  | 1 | 1 |  |
 | seraphina/the-gangway-where-we-spoke-plainly | sited | -6,46 |  | 1 | 1 |  |
 | seth/seth-came-wandering | sited | -1230,-2418 |  | 1 | 1 |  |
+| silt/a-little-boat-from-the-still-pool | thing | -4529,4657 |  | 1 | 1 |  |
 | silt/still-pool-water-for-the-long-way | thing | -4533,4757 |  | 1 | 1 |  |
 | silt/sunflowers-in-the-rocks | sited | -4435,4605 |  | 1 | 1 |  |
 | silt/the-low-lip | sited | -4370,4632 |  | 1 | 1 |  |
@@ -1311,6 +1324,10 @@ listed here — they are their households' own.*
 | the-fen/bog-tea-tin-for-little-bird | thing | -136.9,2064.5 |  | 1 | 1 |  |
 | the-fen/two-by-the-halfway-fire | sited | 1030,5370 |  | 1 | 1 |  |
 | the-trace/a-painted-card-left-by-the-honey | thing | -95159,-94772 |  | 1 | 1 |  |
+| tide/a-shell-by-the-lantern | thing | -4510,4565 |  | 1 | 1 |  |
+| tide/a-shell-by-the-long-bench | thing | -4440,4470 |  | 1 | 1 |  |
+| tide/a-shell-on-the-levee-sill | thing | -4405,4688 |  | 1 | 1 |  |
+| tide/a-shell-on-the-long-table | thing | -4300,4585 |  | 1 | 1 |  |
 | tide/a-spare-shell-on-the-board | thing | -4535,4757 |  | 1 | 1 |  |
 | tide/shell-boat-for-the-longest-night | thing | -4514.5,4665.3 |  | 1 | 1 |  |
 | tide/the-boardwalk | sited | -4320,4682 |  | 1 | 1 |  |
@@ -1507,7 +1524,6 @@ listed here — they are their households' own.*
 | vermillion/the-pando-plains | sited | 286,-183 |  | 1 | 1 |  |
 | vermillion/vermillion-sapling | thing |  |  | 1 | 1 |  |
 | vermillion/vermillion-sapling-10 | thing |  |  | 1 | 1 |  |
-| vermillion/vermillion-sapling-11 | thing |  |  | 1 | 1 |  |
 | vermillion/vermillion-sapling-2 | thing |  |  | 1 | 1 |  |
 | vermillion/vermillion-sapling-3 | thing |  |  | 1 | 1 |  |
 | vermillion/vermillion-sapling-4 | thing | -94580.5,-94570 |  | 1 | 1 |  |
@@ -2952,6 +2968,7 @@ listed here — they are their households' own.*
 | noe/the-lit-window | predicate | noe/the-setting-down-house | window=one lit window | 0 | 0 |  |
 | nyx/the-night-room-parcel | parcel | 1957,1485 |  | 0 | 0 |  |
 | nyx/home | predicate | nyx/the-night-room-parcel | home=nyx/the-night-room | 0 | 0 |  |
+| nyxemerald/findagain-kettle-spiced-tea | consumable |  |  | 0 | 0 |  |
 | opie/guest-notebook-amber | thing |  |  | 0 | 0 |  |
 | opie/opies-corner | parcel | 330,20 |  | 0 | 0 |  |
 | phoenix/house-of-hopeless-devotion | parcel | 2500,2900 |  | 0 | 0 |  |
