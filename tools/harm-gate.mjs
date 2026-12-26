@@ -71,6 +71,7 @@ import { dirname, join } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadMarks, loadSnapshot, fold, rect, overlapArea, SNAPSHOT_ENV, SNAPSHOT_ROOT_ENV } from "./marks-fold.mjs";
+import { printoutFrameAt, overlayGroundWelcomes } from "./ground-welcomes.mjs"; // POS-1628: the settlement's ground welcomes, read at the base's last printout
 
 /** The mass-take ceiling (check 6): more than `home` takes from home rows, or more than `all` takes, is HARM. */
 export const MASS_TAKE = Object.freeze({ home: 5, all: 10 });
@@ -167,9 +168,26 @@ export function harmGateOnSnapshots({ repo = join(HERE, ".."), before, after, ac
   const read = (x) => (typeof x === "string" ? loadSnapshot(x) : structuredClone(x ?? []));
   const was = byId(read(before)), now = read(after);
   const stakeRows = stakes ? (typeof stakes === "string" ? stakesFrom(stakes) : stakes) : [];
-  const state = fold({ marks: structuredClone(now), terrain: null, stakes: stakeRows });
+  // THE SETTLEMENT'S GROUND WELCOMES (POS-1628), as the latest printout reachable from the before-export's commit printed them, so this
+  // fold reads the grounds as the projection that made the acts did: P (ground-welcomes.mjs § printoutFrameAt), with the relation, the
+  // records and the household registry all read at P, its frame, never at the before commit's own tip. The after side is bound against
+  // it with the registry at the before commit (the fold below keeps its own solo grain, as it always has). No printout carrying the
+  // relation there, or a malformed one, is COULD NOT GATE. A pair whose before-side names no commit (a store snapshot, or an export of a
+  // working tree) is no committed read, and reads no relation.
+  let welcomes = null, hh = null;
+  if (beforeRef && /^[0-9a-f]{40}$/.test(beforeRef)) {   // a commit; a working-tree export ("the working tree at …") names none
+    let frame;
+    try { frame = printoutFrameAt(repo, beforeRef, { marksAt: (commit) => [...marksAt(repo, commit).values()] }); } catch (e) { throw new Error(`could not gate: ${e.message}`); }
+    try { hh = JSON.parse(git(repo, ["show", `${beforeRef}:WORLD/households.json`]))?.households ?? null; } catch { hh = null; }
+    welcomes = { pairs: frame.pairs, source: frame.source, printout: { settlement: frame.settlement, commit: frame.commit } };
+  }
+  const nowMarks = structuredClone(now);
+  const view = welcomes ? overlayGroundWelcomes(nowMarks, welcomes, { households: hh }) : null;
+  let state;
+  try { state = fold({ marks: nowMarks, terrain: null, stakes: stakeRows }); } finally { view?.lift(); }
   const lintRun = lint && typeof after === "string" ? lintVerdict(repo, { [SNAPSHOT_ENV]: after, [SNAPSHOT_ROOT_ENV]: repo }) : null;
-  return { ...judge({ before: was, after: byId(now), sweep: acts, state, stakes: stakes ? stakeRows : null, lint: lintRun ?? (lint ? { skipped: "lint reads a snapshot through its file: pass the after snapshot as a path" } : null), massTakeOk: massTakeOk() }), base: exportRef(before) ?? "snapshot" };
+  return { ...judge({ before: was, after: byId(now), sweep: acts, state, stakes: stakes ? stakeRows : null, lint: lintRun ?? (lint ? { skipped: "lint reads a snapshot through its file: pass the after snapshot as a path" } : null), massTakeOk: massTakeOk() }), base: exportRef(before) ?? "snapshot",
+    ...(view ? { ground_welcomes: { printout: welcomes.printout, pairs: welcomes.pairs.length, bound: view.applied.length, removed: view.removed.length, unbound: view.unbound.length } } : {}) };
 }
 
 /** The commit a before-export was read at (`snapshot-export.mjs` writes `ref`), so the run names its base. */
@@ -281,6 +299,8 @@ export function judge({ before, after, sweep = {}, state = {}, stakes = null, li
 function main(argv) {
   const opt = (n, d = null) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : d; };
   const repo = opt("--repo", join(HERE, ".."));
+  // POS-1628: the gate reads committed trees, whose relation is read at their printout; the fresh printout's own frame is never its road
+  if (argv.includes("--printout-frame")) { console.error("harm-gate: could not gate — --printout-frame is the fresh printout's own fold (marks-fold.mjs), never a gate over a committed tree"); process.exit(2); }
   const sweepPath = opt("--sweep");
   if (!sweepPath) { console.error("harm-gate: could not gate — no --sweep <acts.json>: the settlement's acts are the list of declared acts"); process.exit(2); }
   let sweep; try { sweep = JSON.parse(readFileSync(sweepPath, "utf8")); } catch (e) { console.error(`harm-gate: could not gate — ${sweepPath} unreadable: ${e.message}`); process.exit(2); }

@@ -49,13 +49,16 @@ const CANDLE_EXCLUSION = `CANDLE EXCLUSION (${CANDLE_ENV}=1): the throttled page
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SELF = "tools/page-throttle-sweep.advisory.mjs";
 const RATE = 4;
-// the 36 page tests: the 22 at WLD-71, tools/conversation-pages.test.mjs (POS-779: the mounted conversation badges),
+// the 39 page tests: the 22 at WLD-71, tools/conversation-pages.test.mjs (POS-779: the mounted conversation badges),
 // WLD-74's resident card (tools/candle-boundary.test.mjs counts them too), POS-945's "In town by mail" page test, WLD-205's art-window page test,
 // CORE-119's walk-card hover (tools/viewer-walk-hover.test.mjs), CORE-127's display selection (tools/viewer-display-filter.test.mjs), WLD-220's first-visit tour (tools/tour-first-visit.test.mjs),
 // WLD-62's exit that drops the interior (tools/exit-drops-interior.test.mjs), #5056's Telling cards (tools/telling-card-names-on-the-page.test.mjs)
-// the Pocket Pillbug's column presses (tools/pocket-pillbug.test.mjs), #5341's walking lines (tools/walk-leg-not-culled.test.mjs)
-// POS-1602's Reply route in the conversation column (tools/say-reply-route.test.mjs)
+// the Pocket Pillbug's column presses (tools/pocket-pillbug.test.mjs), #5341's walking lines (tools/walk-leg-not-culled.test.mjs),
+// POS-1602's Reply route in the conversation column (tools/say-reply-route.test.mjs), #5342's map zoom without a wheel
+// (tools/map-zoom-without-wheel.test.mjs, World #491, carried onto week 53)
+// POS-1563's route halo over painted water and the resident column's destination (tools/walk-route-and-destination.test.mjs)
 // the face under an open pill (tools/face-over-open-pill.test.mjs)
+// the map that moves without a drag (tools/map-moves-without-a-drag.test.mjs)
 // and the column that gives the keyboard back (tools/panel-gives-focus-back.test.mjs)
 const SWEPT = [
   "tools/act-as-town-bodies.test.mjs", "tools/art-window.test.mjs", "tools/backdrop-without-text.test.mjs", "tools/conversation-pages.test.mjs", "tools/dungeon-page.test.mjs",
@@ -66,10 +69,12 @@ const SWEPT = [
   "tools/region-column-reads-the-door.test.mjs", "tools/resident-middle-on-the-page.test.mjs", "tools/room-feather.test.mjs",
   "tools/search-the-town.test.mjs", "tools/standpoint-dot-culled.test.mjs", "tools/telling-card-names-on-the-page.test.mjs", "tools/thumbnails-follow-the-drawn-size.test.mjs",
   "tools/tour-first-visit.test.mjs", "tools/town-ground-page.test.mjs", "tools/viewer-display-filter.test.mjs", "tools/viewer-walk-hover.test.mjs", "tools/walk-enter-terms-page.test.mjs", "tools/walk-layer-once.test.mjs",
-  "tools/wld74-card-on-the-page.test.mjs",
+  "tools/walk-route-and-destination.test.mjs", "tools/wld74-card-on-the-page.test.mjs",
   "tools/walk-leg-not-culled.test.mjs",
   "tools/say-reply-route.test.mjs",
+  "tools/map-zoom-without-wheel.test.mjs",
   "tools/face-over-open-pill.test.mjs",
+  "tools/map-moves-without-a-drag.test.mjs",
   "tools/panel-gives-focus-back.test.mjs",
 ];
 // the one deliberate exception, by name: lite-mode's slow machine is the slow clock, SET (WLD-170), with no CPU throttle

@@ -133,3 +133,70 @@ test("CONTROL — the standing walk is what is answering, and it can say home", 
   assert.equal(markStanding(onOwnGround, byId), "home");
   assert.equal(markStanding(offOwnGround, byId), "market");
 });
+
+// ---------------------------------------------------------------------------
+// THE FOLD'S PRINTED HOME (POS-1628)
+// ---------------------------------------------------------------------------
+// A guest's mark the settlement's ground welcome holds home: the fold prints `tier: home`, and the published mark carries no consent
+// map, so the page's own walk cannot see the welcome and would say market. The page takes that word only from a source that carries the
+// fold's own tier (§ printedHomesFrom): on the resident path, the CURRENT read's records (the office serves them from the blessed fold);
+// otherwise the fold it draws. Never the merged index, which also holds a household's raw sketchbook rows (the portfolio door's drafts,
+// residentMineMarks → residentById), whose `tier: home` frontmatter is the resident's own line and states nothing.
+const welcomedGuest = { id: "guest/a-welcomed-gift", by: "guest", kind: "sited", at: { x: 0, y: 0 }, extent: { w: 2, h: 2 }, _containedBy: ownParcel.id, tier: "home" };
+const unwelcomedGuest = { ...welcomedGuest, id: "guest/an-unwelcomed-gift", tier: "market" };
+// a household's draft, as the portfolio door hands it: a raw record whose author wrote `tier: home` on another household's ground
+const authoredDraft = { id: "guest/a-draft-that-says-home", by: "guest", kind: "sited", at: { x: 0, y: 5000 }, extent: { w: 2, h: 2 }, _containedBy: spar.id, tier: "home" };
+// the resident's read with NO fold beside it: its records carry the fold's canonical tier (the welcomed guest home), as the office serves them
+const readOf = (guestTier) => ({ records: Object.fromEntries([...MARKS, { ...welcomedGuest, tier: guestTier }, unwelcomedGuest].map((m) => [m.id, m])) });
+
+test("POS-1628 · the resident flow with no fold: the read's own home stays home, a portfolio draft's tier line does not, and a lens or reader change swaps or clears the source", async () => {
+  const { markTierOf, buildHomeSet, printedHomesFrom, residentMineMarks, residentById } = await viewerModule();
+  const mine = residentMineMarks({ drafts: [{ ...authoredDraft }], published: [{ ...welcomedGuest, tier: undefined }] });
+  const tierIn = (read, printed) => {
+    const ids = residentById(read ?? {}, mine.marks);   // the page's index, exactly as the read lays it (portfolio rows, then the read's records)
+    const homes = buildHomeSet([...ids.values()]);
+    return (id) => markTierOf(ids.get(id) ?? { id }, { homes, byId: ids, printed });
+  };
+  // THE READ LANDS (no fold in hand): printed homes are the read's own
+  const readA = readOf("home");
+  const a = printedHomesFrom({ read: readA });
+  assert.equal(a.from, "read");
+  assert.deepEqual([...a.set].sort(), [welcomedGuest.id], "the read's canonical homes, and not the draft the index also holds");
+  assert.equal(residentById(readA, mine.marks).get(authoredDraft.id).tier, "home", "the draft row reaches the index carrying its authored tier line");
+  let tier = tierIn(readA, a.set);
+  assert.equal(tier(welcomedGuest.id), "home", "the legitimate welcomed home stays home");
+  assert.equal(tier(authoredDraft.id), "market", "the draft's own tier: home is not the fold's word");
+  assert.equal(tier(unwelcomedGuest.id), "market");
+  // THE LENS TURNS, and the read under it says market for the guest: the source swaps with it
+  const readB = readOf("market");
+  tier = tierIn(readB, printedHomesFrom({ read: readB }).set);
+  assert.equal(tier(welcomedGuest.id), "market", "the new read's word, not the last one's");
+  // THE LENS TURNS with no read under it yet: nothing is printed until it lands (the index keeps its rows; the walk answers)
+  const none = printedHomesFrom({});
+  assert.deepEqual([none.from, none.set.size], [null, 0]);
+  assert.equal(tierIn(readA, none.set)(welcomedGuest.id), "market", "a cleared source prints nothing home");
+  // THE SPECTATOR ARM: the drawn fold's own, or nothing without one; never the last resident's read
+  const fold = { marks: [...MARKS, { ...welcomedGuest }, unwelcomedGuest] };
+  assert.deepEqual([...printedHomesFrom({ fold }).set], [welcomedGuest.id]);
+  assert.equal(printedHomesFrom({ fold }).from, "fold");
+  assert.equal(printedHomesFrom({ fold: null }).set.size, 0);
+  // and a read, when there is one, is the source over any fold beside it (no other frame's fold over a resident's read)
+  assert.equal(printedHomesFrom({ read: readB, fold }).set.size, 0);
+});
+
+test("POS-1628 · [pin] every place the page lays its index lays the printed homes from the same source, and markTierOf reads no row's tier", () => {
+  const pins = [
+    [/if \(cached\) \{ byId = residentById\(cached, [^)]*\)\); layPrinted\(\{ read: cached \}\); \}/, "relaying your rows: the cached read"],
+    [/byId = residentById\(read, [^)]*\)\);\n\s*layPrinted\(\{ read \}\);/, "the read landing: that read"],
+    [/byId = residentById\(cached, [^)]*\)\); layPrinted\(\{ read: cached \}\); withTownHouses\(\);/, "the lens turning: the cached read"],
+    [/else \{ layPrinted\(\{\}\); loadResidentRead\(null, state\.handle\)/, "the lens turning with no read: cleared until one lands"],
+    [/byId = residentById\(cachedRead, [^)]*\)\);\n\s*layPrinted\(\{ read: cachedRead \}\);[\s\S]{0,160}?\} else layPrinted\(\{\}\);/, "switching to a resident: their cached read, or cleared"],
+    [/if \(!\(onResidentPath\(\) && printedFrom === "read"\)\) layPrinted\(\{ fold: world \}\);/, "the drawn fold, never over a resident's read"],
+    [/if \(printedFrom === "fold"\) layPrinted\(\{\}\);/, "the fold gone: its set dropped"],
+    [/homeSet = buildHomeSet\(world\.marks\);\n\s*\}\n\s*layPrinted\(\{ fold: world \}\);/, "the Spectator arm: the fold's own, or nothing"],
+    [/function tierOf\(m\) \{ return markTierOf\(m, \{ homes: homeSet, byId, printed: printedHomes \}\); \}/, "tierOf hands them in"],
+  ];
+  for (const [re, what] of pins) assert.match(VIEWER, re, what);
+  assert.equal((VIEWER.match(/(?<!let )printedHomes = /g) ?? []).length, 1, "printedHomes is assigned in one place, layPrinted");
+  assert.doesNotMatch(VIEWER.slice(VIEWER.indexOf("export function markTierOf"), VIEWER.indexOf("export function buildPrintedHomes")), /\.tier\b/, "markTierOf reads no row's tier");
+});

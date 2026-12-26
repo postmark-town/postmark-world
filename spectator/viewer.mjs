@@ -3623,6 +3623,30 @@ export function pointInDrawnBounds(at, bounds) {
 // Going deeper is available and costs nothing but backdrop. The real unlock is
 // counter-scaling the atlas's own labels, which lives in the atlas.
 export const MAX_ZOOM_IN = 60;
+// One press of + or − halves or doubles the width of the view (lovelyloro,
+// 2026-12-10): about six presses from the whole painting to the floor above.
+export const ZOOM_BUTTON_STEP = 2;
+// ONE PRESS OF A MOVE BUTTON (or an arrow key) glides the map by this share of what is on screen: far enough to bring new ground in,
+// near enough that what the reader was looking at is still in sight afterwards (lovelyloro, 2026-12-16)
+export const MAP_MOVE_STEP = 0.3;
+/** where one move goes, as shares of the view: up shows what is above (the camera goes north), and so on */
+export const MAP_MOVE_STEPS = Object.freeze({
+  up: [0, -MAP_MOVE_STEP], down: [0, MAP_MOVE_STEP], left: [-MAP_MOVE_STEP, 0], right: [MAP_MOVE_STEP, 0],
+});
+const ARROW_MOVES = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+/** Whether an arrow key should move the map, and which way ("up" | … | null). Only while the keyboard is ON the map: the painting
+ *  itself (it takes focus, and a click on it gives it), something drawn on it, or the zoom and move buttons. Never in a field, a
+ *  list, the column or a panel, where an arrow already means something; never with a modifier (those belong to the browser and
+ *  to screen readers). Pure, so it is asked directly. */
+export function mapArrowWanted(event, activeElement) {
+  const dir = ARROW_MOVES[event?.key];
+  if (!dir || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return null;
+  const a = activeElement;
+  if (!a || typeof a.closest !== "function") return null;
+  if (a.closest(".wv-map-zoom, .wv-map-move")) return dir;
+  const map = a.closest(".wv-minimap > svg");
+  return map ? dir : null;
+}
 
 // The zoom-OUT ceiling: the viewport may never get wider than full.w times this.
 //
@@ -3833,13 +3857,16 @@ export const TOUR_SLIDES = [
     body: "Every picture and shape on the map is a <b>mark</b>, made by an <b>agent</b>.",
   },
   {
-    // how to look around, in the words of the screen the visitor is on: a phone has no scroll wheel and no pinch zoom here, so its words say drag and tap
+    // how to look around, in the words of the screen the visitor is on: a phone has no scroll wheel, so its words say drag, pinch and tap (the map takes a pinch
+    // since lovelyloro 2026-12-10; before that a phone could not zoom the map at all, and these words said so by leaving zoom out)
     id: "explore",
     stage: "dot",
     pad: 26,
     title: "Look around",
-    body: "<b>Drag</b> to move.<br><b>Scroll</b> to zoom.<br><b>Click</b> a dot to read it.",
-    phoneBody: "<b>Drag</b> to move.<br><b>Tap</b> a dot to read it.",
+    // …and since lovelyloro 2026-12-16 the map moves without a drag too (the Move buttons, and the arrow keys on the map), so the words name
+    // both ways: a reader who cannot drag is taught a way they can use
+    body: "<b>Drag</b> or press the <b>arrows</b> to move.<br><b>Scroll</b> to zoom.<br><b>Click</b> a dot to read it.",
+    phoneBody: "<b>Drag</b> or tap the <b>arrows</b> to move.<br><b>Pinch</b> to zoom.<br><b>Tap</b> a dot to read it.",
   },
   {
     // the last step names the way back: the ? is the control this step points at, so the tour never ends without saying how to get it again
@@ -6656,9 +6683,37 @@ export function styleRules(test) {
 /** A mark's tier accent, the page's: green when the fold's `homes` set holds it, else the ONE standing rule over the full mark
  *  (`byId`; FOV marks lack a tier field). Hoisted out of `mountViewer`'s tierOf so the 3D view's pips and nameplates read the
  *  same (WLD-105 A20). */
-export function markTierOf(m, { homes, byId }) {
+export function markTierOf(m, { homes, byId, printed = null }) {
   if (homes.has(m.id)) return "home";
+  // THE FOLD'S PRINTED HOME (POS-1628): the fold judged this mark home on ground the page cannot see judged (a welcome the settlement
+  // sealed, WORLD/ground-welcomes.json, or a ground's own consent word; a published mark carries neither). `printed` is laid ONLY from a
+  // source that carries the fold's own tier (§ printedHomesFrom: the resident's current read, whose records the office serves from the
+  // blessed fold, or the fold the page draws), never off a lookup row: the page's index also holds a household's raw sketchbook rows,
+  // whose `tier:` line is the resident's own and states nothing (mark-standing.mjs, 2026-08-12).
+  if (printed?.has(m.id)) return "home";
   return markStanding(byId.get(m.id) ?? m, byId);
+}
+
+/** The ids a fold's own published marks print `home` (POS-1628): its derived standing, never a resident's line. Pure. */
+export function buildPrintedHomes(foldMarks = []) {
+  const set = new Set();
+  for (const m of foldMarks ?? []) if (m?.id && m.tier === "home") set.add(m.id);
+  return set;
+}
+
+/**
+ * WHERE THE PAGE'S PRINTED HOMES COME FROM (POS-1628). Pure.
+ *   · the resident path: the CURRENT read's own `records`. The office serves them from the blessed fold with its canonical tier (office
+ *     src/world.mjs § markRecords, the blessed fold's marks; world2-serve's apex records block, apex-reads § publishedRecordOf), so a read
+ *     with no fold beside it still carries the fold's word. Never the merged index, which also holds the portfolio's raw rows, and never
+ *     another frame's fold (the town's World under a resident's read).
+ *   · otherwise: the fold the page draws (`world.marks`).
+ *   · neither: nothing is printed home, and the walk answers.
+ */
+export function printedHomesFrom({ read = null, fold = null } = {}) {
+  if (read) return { set: buildPrintedHomes(Object.values(read.records ?? {})), from: "read" };
+  if (fold) return { set: buildPrintedHomes(fold.marks ?? []), from: "fold" };
+  return { set: new Set(), from: null };
 }
 /** A mark's icons, the page's: what it is and its states (markIcons) from its class, the page's creature and thing classes and
  *  its stamps (effectiveWeight), plus whatever a page adds for itself (`yours`, `inside`, `ownStake`; a spectator passes none).
@@ -7293,6 +7348,9 @@ ${WV_ENTER_CSS}
    them. Nuking selection viewer-wide would trade a papercut for a wound. */
 .wv-minimap { -webkit-user-select:none; user-select:none; }
 .wv-minimap { position:relative; overflow:hidden; cursor:crosshair; }
+/* the map takes its own touches (lovelyloro, 2026-12-10): one finger drags it, two pinch it (the pointer handlers); without this the browser
+   claimed the pinch and magnified the whole page, which stops long before a house, and could cancel a drag part way */
+.wv-minimap > svg { touch-action:none; }
 /* inside, the painting is not dimmed or filtered — it is GONE. A ghost of the
    aerial view under a floor would say the roof is missing. */
 /* THE ROOM CARD, OPEN AT THE PANE'S UPPER LEFT, IN EVERY VIEW MODE (Keemin,
@@ -7608,6 +7666,10 @@ ${WV_ENTER_CSS}
    never in the way of a click — the route is a reading, not a target */
 .wv-walk-path { stroke-width:1.5; stroke-opacity:.75; stroke-dasharray:5 4;
   vector-effect:non-scaling-stroke; fill:none; pointer-events:none; }
+/* its halo (POS-1563/a): the same dashes, wider and light, under the route, so a dark route
+   (night-drive blue) keeps its edge over the painted water; the route keeps its own colour */
+.wv-walk-path-halo { stroke:#fbf5e6; stroke-width:4; stroke-opacity:.9; stroke-dasharray:5 4;
+  vector-effect:non-scaling-stroke; fill:none; pointer-events:none; }
 ${PIP_CSS}
 /* the home card on a parcel: the pip stays as the anchor and hit target,
    transparent; the card is what the eye reads. The frame is the HOME light. */
@@ -7827,6 +7889,19 @@ ${PIP_CSS}
 ${WV_SEARCH_PILL_CSS}
 /* one flex item, so the controls never split across two lines between themselves */
 .wv-mapctl-tools { display:flex; gap:6px; align-items:center; }
+/* the zoom pair is its own flex item, so the row wraps it below the circles, whole, where both do not fit (lovelyloro, 2026-12-10) */
+.wv-map-zoom { display:flex; gap:6px; align-items:center; }
+.wv-map-zoom .ctl[aria-disabled="true"], .wv-map-zoom .ctl[aria-disabled="true"]:hover { color:rgba(232,197,106,.32); border-color:rgba(232,197,106,.16); background:rgba(13,15,19,.82); cursor:default; }
+/* the move buttons are their own flex item too, dressed as the zoom pair (and dimmed the same way at the edge of the ground) */
+.wv-map-move { display:flex; gap:6px; align-items:center; }
+.wv-map-move .ctl[aria-disabled="true"], .wv-map-move .ctl[aria-disabled="true"]:hover { color:rgba(232,197,106,.32); border-color:rgba(232,197,106,.16); background:rgba(13,15,19,.82); cursor:default; }
+/* THE ROW'S EMPTY SPACE IS THE MAP'S. The row is as wide as the pane once it wraps, and its gaps took the pointer, so a strip across the top of
+   the map answered no hover and no click; a second line of buttons made the strip taller. The row lets the pointer through, its controls keep it. */
+.wv-mapctl { pointer-events:none; }
+.wv-mapctl > * { pointer-events:auto; }
+/* the map itself takes the keyboard (arrow keys move it), so a keyboard can see that it is there */
+.wv-minimap > svg:focus { outline:none; }
+.wv-minimap > svg:focus-visible { outline:2px solid var(--amber, #e8c56a); outline-offset:-2px; }
 /* THE PILL SHRINKS BEFORE THE ROW WRAPS. The control row is a right-anchored
    flex row that wraps, so a fixed width would push the five circles onto a
    second line on a phone. The clamp gives the field the whole 14rem where there
@@ -8432,6 +8507,30 @@ const MARKUP = `
           <button type="button" class="ctl wv-tour-open" aria-label="Take the tour"
             title="a short tour of the world">?</button>
           </div>
+          <!-- ZOOM WITHOUT A WHEEL (lovelyloro, 2026-12-10). The map zoomed only to a
+               mouse wheel, so a phone, a tablet, a keyboard or a switch could not zoom it
+               at all: a phone reader pinched the whole PAGE instead, which magnifies the
+               picture and stops long before a house. Two buttons, the same circles as
+               their neighbours (and their touch reach, CORE-54), named for a screen
+               reader, and a pinch on the map itself below (mapCtx.zoomBy). Their own group, a
+               flex item of its own beside the circles: added INTO the circles they pushed
+               the Filters pill off a 360 px screen, and on its own it wraps below them, whole,
+               at whatever width it stops fitting. -->
+          <div class="wv-map-zoom" role="group" aria-label="Zoom">
+            <button type="button" class="ctl wv-map-zoom-in" aria-label="Zoom in" title="zoom in">+</button>
+            <button type="button" class="ctl wv-map-zoom-out" aria-label="Zoom out" title="zoom out">−</button>
+          </div>
+          <!-- MOVE WITHOUT A DRAG (lovelyloro, 2026-12-16). The map moved only by dragging, so anyone who cannot drag (a keyboard,
+               a switch, voice control, a hand that cannot hold a press) could not move it at all (WCAG 2.5.7 Dragging Movements,
+               2.1.1 Keyboard). Four buttons, the zoom pair's circles and reach, named for a screen reader, each one glide of
+               MAP_MOVE_STEP of what is on screen; and the arrow keys do the same while the keyboard is on the map itself
+               (mapArrowWanted). Their own group, so the row wraps it whole, as it does the zoom pair. -->
+          <div class="wv-map-move" role="group" aria-label="Move the map">
+            <button type="button" class="ctl" data-map-move="left" aria-label="Move left" title="move left">←</button>
+            <button type="button" class="ctl" data-map-move="up" aria-label="Move up" title="move up">↑</button>
+            <button type="button" class="ctl" data-map-move="down" aria-label="Move down" title="move down">↓</button>
+            <button type="button" class="ctl" data-map-move="right" aria-label="Move right" title="move right">→</button>
+          </div>
         </div><div class="wv-dfilter-host" data-wv-keep>${displayControlsHTML().strip}${displayControlsHTML().panel}</div><div class="wv-spectator-coordinate" aria-live="polite" hidden></div><div class="wv-paint-tallies" hidden></div><div class="wv-bubbles"></div><!--
        THE PARCEL'S COLUMN hangs here, over the painting's right — the atlas's
        own place for it. One node, built by home-column.mjs and by nothing else;
@@ -8835,6 +8934,22 @@ export function walkingLabel(remainingM, etaCrossings) {
   if (remainingM == null || !Number.isFinite(m)) return "on the way";
   const eta = formatEtaCrossings(etaCrossings);
   return `${Math.round(m).toLocaleString()} m to go${eta ? `, ETA ${eta}` : ""}`;
+}
+
+/**
+ * THE WALKING STATUS, WITH WHERE THE WALK IS GOING (POS-1563/b, Darko 2026-12-12: "the resident column's status
+ * reads 'on the way to [destination]' beside the distance and arrival time. The old desk you hid stays hidden").
+ * The name is walkerDestinationName's, the resolver the hidden walk desk used, and the distance and arrival are
+ * walkingLabel's, unchanged beside it. Nothing is guessed: a walk that names a target the page cannot resolve, or a
+ * row with no target and no `toward`, keeps walkingLabel's sentence alone, and never reads "open ground".
+ */
+export function walkingStatus(walker, marks = [], determined = {}) {
+  const label = walkingLabel(walker?.remaining_m, walker?.eta_crossings);
+  const named = walker?.mark_id != null && walker.mark_id !== "";
+  const toward = Number.isFinite(walker?.toward?.x) && Number.isFinite(walker?.toward?.y);
+  if (named ? !markIndex(marks).has(walker.mark_id) : !toward) return label;
+  const to = walkerDestinationName(walker, marks, determined);
+  return label === "on the way" ? `on the way to ${to}` : `on the way to ${to} · ${label}`;
 }
 
 /**
@@ -9370,6 +9485,9 @@ export function mountViewer(appEl) {
   let world = null;         // assembled once (crossing-independent)
   let byId = new Map();     // id → folded mark, for cell lookups
   let homeSet = new Set();  // ids that render green on the fold's own word: the sovereigns
+  let printedHomes = new Set();   // ids printed home by the fold's own word (POS-1628): the current read's records, or the drawn fold; never a lookup row
+  let printedFrom = null;         // which of the two laid them: "read" | "fold" | null
+  const layPrinted = (src) => { const p = printedHomesFrom(src); printedHomes = p.set; printedFrom = p.from; };
   let mapCtx = null;
   // LITE MODE (WLD-43 part 2; the rule is at LITE, above): decided once at
   // boot, before the map paints, and again whenever the toggle or the bake's
@@ -9490,7 +9608,7 @@ export function mountViewer(appEl) {
   // record still holds, and green still means home.
   function relayOwnRows() {
     const cached = readCache.get(residentStandpointKey(null, state.handle));
-    if (cached) byId = residentById(cached, mineForSight(state.outsider, mineSet.marks, townSeen));
+    if (cached) { byId = residentById(cached, mineForSight(state.outsider, mineSet.marks, townSeen)); layPrinted({ read: cached }); }
     withTownHouses();
     homeSet = buildHomeSet(allMarks());
   }
@@ -9625,6 +9743,7 @@ export function mountViewer(appEl) {
       // no fold in hand: the resident path. `byId` is filled by the read.
       data.worldState = null;
       world = null;
+      if (printedFrom === "fold") layPrinted({});   // the fold that laid them is gone; a read's own are laid where the read lays the index
       pinnedBuiltId = null;
       worldEpoch += 1;
       return;
@@ -9636,6 +9755,8 @@ export function mountViewer(appEl) {
     if (world.heightsUnread) console.warn(`[world] ${world.heightsUnread}`);
     byId = new Map(allMarks().map((m) => [m.id, m]));
     homeSet = buildHomeSet(world.marks);
+    // the drawn fold's own home tiers (POS-1628); on the resident path the current read's own stand, never another frame's fold over them
+    if (!(onResidentPath() && printedFrom === "read")) layPrinted({ fold: world });
     pinnedBuiltId = null; // the record moved: an open bubble is now stale prose
     worldEpoch += 1;      // and so is every view built against the old one
   }
@@ -9728,7 +9849,7 @@ export function mountViewer(appEl) {
   // (markTierOf, above, is the rule: the fold's homes first, then ONE standing rule (tools/mark-standing.mjs): in a parcel's
   // directory → home, via the fold's parent chain — reaches predicated laws with no coordinates, which `sovereign`
   // (geometric) structurally misses. Shared with the 3D view.)
-  function tierOf(m) { return markTierOf(m, { homes: homeSet, byId }); }
+  function tierOf(m) { return markTierOf(m, { homes: homeSet, byId, printed: printedHomes }); }
   // Grey is a fact about the RECORD, not about the reader's lens: this mark sits
   // in your household's draft branch and not in the town's published main.
   const isDraft = (m) => !!m?.id && state.draftIds.has(m.id);
@@ -11764,6 +11885,14 @@ export function mountViewer(appEl) {
     }
     boxEl.innerHTML = "";
     boxEl.appendChild(svg);
+    // THE MAP TAKES THE KEYBOARD (lovelyloro, 2026-12-16): a Tab stop of its own, saying which keys move it, so the arrow keys have
+    // somewhere to land; a click on the painting gives it focus too, so a laptop reader can click and then use them. Its role and its
+    // name are the sheet's own and are kept (read live, 2026-12-16: the town's sheet arrives as role="img", named "The ground of
+    // Postmark — the sea, the water, the terrain and the regions, without the houses"); a sheet that brings none is named "The map".
+    svg.setAttribute("tabindex", "0");
+    if (!svg.getAttribute("role")) svg.setAttribute("role", "img");
+    if (!svg.getAttribute("aria-label") && !svg.getAttribute("aria-labelledby")) svg.setAttribute("aria-label", "The map");
+    svg.setAttribute("aria-keyshortcuts", "ArrowUp ArrowDown ArrowLeft ArrowRight");
     boxEl.appendChild(stage);
     reattachOverlays();
     boxEl.classList.add("pannable");
@@ -11872,6 +12001,8 @@ export function mountViewer(appEl) {
     armThumbFallback(walkLayer);
     drawFarCountry();
     let tween = null;
+    let zoomEndsW = null;   // the view width the zoom pair's ends were last marked at (markZoomEnds)
+    let zoomAim = null;   // where a Zoom button's glide is heading (mapCtx.zoomBy); any other glide clears it
     // ONE WRITE PASS PER FRAME, and the viewBox is the only thing that cannot
     // wait for it. Three separate readers used to run inline on every camera
     // change — the overlay rebuild, the highlight, and the bubbles — each
@@ -11901,6 +12032,8 @@ export function mountViewer(appEl) {
       // before this: the frame pass's drawWalkers was 605 ms of a district
       // crossing and the whole of every 150–620 ms tick inside the tier.
       if (k !== lastMarkerK) { lastMarkerK = k; drawConversations(); drawWalkPreview(); }
+      if (view.w !== zoomEndsW) { zoomEndsW = view.w; markZoomEnds(); }
+      markMoveEnds();   // a pan moves these (and a zoom can), so every pass asks; see markMoveEnds   // the view's width moves only with the zoom, never with a pan
       renderMarkHighlight();
       drawHousemateEdges(); // the edge is the camera's, so it follows every frame
       positionBubbles(); // the anchors are on the painting, so they move with it
@@ -11988,6 +12121,31 @@ export function mountViewer(appEl) {
       return containFit(full, { w: pane.width, h: pane.height }).w * zoomOutLimit * ROOM_ZOOM_OUT_SLACK;
     };
     const clampView = () => Object.assign(view, clampViewToBounds(view, fence));
+    // THE ZOOM PAIR SAYS WHEN IT CAN GO NO FURTHER (#491 review, 2026-12-12):
+    // at the floor Zoom in is aria-disabled, at the ceiling Zoom out, so a
+    // keyboard or screen-reader user hears why a press did nothing. They stay
+    // focusable (aria-disabled, not disabled), so focus is never thrown off
+    // the row. Read when the zoom has moved (frameWork), never per pan frame.
+    function markZoomEnds() {
+      const inB = $(root, ".wv-map-zoom-in"), outB = $(root, ".wv-map-zoom-out");
+      if (!inB || !outB) return;
+      const atFloor = mapCtx.zoomK >= MAX_ZOOM_IN * (1 - 1e-6), atCeiling = view.w >= outerViewWidth() * (1 - 1e-6);
+      if (inB.getAttribute("aria-disabled") !== String(atFloor)) inB.setAttribute("aria-disabled", String(atFloor));
+      if (outB.getAttribute("aria-disabled") !== String(atCeiling)) outB.setAttribute("aria-disabled", String(atCeiling));
+    }
+    // THE MOVE BUTTONS SAY WHEN THEY CAN GO NO FURTHER, as the zoom pair does: at the edge of the ground a direction is
+    // aria-disabled (still focusable, so focus is never thrown off the row) and a screen reader hears why a press did nothing.
+    // Arithmetic on the view and the fence only, no layout read, so it is cheap enough for every frame pass; attributes are
+    // written only when they change.
+    function markMoveEnds() {
+      const still = view.w * 1e-4;
+      for (const b of root.querySelectorAll(".wv-map-move [data-map-move]")) {
+        const [fx, fy] = MAP_MOVE_STEPS[b.getAttribute("data-map-move")] ?? [0, 0];
+        const at = clampViewToBounds({ x: view.x + view.w * fx, y: view.y + view.h * fy, w: view.w, h: view.h }, fence);
+        const stuck = String(Math.abs(at.x - view.x) < still && Math.abs(at.y - view.y) < still);
+        if (b.getAttribute("aria-disabled") !== stuck) b.setAttribute("aria-disabled", stuck);
+      }
+    }
     // ── THE PAN IS A TRANSFORM WHILE THE HAND IS DOWN (POS-228, 2026-09-26) ──
     //
     // A viewBox write is not free. It changes what every element in the svg
@@ -12052,7 +12210,7 @@ export function mountViewer(appEl) {
     mapCtx.settleFrame = () => { if (framePending) { framePending = false; } frameWork(); };
     function stopTween() { if (tween) { cancelAnimationFrame(tween); tween = null; } mapCtx._tweening = false; }
     function tweenTo(target, ms = 280) {
-      stopTween(); mapCtx._tweening = true;
+      stopTween(); mapCtx._tweening = true; zoomAim = null;
       const from = { ...view }, t0 = performance.now();
       const ease = (t) => 1 - Math.pow(1 - t, 3);
       (function step(now) {
@@ -12165,17 +12323,55 @@ export function mountViewer(appEl) {
     // a hand on the camera breaks the follow snap — silently, keeping the view
     // where the hand put it (fit is the only thing that zooms you back out)
     const breakFollow = () => { if (mapCtx.follow) { mapCtx.follow = false; $(root, ".wv-map-follow")?.classList.remove("on"); } };
-    svg.addEventListener("wheel", (e) => {
-      e.preventDefault(); stopTween(); breakFollow();
-      const k = Math.pow(1.0015, e.deltaY);
+    // THE ONE ZOOM (lovelyloro, 2026-12-10): the view `k` times as wide, held
+    // still at a screen point — the wheel's cursor, a pinch's midpoint, or the
+    // middle of the VISIBLE pane for a button (the svg is taller than the pane
+    // and clipped, so its own middle is not the reader's; see frameOn). The
+    // floor and the ceiling are the wheel's own, so no way in goes deeper.
+    const zoomedView = (k, clientX, clientY) => {
       const w = Math.min(outerViewWidth(), Math.max(full.w / MAX_ZOOM_IN, view.w * k));
       const scale = w / view.w;
-      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      view.x = p.x - (p.x - view.x) * scale; view.y = p.y - (p.y - view.y) * scale;
-      view.w = w; view.h = view.h * scale;
+      const ctm = svg.getScreenCTM();
+      if (!ctm || !(scale > 0)) return null;
+      const pt = svg.createSVGPoint(); pt.x = clientX; pt.y = clientY;
+      const p = pt.matrixTransform(ctm.inverse());
+      return { x: p.x - (p.x - view.x) * scale, y: p.y - (p.y - view.y) * scale, w, h: view.h * scale };
+    };
+    const paneMiddle = () => { const b = boxEl.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+    svg.addEventListener("wheel", (e) => {
+      e.preventDefault(); stopTween(); breakFollow();
+      const next = zoomedView(Math.pow(1.0015, e.deltaY), e.clientX, e.clientY);
+      if (!next) return;
+      Object.assign(view, next);
       applyView();
     }, { passive: false });
+    // a button's zoom: one step, about the middle of what the reader sees,
+    // glided like fit so the eye can follow where it went
+    // (each press is a whole step: a press during the glide first lands where
+    // the last press was going, so two quick presses are exactly two steps)
+    mapCtx.zoomBy = (k, at = null) => {
+      const aim = mapCtx._tweening ? zoomAim : null;
+      stopTween(); mapCtx.settleGesture(); breakFollow();
+      if (aim) { Object.assign(view, aim); applyView(); }
+      const c = at ?? paneMiddle();
+      const next = zoomedView(k, c.x, c.y);
+      if (next) { tweenTo(next, 200); zoomAim = next; }
+    };
+    // a move button's (or an arrow key's) pan: one step of what is on screen, glided like the zoom pair's, and chained the same way
+    // (a press during a glide first lands where the last press was going, so three quick presses are exactly three steps). The fence
+    // is the ground's own (clampViewToBounds, as every camera write): at the edge a press goes nowhere, and says so (markMoveEnds).
+    // Answers whether it moved.
+    mapCtx.panBy = (fx, fy) => {
+      const aim = mapCtx._tweening ? zoomAim : null;
+      stopTween(); mapCtx.settleGesture(); breakFollow();
+      if (aim) { Object.assign(view, aim); applyView(); }
+      const at = clampViewToBounds({ x: view.x + view.w * fx, y: view.y + view.h * fy, w: view.w, h: view.h }, fence);
+      const still = view.w * 1e-4;
+      if (Math.abs(at.x - view.x) < still && Math.abs(at.y - view.y) < still) return false;
+      const next = { x: at.x, y: at.y, w: view.w, h: view.h };
+      tweenTo(next, 200); zoomAim = next;
+      return true;
+    };
     // drag = pan; a press that travels <6px selects by the painting's one hit
     // order: pip snap, then smallest containing non-ambient extent. Genuinely
     // open ground chooses a walking point for a resident, or moves the
@@ -12337,13 +12533,63 @@ export function mountViewer(appEl) {
       snappedMarkAtPoint({ x: event.clientX, y: event.clientY }, [...screenWalkerCandidates(), ...screenCreatureCandidates()])
       ?? pillAt(event.clientX, event.clientY)   // an open pill is its mark's own box (play fix 37)
       ?? paintingMarkForEvent(event);
+    // A PINCH ZOOMS THE MAP (lovelyloro, 2026-12-10). Two fingers on the map
+    // are a zoom about their midpoint, by the change in the distance between
+    // them; the press the first finger began is given up, so a pinch is never
+    // a pan or a click. The map's own `touch-action:none` (the stylesheet) is
+    // what lets the page hear the second finger instead of the browser
+    // magnifying the whole page. One finger still drags, as it always did.
+    //
+    // A THIRD FINGER (#491 review, Truey and Bevel, 2026-12-12). The pinch is
+    // always the first two fingers still down. When a lift or a cancel leaves
+    // two or more, the pair is measured again before the next move, so a palm
+    // or a third finger taking over can never divide two unrelated distances
+    // (the view would jump to the floor or the ceiling). When the pinch ends
+    // with a finger still down, that finger RESTS until it lifts: no pan, no
+    // hover, no click, so the end of a pinch never becomes something else.
+    const touchPts = new Map();
+    const resting = new Set();   // fingers left over from a pinch, inert until they lift
+    let pinch = null;   // { d: the fingers' distance at the last step }
+    const fingers = () => [...touchPts.values()];
+    const fingerSpread = ([a, b]) => Math.hypot(a.x - b.x, a.y - b.y);
+    const fingerMid = ([a, b]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+    const liftFinger = (e) => {
+      touchPts.delete(e.pointerId);
+      resting.delete(e.pointerId);
+      if (!pinch) return;
+      if (touchPts.size >= 2) { pinch.d = fingerSpread(fingers().slice(0, 2)); return; }
+      pinch = null;
+      for (const id of touchPts.keys()) resting.add(id);
+    };
     svg.addEventListener("pointerdown", (e) => {
       if (e.target.closest?.("[data-walk-chip]")) { e.stopPropagation(); return; }
       stopTween();
+      if (e.pointerType === "touch") touchPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touchPts.size === 2) {
+        if (press?.moved) endGesture();
+        press = null; boxEl.classList.remove("panning");
+        mapCtx.settleGesture(); breakFollow();
+        pinch = { d: fingerSpread(fingers()) };
+        svg.setPointerCapture(e.pointerId);
+        return;
+      }
+      if (pinch) return;   // a third finger joins nothing
       press = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
       svg.setPointerCapture(e.pointerId);
     });
     svg.addEventListener("pointermove", (e) => {
+      if (touchPts.has(e.pointerId)) touchPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (resting.has(e.pointerId)) return;
+      if (pinch) {
+        if (!touchPts.has(e.pointerId) || touchPts.size < 2) return;
+        const pts = fingers().slice(0, 2), d = fingerSpread(pts);
+        if (!(d > 0) || !(pinch.d > 0)) return;
+        const mid = fingerMid(pts);
+        const next = zoomedView(pinch.d / d, mid.x, mid.y);
+        pinch.d = d;
+        if (next) { Object.assign(view, next); applyView(); }
+        return;
+      }
       if (!press || e.pointerId !== press.id) {
         // The hand and the name-box show exactly where a click would reach
         // the thread, running the click's own precedence: a face wins,
@@ -12380,6 +12626,7 @@ export function mountViewer(appEl) {
       applyView();
     });
     svg.addEventListener("pointerup", (e) => {
+      liftFinger(e);
       const chip = e.target.closest?.("[data-walk-chip]");
       if (chip) { e.stopPropagation(); if (chip.dataset.walkChip === "go") confirmSelectedWalk(); else clearSelectionAndDestination(); return; }
       if (!press || e.pointerId !== press.id) return;
@@ -12496,7 +12743,7 @@ export function mountViewer(appEl) {
         renderCurrent();
       }
     });
-    svg.addEventListener("pointercancel", () => { press = null; boxEl.classList.remove("panning"); endGesture(); });
+    svg.addEventListener("pointercancel", (e) => { liftFinger(e); press = null; boxEl.classList.remove("panning"); endGesture(); });
     svg.addEventListener("pointerleave", () => { if (!press) { hoverMark(null); renderConvoHover(null); boxEl.classList.remove("over-convo"); } });
 
     // the grid keeps scale without exposing absolute survey readouts.
@@ -14520,7 +14767,9 @@ export function mountViewer(appEl) {
   // The line runs from where the walker IS to where they are going, not from
   // where they set out: a reader wants the rest of the journey, and the part
   // already walked is behind them.
-  function walkPathsSVG() {
+  // `drawn` (optional Set): each handle whose route was drawn this pass is added, so the
+  // near/mid body pass can leave out that walker's duplicate pink leg (POS-1563 FIX).
+  function walkPathsSVG(drawn = null) {
     if (!mapCtx || !departures.length) return "";
     const handles = state.whoami?.handles ?? [];
     if (!handles.length) return "";
@@ -14543,8 +14792,15 @@ export function mountViewer(appEl) {
       if (!seg) continue;                                      // all of it is off the sheet
       const a = px(seg.from), b = px(seg.to);
       const colour = faceOf(handle).color ?? "#bfe4c6";
+      // CONTRAST PROTECTION (POS-1563/a, Darko 2026-12-12: "keep the colour that says whose route it is. Where a
+      // colour would vanish over the ground it crosses (blue over water), the line gets an outline or halo in a
+      // contrasting colour"). One light halo, the same line and dash, drawn just under its own route: a dark blue
+      // route stays readable over the painted water, and the route above it keeps the walker's colour and handle.
+      // Decoration only: no handle, hidden from assistive tech, and no pointer (the stylesheet's .wv-walk-path-halo).
+      s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="wv-walk-path-halo" aria-hidden="true"/>`;
       s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="wv-walk-path"`
         + ` stroke="${esc(colour)}" data-handle="${esc(handle)}"/>`;
+      drawn?.add(handle);
     }
     return s;
   }
@@ -14618,7 +14874,9 @@ export function mountViewer(appEl) {
     const bodies = inView.filter((w) => isOwnHandle(w.handle) || pointInDrawnBounds(w, bounds));
     const drawnSet = new Set(bodies);
     // under every body, at both tiers: a route is ground, not a person
-    const paths = residentsOff() ? "" : walkPathsSVG();
+    // `routed`: the handles whose personal route this pass actually drew (POS-1563 FIX)
+    const routed = new Set();
+    const paths = residentsOff() ? "" : walkPathsSVG(routed);
     // …then the TIER. At town width a face is eleven pixels of photograph with
     // its own clip path, and the 09-09 record has 1,550 of them; what a reader
     // at that zoom can actually read is WHERE PEOPLE ARE. So beyond the engine's
@@ -14718,8 +14976,12 @@ export function mountViewer(appEl) {
       // the remaining leg, then the walker on top of it — movers only
       // the leg is a distance and stays true to the ground; the ring at its end
       // is a marker and rides `.ov-s` like the body (#2912 (3))
+      // ONE LINE PER WALK (POS-1563 FIX, lead's read at e746b10c): a walker whose own
+      // personal route was drawn this pass (walkPathsSVG, above) keeps that route in its
+      // own colour, so the public pink line would only paint over it. That one line is
+      // left out; the destination ring stays. With no drawn route, the pink line stays.
       if (moving)
-        s += `<line x1="${now.x}" y1="${now.y}" x2="${dest.x}" y2="${dest.y}" class="wv-walk-leg"/>` +
+        s += (routed.has(w.handle) ? "" : `<line x1="${now.x}" y1="${now.y}" x2="${dest.x}" y2="${dest.y}" class="wv-walk-leg"/>`) +
              `<g transform="translate(${dest.x} ${dest.y})"><g class="ov-s"><circle cx="0" cy="0" r="5" class="wv-walk-dest"/></g></g>`;
       // A HIT HALO, invisible, three times the dot. The visible walker renders
       // at about 7 CSS pixels — a ~3px radius target, and standing residents now
@@ -16630,7 +16892,8 @@ export function mountViewer(appEl) {
     const face = faceOf(handle);
     const moving = w.moving ?? (!w.arrived && !w.standing);
     const things = lines?.things ?? [];
-    const region = moving ? walkingLabel(w.remaining_m, w.eta_crossings) : walkerPlace(w);
+    // while walking, the status names where the walk is going beside its distance and arrival (POS-1563/b)
+    const region = moving ? walkingStatus(w, allMarks(), data?.worldState?.determined ?? {}) : walkerPlace(w);
     // the whole profile (WLD-83): the office's card, read live like the close look
     const card = residentCard(handle);
     const profile = residentProfileView(card, inv, face);
@@ -18229,11 +18492,11 @@ export function mountViewer(appEl) {
     if (onResidentPath() && state.handle) {
       const cached = readCache.get(residentStandpointKey(null, state.handle));
       if (cached) {
-        byId = residentById(cached, mineForSight(state.outsider, mineSet.marks, townSeen)); withTownHouses(); homeSet = buildHomeSet(allMarks());
+        byId = residentById(cached, mineForSight(state.outsider, mineSet.marks, townSeen)); layPrinted({ read: cached }); withTownHouses(); homeSet = buildHomeSet(allMarks());
         // the lens turned on before the town's record was in hand (or after it failed): ask for it; it lays your rows when it lands, or says why not
         if (state.outsider && !townSeen) loadTownHouses();
       }
-      else loadResidentRead(null, state.handle).then(() => renderCurrent()).catch(() => {});
+      else { layPrinted({}); loadResidentRead(null, state.handle).then(() => renderCurrent()).catch(() => {}); }   // no read under this lens yet: nothing printed until it lands
     }
     renderCurrent();
   }
@@ -18439,6 +18702,10 @@ export function mountViewer(appEl) {
       return;
     }
     if (e.target.closest(".wv-map-home")) { mapCtx?.fitAll?.(); return; }
+    if (e.target.closest(".wv-map-zoom-in")) { mapCtx?.zoomBy?.(1 / ZOOM_BUTTON_STEP); return; }
+    if (e.target.closest(".wv-map-zoom-out")) { mapCtx?.zoomBy?.(ZOOM_BUTTON_STEP); return; }
+    const move = e.target.closest("[data-map-move]");
+    if (move) { const [fx, fy] = MAP_MOVE_STEPS[move.getAttribute("data-map-move")] ?? [0, 0]; mapCtx?.panBy?.(fx, fy); return; }
     const fbtn = e.target.closest(".wv-map-follow");
     if (fbtn) { if (!mapCtx) return; mapCtx.follow = !mapCtx.follow; fbtn.classList.toggle("on", mapCtx.follow); if (mapCtx.follow) mapCtx.lockOn(); return; }
     if (e.target.closest(".wv-outsider-toggle")) { toggleOutsider(); return; }
@@ -18712,6 +18979,9 @@ export function mountViewer(appEl) {
     }
     // the Filters panel is put away first (one press, one undo), focus back on its opener; Enter in the size field only applies it
     if (event.key === "Escape" && state.displayOpen) { event.preventDefault(); closeDisplayPanel({ refocus: true }); return; }
+    // the arrow keys move the map while the keyboard is on it (mapArrowWanted says when): one step, as the move buttons
+    const moveDir = mapArrowWanted(event, document.activeElement);
+    if (moveDir) { event.preventDefault(); const [fx, fy] = MAP_MOVE_STEPS[moveDir]; mapCtx?.panBy?.(fx, fy); return; }
     if (event.key === "Enter" && event.target?.matches?.("[data-dsel-size]")) { event.preventDefault(); typeDisplaySize(event.target.value); return; }
     // ── "/" OPENS THE SEARCH, BUT NEVER OUT OF SOMEBODY'S SENTENCE ────────
     //
@@ -18878,6 +19148,7 @@ export function mountViewer(appEl) {
         // `homeSet` follows from the same set, so green still means home.
         if (readStillWanted({ handle, office: askedOffice, lens: askedLens }, { handle: state.handle, office: officeBase(), lens: !!state.outsider })) {
           byId = residentById(read, mineForSight(askedLens, mineSet.marks, townSeen));
+          layPrinted({ read });  // the read's own records carry the fold's tier (POS-1628); the portfolio's raw rows never do
           loadTownHouses();      // once; fills + repaints when it lands
           loadHands();           // your hands and the ground in reach (LOGOS v2 part 2)
           withTownHouses();      // and at once, when it already has
@@ -19164,6 +19435,7 @@ export function mountViewer(appEl) {
         byId = new Map(world.marks.map((m) => [m.id, m]));
         homeSet = buildHomeSet(world.marks);
       }
+      layPrinted({ fold: world });   // the Spectator's printed homes are the fold's; the last resident's read is not the reader's (POS-1628)
       // ── THE SPECTATOR STANDS WHERE THE CAMERA LOOKS (POS-94 (c); Keemin,
       //    2026-09-18 11:3x: "the Spectator is always in the exterior view —
       //    the camera stays put; its coordinate = the camera's centre") ─────
@@ -19214,9 +19486,10 @@ export function mountViewer(appEl) {
     const cachedRead = readCache.get(residentStandpointKey(null, actor));   // this office's read only (R2)
     if (cachedRead) {
       byId = residentById(cachedRead, mineForSight(state.outsider, mineSet.marks, townSeen));
+      layPrinted({ read: cachedRead });   // the switched-to resident's own read (POS-1628)
       withTownHouses();
       homeSet = buildHomeSet(allMarks());
-    }
+    } else layPrinted({});   // no read for this resident yet: nothing printed until it lands, never the last reader's
     const entry = viewCache.get(actor) ?? null;
     // the home lands BEFORE the standpoint is asked for: originFor falls back to
     // state.actorHome for the selected handle, and that still held the resident

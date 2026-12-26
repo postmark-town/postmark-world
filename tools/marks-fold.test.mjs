@@ -7,7 +7,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fold, parseRecord, isValidMarkDate, placementParent, lossyValues, lossyMessage, loadTreeMarks } from "./marks-fold.mjs";
+import { fold, parseRecord, isValidMarkDate, placementParent, lossyValues, lossyMessage, loadTreeMarks, needsQuoting } from "./marks-fold.mjs";
 import { mkdtempSync, mkdirSync, writeFileSync, symlinkSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -192,8 +192,102 @@ test("POS-619 · lossyMessage keeps the WLD-41 words for { and #", () => {
   const [brace] = lossyValues(fm('dials: { stolen: true, clue: "No such thing as candy exists" }'));
   assert.equal(lossyMessage(brace),
     'dials: { stolen: true, clue: "No such thing as candy exists" } is not strict JSON, so the record keeps only its number pairs and silently drops stolen, clue (it reads as {}) — write it as strict JSON, every key quoted: dials: { "stolen": true, "clue": "No such thing as candy exists" }');
-  const [hash] = lossyValues(fm('clue: "room #3"'));
+  // Until 2026-12-18 this read `clue: "room #3"`, which WLD-281's quoted text now reads whole (the
+  // test below); a quoted span with words after it is still not one string, and still lossy.
+  const [hash] = lossyValues(fm('clue: "room #3" upstairs'));
   assert.equal(lossyMessage(hash), "clue: a '#' inside a quoted value starts a comment, so the record keeps only what comes before it (clue: \"room) — rephrase without '#'");
+});
+
+// ── WLD-281 · a quoted text reads back whole (decided by Platform, Jetto with Bevel, 2026-12-18) ──
+// DECIDED (WLD-281, Jetto 2026-12-18 14:49Z): "A whole quoted value is decoded only when its text holds a
+// line break, a `#` or spaces at an edge. Every other value, including the 11 existing ones, reads exactly
+// as today." Invented texts only; the whole-World equality is the lane's corpus run, not a test here.
+const rt = (key, line) => parseRecord(fm(`${key}: ${line}`), "t")[key];
+const RECOUNTING = "  We met at the long table.\n\nThen Ada read the list aloud: \"bring a lamp\", C:\\maps\\old.\r\n\nNotes at https://example.org/x#y and #three  ";
+
+test("WLD-281 · a text written as one JSON string reads back whole: line breaks, #, edge spaces, escaped quotes and backslashes", () => {
+  const line = JSON.stringify(RECOUNTING);
+  assert.equal(rt("recounting", line), RECOUNTING, "DECIDED: \"decoded only when its text holds a line break, a # or spaces at an edge\"");
+  assert.equal(rt("recounting", `${line}   # a comment after the closing quote`), RECOUNTING, "a # after the closing quote is the grammar's comment");
+  assert.equal(rt("recounting", `${line}# no space`), RECOUNTING);
+  // each reason alone is enough, and the text is never trimmed or made a number
+  for (const t of ["a\nb", "a\rb", "a#b", " a", "a ", "\t7", "7 ", "#", "\n"])
+    assert.equal(rt("note", JSON.stringify(t)), t, `${JSON.stringify(t)} reads back whole, as text`);
+  assert.equal(rt("note", '"a\\u0023b"'), "a#b", "an escaped # decodes like a written one");
+  assert.deepEqual(lossyValues(fm(`recounting: ${line}`)), [], "the lint names no loss for a text read whole");
+});
+
+test("WLD-281 · every other value reads exactly as before: a quoted text that needs none of it keeps its quotes and escapes", () => {
+  // the shape the town's existing derived_from lines have: one whole JSON string, read as written
+  assert.equal(rt("derived_from", '"src/lib/ink.mjs::mix — \\"blend two\\" \\\\ keep"'), '"src/lib/ink.mjs::mix — \\"blend two\\" \\\\ keep"');
+  assert.equal(rt("note", '"plain"'), '"plain"', "NOT decoded: nothing in it needs the quotes");
+  assert.equal(rt("note", '"5"'), '"5"', "NOT a number, NOT decoded");
+  // not one string: words after the closing quote, no closing quote, or not valid JSON (old reading, # cut)
+  assert.equal(rt("recounting", '"Late," she said. Then the lamps'), '"Late," she said. Then the lamps');
+  assert.equal(rt("note", '"room #3" upstairs'), '"room');
+  assert.equal(rt("note", '"never closed # here'), '"never closed');
+  assert.equal(rt("note", '"bad \\q escape\\n"'), '"bad \\q escape\\n"', "an invalid JSON escape is not a quoted text");
+  // the bare spellings, unchanged
+  assert.equal(rt("note", "  plain words   # a comment"), "plain words");
+  assert.equal(rt("note", "a line\\nwith a backslash-n, bare"), "a line\\nwith a backslash-n, bare");
+  assert.equal(rt("count", "12"), 12);
+  assert.equal(rt("count", "-1.5"), -1.5);
+  assert.equal(rt("flag", "true"), "true");
+  assert.deepEqual(rt("at", "{x: 1, y: 2}"), { x: 1, y: 2 });
+  assert.deepEqual(rt("timetable", '{"a": ["x#y"]}'), {}, "a # inside a structure still cuts the line: WLD-281 reads quoted TEXT only");
+  assert.deepEqual(rt("rooms", '["one", "two"]'), ["one", "two"]);
+});
+
+// DECIDED (WLD-281, Jetto 2026-12-18 15:38Z): "'needs it' now has two parts: 1. the text holds a line break,
+// a `#` or spaces at an edge … 2. or the text would itself be decoded if written bare." No new refusal.
+// Until 15:38Z the test here recorded these texts as having no spelling that reads back.
+const spell = (t) => (needsQuoting(t) ? JSON.stringify(t) : t); // the writer's one line
+test("WLD-281 · a text that would itself be decoded bare is wrapped once more and reads back exactly, nested too", () => {
+  // Bevel 2026-12-18: the office's loss guard today accepts this text (backslash, n; no line break) and writes it bare.
+  const literal = '"a\\nb"';
+  assert.equal(literal.length, 6);
+  assert.equal(rt("note", literal), "a\nb", "the premise: bare, it is decoded (a line break, not the six characters)");
+  assert.equal(needsQuoting(literal), true, "DECIDED: \"or the text would itself be decoded if written bare\"");
+  assert.equal(spell(literal), '"\\"a\\\\nb\\""');
+  assert.equal(rt("note", spell(literal)), literal, "wrapped once more, it reads back exactly");
+  // nested: each level is wrapped again, and every level reads back as itself
+  let t = "line one\nline two";
+  for (let depth = 0; depth < 5; depth++) {
+    assert.equal(rt("note", spell(t)), t, `depth ${depth}: ${JSON.stringify(t)}`);
+    t = spell(t);
+  }
+  for (const x of ['"\\u0023"', '"\\u0020edge"', '"\\tedge"', '"a#b" # with its own comment'])
+    assert.equal(rt("note", spell(x)), x, `${x} reads back exactly`);
+  // and clause 2 adds nothing for a quoted text bare would NOT decode: it stays bare, quotes and all
+  for (const x of ['"plain"', '"5"', '"src/x.mjs — \\"q\\""'])
+    assert.equal(spell(x), x, `${x} is written bare, as today`);
+});
+
+test("WLD-281 · the writer's line round-trips every invented text the old rules let through bare, and every text that needs quoting", () => {
+  const texts = ["plain", "two words", "Bob's shop", "[draft] my house", '"plain"', '"5"', "a\\nb", "C:\\maps",
+    "a\nb", "a#b", " x", "x ", "\t", "#", "\r\n", RECOUNTING, ' "a\\nb" ', '"a\\nb"', '"\\"a\\\\nb\\""', '"x" and more #'];
+  for (const x of texts) assert.equal(rt("note", spell(x)), x, `${JSON.stringify(x)} written as ${spell(x)}`);
+});
+
+test("WLD-281 · a quoted text holding U+2028 or U+2029 reads back whole (JSON.stringify leaves both raw)", () => {
+  const LS = String.fromCharCode(0x2028), PS = String.fromCharCode(0x2029);
+  // the premise, unchanged: bare, the old line matcher does not read across either one, and the key is lost
+  assert.equal(rt("note", `a${LS}b`), undefined);
+  assert.equal(rt("note", `a${PS}b`), undefined);
+  // so each counts as a line break for needsQuoting, alone and in the interior (Bevel's FIX, 16:24Z)
+  for (const x of [`a${LS}b`, `a${PS}b`, `a${LS}b#c`, `first${PS}\nsecond`, ` ${LS} `, PS, `"a\\nb"${LS}`]) {
+    assert.equal(needsQuoting(x), true, `${JSON.stringify(x)} needs quoting`);
+    assert.ok(spell(x).includes(LS) || spell(x).includes(PS), "the premise: the written line carries the separator raw");
+    assert.equal(rt("note", spell(x)), x, `${JSON.stringify(x)} reads back exactly`);
+  }
+});
+
+test("WLD-281 · a spark's recounting with paragraphs passes the spark check as text (the consumer that refused a list)", async () => {
+  const { sparkProblems } = await import("./spark.mjs");
+  const rec = parseRecord(fm(`recounting: ${JSON.stringify(RECOUNTING)}\nexperienced_at: 2026-12-13`), "t");
+  assert.equal(rec.recounting, RECOUNTING);
+  const problems = sparkProblems(rec, { isDate: isValidMarkDate });
+  assert.ok(!problems.some((p) => p.startsWith("a spark needs recounting")), problems.join("; "));
 });
 
 test("a thing's own holding word (holder, capacity, open, portable) is published as the record says it, and a mark that wrote none serializes as before", () => {

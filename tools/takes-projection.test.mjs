@@ -15,7 +15,9 @@
 //   3. the bypass that test 2 exists to stop: the same tree judged under empty declared acts is NO HARM, so empty acts cannot see it;
 //   4. the escrow is main's: a pull request that rewrites its own copy of the state to zero a mark's escrow takes nothing;
 //   5. the projection is coherent: a taken frame's child is re-framed and keeps its place, so moved and lost hold;
-//   6. an input not read takes nothing and gates nothing: an unreadable registry is "could not project" (exit 2).
+//   6. an input not read takes nothing and gates nothing: an unreadable registry is "could not project" (exit 2);
+//   7. POS-1628: the grounds read as the last settlement printed them: a ✦0 mark the base's welcome relation holds home is not projected as taken,
+//      and without them it is.
 //
 // THE FLIP: replace the projection step with `echo '{"published":[],"unpublished":[],"withdrawn":[],"reframed":[]}' > "$RUNNER_TEMP/acts.json"`
 // and export the merged tree as the after-side (the shape at 7a21d3d5): test 2 reds, and the posture pin reds.
@@ -30,6 +32,9 @@ import { fileURLToPath } from "node:url";
 import { projectTakes } from "./takes-projection.mjs";
 import { harmGateOnSnapshots } from "./harm-gate.mjs";
 import { exportSnapshot } from "./snapshot-export.mjs";
+import { serializeGroundWelcomes, GROUND_WELCOMES_REL } from "./ground-welcomes.mjs";
+// the office's printout subject (settlement-printout.mjs § printoutMessage; pinned in ground-welcomes.test.mjs)
+const PRINTOUT = (n) => `settlement: S${n} printout — 0 written, 0 removed, 0 re-framed`;
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
@@ -45,7 +50,7 @@ const record = ({ kind = "sited", by, tier, at, extent, coords, body = "a mark",
 
 // main: the town's frame, limen's district (staked, so the fold is never stampless), hal's parcel with six of hal's marks standing home on
 // it (home rows, ✦0), and alice's lamp (a commons row held by one stamp). The tools the workflow runs are copied in and never committed.
-function fixture(t) {
+function fixture(t, { printed = true } = {}) {
   const repo = mkdtempSync(join(tmpdir(), "postmark-takes-projection-test-"));
   t.after(() => rmSync(repo, { recursive: true, force: true }));
   const git = (...args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
@@ -77,7 +82,9 @@ function fixture(t) {
   const commit = (msg) => { git("add", "-A"); git("-c", "user.name=fixture", "-c", "user.email=fixture@test.invalid", "commit", "-q", "-m", msg); return git("rev-parse", "HEAD"); };
   git("init", "-q", "-b", "main");
   fold();
-  const main = commit("main");
+  // main as the last settlement printed it: its printout, carrying its ground welcomes (none here), which the projection reads (POS-1628)
+  if (printed) put(GROUND_WELCOMES_REL, serializeGroundWelcomes([]));
+  const main = commit(printed ? PRINTOUT(1) : "main, by hand");
   return { repo, git, put, district, parcel, homes, lamp, published, registry, stakes, fold, commit, main };
 }
 
@@ -203,4 +210,55 @@ test("6 · an input not read takes nothing and gates nothing: an unreadable regi
   assert.match(run.step, /takes-projection\.mjs/);
   assert.match(run.said, /takes-projection: could not project: WORLD\/settlement-publications\.json at [0-9a-f]{40} is unreadable/);
   assert.throws(() => projectTakes({ repo: f.repo, stakes: f.stakes }), /could not project/);
+});
+
+test("7 · POS-1628: a ✦0 mark the ground's holder welcomed, by the welcomes of main's last printout, is not projected as taken; without the welcome it is", (t) => {
+  for (const welcomed of [true, false]) {
+    const f = fixture(t);
+    // alice's gift (a commons row, no stamps) stands on hal's parcel: a guest there, market, unless the parcel welcomes it
+    const gift = f.put(`${f.district}/the-parcel/the-gift/mark.md`, record({ by: "alice", at: { x: 10, y: 10 }, extent: { w: 1, h: 1 }, body: "a gift on hal's ground" }));
+    f.registry({ ...f.published, "alice/the-gift": { household: "house-alice", path: gift, class: "commons" } });
+    f.fold();
+    // the printout's relation for this frame: the one welcome hal spoke, as a { thing, ground } pair, or none
+    f.put(GROUND_WELCOMES_REL, serializeGroundWelcomes(welcomed ? [{ thing: "alice/the-gift", ground: "hal/the-parcel" }] : []));
+    const main = f.commit(PRINTOUT(2));
+    f.put(f.lamp, record({ by: "alice", at: { x: 200, y: 200 }, extent: { w: 2, h: 2 }, body: "a lamp, its words mended" }));
+    f.commit("an ordinary pull request");
+    const run = rehearse(t, f.repo);
+    assert.equal(run.status, 0, `${run.step}\n${run.said}`);
+    assert.match(run.said, new RegExp(`with the ground welcomes of S2's printout ${main.slice(0, 9)}, the latest reachable from ${main} \\(${welcomed ? 1 : 0} pair\\(s\\): ${welcomed ? 1 : 0} bound, 0 authored resolved away, 0 not bound\\)`));
+    const taken = actsOf(run).unpublished.map((r) => r.id);
+    if (welcomed) assert.deepEqual(taken, [], "the welcomed gift stands home, so the settlement's rule takes nothing");
+    else assert.deepEqual(taken, ["alice/the-gift"], "with no welcome the gift reads market at ✦0, and the rule takes it");
+  }
+});
+
+test("8 · POS-1628: with no printout reachable from main, the rehearsal cannot project (exit 2), never a pass and never the tip's own relation", (t) => {
+  const f = fixture(t, { printed: false });
+  // main carries a relation by hand, with no printout behind it, and a pull request lands on it
+  f.put(GROUND_WELCOMES_REL, serializeGroundWelcomes([]));
+  f.commit("a relation in main, by hand");
+  f.put(f.lamp, record({ by: "alice", at: { x: 200, y: 200 }, extent: { w: 2, h: 2 }, body: "a lamp, its words mended" }));
+  f.commit("an ordinary pull request");
+  const run = rehearse(t, f.repo);
+  assert.equal(run.status, 2, `${run.step}\n${run.said}`);
+  assert.match(run.step, /takes-projection\.mjs/);
+  assert.match(run.said, /could not project: the ground welcomes from [0-9a-f]{40} could not be read: .*no settlement printout is reachable from/);
+});
+
+test("9 · POS-1628: the rehearsal is one of the two entrypoints that refuse the fresh printout's frame: its projection and its gate refuse --printout-frame, and the workflow never passes it", (t) => {
+  const f = fixture(t);
+  const temp = mkdtempSync(join(tmpdir(), "postmark-takes-projection-fresh-"));
+  t.after(() => rmSync(temp, { recursive: true, force: true }));
+  writeFileSync(join(temp, "stakes.json"), JSON.stringify(f.stakes));
+  writeFileSync(join(temp, "acts.json"), JSON.stringify({ published: [], unpublished: [], withdrawn: [], reframed: [] }));
+  const projection = spawnSync(process.execPath, [join(HERE, "takes-projection.mjs"), "--repo", f.repo, "--stakes", join(temp, "stakes.json"), "--welcomes-at", f.main, "--acts-out", join(temp, "a.json"), "--after-out", join(temp, "b.json"), "--printout-frame"], { encoding: "utf8" });
+  assert.equal(projection.status, 2);
+  assert.match(projection.stderr, /could not project: --printout-frame is the fresh printout's own fold, never a projection over a committed tree/);
+  const gate = spawnSync(process.execPath, [join(HERE, "harm-gate.mjs"), "--repo", f.repo, "--sweep", join(temp, "acts.json"), "--printout-frame"], { encoding: "utf8" });
+  assert.equal(gate.status, 2);
+  assert.match(gate.stderr, /could not gate — --printout-frame is the fresh printout's own fold \(marks-fold\.mjs\), never a gate over a committed tree/);
+  const workflow = readFileSync(WORKFLOW, "utf8");
+  assert.doesNotMatch(workflow, /--printout-frame/, "the rehearsal workflow never passes the fresh frame");
+  assert.doesNotMatch(workflow.split(/\r?\n/).filter((l) => /^\s*run:|^\s{10,}\S/.test(l) && !/^\s*#/.test(l)).join("\n"), /marks-fold\.mjs/, "and runs no fold CLI of its own: its folds are the projection's and the gate's, which have no fresh road");
 });

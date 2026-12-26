@@ -317,8 +317,13 @@ const readState = (page) => page.evaluate(() => {
       const shown = (c) => c.getClientRects().length > 0;
       const kids = [...row.children].filter(shown).map((c) => Math.round(c.getBoundingClientRect().top));
       const tools = document.querySelector(".wv-mapctl-tools");
+      // every flex item of the row that is a GROUP of controls (the tools, the zoom pair, the move buttons) stands whole on one line
+      const groupsWhole = [...row.children].filter(shown).filter((g) => g.matches(".wv-mapctl-tools, [role=\"group\"]"))
+        .every((g) => new Set([...g.children].filter(shown).map((c) => Math.round(c.getBoundingClientRect().top))).size === 1);
       return {
         lines: new Set(kids).size,
+        pillAlone: kids.length > 1 && kids.slice(1).every((top) => top !== kids[0]),
+        groupsWhole,
         toolsBesidePill: kids.length > 1 && kids[1] === kids[0],
         toolsOnOneLine: tools
           ? new Set([...tools.children].filter(shown).map((c) => Math.round(c.getBoundingClientRect().top))).size === 1
@@ -391,7 +396,13 @@ test("THE PLACEHOLDER IS THE RULED WORDS, AND THE PILL IS BIG ENOUGH FOR THEM", 
   // four beside the field at 440 px, three at 400, the rest dropped. Grouped,
   // they go below the field together or not at all, which is what "the pill
   // takes its own line above the circles" actually requires.
-  assert.equal(narrow.layout.lines, 2, "the row did not wrap at 400 px");
+  // THE PILL'S LINE IS THE PILL'S. It said "exactly two lines" while the row held the pill and one group; since the map's own groups
+  // joined it (the zoom pair, #5342; the move buttons, #5549) a group that does not fit beside the circles takes a line of its own,
+  // whole, the way the zoom pair was ruled to (lovelyloro, 2026-12-10). What this guards is unchanged: the row wraps, the field
+  // stands alone on its line, no group splits, nothing overflows.
+  assert.ok(narrow.layout.lines >= 2, "the row did not wrap at 400 px");
+  assert.ok(narrow.layout.pillAlone, "a control is still sharing the field's line at 400 px");
+  assert.ok(narrow.layout.groupsWhole, "a group of controls split across two lines at 400 px");
   assert.ok(!narrow.layout.toolsBesidePill, "the controls are still sharing the field's line at 400 px");
   assert.ok(narrow.layout.toolsOnOneLine, "the controls split across two lines between themselves");
   assert.ok(narrow.layout.rowFits, "the control row overflows a 400 px screen");

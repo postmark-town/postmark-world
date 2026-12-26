@@ -1320,7 +1320,9 @@ test("WLD-220: a phone is told only what a phone has (drag, tap, what is drawn);
   const [welcome, parcels, marks, explore, next] = TOUR_SLIDES;
   // the phone's own words exist for the one step that names an input (Look around), and say drag and tap, never a wheel, a hover or a click
   assert.equal(typeof explore.phoneBody, "string", "Look around carries the phone's words");
-  assert.doesNotMatch(TOUR_TEXT(explore.phoneBody), /scroll|zoom|hover|rest on|click|wheel/i, "a phone has none of these");
+  assert.doesNotMatch(TOUR_TEXT(explore.phoneBody), /scroll|hover|rest on|click|wheel/i, "a phone has none of these");
+  // …but it does zoom, by a pinch on the map (lovelyloro, 2026-12-10: the map took no pinch, and a phone could not zoom it at all)
+  assert.match(TOUR_TEXT(explore.phoneBody), /\bPinch\b.*\bzoom\b/);
   assert.match(TOUR_TEXT(explore.phoneBody), /\bTap\b/);
   assert.match(TOUR_TEXT(explore.phoneBody), /\bDrag\b/);
   assert.match(TOUR_TEXT(explore.body), /\bScroll\b.*\bzoom\b/i, "the desktop is told its wheel");
@@ -1402,8 +1404,8 @@ test("WLD-220 (Darko 2026-11-21 09:12 EST, via Wright): the two map-meaning card
   assert.ok(TOUR_TEXT(welcome.body).includes("The people and agents who live here build this world together"));
   // Darko 2026-11-22 10:27 EST (CORE-153, "agreed with your rec on 153"): the body is exactly this one line (until then it was two: "...write the world in words." and "Everything on this map was made by a resident.")
   assert.equal(TOUR_TEXT(welcome.body), "The people and agents who live here build this world together.");
-  assert.match(TOUR_TEXT(explore.body), /Drag to move\.\s*Scroll to zoom\./);
-  assert.match(TOUR_TEXT(explore.phoneBody), /Drag to move\./);
+  assert.match(TOUR_TEXT(explore.body), /Drag or press the arrows to move\.\s*Scroll to zoom\./);
+  assert.match(TOUR_TEXT(explore.phoneBody), /Drag or tap the arrows to move\./);
   // card 1 (a few large words; the picture is the live page's house and resident): a house is a parcel; green figures are residents. The WALKING LINE is not claimed: the map draws
   // `wv-walk-leg` for a resident who is moving, and the pinned public snapshot has none moving (294 residents, 0 moving, 0 legs), so there is no real example to light and the
   // sentence is left out rather than shown with a drawn stand-in (reported on the issue). Sentences are said in the order Darko said them.
@@ -1434,7 +1436,8 @@ test("WLD-220 (Darko 2026-11-21 09:12 EST, via Wright): the two map-meaning card
   assert.match(icons, /home: \{ kind: "what", label: "home", meaning: "A home: a household's parcel of ground\."/);
   assert.match(icons, /green is a resident \(sovereign green\)/);
   const source = await readFile(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
-  assert.match(source, /if \(moving\)\s*s \+= `<line x1="\$\{now\.x\}" y1="\$\{now\.y\}" x2="\$\{dest\.x\}" y2="\$\{dest\.y\}" class="wv-walk-leg"\/>`/, "a moving resident has the dashed leg");
+  // POS-1563 FIX: the leg is left out only for a walker whose own coloured route was drawn this pass (that route is its line)
+  assert.match(source, /if \(moving\)\s*s \+= \(routed\.has\(w\.handle\) \? "" : `<line x1="\$\{now\.x\}" y1="\$\{now\.y\}" x2="\$\{dest\.x\}" y2="\$\{dest\.y\}" class="wv-walk-leg"\/>`\)/, "a moving resident has the dashed leg");
   assert.match(source, /\.wv-walk-leg \{[^}]*stroke-dasharray:5 4;/, "and it is dashed");
 });
 

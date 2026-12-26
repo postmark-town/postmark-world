@@ -180,7 +180,8 @@ test("source: the speech bubbles are ONE control in the Filters panel (the 💬 
   assert.match(src, /const dlayer = e\.target\.closest\("\[data-dsel-layer\]"\);\s*if \(dlayer\) \{ toggleLayer\(dlayer\.dataset\.dselLayer\); return; \}/, "its one click route");
   assert.match(src, /function setBubbles\(on\)[\s\S]*?mapCtx\.toggleConvo\(\)/, "the speech bubbles move through the layer's own toggle (layer, washes, polling, remembered choice)");
   assert.match(src, /const inView = sceneWalkerSet\(\{[^\n]*\n\s*if \(residentsOff\(\)\) inView\.length = 0;/, "the residents' draw");
-  assert.match(src, /const paths = residentsOff\(\) \? "" : walkPathsSVG\(\);/, "and their walking lines");
+  // POS-1563 FIX: the call now hands in `routed`, the set of handles whose route was drawn (their duplicate pink leg is left out)
+  assert.match(src, /const paths = residentsOff\(\) \? "" : walkPathsSVG\(routed\);/, "and their walking lines");
   assert.match(src, /function screenWalkerCandidates\(\) \{\s*if \(residentsOff\(\)\) return \[\];/, "and their hit scan");
   assert.match(src, /if \(!liveCreatures\.size \|\| creaturesOff\(\)\) return "";/, "the creatures' draw (the hit scan reads these glyphs)");
   assert.match(src, /whatOf: whatOfMark/, "the mark kinds ask the one predicate with markWhat");

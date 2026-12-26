@@ -90,7 +90,7 @@ function pageHarness() {
     fetch: (url) => new Promise((resolve) => { requests.push({ url, answer: (j) => resolve({ ok: true, json: async () => j }) }); }),
     authHeaders: () => ({}), residentById: () => new Map(),
     loadTownHouses: () => {}, loadHands: () => {}, withTownHouses: () => {}, buildHomeSet: () => new Set(), allMarks: () => [],
-    outsiderUnavailable: () => {},
+    outsiderUnavailable: () => {}, layPrinted: () => {},   // POS-1628: the read lays its printed homes beside the index
     root: { classList: { toggle: () => {} }, querySelector: (selector) => hosts[selector] ?? null },
     // everything else renderCurrent calls: it is the paint spine, so each is a counted no-op here
     paintOutsiderButton: () => rendered.push("button"), renderStandpointReadouts: () => {}, renderTelling: () => rendered.push("telling"),

@@ -2304,8 +2304,14 @@ all marks have".
 
 - **A spark is a subclass of mark.** Its body is its headline, its name, held to the mark's 150 characters. Its
   parts are its own properties, on top of every core part a mark has: `recounting` and `experienced_at` are required;
-  `experienced_until`, `rooms`, `circle`, `circle_path`, `event`, `picture`, `image_prompt`, `acts`, `present` and
+  `experienced_until`, `rooms`, `circle`, `circle_path`, `event`, `image_prompt`, `acts`, `present` and
   `parent_spark` are optional. An event or conversation is not required.
+- **Its picture is its mark's `image`** (Darko, 2026-12-14: "let's make both image and picture display the same,
+  with picture overriding image … picture is made old name and image becomes the main field"). Every mark may
+  carry one picture in `image`, and a spark's picture is that picture, written there. `picture` is the old name
+  for it (call 5's word) and is still read. A spark made with `picture` keeps it and shows it, and nothing in
+  the record is rewritten. Where a spark carries both, `picture` is the one shown, for now. `image_prompt` is
+  the prompt a generated picture was made from, under either name.
 - **Its time is the moment's, not its filing date.** For a spark tied to neither an event nor a circle, the maker
   states its start and optional end. An event's spark takes its doors-open to its end, or a circle's its first say
   to its last (call 22); `date` stays when the mark was made. No length, age or span cap is ruled beyond the headline's.

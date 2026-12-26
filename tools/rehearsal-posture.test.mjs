@@ -257,6 +257,8 @@ test("[pin] the workflow the posture guards is the one the repository actually h
   const gate = run.indexOf("node tools/harm-gate.mjs");
   assert.ok(projection > 0 && projection < gate, "the settlement's takes are projected before the gate runs");
   assert.match(run, /takes-projection\.mjs[^\n]*--acts-out "\$RUNNER_TEMP\/acts\.json"[^\n]*--after-out "\$RUNNER_TEMP\/after\.json"/, "the projection writes the acts and the projected tree");
+  // POS-1628: the grounds read as the last settlement sealed them, from main's carrier, never the pull request's own
+  assert.match(run, /takes-projection\.mjs[^\n]*--welcomes-at "\$\(cat "\$RUNNER_TEMP\/main-now"\)"/, "the projection reads main's committed ground welcomes");
   assert.ok(exports > 0 && exports < gate, "the before-side is exported before the gate judges the pair");
   assert.doesNotMatch(run, /snapshot-export\.mjs[^\n]*--out "\$RUNNER_TEMP\/after\.json"/, "the after-side is the projected tree, never a second export of the unprojected one");
   assert.match(run, /--snapshot-after "\$RUNNER_TEMP\/after\.json"/, "the gate judges the projected tree");

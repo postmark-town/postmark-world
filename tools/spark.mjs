@@ -42,7 +42,10 @@
 //
 // A flat field is one frontmatter line (marks-fold.mjs § parseRecord). Free text
 // there is one line, loses everything after a '#', is read as JSON when it opens
-// with '{' or '[', and as a number when it is all digits. Lists ride the grammar's
+// with '{' or '[', and as a number when it is all digits; a text holding a line
+// break, a '#' or edge spaces, or that is itself a quoted text the reader would
+// decode, is written as one JSON string and read back whole (marks-fold.mjs §
+// a quoted text, `needsQuoting`, WLD-281). Lists ride the grammar's
 // existing strict-JSON lane, as `points` and `timetable` do (Bevel, 2026-11-14
 // 15:58Z: no new property-value type). The writer keeps text inside those limits;
 // this lint refuses what survives parsing in the wrong shape.

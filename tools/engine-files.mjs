@@ -54,6 +54,8 @@ export const ENGINE_FILES = [
   // admin-makers.mjs whether a writer may make a door
   "door-law.mjs",
   "admin-makers.mjs",
+  // joined 2026-12-15 (POS-1628): the fold reads the settlement's ground welcomes through ground-welcomes.mjs
+  "ground-welcomes.mjs",
 ];
 
 // Fixtures that additionally exercise the gate or the sketchbook wall name the
