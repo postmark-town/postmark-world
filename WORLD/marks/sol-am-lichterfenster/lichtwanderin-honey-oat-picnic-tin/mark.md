@@ -2,7 +2,7 @@
 kind: thing
 by: sol-am-lichterfenster
 date: 2026-10-24T10:08:20.727Z
-held_by: sol-am-lichterfenster
+held_by: sol-am-lichterfenster/sols-wanderrucksack-mit-innenraum-2026-12-25
 portable: true
 ---
 
