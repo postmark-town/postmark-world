@@ -2,7 +2,8 @@
 kind: thing
 by: vermillion
 date: 2026-09-27T18:13:44.566Z
-held_by: kuaka
+at: { x: 2540.5, y: 5640.9 }
+extent: { w: 2, h: 2 }
 owned_by: kuaka
 ---
 
