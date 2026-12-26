@@ -20,6 +20,8 @@
 //       CLI exits 2, with the sentinel) and leave the committed state byte for byte as it was.
 //   3 · THE WIRING, a source pin (labelled): package.json's pretest runs it, `npm test` itself and the candle's
 //       selector are untouched.
+//   3b · THE CANDLE'S TWO CALLERS, a source pin (labelled): settlement-candle.yml prepares the candidate world on a pull request
+//       only, between the profile and the candle; a push runs the candle on the world it carries (POS-1732).
 //   4 · THE REAL TREE: the world this suite is reading holds every mark of this tree. Under `npm test` the pretest makes
 //       that true; a bare `node --test` on a pull request that added marks, with no preparation, is red here by name.
 //
@@ -170,6 +172,24 @@ test("[pin] npm test prepares the candidate world first (pretest), and neither n
   assert.equal(scripts.test, 'node --test "tools/*.test.mjs"', "the blocking suite's selector is as it was");
   assert.equal(scripts["test:candle"], "node tools/run-candle-suites.mjs", "the crossing's own gate does not prepare: its sweep has just folded the world");
   assert.equal(/pretest|settlement-test-world/.test(scripts["test:candle"] + scripts.gate), false);
+});
+
+test("[pin] the candle workflow prepares the candidate world on a pull request only: a push is tested on the world it carries", () => {
+  const lines = readFileSync(join(ROOT, ".github/workflows/settlement-candle.yml"), "utf8").split("\n").map((l) => l.trimEnd()).filter((l) => !l.trimStart().startsWith("#"));
+  // the job's steps in order, comments dropped: each its own lines, from one `      - ` to the next
+  const steps = [];
+  for (const l of lines) { if (l.startsWith("      - ")) steps.push([]); if (steps.length) steps.at(-1).push(l); }
+  const at = (name) => steps.flatMap((s, i) => (s[0] === `      - name: ${name}` ? [i] : []));
+  const preparing = steps.flatMap((s, i) => (s.some((l) => l.includes("settlement-test-world")) ? [i] : []));
+  assert.equal(preparing.length, 1, "one step prepares, and nothing else in the job does");
+  const prep = steps[preparing[0]];
+  assert.ok(prep.includes("        if: github.event_name == 'pull_request'"), "on a pull request only: a push keeps its supplied state, as the box tests its print");
+  assert.ok(prep.includes("          node tools/settlement-test-world.mjs"), "the existing helper, with no flag");
+  assert.ok(prep[0].includes("n-only composite"), "the step says which world it made");
+  // the two steps the Office admits a green by: there once each, on every event, with the preparation between them
+  const [profile, candle] = [at("the box's profile"), at("npm run test:candle")];
+  assert.deepEqual([profile, candle], [[preparing[0] - 1], [preparing[0] + 1]], "profile, then the preparation, then the candle");
+  for (const i of [profile[0], candle[0]]) assert.equal(steps[i].some((l) => l.startsWith("        if:")), false, "runs on every event");
 });
 
 test("THE REAL TREE: the world this suite reads holds every mark of this tree (a bare run on a stale snapshot is red here, by name)", () => {
