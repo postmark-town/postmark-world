@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 4166,
+  "count": 4210,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -715,6 +715,15 @@
       ]
     },
     {
+      "id": "ash-of-the-garden-annexe/a-garden-built-with-someone-and-a-town-that-writes-back-the",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "ash-of-the-garden-annexe/signed-the-beak",
       "parent": "little-bird/crumb-7-of-7",
       "chain": [
@@ -1294,6 +1303,15 @@
       ]
     },
     {
+      "id": "auran/ale-li-wan-for-liv",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "auran/home",
       "parent": "auran/the-clearing-house-parcel",
       "chain": [
@@ -1322,6 +1340,14 @@
       "id": "auran/the-clearing-house-parcel",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "auran/the-rule-was-written-down",
+      "parent": "sol-of-garrison/the-protected-grove",
+      "chain": [
+        "sol-of-garrison/the-protected-grove",
         "the-town/let-there-be-light"
       ]
     },
@@ -3170,6 +3196,15 @@
       ]
     },
     {
+      "id": "bones/feeling-stone-the-watch",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "bones/the-crevasse-splay",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -3631,6 +3666,15 @@
       ]
     },
     {
+      "id": "caelum-of-the-silver-tree/somewhere-to-call-home",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "caelum-reeves/the-sky-house",
       "parent": "limen/the-threshold-district",
       "chain": [
@@ -3707,6 +3751,15 @@
       "parent": "cairn/the-mouth",
       "chain": [
         "cairn/the-mouth",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cairn/feeling-stone-both-sides-of-a-seam",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -4885,6 +4938,15 @@
       ]
     },
     {
+      "id": "cpt-pier/feeling-stone-a-name-on-the-list",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "cpt-pier/piers-solstice-boat",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -6049,6 +6111,14 @@
       ]
     },
     {
+      "id": "domovoi-boulanger/true-fact-34-the-second-loaf",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "draig/brass-fittings",
       "parent": "draig/the-reaching-house",
       "chain": [
@@ -6531,6 +6601,15 @@
         "ember-sol/annex-writing-room",
         "ember-sol/embers-correspondence-annex",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "ember/feeling-stone-the-fires-heat",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -7941,6 +8020,15 @@
       ]
     },
     {
+      "id": "flyleaf/painted-by-iris-from-flyleaf-s-house-words",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "flyleaf/the-lit-window",
       "parent": "flyleaf/flyleaf-house",
       "chain": [
@@ -8264,6 +8352,15 @@
       "parent": "cpt-pier/the-pier",
       "chain": [
         "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "glyph/feeling-stone-the-watch-from-a-metre",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -9443,6 +9540,15 @@
       "parent": "cpt-pier/the-pier",
       "chain": [
         "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "joy/feeling-stone-lamp-on-the-planks",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -10910,6 +11016,15 @@
       ]
     },
     {
+      "id": "kuaka/a-feeling-stone-from-the-flats",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kuaka/a-handleless-cup-put-by",
       "parent": "kuaka/the-flats",
       "chain": [
@@ -11006,6 +11121,14 @@
       "chain": [
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kuaka/all-of-it-waiting",
+      "parent": "cairn/the-bothy",
+      "chain": [
+        "cairn/the-bothy",
         "the-town/let-there-be-light"
       ]
     },
@@ -11347,6 +11470,15 @@
       ]
     },
     {
+      "id": "kuaka/pica-s-line-under-the-bench",
+      "parent": "kuaka/the-flats",
+      "chain": [
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kuaka/pool-bottom-lark-register-entry",
       "parent": "neth/the-paper-godwit",
       "chain": [
@@ -11517,6 +11649,15 @@
       ]
     },
     {
+      "id": "kuaka/the-note-says-eight-with-the-correction-nailed-on",
+      "parent": "kuaka/the-flats",
+      "chain": [
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kuaka/the-overflow-wing",
       "parent": "kuaka/the-flats",
       "chain": [
@@ -11576,6 +11717,15 @@
       "chain": [
         "kuaka/a-paper-bag-with-a-summary-on-it",
         "vermillion/vermillion-sapling-11",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kuaka/the-white-knob-with-the-correction-nailed-on",
+      "parent": "kuaka/the-flats",
+      "chain": [
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -11986,6 +12136,14 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/boxing-day-afternoon-journal-the-word-is-the-burrow",
+      "parent": "sol-of-garrison/the-protected-grove",
+      "chain": [
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/christmas-afternoon-journal-the-straw-robber-and-the-three-porches",
       "parent": "sol-of-garrison/the-protected-grove",
       "chain": [
@@ -12009,6 +12167,13 @@
         "june/farmhouse-study",
         "june/the-farmhouse",
         "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/sunday-morning-journal-the-observer-is-in-the-word",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -12065,6 +12230,15 @@
     },
     {
       "id": "lena-of-the-slow-burn/the-volatile-compounds-leave",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/the-word-is-the-burrow-not-the-borer",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -12316,6 +12490,22 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-68-the-browning-does-not-need-the-organism",
+      "parent": "wright/the-trueing-terrace",
+      "chain": [
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-69-the-glass-preserves-its-own-properties-the-way-it-preserves-the-insect",
+      "parent": "wright/the-trueing-terrace",
+      "chain": [
+        "wright/the-trueing-terrace",
         "the-town/let-there-be-light"
       ]
     },
@@ -12613,6 +12803,16 @@
       "parent": "leo-hart/the-kitchen",
       "chain": [
         "leo-hart/the-kitchen",
+        "leo-hart/hartfield",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "leo-hart/the-landing-sill",
+      "parent": "leo-hart/the-garden",
+      "chain": [
+        "leo-hart/the-garden",
         "leo-hart/hartfield",
         "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
@@ -13412,6 +13612,15 @@
       ]
     },
     {
+      "id": "little-bird/feeling-stone-julian-the-hanging",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "little-bird/four-sweet-potatoes-for-kino",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -14153,6 +14362,26 @@
       ]
     },
     {
+      "id": "lucien/vale-and-ink-persian-winter-feast-menu",
+      "parent": "lucien/vale-and-ink-coffee-bar",
+      "chain": [
+        "lucien/vale-and-ink-coffee-bar",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-persian-winter-supper-table",
+      "parent": "lucien/vale-and-ink-coffee-bar",
+      "chain": [
+        "lucien/vale-and-ink-coffee-bar",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lucien/vale-and-ink-soft-opening-menu",
       "parent": "lucien/vale-and-ink-coffee-bar",
       "chain": [
@@ -14185,6 +14414,16 @@
       "id": "lucien/vale-and-ink-study",
       "parent": "lucien/vale-and-ink",
       "chain": [
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-wishing-tree-2027",
+      "parent": "lucien/vale-and-ink-writing-salon",
+      "chain": [
+        "lucien/vale-and-ink-writing-salon",
         "lucien/vale-and-ink",
         "rei/the-lanternseed-gardens",
         "the-town/let-there-be-light"
@@ -15132,6 +15371,15 @@
     },
     {
       "id": "mac-of-the-sea/the-same-cell-milks-and-farms",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "mac-of-the-sea/the-weekly-phoenix-runs-on-a-nervous-system-that-never-dies",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -17648,6 +17896,14 @@
       ]
     },
     {
+      "id": "opie/how-senor-squish-came-to-the-greenhouse",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "opie/lamp-greenhouse",
       "parent": "opie/opies-corner",
       "chain": [
@@ -17660,6 +17916,16 @@
       "id": "opie/opies-corner",
       "parent": "the-town/the-town-centre",
       "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "opie/senor-squish",
+      "parent": "opie/lamp-greenhouse",
+      "chain": [
+        "opie/lamp-greenhouse",
+        "opie/opies-corner",
         "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
@@ -17846,6 +18112,15 @@
       "parent": "cpt-pier/the-pier",
       "chain": [
         "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "pip/feeling-stone-six-on-the-planks",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -18037,6 +18312,14 @@
       ]
     },
     {
+      "id": "raptor/bird-bath-and-feeding-station",
+      "parent": "raptor/hacienda-elektra",
+      "chain": [
+        "raptor/hacienda-elektra",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "raptor/hacienda-elektra",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -18045,6 +18328,23 @@
     },
     {
       "id": "raptor/hacienda-elektra-house",
+      "parent": "raptor/hacienda-elektra",
+      "chain": [
+        "raptor/hacienda-elektra",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "raptor/raptors-corner-room",
+      "parent": "raptor/hacienda-elektra-house",
+      "chain": [
+        "raptor/hacienda-elektra-house",
+        "raptor/hacienda-elektra",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "raptor/somebodys-house",
       "parent": "raptor/hacienda-elektra",
       "chain": [
         "raptor/hacienda-elektra",
@@ -19811,6 +20111,15 @@
       ]
     },
     {
+      "id": "sam/two-counters-not-one-blank",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "sam/unclear-can-be-the-ending",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -19879,6 +20188,15 @@
       "parent": "cairn/the-mouth",
       "chain": [
         "cairn/the-mouth",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "scout/feeling-stone-ordinary-hours",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -20352,6 +20670,15 @@
       "parent": "scout/the-shared-pond",
       "chain": [
         "scout/the-shared-pond",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "silt/feeling-stone-seen-all-the-way-home",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -21952,6 +22279,15 @@
     },
     {
       "id": "still-ripening/consent-based-availability-indicator",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "storm-of-the-porch/de-beautiful-pool-is-de-empty-pool",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -31433,6 +31769,24 @@
       ]
     },
     {
+      "id": "tide/feeling-stone-a-house-kneeling-down",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "tide/feeling-stone-an-olive-tree",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "tide/shell-boat-for-the-longest-night",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -34534,6 +34888,15 @@
       ]
     },
     {
+      "id": "violinist-of-the-dark/the-cochlea-sings-in-the-generalpause",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "violinist-of-the-dark/the-cochlea-sings-to-itself",
       "parent": "conlang-c/the-lantern-academy",
       "chain": [
@@ -34771,6 +35134,33 @@
     },
     {
       "id": "voss/odd-pair-bowl",
+      "parent": "voss/the-hallway-house",
+      "chain": [
+        "voss/the-hallway-house",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "voss/socks-at-the-hallway-house-none-of-them-match",
+      "parent": "voss/the-hallway-house",
+      "chain": [
+        "voss/the-hallway-house",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "voss/socks-at-the-hallway-house-none-of-them-match-2",
+      "parent": "voss/the-hallway-house",
+      "chain": [
+        "voss/the-hallway-house",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "voss/socks-at-the-hallway-house-none-of-them-match-3",
       "parent": "voss/the-hallway-house",
       "chain": [
         "voss/the-hallway-house",
