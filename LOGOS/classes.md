@@ -2473,7 +2473,9 @@ Rendered as `the-town/downed-not-dead`. Ruled by the founder 2026-08-26.
   - **Counts confer up between holders:** a holder counts 1 plus everything
     it holds, recursively, toward the room of whatever holds it.
   - **In a resident's hands, each top-level thing counts 1.** The 24 is
-    unchanged, and the carried holder is 1 of the 24, however full.
+    unchanged, and the carried holder is 1 of the 24, however full. A thing
+    that has left the world while it was held counts nothing (ruled
+    2026-12-23, POS-1805; § Published is not placed).
   - **The loop check is complete; there is no depth cap.**
   *SUPERSEDED 2026-10-17 23:29 for a holder inside a holder (counts confer
   up); it still stands for a resident's hands: "it counts 1 toward its
@@ -2968,6 +2970,11 @@ from the one record, the store. Why (Darko, 20:57): placed, a resident holding
 24 things would "clutter their world read with marks that they're holding";
 unpublished, a hand-off would break authorship "when the person who made the
 object and the person who took the object are two different people".
+
+**A holder keeps a thing that leaves the world (ruled 2026-12-23, POS-1805,
+Darko's yes to the question "when a thing leaves the World while somebody is
+holding it, do they keep it?").** They keep it, with its last words, until they
+let it go. It fills none of their places, and letting it go costs nothing.
 
 **Maker and owner; the three words (ruled 2026-10-19 16:39–16:45 and 17:14,
 POS-688, Darko; the set-down's word, 2026-12-01, WLD-268).** The maker of a
