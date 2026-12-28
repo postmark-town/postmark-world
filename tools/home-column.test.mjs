@@ -901,6 +901,7 @@ function markViewFor(mark) {
     isThingId: () => false, iconsOf: () => [], instanceClassOf: () => null, ownedBy: () => null, hands: { for: null }, thingClasses: () => new Set(),
     markColumnParts, liveCreatures: new Map(), pointInsideMark: () => false,
     silhouetteURL: () => "", bubbleTrail: [], worldEpoch: 1, enterExitEpoch: 1, sceneRoomId: null, canAct: () => false, loadAgentRead: () => null,
+    ownedUnreadQualifies: () => false,   // CORE-351: the owner record was read, so the column carries no note about it
   });
   vm.runInContext(bodyOf("markColumnView"), context);
   const made = context.markColumnView(mark.id);

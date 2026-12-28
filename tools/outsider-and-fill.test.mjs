@@ -149,7 +149,7 @@ function readHarness() {
     fetch: (url) => new Promise((resolve) => { requests.push({ url, answer: (j) => resolve({ ok: true, json: async () => j }) }); }),
     authHeaders: () => ({}), residentById: (read) => { indexed.push(read); return new Map(); },
     loadTownHouses: () => {}, loadHands: () => {}, withTownHouses: () => {}, buildHomeSet: () => new Set(), allMarks: () => [],
-    outsiderUnavailable: () => unavailable.push(1),
+    outsiderUnavailable: () => unavailable.push(1), layPrinted: () => {},   // POS-1628: the read lays its printed homes beside the index
   });
   vm.runInContext(`
     const officeBase = () => "https://office-a.invalid";
@@ -229,6 +229,7 @@ function townHarness({ outsider = true } = {}) {
     let townHouses = null, townWorld = null, townChain = null, townSeen = null, townHousesPending = null;
     const mineSet = { marks: new Map() };
     const allMarks = () => [...byId.values()];
+    const layPrinted = () => {};   // POS-1628: relaying your rows lays the read's printed homes too
     ${bodyOf("residentStandpointKey")}
     ${bodyOf("loadTownHouses")}
     ${bodyOf("withTownHouses")}
@@ -304,6 +305,7 @@ test("4479 driven: turning the lens on before the record is in hand asks for it"
     const onResidentPath = () => true, paintOutsiderButton = () => {}, loadHands = () => {}, applyWorldLayer = () => {};
     const withTownHouses = () => {}, buildHomeSet = () => new Set(), allMarks = () => [], renderCurrent = () => {};
     const loadResidentRead = () => Promise.resolve(null), loadTownHouses = () => asked.push(1);
+    const layPrinted = () => {};   // POS-1628: the lens lays the cached read's printed homes, or clears them
     ${bodyOf("residentStandpointKey")}
     ${bodyOf("toggleOutsider")}
     // a lens read already cached (the cache key carries the lens): the lens was on before, and the record never came

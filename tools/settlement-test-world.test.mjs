@@ -29,7 +29,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -41,10 +41,13 @@ import { activityFeed } from "../spectator/viewer.mjs";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 
-/** a scratch copy of this tree's tools/ and WORLD/ (all a fold needs), never the tree itself */
+/** a scratch copy of this tree's tools/ and WORLD/ (all a fold needs), never the tree itself. It has no history, and the ground
+ *  welcomes are read at a printout in history (POS-1628), so it is a world without them, which the fold reads as the old World. What
+ *  the preparation does with the welcomes of a real repository is ground-welcomes.test.mjs's to hold. */
 function scratchTree() {
   const dir = mkdtempSync(join(tmpdir(), "wld119-test-"));
   for (const d of ["tools", "WORLD"]) cpSync(join(ROOT, d), join(dir, d), { recursive: true });
+  rmSync(join(dir, "WORLD", "ground-welcomes.json"), { force: true });
   return dir;
 }
 const ADDED = { by: "invented-sweeter", slug: "a-sweet-on-the-clear-ground" };

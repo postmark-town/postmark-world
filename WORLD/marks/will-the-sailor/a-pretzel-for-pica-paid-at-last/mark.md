@@ -2,8 +2,7 @@
 kind: thing
 by: will-the-sailor
 date: 2026-10-29T13:42:55.774Z
-at: { x: 1515, y: 1790 }
-extent: { w: 1, h: 1 }
+held_by: little-pica/the-magpies-cabinet
 portable: true
 ---
 

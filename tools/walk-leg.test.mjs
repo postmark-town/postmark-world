@@ -91,7 +91,9 @@ function oldWalkPathsSVG(d) {
 // ── the new closure, cut out of viewer.mjs as it is on this branch ─────────
 
 const SRC = readFileSync(VIEWER, "utf8");
-const OPEN = "  function walkPathsSVG() {\n";
+// POS-1563 FIX: the closure takes an optional `drawn` Set (the handles whose route it drew, so the near/mid pass can
+// leave out their duplicate pink leg); called with none, as below, it draws exactly as before.
+const OPEN = "  function walkPathsSVG(drawn = null) {\n";
 function closureSource() {
   const start = SRC.indexOf(OPEN);
   assert.ok(start >= 0, "viewer.mjs still has the walkPathsSVG closure");
@@ -205,9 +207,27 @@ function inputs(over = {}) {
   };
 }
 
+// POS-1563/a (Darko 2026-12-12) puts a light halo line just under each route, so this pin now holds the ROUTE lines
+// byte-for-byte to 82e23532 with the halos taken out, and holds each halo to its route: one halo immediately before
+// each route, on exactly its coordinates, carrying no handle and no colour of its own (tools/walk-route-and-destination.test.mjs
+// is the halo's own falsifier, on a rendered page over painted water).
+const HALO_RE = /<line x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)" class="wv-walk-path-halo" aria-hidden="true"\/>/g;
+function routesWithoutHalos(svg) {
+  const pairs = svg.match(/<line [^>]*\/>/g) ?? [];
+  for (let i = 0; i < pairs.length; i += 2) {
+    const halo = pairs[i], route = pairs[i + 1] ?? "";
+    assert.match(halo, /class="wv-walk-path-halo"/, `line ${i}: every route is preceded by its halo`);
+    assert.match(route, /class="wv-walk-path"/, `line ${i + 1}: a halo is followed by its route`);
+    const at = (l) => l.match(/x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"/).slice(1).join(",");
+    assert.equal(at(halo), at(route), "a halo sits on exactly its route's coordinates");
+    assert.ok(!/data-handle|stroke=/.test(halo), "a halo carries no handle and no colour of its own");
+  }
+  return svg.replace(HALO_RE, "");
+}
+
 function same(name, d, { expectLines } = {}) {
-  const was = oldWalkPathsSVG(d), now = newWalkPathsSVG(d);
-  assert.equal(now, was, `${name}: the SVG is byte-for-byte what 82e23532 drew`);
+  const was = oldWalkPathsSVG(d), now = routesWithoutHalos(newWalkPathsSVG(d));
+  assert.equal(now, was, `${name}: the route lines are byte-for-byte what 82e23532 drew`);
   if (expectLines !== undefined) assert.equal((was.match(/<line /g) ?? []).length, expectLines, `${name}: line count`);
   return now;
 }

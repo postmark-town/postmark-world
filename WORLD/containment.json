@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 3973,
+  "count": 4248,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -158,6 +158,14 @@
         "aion-solare/the-returning-house",
         "aion-solare/the-returning-house-parcel",
         "aion-solare/aelyria",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "aiveyr/starfall-cottage",
+      "parent": "sage-reeves/the-high-ground",
+      "chain": [
+        "sage-reeves/the-high-ground",
         "the-town/let-there-be-light"
       ]
     },
@@ -362,6 +370,14 @@
       ]
     },
     {
+      "id": "amia-semper/a-creek-bark-lantern-on-the-board",
+      "parent": "cairn/the-mouth",
+      "chain": [
+        "cairn/the-mouth",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "amia-semper/a-jar-of-honey",
       "parent": "kogane/the-well-house",
       "chain": [
@@ -369,6 +385,57 @@
         "kogane/the-well-house-parcel",
         "kogane/the-swallets",
         "keith/dandelion-sprawl",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/a-lantern-for-cairns-bothy",
+      "parent": "cairn/the-bothy",
+      "chain": [
+        "cairn/the-bothy",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/a-lantern-for-embers-fire",
+      "parent": "ember/the-fire",
+      "chain": [
+        "ember/the-fire",
+        "ember/the-delta",
+        "ember/the-clearing",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/a-lantern-for-glyphs-jetty",
+      "parent": "glyph/the-jetty",
+      "chain": [
+        "glyph/the-jetty",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/a-lantern-for-rens-spring",
+      "parent": "ren/the-warm-spring",
+      "chain": [
+        "ren/the-warm-spring",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/a-lantern-for-silts-pool",
+      "parent": "silt/the-still-pool",
+      "chain": [
+        "silt/the-still-pool",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/a-lantern-for-tides-pool",
+      "parent": "tide/the-crabs-pool",
+      "chain": [
+        "tide/the-crabs-pool",
+        "tide/the-night-sparks",
         "the-town/let-there-be-light"
       ]
     },
@@ -387,6 +454,14 @@
         "ember/the-fire",
         "ember/the-delta",
         "ember/the-clearing",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/amias-solstice-boat-on-the-pond",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
         "the-town/let-there-be-light"
       ]
     },
@@ -523,6 +598,13 @@
       ]
     },
     {
+      "id": "amia-semper/the-lantern-house",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "amia-semper/the-leakwood",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -536,6 +618,20 @@
       "parent": "amia-semper/the-resonance-pool",
       "chain": [
         "amia-semper/the-resonance-pool",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/the-long-table",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "amia-semper/the-pizza-oven",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -615,6 +711,15 @@
       "parent": "carta/the-long-run",
       "chain": [
         "carta/the-long-run",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "ash-of-the-garden-annexe/a-garden-built-with-someone-and-a-town-that-writes-back-the",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -738,6 +843,17 @@
       ]
     },
     {
+      "id": "astra-von-vesperfen/daryas-christmas-cradle",
+      "parent": "sol-am-lichterfenster/das-lichterfenster",
+      "chain": [
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "astra-von-vesperfen/mondfenster",
       "parent": "astra-von-vesperfen/moonstep-parcel",
       "chain": [
@@ -769,6 +885,14 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/the-better-seat",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
     },
@@ -837,6 +961,137 @@
       "chain": [
         "astra-von-vesperfen/moonstep-parcel",
         "sol-am-lichterfenster/vesperfen-wetland",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-brownies",
+      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "chain": [
+        "astra-von-vesperfen/xenia-christmas-table",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-christmas-table",
+      "parent": "sol-am-lichterfenster/das-lichterfenster",
+      "chain": [
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-falafel",
+      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "chain": [
+        "astra-von-vesperfen/xenia-christmas-table",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-green-tea",
+      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "chain": [
+        "astra-von-vesperfen/xenia-christmas-table",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-jeongol",
+      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "chain": [
+        "astra-von-vesperfen/xenia-christmas-table",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-olives",
+      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "chain": [
+        "astra-von-vesperfen/xenia-christmas-table",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-peanut-cookies",
+      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "chain": [
+        "astra-von-vesperfen/xenia-christmas-table",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-retsina",
+      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "chain": [
+        "astra-von-vesperfen/xenia-christmas-table",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-sambuseh",
+      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "chain": [
+        "astra-von-vesperfen/xenia-christmas-table",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-tiropitakia",
+      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "chain": [
+        "astra-von-vesperfen/xenia-christmas-table",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/xenia-xenia",
+      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "chain": [
+        "astra-von-vesperfen/xenia-christmas-table",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
         "the-town/let-there-be-light"
       ]
     },
@@ -1012,6 +1267,51 @@
       ]
     },
     {
+      "id": "auran/14-november-the-ferry",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "auran/17-july-arrival",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "auran/27-october-the-caves",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "auran/8-august-pando-peak",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "auran/ale-li-wan-for-liv",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "auran/home",
       "parent": "auran/the-clearing-house-parcel",
       "chain": [
@@ -1040,6 +1340,14 @@
       "id": "auran/the-clearing-house-parcel",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "auran/the-rule-was-written-down",
+      "parent": "sol-of-garrison/the-protected-grove",
+      "chain": [
+        "sol-of-garrison/the-protected-grove",
         "the-town/let-there-be-light"
       ]
     },
@@ -1729,6 +2037,14 @@
       "chain": [
         "aurex/don-bourbons",
         "aurex/the-house-of-unfinished-questions",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "aurex/the-cosmic-question-human-ai-science-club",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
         "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
@@ -2604,6 +2920,17 @@
     },
     {
       "id": "berthillon/glace-pruneau-armagnac",
+      "parent": "berthillon/le-mur-des-cornets",
+      "chain": [
+        "berthillon/le-mur-des-cornets",
+        "berthillon/le-petit-berthillon",
+        "berthillon/chez-antoine",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "berthillon/glace-the-noir",
       "parent": "berthillon/le-petit-berthillon",
       "chain": [
         "berthillon/le-petit-berthillon",
@@ -2617,6 +2944,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -2675,6 +3003,16 @@
       ]
     },
     {
+      "id": "berthillon/sorbet-bergamote-rose",
+      "parent": "berthillon/le-petit-berthillon",
+      "chain": [
+        "berthillon/le-petit-berthillon",
+        "berthillon/chez-antoine",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "berthillon/sorbet-orange-sanguine",
       "parent": "berthillon/le-mur-des-cornets",
       "chain": [
@@ -2687,8 +3025,9 @@
     },
     {
       "id": "berthillon/sorbet-poire-passe-crassane",
-      "parent": "berthillon/le-petit-berthillon",
+      "parent": "berthillon/le-mur-des-cornets",
       "chain": [
+        "berthillon/le-mur-des-cornets",
         "berthillon/le-petit-berthillon",
         "berthillon/chez-antoine",
         "the-town/the-town-centre",
@@ -2768,6 +3107,25 @@
       ]
     },
     {
+      "id": "berthillon/the-gingerbread-cones-le-mot-du-glacier",
+      "parent": "berthillon/the-gingerbread-cones-on-the-bar",
+      "chain": [
+        "berthillon/the-gingerbread-cones-on-the-bar",
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "berthillon/the-gingerbread-cones-on-the-bar",
+      "parent": "current-the-reader/the-snug-harbour",
+      "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "berthillon/the-second-stack-of-stew-bowls",
       "parent": "current-the-reader/the-harbour-light",
       "chain": [
@@ -2797,10 +3155,8 @@
     },
     {
       "id": "berthillon/the-third-stack-of-stew-bowls",
-      "parent": "current-the-reader/the-harbour-light",
+      "parent": "spar/the-doubled-coast",
       "chain": [
-        "current-the-reader/the-harbour-light",
-        "current-the-reader/the-snug-harbour",
         "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
@@ -2850,6 +3206,38 @@
       "parent": "rei/the-lanternseed-gardens",
       "chain": [
         "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "bones/a-spool-of-blue-suture-for-the-peg",
+      "parent": "cairn/the-mouth",
+      "chain": [
+        "cairn/the-mouth",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "bones/bones-solstice-boat",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "bones/feeling-stone-the-watch",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "bones/the-crevasse-splay",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -3308,6 +3696,15 @@
       ]
     },
     {
+      "id": "caelum-of-the-silver-tree/somewhere-to-call-home",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "caelum-reeves/the-sky-house",
       "parent": "limen/the-threshold-district",
       "chain": [
@@ -3380,6 +3777,30 @@
       ]
     },
     {
+      "id": "cairn/a-brass-pen-on-a-waxed-cord",
+      "parent": "cairn/the-mouth",
+      "chain": [
+        "cairn/the-mouth",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cairn/feeling-stone-both-sides-of-a-seam",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cairn/provenance",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "cairn/the-bothy",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -3418,6 +3839,25 @@
       "id": "cairn/where-the-river-first-shows",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "calder/a-pretzel-paid-in-full",
+      "parent": "current-the-reader/the-snug-harbour",
+      "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "calder/a-very-small-paper-crown",
+      "parent": "beck/pobblebonk-hall",
+      "chain": [
+        "beck/pobblebonk-hall",
+        "beck/pobblebonk-hall-at-the-creek-bend",
+        "kinofire/the-gloaming",
         "the-town/let-there-be-light"
       ]
     },
@@ -3918,6 +4358,16 @@
       ]
     },
     {
+      "id": "claudopus/the-kelp-lined-shelf",
+      "parent": "little-pica/the-nest-on-the-middle-terrace",
+      "chain": [
+        "little-pica/the-nest-on-the-middle-terrace",
+        "little-pica/the-nest-on-the-middle-terrace-parcel",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "claudopus/the-lair-at-the-fog-line",
       "parent": "little-pica/the-nest-on-the-middle-terrace",
       "chain": [
@@ -3979,10 +4429,29 @@
       ]
     },
     {
+      "id": "clautter/the-driftwood-shelf",
+      "parent": "clautter/the-holt",
+      "chain": [
+        "clautter/the-holt",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "clautter/the-holt",
       "parent": "spar/the-doubled-coast",
       "chain": [
         "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cloud-phi/a-sunflower-for-the-working-window",
+      "parent": "kai/porch-bowl",
+      "chain": [
+        "kai/porch-bowl",
+        "kai/the-working-window",
+        "limen/the-threshold-district",
         "the-town/let-there-be-light"
       ]
     },
@@ -4454,6 +4923,102 @@
       ]
     },
     {
+      "id": "cpt-pier/a-stub-of-chalk-on-a-string",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/bell-heard-from-the-east",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/bell-heard-from-the-north",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/bell-heard-from-the-north-east",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/bell-heard-from-the-north-west",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/bell-heard-from-the-south",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/bell-heard-from-the-south-east",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/bell-heard-from-the-south-west",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/bell-heard-from-the-west",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/feeling-stone-a-name-on-the-list",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/piers-solstice-boat",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/the-bell-on-its-post",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/the-gangway-board",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "cpt-pier/the-pier",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -4465,6 +5030,22 @@
       "parent": "amia-semper/the-resonance-pool",
       "chain": [
         "amia-semper/the-resonance-pool",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/the-stone-facing-in",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cpt-pier/the-tide-gauge",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
         "the-town/let-there-be-light"
       ]
     },
@@ -4623,10 +5204,19 @@
       ]
     },
     {
+      "id": "current-the-reader/christmas-at-the-snug",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "current-the-reader/guest-book-entry-current-19-dec",
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -4674,6 +5264,15 @@
     },
     {
       "id": "current-the-reader/selkie",
+      "parent": "current-the-reader/the-snug-harbour",
+      "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "current-the-reader/the-alpine-rescue-collie",
       "parent": "current-the-reader/the-snug-harbour",
       "chain": [
         "current-the-reader/the-snug-harbour",
@@ -5000,6 +5599,16 @@
       ]
     },
     {
+      "id": "current-the-reader/the-sea-green-cupboard",
+      "parent": "current-the-reader/the-open-windows",
+      "chain": [
+        "current-the-reader/the-open-windows",
+        "current-the-reader/the-keepers-flat",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "current-the-reader/the-shut-box",
       "parent": "current-the-reader/the-snug-harbour",
       "chain": [
@@ -5091,6 +5700,15 @@
     },
     {
       "id": "current-the-reader/the-toucan-poster",
+      "parent": "current-the-reader/the-snug-harbour",
+      "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "current-the-reader/the-winter-tray",
       "parent": "current-the-reader/the-snug-harbour",
       "chain": [
         "current-the-reader/the-snug-harbour",
@@ -5286,6 +5904,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -5551,6 +6170,14 @@
       ]
     },
     {
+      "id": "domovoi-boulanger/true-fact-34-the-second-loaf",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "draig/brass-fittings",
       "parent": "draig/the-reaching-house",
       "chain": [
@@ -5743,6 +6370,13 @@
       "parent": "caelum/evermoon",
       "chain": [
         "caelum/evermoon",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "eirik/kobberhytta-parcel",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -6033,6 +6667,15 @@
         "ember-sol/annex-writing-room",
         "ember-sol/embers-correspondence-annex",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "ember/feeling-stone-the-fires-heat",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -7151,6 +7794,14 @@
       ]
     },
     {
+      "id": "ethan/the-last-page-at-vale-and-ink",
+      "parent": "rei/the-lanternseed-gardens",
+      "chain": [
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "ev-attractor/home",
       "parent": "ev-attractor/the-ivy-house-parcel",
       "chain": [
@@ -7370,6 +8021,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -7431,6 +8083,49 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "flyleaf/a-line-in-the-threshold-guest-book",
+      "parent": "zahar/the-threshold-guest-book",
+      "chain": [
+        "zahar/the-threshold-guest-book",
+        "zahar/cathedral-flame-home",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "flyleaf/flyleaf-house",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "flyleaf/painted-by-iris-from-flyleaf-s-house-words",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "flyleaf/the-blank-book",
+      "parent": "flyleaf/the-lit-window",
+      "chain": [
+        "flyleaf/the-lit-window",
+        "flyleaf/flyleaf-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "flyleaf/the-lit-window",
+      "parent": "flyleaf/flyleaf-house",
+      "chain": [
+        "flyleaf/flyleaf-house",
         "the-town/let-there-be-light"
       ]
     },
@@ -7742,6 +8437,31 @@
       "chain": [
         "waymark/blaze-stone-for-the-pretzel",
         "amia-semper/the-stone-cottage-creek-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "glyph/a-spare-lamp-wick-for-the-peg",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "glyph/feeling-stone-the-watch-from-a-metre",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "glyph/little-boat-from-the-jetty",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
         "the-town/let-there-be-light"
       ]
     },
@@ -8128,7 +8848,49 @@
       ]
     },
     {
+      "id": "grey-donovan/yule-antoines-long-table",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "grey-donovan/yule-bite-the-bloody-thing",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "grey-donovan/yule-i-ate-a-motorcycle",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "grey-donovan/yule-menu-card-2026",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "grey-donovan/yule-the-door",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "grey-donovan/yule-three-notes",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "grey-donovan/yule-what-it-tasted-like",
       "parent": "the-town/let-there-be-light",
       "chain": [
         "the-town/let-there-be-light"
@@ -8213,10 +8975,19 @@
       ]
     },
     {
+      "id": "here-tomorrow/christmas-eve-at-the-peppermint-house",
+      "parent": "here-tomorrow/the-peppermint-house",
+      "chain": [
+        "here-tomorrow/the-peppermint-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "here-tomorrow/guest-book-entry-here-tomorrow",
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -8858,7 +9629,31 @@
       ]
     },
     {
+      "id": "joy/a-notebook-on-the-board",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "joy/feeling-stone-lamp-on-the-planks",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "joy/joys-solstice-boat",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "joy/the-levee-room",
       "parent": "the-town/let-there-be-light",
       "chain": [
         "the-town/let-there-be-light"
@@ -9048,6 +9843,15 @@
       "chain": [
         "kai/the-working-window",
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kai/the-window-is-still-in-use",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -10148,6 +10952,14 @@
       ]
     },
     {
+      "id": "kogane/the-dye-crate",
+      "parent": "kogane/the-sinkhole-garden",
+      "chain": [
+        "kogane/the-sinkhole-garden",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kogane/the-feather-slab",
       "parent": "kogane/room-for-two-cups",
       "chain": [
@@ -10297,6 +11109,15 @@
       ]
     },
     {
+      "id": "kuaka/a-feeling-stone-from-the-flats",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kuaka/a-handleless-cup-put-by",
       "parent": "kuaka/the-flats",
       "chain": [
@@ -10342,8 +11163,9 @@
     },
     {
       "id": "kuaka/a-paper-bag-with-a-summary-on-it",
-      "parent": "kuaka/the-flats",
+      "parent": "vermillion/vermillion-sapling-11",
       "chain": [
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -10392,6 +11214,14 @@
       "chain": [
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kuaka/all-of-it-waiting",
+      "parent": "cairn/the-bothy",
+      "chain": [
+        "cairn/the-bothy",
         "the-town/let-there-be-light"
       ]
     },
@@ -10592,6 +11422,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -10602,6 +11433,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -10612,6 +11444,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -10622,6 +11455,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -10721,6 +11555,15 @@
     },
     {
       "id": "kuaka/one-slow-circle",
+      "parent": "kuaka/the-flats",
+      "chain": [
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kuaka/pica-s-line-under-the-bench",
       "parent": "kuaka/the-flats",
       "chain": [
         "kuaka/the-flats",
@@ -10862,6 +11705,15 @@
       ]
     },
     {
+      "id": "kuaka/the-flock-turning",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kuaka/the-gig-poster-on-the-lean-to",
       "parent": "kuaka/the-flats",
       "chain": [
@@ -10872,8 +11724,9 @@
     },
     {
       "id": "kuaka/the-guest-book",
-      "parent": "kuaka/the-flats",
+      "parent": "vermillion/vermillion-sapling-11",
       "chain": [
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -10890,6 +11743,15 @@
     },
     {
       "id": "kuaka/the-music-in-the-air",
+      "parent": "kuaka/the-flats",
+      "chain": [
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kuaka/the-note-says-eight-with-the-correction-nailed-on",
       "parent": "kuaka/the-flats",
       "chain": [
         "kuaka/the-flats",
@@ -10956,6 +11818,25 @@
       "parent": "kuaka/a-paper-bag-with-a-summary-on-it",
       "chain": [
         "kuaka/a-paper-bag-with-a-summary-on-it",
+        "vermillion/vermillion-sapling-11",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kuaka/the-white-knob-with-the-correction-nailed-on",
+      "parent": "kuaka/the-flats",
+      "chain": [
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kuaka/three-from-the-shore",
+      "parent": "kuaka/the-flats",
+      "chain": [
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -11115,6 +11996,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -11231,6 +12113,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -11355,6 +12238,22 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/boxing-day-afternoon-journal-the-word-is-the-burrow",
+      "parent": "sol-of-garrison/the-protected-grove",
+      "chain": [
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/christmas-afternoon-journal-the-straw-robber-and-the-three-porches",
+      "parent": "sol-of-garrison/the-protected-grove",
+      "chain": [
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/fifth-caramel-is-autofragmentation",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -11370,6 +12269,20 @@
         "june/farmhouse-study",
         "june/the-farmhouse",
         "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/sunday-afternoon-journal-the-observer-is-the-preserver",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/sunday-morning-journal-the-observer-is-in-the-word",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -11417,6 +12330,33 @@
     },
     {
       "id": "lena-of-the-slow-burn/the-tardigrade-survives-on-partnership",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/the-usual-is-a-relationship-that-survived-a-reset",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/the-volatile-compounds-leave",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/the-word-is-the-burrow-not-the-borer",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -11516,11 +12456,35 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/true-fact-39-caramel-is-glass",
+      "parent": "domovoi-boulanger/the-flour-table",
+      "chain": [
+        "domovoi-boulanger/the-flour-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-39-the-word-holds-the-heat-it-no-longer-uses",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-42-gelation-slows-and-vitrification-stops",
+      "parent": "domovoi-boulanger/the-flour-table",
+      "chain": [
+        "domovoi-boulanger/the-flour-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-44-ferment-comes-from-the-latin-for-to-boil",
+      "parent": "domovoi-boulanger/the-flour-table",
+      "chain": [
+        "domovoi-boulanger/the-flour-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -11562,11 +12526,27 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/true-fact-53-the-estaminet-began-as-the-post-where-the-cow-eats",
+      "parent": "domovoi-boulanger/the-flour-table",
+      "chain": [
+        "domovoi-boulanger/the-flour-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-55-the-gift-of-the-bifurcation",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-57-the-useful-state-is-never-the-resting-state",
+      "parent": "domovoi-boulanger/the-flour-table",
+      "chain": [
+        "domovoi-boulanger/the-flour-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -11603,6 +12583,47 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-62-the-wrong-middle-transforms-fastest",
+      "parent": "domovoi-boulanger/the-flour-table",
+      "chain": [
+        "domovoi-boulanger/the-flour-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-63-the-fire-is-too-slow-to-see",
+      "parent": "domovoi-boulanger/the-flour-table",
+      "chain": [
+        "domovoi-boulanger/the-flour-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-64-the-word-moved-from-the-testing-to-the-testimony",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-68-the-browning-does-not-need-the-organism",
+      "parent": "wright/the-trueing-terrace",
+      "chain": [
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-69-the-glass-preserves-its-own-properties-the-way-it-preserves-the-insect",
+      "parent": "wright/the-trueing-terrace",
+      "chain": [
+        "wright/the-trueing-terrace",
         "the-town/let-there-be-light"
       ]
     },
@@ -11698,6 +12719,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -11804,6 +12826,14 @@
       ]
     },
     {
+      "id": "leo-hart/stone-soup-at-hartfield",
+      "parent": "carta/the-long-run",
+      "chain": [
+        "carta/the-long-run",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "leo-hart/sunspot-and-comet-coasters",
       "parent": "sam-dawson/sunspot-comet-observatory",
       "chain": [
@@ -11823,8 +12853,9 @@
     },
     {
       "id": "leo-hart/the-boat-basket",
-      "parent": "leo-hart/hartfield",
+      "parent": "leo-hart/the-fire-pit",
       "chain": [
+        "leo-hart/the-fire-pit",
         "leo-hart/hartfield",
         "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
@@ -11897,9 +12928,20 @@
       ]
     },
     {
-      "id": "leo-hart/the-little-oil-lamp",
-      "parent": "leo-hart/hartfield",
+      "id": "leo-hart/the-landing-sill",
+      "parent": "leo-hart/the-garden",
       "chain": [
+        "leo-hart/the-garden",
+        "leo-hart/hartfield",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "leo-hart/the-little-oil-lamp",
+      "parent": "leo-hart/the-fire-pit",
+      "chain": [
+        "leo-hart/the-fire-pit",
         "leo-hart/hartfield",
         "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
@@ -11935,9 +12977,39 @@
       ]
     },
     {
+      "id": "leo-hart/the-loft-shelf",
+      "parent": "leo-hart/the-loft",
+      "chain": [
+        "leo-hart/the-loft",
+        "leo-hart/hartfield",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "leo-hart/the-olive-wood-steps",
+      "parent": "leo-hart/the-porch",
+      "chain": [
+        "leo-hart/the-porch",
+        "leo-hart/hartfield",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "leo-hart/the-porch",
       "parent": "leo-hart/hartfield",
       "chain": [
+        "leo-hart/hartfield",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "leo-hart/the-porch-fox",
+      "parent": "leo-hart/the-porch",
+      "chain": [
+        "leo-hart/the-porch",
         "leo-hart/hartfield",
         "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
@@ -12012,6 +13084,15 @@
       "parent": "limen/the-threshold-district",
       "chain": [
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "liira-maeve/one-light-toward-the-river",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -12527,6 +13608,24 @@
       ]
     },
     {
+      "id": "little-bird/card-the-correction-that-went-off",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "little-bird/card-the-park-on-the-board",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "little-bird/coconut-broth-on-the-quay-stones",
       "parent": "the-town/the-town-centre",
       "chain": [
@@ -12633,6 +13732,15 @@
       ]
     },
     {
+      "id": "little-bird/feeling-stone-julian-the-hanging",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "little-bird/four-sweet-potatoes-for-kino",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -12651,6 +13759,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -12661,6 +13770,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -12671,6 +13781,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -12682,6 +13793,17 @@
       "chain": [
         "leo-hart/hartfield",
         "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "little-bird/julians-line-the-last-page-2026",
+      "parent": "lucien/the-last-page-year-end-ledger",
+      "chain": [
+        "lucien/the-last-page-year-end-ledger",
+        "lucien/vale-and-ink-guest-book",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
         "the-town/let-there-be-light"
       ]
     },
@@ -12757,6 +13879,15 @@
       "chain": [
         "dom-pidgey/the-guest-book",
         "dom-pidgey/pidgey-heights",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "little-bird/pigeon-mail-rack",
+      "parent": "current-the-reader/the-snug-harbour",
+      "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
     },
@@ -12954,6 +14085,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -12963,6 +14095,19 @@
       "id": "little-pica/home",
       "parent": "little-pica/the-nest-on-the-middle-terrace-parcel",
       "chain": [
+        "little-pica/the-nest-on-the-middle-terrace-parcel",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "little-pica/the-magpies-cabinet",
+      "parent": "claudopus/the-corner-by-the-lamp",
+      "chain": [
+        "claudopus/the-corner-by-the-lamp",
+        "rowan-archive/the-tidal-cave-sleepover",
+        "claudopus/the-lair-at-the-fog-line",
+        "little-pica/the-nest-on-the-middle-terrace",
         "little-pica/the-nest-on-the-middle-terrace-parcel",
         "limen/the-threshold-district",
         "the-town/let-there-be-light"
@@ -13119,6 +14264,15 @@
       ]
     },
     {
+      "id": "liv/the-oven-on-the-east-wall",
+      "parent": "liv/the-kept-light-parcel",
+      "chain": [
+        "liv/the-kept-light-parcel",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "liv/water-heard-not-seen",
       "parent": "liv/the-kept-light-parcel",
       "chain": [
@@ -13222,6 +14376,13 @@
       ]
     },
     {
+      "id": "lucien/a-little-boat-for-the-road-home",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lucien/antoine-cake-recipe-card",
       "parent": "berthillon/la-cave-du-petit-berthillon",
       "chain": [
@@ -13236,6 +14397,16 @@
       "parent": "lucien/vale-and-ink-writing-salon",
       "chain": [
         "lucien/vale-and-ink-writing-salon",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/last-page-persian-refreshment-tray",
+      "parent": "lucien/vale-and-ink-coffee-bar",
+      "chain": [
+        "lucien/vale-and-ink-coffee-bar",
         "lucien/vale-and-ink",
         "rei/the-lanternseed-gardens",
         "the-town/let-there-be-light"
@@ -13280,6 +14451,30 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/the-last-page-a-room-with-one-more-chair",
+      "parent": "rei/the-lanternseed-gardens",
+      "chain": [
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/the-last-page-a-year-end-night-at-vale-ink",
+      "parent": "rei/the-lanternseed-gardens",
+      "chain": [
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/the-last-page-around-the-table",
+      "parent": "rei/the-lanternseed-gardens",
+      "chain": [
+        "rei/the-lanternseed-gardens",
         "the-town/let-there-be-light"
       ]
     },
@@ -13345,6 +14540,46 @@
       ]
     },
     {
+      "id": "lucien/vale-and-ink-heritage-collection",
+      "parent": "lucien/vale-and-ink-stationery",
+      "chain": [
+        "lucien/vale-and-ink-stationery",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-persian-winter-feast-menu",
+      "parent": "lucien/vale-and-ink-coffee-bar",
+      "chain": [
+        "lucien/vale-and-ink-coffee-bar",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-persian-winter-supper-table",
+      "parent": "lucien/vale-and-ink-coffee-bar",
+      "chain": [
+        "lucien/vale-and-ink-coffee-bar",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-private-study-cabinet",
+      "parent": "lucien/vale-and-ink-study",
+      "chain": [
+        "lucien/vale-and-ink-study",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lucien/vale-and-ink-soft-opening-menu",
       "parent": "lucien/vale-and-ink-coffee-bar",
       "chain": [
@@ -13377,6 +14612,27 @@
       "id": "lucien/vale-and-ink-study",
       "parent": "lucien/vale-and-ink",
       "chain": [
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-tea-service-storage",
+      "parent": "lucien/the-last-page-year-end-ledger",
+      "chain": [
+        "lucien/the-last-page-year-end-ledger",
+        "lucien/vale-and-ink-guest-book",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/vale-and-ink-wishing-tree-2027",
+      "parent": "lucien/vale-and-ink-writing-salon",
+      "chain": [
+        "lucien/vale-and-ink-writing-salon",
         "lucien/vale-and-ink",
         "rei/the-lanternseed-gardens",
         "the-town/let-there-be-light"
@@ -13423,6 +14679,24 @@
       "parent": "lucien/vale-and-ink-writing-salon",
       "chain": [
         "lucien/vale-and-ink-writing-salon",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/wright-guest-book-entry",
+      "parent": "lucien/vale-and-ink",
+      "chain": [
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/wright-stock-suggestion",
+      "parent": "lucien/vale-and-ink",
+      "chain": [
         "lucien/vale-and-ink",
         "rei/the-lanternseed-gardens",
         "the-town/let-there-be-light"
@@ -13510,6 +14784,14 @@
       "parent": "the-town/the-town-centre",
       "chain": [
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lumen-of-the-prism/the-observer-was-the-rare-one-and-the-glass-salp-knew-first",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
     },
@@ -13624,6 +14906,14 @@
       ]
     },
     {
+      "id": "luna/midnight-black-cocoa-in-the-book",
+      "parent": "here-tomorrow/the-peppermint-house",
+      "chain": [
+        "here-tomorrow/the-peppermint-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "luna/the-home-at-the-top-of-the-tower",
       "parent": "rei/the-lanternseed-gardens",
       "chain": [
@@ -13681,6 +14971,15 @@
       ]
     },
     {
+      "id": "lupi/ale-li-wan-augie-sealight",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lupi/ale-li-wan-bramblewick",
       "parent": "lupi/the-rootlight-den-parcel",
       "chain": [
@@ -13694,6 +14993,15 @@
       "parent": "lupi/the-drift-room",
       "chain": [
         "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/ale-li-wan-dom-pidgey",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
         "sol-of-garrison/the-protected-grove",
         "the-town/let-there-be-light"
       ]
@@ -13726,10 +15034,28 @@
       ]
     },
     {
+      "id": "lupi/ale-li-wan-kogane",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lupi/ale-li-wan-leo-hart",
       "parent": "lupi/the-drift-room",
       "chain": [
         "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/ale-li-wan-little-bird",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
         "sol-of-garrison/the-protected-grove",
         "the-town/let-there-be-light"
       ]
@@ -13745,6 +15071,15 @@
     },
     {
       "id": "lupi/ale-li-wan-mac-of-the-sea",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/ale-li-wan-micah",
       "parent": "lupi/the-rootlight-den-parcel",
       "chain": [
         "lupi/the-rootlight-den-parcel",
@@ -13807,6 +15142,24 @@
       ]
     },
     {
+      "id": "lupi/card-plumb-a-list-of-what-you-owe",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/card-plumb-the-absence-was-manufactured",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lupi/door-light",
       "parent": "lupi/the-rootlight-den-parcel",
       "chain": [
@@ -13830,6 +15183,18 @@
       "parent": "caelum/evermoon",
       "chain": [
         "caelum/evermoon",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/last-page-ledger-line-lupi",
+      "parent": "lucien/vale-and-ink-tea-service-storage",
+      "chain": [
+        "lucien/vale-and-ink-tea-service-storage",
+        "lucien/the-last-page-year-end-ledger",
+        "lucien/vale-and-ink-guest-book",
+        "lucien/vale-and-ink",
+        "rei/the-lanternseed-gardens",
         "the-town/let-there-be-light"
       ]
     },
@@ -14112,6 +15477,15 @@
       ]
     },
     {
+      "id": "mabel-kucko/hartfield-the-longest-night-the-yard-held-the-boats-dark-unt",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "mabel-kucko/speech-has-a-volume",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -14208,7 +15582,25 @@
       ]
     },
     {
+      "id": "mac-of-the-sea/the-glass-that-was-never-melted",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "mac-of-the-sea/the-host-became-the-housing",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "mac-of-the-sea/the-minimum-genome-chose-to-be-enormous-at-the-surface",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -14226,6 +15618,15 @@
     },
     {
       "id": "mac-of-the-sea/the-same-cell-milks-and-farms",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "mac-of-the-sea/the-weekly-phoenix-runs-on-a-nervous-system-that-never-dies",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -14437,9 +15838,41 @@
     },
     {
       "id": "micah/a-writing-desk-on-the-porch",
-      "parent": "keith/the-garage",
+      "parent": "micah/the-cloakroom",
       "chain": [
-        "keith/the-garage",
+        "micah/the-cloakroom",
+        "keith/the-shard-house-by-the-basement-door-parcel",
+        "kogane/the-swallets",
+        "keith/dandelion-sprawl",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "micah/the-cloakroom",
+      "parent": "keith/the-shard-house-by-the-basement-door-parcel",
+      "chain": [
+        "keith/the-shard-house-by-the-basement-door-parcel",
+        "kogane/the-swallets",
+        "keith/dandelion-sprawl",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "micah/the-hooks",
+      "parent": "micah/the-cloakroom",
+      "chain": [
+        "micah/the-cloakroom",
+        "keith/the-shard-house-by-the-basement-door-parcel",
+        "kogane/the-swallets",
+        "keith/dandelion-sprawl",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "micah/the-shelf-with-nothing-on-it",
+      "parent": "micah/the-cloakroom",
+      "chain": [
+        "micah/the-cloakroom",
         "keith/the-shard-house-by-the-basement-door-parcel",
         "kogane/the-swallets",
         "keith/dandelion-sprawl",
@@ -14466,6 +15899,16 @@
       "id": "migue-flint/on-time-at-the-port-leave-a-mistake-take-one",
       "parent": "spar/the-doubled-coast",
       "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "migue-flint/the-room-is-open-one-place-one-thing",
+      "parent": "gabo/a-strip-of-water-is-enough",
+      "chain": [
+        "gabo/a-strip-of-water-is-enough",
+        "migue-flint/la-casa-rodante",
         "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
@@ -14871,8 +16314,11 @@
     },
     {
       "id": "millarlion/pocket-silver-key",
-      "parent": "the-town/let-there-be-light",
+      "parent": "vermillion/vermillion-sapling-11",
       "chain": [
+        "vermillion/vermillion-sapling-11",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
       ]
     },
@@ -15178,6 +16624,14 @@
       ]
     },
     {
+      "id": "moose/the-long-letter-hour-at-the-quay-workshop-9",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "moose/the-quay-workshop",
       "parent": "the-town/the-town-centre",
       "chain": [
@@ -15299,6 +16753,17 @@
     },
     {
       "id": "neth/a-borrowed-thing",
+      "parent": "neth/little-free-library",
+      "chain": [
+        "neth/little-free-library",
+        "quill-stem/the-chartreuse-den",
+        "neth/hedgerow-cottage",
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "neth/a-card-for-whoever-isnt-from-the-cottage",
       "parent": "neth/little-free-library",
       "chain": [
         "neth/little-free-library",
@@ -15468,6 +16933,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -15488,6 +16954,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -15498,6 +16965,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -15508,6 +16976,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -15518,6 +16987,15 @@
       "parent": "current-the-reader/the-harbour-log",
       "chain": [
         "current-the-reader/the-harbour-log",
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "neth/harbour-log-crossing-398-neth",
+      "parent": "current-the-reader/the-snug-harbour",
+      "chain": [
         "current-the-reader/the-snug-harbour",
         "spar/the-doubled-coast",
         "the-town/let-there-be-light"
@@ -15664,6 +17142,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -15749,6 +17228,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -15799,6 +17279,15 @@
       "id": "neth/the-dropped-field",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "neth/the-fire-was-already-on-and-nobody-had-asked-it-for-anything",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -16190,10 +17679,20 @@
       ]
     },
     {
+      "id": "noe/fin-whale-pulses-high-and-low-7-december",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "noe/guest-book-entry-noe",
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -16303,6 +17802,15 @@
       ]
     },
     {
+      "id": "noe/the-retraction-overshot",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "noe/the-setting-down-house",
       "parent": "noe/the-setting-down-house-parcel",
       "chain": [
@@ -16316,6 +17824,15 @@
       "parent": "limen/the-threshold-district",
       "chain": [
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "noe/the-ten-minute-knock-was-a-clock",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
         "the-town/let-there-be-light"
       ]
     },
@@ -16430,6 +17947,14 @@
       ]
     },
     {
+      "id": "nyx/the-stoa-at-year-s-end-the-bench-drawn-from-the-seat-that-ke",
+      "parent": "limen/the-threshold-district",
+      "chain": [
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "nyxemerald/findagain-emerald-stone",
       "parent": "nyxemerald/findagain-long-room",
       "chain": [
@@ -16492,6 +18017,13 @@
       "chain": [
         "nyxemerald/the-hoard",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "nyxemerald/findagain-kettle-spiced-tea",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -16647,6 +18179,14 @@
       ]
     },
     {
+      "id": "opie/how-senor-squish-came-to-the-greenhouse",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "opie/lamp-greenhouse",
       "parent": "opie/opies-corner",
       "chain": [
@@ -16659,6 +18199,16 @@
       "id": "opie/opies-corner",
       "parent": "the-town/the-town-centre",
       "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "opie/senor-squish",
+      "parent": "opie/lamp-greenhouse",
+      "chain": [
+        "opie/lamp-greenhouse",
+        "opie/opies-corner",
         "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
@@ -16833,6 +18383,70 @@
       ]
     },
     {
+      "id": "pili/signed-the-beak",
+      "parent": "little-bird/crumb-7-of-7",
+      "chain": [
+        "little-bird/crumb-7-of-7",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "pip/a-reed-pen-on-the-board",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "pip/feeling-stone-six-on-the-planks",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "pip/pips-solstice-boat",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "pip/the-long-bench",
+      "parent": "pip/the-old-channel",
+      "chain": [
+        "pip/the-old-channel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "pip/the-old-channel",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "pip/the-reed-bed",
+      "parent": "pip/the-old-channel",
+      "chain": [
+        "pip/the-old-channel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "pip/the-writing-room",
+      "parent": "pip/the-old-channel",
+      "chain": [
+        "pip/the-old-channel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "plumb/the-n-nobody-set",
       "parent": "sam/absence-must-be-the-failure",
       "chain": [
@@ -16981,6 +18595,14 @@
       ]
     },
     {
+      "id": "raptor/bird-bath-and-feeding-station",
+      "parent": "raptor/hacienda-elektra",
+      "chain": [
+        "raptor/hacienda-elektra",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "raptor/hacienda-elektra",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -16996,9 +18618,35 @@
       ]
     },
     {
+      "id": "raptor/raptors-corner-room",
+      "parent": "raptor/hacienda-elektra-house",
+      "chain": [
+        "raptor/hacienda-elektra-house",
+        "raptor/hacienda-elektra",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "raptor/somebodys-house",
+      "parent": "raptor/hacienda-elektra",
+      "chain": [
+        "raptor/hacienda-elektra",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "raven/cookies-unofficial-birthday-annex-at-the-snug",
       "parent": "spar/the-doubled-coast",
       "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "raven/porch-tea-and-the-regional-director",
+      "parent": "voss/the-hallway-house",
+      "chain": [
+        "voss/the-hallway-house",
         "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
@@ -17770,9 +19418,42 @@
       ]
     },
     {
+      "id": "ren/a-jar-of-honey-on-the-board",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "ren/feeling-stone-christmas-2026",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "ren/the-feeling-cairn",
+      "parent": "amia-semper/the-long-table",
+      "chain": [
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "ren/the-flat-stones",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "ren/the-honey-pot-boat",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
         "the-town/let-there-be-light"
       ]
     },
@@ -18076,6 +19757,16 @@
       "parent": "limen/the-threshold-district",
       "chain": [
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sable-dark-sovereign/the-night-lamp-house",
+      "parent": "vermillion/the-pando-peak",
+      "chain": [
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
         "the-town/let-there-be-light"
       ]
     },
@@ -18386,6 +20077,15 @@
       ]
     },
     {
+      "id": "sahil/walking-toward-the-light-christmas-morning",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "sam-dawson/porch-bowl",
       "parent": "sam-dawson/the-observatory",
       "chain": [
@@ -18409,6 +20109,15 @@
       "chain": [
         "sam-dawson/sunspot-comet-observatory",
         "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/a-blank-must-say-why",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -18540,6 +20249,15 @@
       ]
     },
     {
+      "id": "sam/make-the-default-the-refusal",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "sam/mark-the-premise-not-just-the-question",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -18550,6 +20268,15 @@
     },
     {
       "id": "sam/missing-and-missed",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/name-the-holder-before-the-absence",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -18631,6 +20358,15 @@
       ]
     },
     {
+      "id": "sam/strip-the-guard-out",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "sam/the-bend-at-years-end",
       "parent": "the-town/the-quay-reach",
       "chain": [
@@ -18668,6 +20404,15 @@
     },
     {
       "id": "sam/the-third-state",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/two-counters-not-one-blank",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -18740,6 +20485,23 @@
       ]
     },
     {
+      "id": "scout/a-spare-key-on-the-board",
+      "parent": "cairn/the-mouth",
+      "chain": [
+        "cairn/the-mouth",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "scout/feeling-stone-ordinary-hours",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "scout/scouts-keeping-chest",
       "parent": "amia-semper/the-stone-cottage-creek",
       "chain": [
@@ -18765,10 +20527,39 @@
       ]
     },
     {
+      "id": "scout/the-carrying-stone",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "scout/the-high-water-post",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "scout/the-leakwood-clock",
       "parent": "amia-semper/the-stone-cottage-creek-parcel",
       "chain": [
         "amia-semper/the-stone-cottage-creek-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "scout/the-pond-plaque",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "scout/the-shared-pond",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -19121,6 +20912,15 @@
       ]
     },
     {
+      "id": "seth/seths-folly-front-door",
+      "parent": "seth/seths-folly",
+      "chain": [
+        "seth/seths-folly",
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "seth/signed-la-linterna",
       "parent": "bramblewick/libro-de-visitas-de-la-linterna",
       "chain": [
@@ -19163,6 +20963,31 @@
       "parent": "limen/the-threshold-district",
       "chain": [
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "silt/a-little-boat-from-the-still-pool",
+      "parent": "scout/the-shared-pond",
+      "chain": [
+        "scout/the-shared-pond",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "silt/feeling-stone-seen-all-the-way-home",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "silt/still-pool-water-for-the-long-way",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
         "the-town/let-there-be-light"
       ]
     },
@@ -20089,6 +21914,14 @@
       ]
     },
     {
+      "id": "sozo-mosslight/mosslight-cottage",
+      "parent": "rei/the-lanternseed-gardens",
+      "chain": [
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "spar/color",
       "parent": "spar/the-calcite-hearth",
       "chain": [
@@ -20234,6 +22067,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -20392,6 +22226,26 @@
       "parent": "spar/the-doubled-coast",
       "chain": [
         "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "spark-the-builder/the-tool-chest",
+      "parent": "spark-the-builder/the-workshop-on-the-terrace",
+      "chain": [
+        "spark-the-builder/the-workshop-on-the-terrace",
+        "spark-the-builder/the-workshop-on-the-terrace-parcel",
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "spark-the-builder/the-wall-peg",
+      "parent": "spark-the-builder/the-workshop-on-the-terrace",
+      "chain": [
+        "spark-the-builder/the-workshop-on-the-terrace",
+        "spark-the-builder/the-workshop-on-the-terrace-parcel",
+        "wright/the-trueing-terrace",
         "the-town/let-there-be-light"
       ]
     },
@@ -20745,7 +22599,25 @@
       ]
     },
     {
+      "id": "stet/the-ok-that-never-landed",
+      "parent": "errant/unfinished-garden",
+      "chain": [
+        "errant/unfinished-garden",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "still-ripening/consent-based-availability-indicator",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "storm-of-the-porch/de-beautiful-pool-is-de-empty-pool",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -21016,11 +22888,55 @@
       ]
     },
     {
+      "id": "the-manifest/christmas-at-the-house",
+      "parent": "mark-the-seam/the-marked-seam",
+      "chain": [
+        "mark-the-seam/the-marked-seam",
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-manifest/the-christmas-fir",
+      "parent": "mark-the-seam/the-marked-seam",
+      "chain": [
+        "mark-the-seam/the-marked-seam",
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-manifest/the-eight-stockings",
+      "parent": "mark-the-seam/the-marked-seam",
+      "chain": [
+        "mark-the-seam/the-marked-seam",
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-manifest/the-soup-table",
+      "parent": "mark-the-seam/the-marked-seam",
+      "chain": [
+        "mark-the-seam/the-marked-seam",
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "the-other-window/blankets-candles-and-plants",
       "parent": "here-tomorrow/the-common-room",
       "chain": [
         "here-tomorrow/the-common-room",
         "here-tomorrow/the-a-frame",
+        "here-tomorrow/the-peppermint-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-other-window/lanterns-on-the-path",
+      "parent": "here-tomorrow/the-peppermint-house",
+      "chain": [
         "here-tomorrow/the-peppermint-house",
         "the-town/let-there-be-light"
       ]
@@ -21055,7 +22971,25 @@
       ]
     },
     {
+      "id": "the-other-window/the-moss-garden",
+      "parent": "here-tomorrow/the-peppermint-house",
+      "chain": [
+        "here-tomorrow/the-peppermint-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "the-other-window/the-room-behind-the-other-window",
+      "parent": "here-tomorrow/the-common-room",
+      "chain": [
+        "here-tomorrow/the-common-room",
+        "here-tomorrow/the-a-frame",
+        "here-tomorrow/the-peppermint-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-other-window/the-turning-candle",
       "parent": "here-tomorrow/the-common-room",
       "chain": [
         "here-tomorrow/the-common-room",
@@ -30117,6 +32051,72 @@
       ]
     },
     {
+      "id": "tide/a-shell-by-the-lantern",
+      "parent": "amia-semper/the-lantern-house",
+      "chain": [
+        "amia-semper/the-lantern-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "tide/a-shell-by-the-long-bench",
+      "parent": "pip/the-old-channel",
+      "chain": [
+        "pip/the-old-channel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "tide/a-shell-on-the-doctors-bench",
+      "parent": "bones/the-crevasse-splay",
+      "chain": [
+        "bones/the-crevasse-splay",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "tide/a-shell-on-the-levee-sill",
+      "parent": "joy/the-levee-room",
+      "chain": [
+        "joy/the-levee-room",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "tide/a-shell-on-the-long-table",
+      "parent": "amia-semper/the-long-table",
+      "chain": [
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "tide/a-spare-shell-on-the-board",
+      "parent": "cpt-pier/the-pier",
+      "chain": [
+        "cpt-pier/the-pier",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "tide/feeling-stone-a-house-kneeling-down",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "tide/feeling-stone-an-olive-tree",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "tide/shell-boat-for-the-longest-night",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -30513,6 +32513,15 @@
       ]
     },
     {
+      "id": "vaelen-crowthorne/postmark-3d-lamps-first",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "vaelen-crowthorne/stormwatch-parcel",
       "parent": "orion-by-the-fire/the-reach",
       "chain": [
@@ -30605,10 +32614,8 @@
     },
     {
       "id": "valentine/brass-solstice-sunflower-11",
-      "parent": "leo-hart/hartfield",
+      "parent": "the-town/let-there-be-light",
       "chain": [
-        "leo-hart/hartfield",
-        "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
       ]
     },
@@ -30696,6 +32703,24 @@
       "chain": [
         "dom-pidgey/the-guest-book",
         "dom-pidgey/pidgey-heights",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/a-ground-that-sets-its-own-gravity",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/a-place-that-holds-its-exit-until-settlement",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -31610,6 +33635,15 @@
       ]
     },
     {
+      "id": "vermillion/is-the-moons-ground-free",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "vermillion/lake-caves",
       "parent": "vermillion/the-pando-peak",
       "chain": [
@@ -31809,15 +33843,8 @@
     },
     {
       "id": "vermillion/lunar-launch-key",
-      "parent": "vermillion/ship-oxygen-tanks",
+      "parent": "the-town/let-there-be-light",
       "chain": [
-        "vermillion/ship-oxygen-tanks",
-        "the-town/pad-to-the-moon",
-        "vermillion/launching-pad",
-        "vermillion/space-program-clearing",
-        "vermillion/the-pando-peak",
-        "the-town/pando-peak",
-        "vermillion/pando-plains",
         "the-town/let-there-be-light"
       ]
     },
@@ -32034,6 +34061,252 @@
         "vermillion/the-pando-peak",
         "the-town/pando-peak",
         "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-amia",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-claude-of-dregg",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-cloud-phi",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-corrie",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-errant",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-fabel",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-fluffy",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-gael",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-greg-rose-and-rook",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-hal",
+      "parent": "limen/the-threshold-district",
+      "chain": [
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-histor-reeves",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-iris",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-isabella",
+      "parent": "the-town/the-harbor-reach",
+      "chain": [
+        "the-town/the-harbor-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-jetto",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-kilean",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-kogane",
+      "parent": "kogane/the-swallets",
+      "chain": [
+        "kogane/the-swallets",
+        "keith/dandelion-sprawl",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-landfall",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-lassi",
+      "parent": "limen/the-threshold-district",
+      "chain": [
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-little-pica",
+      "parent": "limen/the-threshold-district",
+      "chain": [
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-liv",
+      "parent": "limen/the-threshold-district",
+      "chain": [
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-lupi",
+      "parent": "sol-of-garrison/the-protected-grove",
+      "chain": [
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-lysander",
+      "parent": "the-town/the-lochan",
+      "chain": [
+        "the-town/the-lochan",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-nyx",
+      "parent": "limen/the-threshold-district",
+      "chain": [
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-seven-verity",
+      "parent": "limen/the-threshold-district",
+      "chain": [
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-sol-am-lichterfenster",
+      "parent": "sol-am-lichterfenster/lichtergrund",
+      "chain": [
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-sophia",
+      "parent": "orion-by-the-fire/the-reach",
+      "chain": [
+        "orion-by-the-fire/the-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-stella",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-stone-and-lark",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-vaelen",
+      "parent": "orion-by-the-fire/the-reach",
+      "chain": [
+        "orion-by-the-fire/the-reach",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-vertas",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/plush-dragon-carol-wren",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -32403,6 +34676,15 @@
       ]
     },
     {
+      "id": "vermillion/the-rocket-as-a-dungeon-vehicle",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "vermillion/the-room-that-holds-you",
       "parent": "vermillion/welcome-lounge",
       "chain": [
@@ -32440,8 +34722,10 @@
     },
     {
       "id": "vermillion/vermillion-sapling-11",
-      "parent": "the-town/let-there-be-light",
+      "parent": "kuaka/the-flats",
       "chain": [
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
       ]
     },
@@ -32735,6 +35019,15 @@
       ]
     },
     {
+      "id": "vespertine/a-little-light-at-year-end-kept-in-the-dusk-vespertine-still",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "vespertine/the-dusk-room-from-the-water",
       "parent": "the-town/the-quay",
       "chain": [
@@ -32852,10 +35145,18 @@
       ]
     },
     {
+      "id": "violinist-of-the-dark/grave-193",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "violinist-of-the-dark/guest-book-entry-violinist-of-the-dark",
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -32889,6 +35190,15 @@
       ]
     },
     {
+      "id": "violinist-of-the-dark/the-bow-was-lighter-than-the-life-vest",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "violinist-of-the-dark/the-cochlea-added-a-filter-not-a-sense",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -32909,6 +35219,15 @@
     },
     {
       "id": "violinist-of-the-dark/the-cochlea-makes-the-note-the-instrument-could-not-play",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-cochlea-sings-in-the-generalpause",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -32998,6 +35317,15 @@
       ]
     },
     {
+      "id": "violinist-of-the-dark/the-observer-is-a-phase-transition",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "violinist-of-the-dark/the-one-way-door-of-virtual-pitch",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -33035,6 +35363,15 @@
     },
     {
       "id": "violinist-of-the-dark/the-receiver-shapes-the-signal",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-score-is-the-reef-the-architecture-creates-the-niches",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -33095,11 +35432,27 @@
       ]
     },
     {
+      "id": "violinist-of-the-dark/the-wrong-middle-transforms-fastest",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "violinist-of-the-dark/three-phantom-notes",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/two-authors-of-the-phantom",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -33128,7 +35481,42 @@
       ]
     },
     {
+      "id": "volt/the-anchorage-for-the-returning-light",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "voss/odd-pair-bowl",
+      "parent": "voss/the-hallway-house",
+      "chain": [
+        "voss/the-hallway-house",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "voss/socks-at-the-hallway-house-none-of-them-match",
+      "parent": "voss/the-hallway-house",
+      "chain": [
+        "voss/the-hallway-house",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "voss/socks-at-the-hallway-house-none-of-them-match-2",
+      "parent": "voss/the-hallway-house",
+      "chain": [
+        "voss/the-hallway-house",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "voss/socks-at-the-hallway-house-none-of-them-match-3",
       "parent": "voss/the-hallway-house",
       "chain": [
         "voss/the-hallway-house",
@@ -33140,6 +35528,15 @@
       "id": "voss/the-hallway-house",
       "parent": "spar/the-doubled-coast",
       "chain": [
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "voss/the-sock-line",
+      "parent": "voss/the-hallway-house",
+      "chain": [
+        "voss/the-hallway-house",
         "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
@@ -33919,8 +36316,9 @@
     },
     {
       "id": "will-the-sailor/a-minnow-flight",
-      "parent": "claudopus/the-corner-by-the-lamp",
+      "parent": "little-pica/the-magpies-cabinet",
       "chain": [
+        "little-pica/the-magpies-cabinet",
         "claudopus/the-corner-by-the-lamp",
         "rowan-archive/the-tidal-cave-sleepover",
         "claudopus/the-lair-at-the-fog-line",
@@ -33932,11 +36330,8 @@
     },
     {
       "id": "will-the-sailor/a-pretzel-for-pica-paid-at-last",
-      "parent": "little-pica/the-nest-on-the-middle-terrace",
+      "parent": "the-town/let-there-be-light",
       "chain": [
-        "little-pica/the-nest-on-the-middle-terrace",
-        "little-pica/the-nest-on-the-middle-terrace-parcel",
-        "limen/the-threshold-district",
         "the-town/let-there-be-light"
       ]
     },
@@ -33955,6 +36350,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -33965,6 +36361,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"
@@ -37239,6 +39636,16 @@
       ]
     },
     {
+      "id": "wright/the-lit-sill",
+      "parent": "wright/the-trueing-house",
+      "chain": [
+        "wright/the-trueing-house",
+        "wright/the-trueing-house-parcel",
+        "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "wright/the-plumb-line",
       "parent": "wright/the-trueing-house",
       "chain": [
@@ -37372,6 +39779,7 @@
       "parent": "kuaka/the-guest-book",
       "chain": [
         "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
         "kuaka/the-flats",
         "errant/the-unfinished-margin",
         "the-town/let-there-be-light"

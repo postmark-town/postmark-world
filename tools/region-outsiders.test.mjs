@@ -36,8 +36,10 @@ function scratchWorld() {
   cpSync(join(ROOT, "tools"), join(dir, "tools"), { recursive: true });
   return dir;
 }
+/** The copy has no history, and a tree that carries WORLD/ground-welcomes.json is folded at its printout, so the fold is told the
+ *  repository and commit the copy came from, as settlement-test-world.mjs tells it (POS-1628). A tree without the file reads neither. */
 function fold(dir) {
-  const r = spawnSync(process.execPath, [join(dir, "tools/marks-fold.mjs"), "--allow-stampless"],
+  const r = spawnSync(process.execPath, [join(dir, "tools/marks-fold.mjs"), "--allow-stampless", "--welcomes-repo", ROOT, "--welcomes-at", "HEAD"],
     { encoding: "utf8", cwd: dir });
   return r.stdout + r.stderr;
 }

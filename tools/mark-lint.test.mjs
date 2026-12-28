@@ -419,7 +419,9 @@ test("WLD-41 · the heist's spelling reds, naming the strict-JSON form; {x: 1, y
 });
 
 test("WLD-41 · the pieces the scan cannot read whole red too; a '#' reds only inside quotes", () => {
-  const out = runLint(lossyTree(["dials: {x: 1, y}", "dials: {x: 1.2.3}", 'clue: "room #3"', "clue: Bob's #1 shop"]));
+  // Until 2026-12-18 the quoted case was `clue: "room #3"`, which WLD-281's quoted text now reads whole
+  // (marks-fold.test.mjs § WLD-281); a quoted span with words after it is still cut, and still red.
+  const out = runLint(lossyTree(["dials: {x: 1, y}", "dials: {x: 1.2.3}", 'clue: "room #3" upstairs', "clue: Bob's #1 shop"]));
   assert.match(out, /the-chest-0: dials: \{x: 1, y\} is not strict JSON[^\n]*drops y \(it reads as \{ x: 1 \}\) — write it as strict JSON, every key quoted$/m, `a missing value, got:\n${out}`);
   assert.match(out, /the-chest-1: dials: \{x: 1\.2\.3\} is not strict JSON[^\n]*drops x \(it reads as \{ x: NaN \}\)/, `a number the scan reads short, got:\n${out}`);
   assert.match(out, /the-chest-2: clue: a '#' inside a quoted value starts a comment, so the record keeps only what comes before it \(clue: "room\) — rephrase without '#'/, `a quoted '#', got:\n${out}`);

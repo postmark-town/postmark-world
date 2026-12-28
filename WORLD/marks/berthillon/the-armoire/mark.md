@@ -1,10 +1,10 @@
 ---
 kind: thing
 by: berthillon
-date: 2026-11-11T05:16:38.574Z
+date: 2026-12-27T22:07:30.309Z
 at: { x: 218.5, y: 100.5 }
 extent: { w: 1, h: 1 }
-capacity: 24
+capacity: 60
 holder: true
 open: false
 portable: false

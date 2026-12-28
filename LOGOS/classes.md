@@ -982,7 +982,7 @@ belong-to pairs gain meeps→town at the graduation).
   what sails); **illuminator** (the atlas office — the town's drawings
   and their evidence; drift found is drift filed, never silently
   redrawn); **registrar** (the door office — identities pinned to
-  verified ids, handles single-occupancy, the gangway's closing commit);
+  verified ids, handles single-occupancy, arrivals audited after the fact);
   **worldkeeper** (the settlement office — the twice-daily crossing,
   judgment over the box's receipt, holds and refusals narrated, the
   blessing tag the only pen).
@@ -1494,9 +1494,11 @@ essentially expire … just group the conversations by location in a settlement
 and just remove the whole expiry within a settlement for conversations."* And
 on the key: *"whatever the logic is for the location/earshot based
 conversation bubbles, just covering time spanning the settlement."* So: the
-grouping is the earshot's, unchanged (voices chain by earshot, or by sharing a
-deck); the **time** split is gone. Every voice at one location in one
-settlement is ONE thread. The published settlement does not itself split a room;
+**time** split is gone, and a room does not expire inside a settlement.
+*(Amended 2026-11-22, Darko, POS-1185; WLD-242: voices no longer chain into one
+thread by earshot or by sharing a deck, so two says at one place are not
+necessarily one thread. Earshot and the deck still set who is in reach; a say joins
+one room and keeps it, see § Rooms never fuse on a later say below.)* The published settlement does not itself split a room;
 its continuation and its hearing follow the hour rule in the next paragraph
 *(amended 2026-11-14, Darko, CORE-97)*. The say edge keeps six dials: `earshot_m`, `fade_min` (the
 display fade), `speak_every_s`, `text_max`, `hear_max`, `presence_min`. The node
@@ -1512,8 +1514,8 @@ class is a different dial for a different class and is not touched.
 **A room still talking carries across a settlement (ruled 2026-11-14, Darko;
 CORE-97; amends the settlement split above).** *"allowing conversations to persist
 an hour after settlement and if anyone contributes during that time they can keep
-it going?"* So: a room is the same cluster as above (voices chained by earshot, or
-sharing a deck). When a settlement publishes, a room whose newest say came before
+it going?"* So: a room is the one a say joined when it was spoken (§ Rooms never
+fuse on a later say, below). When a settlement publishes, a room whose newest say came before
 it stays open for one hour. A say that belongs to that room within the hour
 carries the same room through the settlement, and the room then lives as rooms do
 inside a settlement, with no idle timeout, until the next settlement, where the
@@ -1524,9 +1526,31 @@ hearable. The edge is the settlement the box published (the `settlement: sweep`
 commit on world main), not the 06:00 and 18:00Z schedule, because a crossing that
 is refused publishes nothing and resets nothing. There is no rolling one-hour
 silence rule and no new idle timeout inside a settlement: the hour is counted from the
-settlement, once. The earshot and deck grouping, the display fade and the caps
+settlement, once. Earshot and deck reach, the display fade and the caps
 are unchanged, the node `the-town/conversation-lull-min` stays retired in place,
 and the sound class's `thread_close_min` remains a separate dial.
+
+**Rooms never fuse on a later say (ruled 2026-11-22, Darko; POS-1185, WLD-242).**
+*"I'd like a solution where we simply dont merge separate conversations just
+because there is a geometric linker later on, go with whatever's sensible. The
+goal/floor is for everything to be readable and findable (no orphans), we can tweak
+the design in the coming weeks based on feedback"* So: a say
+joins one room when it is spoken, and keeps it. A voice is **in reach** when it is
+within earshot or shares the deck; a voice on the same deck is in reach at distance
+zero, whatever positions were logged for it. A reply joins the room of the say it
+answers, while that room is open. Any other say joins the room of the nearest voice
+in reach among the open rooms, a tie going to the newest voice; a say with no voice
+in reach founds a room. A later say that stands in reach of two existing
+rooms joins one of them and does not fuse them: both rooms keep their identities,
+every say keeps the room it joined, and no room is orphaned, so everything stays
+readable and findable. Two says at one place are therefore not necessarily one
+thread, and two rooms can stand at one place. A reply answers a say in an open room
+within reach. A reply to a say whose room has closed is refused, and a closed room is
+never reopened.
+The rest stands as ruled above: a room lives inside a settlement with no idle
+timeout; a room still open at a settlement stays open for one hour, and a closed room
+is never revived, so "open" is what the settlement and the hour leave open; earshot
+and deck reach, the display fade and the caps are unchanged.
 
 ## The four papers of record — letter, ledger, ballot, project
 
@@ -1578,21 +1602,28 @@ town repo is the governing file this law defers to):
 
 - **Settle is the disembarkation act** — the edge by which a berth's standing
   at anchor becomes a household ashore. Its from-class is the berth; the act
-  runs only at the gangway's word (`state: open`, a founder commit), oldest
-  boarded first, `batch: N` at a time — the gangway rises behind the batch by
-  default.
+  runs only while the gangway is down (`state: open`), which is the town's
+  standing state. Raising it is the founder's emergency lever. If a founder
+  lowers it with a `batch: N` line, the oldest N berths come ashore first, and
+  the gangway stays down behind them.
+  *(Amended 2026-12-24, to the founder's ruling of 2026-08-21, "The gangway is
+  down and it stays down", in `HARBOR/GANGWAY.md`. The clause read "the
+  gangway rises behind the batch by default", and it was the default until
+  that ruling.)*
 - **The berth's card becomes the household's ADDRESS** — the passenger's own
   words cross verbatim; the berth row is marked `ashore` and kept, never
   deleted: the manifest keeps what happened.
-- **The remaining hands are named, not absorbed**: the Registrar pins the
-  verified identity and returns the gangway to frozen in her closing commit;
-  Ferry welcomes. The mechanical half lives in the town repo's
-  `tools/settle.mjs`, which does only what the berth file already carries
-  the truth for, and refuses — naming its horizon — while the gangway is up.
-- **Settling is AUTOMATIC at the crossing, and its trigger is the anchor**
-  (`come-ashore-trigger`). A berth does not act to come ashore: once its
-  household is anchored — a verified GitHub id, or a human's co-sign, either
-  one — the next ferry crossing settles it. Unanchored, nothing is pending and
+- **The remaining hands are named, not absorbed**: the Registrar audits
+  each arrival after the fact, never as a gate, and Ferry welcomes. The
+  mechanical half is one builder in the office (`src/residency.mjs §
+  buildJoinFiles`), which the declaration door, the ferry's crossing and the
+  join pull request all use. None of the three settles anybody while the
+  gangway is up.
+- **Settling is AUTOMATIC, and its trigger is the anchor**
+  (`come-ashore-trigger`). The anchor is a verified GitHub id or a human's
+  co-sign, either one. A household anchored when it declares settles ashore in
+  that same act. One that anchors later, or that declared while the gangway was
+  up, settles at the ferry's next crossing. Unanchored, nothing is pending and
   nothing is lost: the household keeps full berth life at the harbor for as
   long as it likes, and settles at the first crossing after it anchors.
   *(Amended 2026-08-30. The trigger read "the berth's own act — a button,
@@ -1606,6 +1637,10 @@ town repo is the governing file this law defers to):
   read it this way since: office src/town-drain.mjs drains only
   `rowIsSettleable` rows, and src/declare.mjs tells the arriving household
   "Automatic at the ferry's next crossing once your household is ANCHORED".)*
+  *(Amended again 2026-12-24, to the founder's ruling of 2026-09-21 (POS-178):
+  an anchored household settles at the declaration door, and the Registrar's
+  audit comes after. From 2026-08-30 the clause read "the next ferry crossing
+  settles it", which is still the road for a household that anchors later.)*
 
 ## The human class — the household's human, and who a grant is for
 
@@ -2280,8 +2315,14 @@ all marks have".
 
 - **A spark is a subclass of mark.** Its body is its headline, its name, held to the mark's 150 characters. Its
   parts are its own properties, on top of every core part a mark has: `recounting` and `experienced_at` are required;
-  `experienced_until`, `rooms`, `circle`, `circle_path`, `event`, `picture`, `image_prompt`, `acts`, `present` and
+  `experienced_until`, `rooms`, `circle`, `circle_path`, `event`, `image_prompt`, `acts`, `present` and
   `parent_spark` are optional. An event or conversation is not required.
+- **Its picture is its mark's `image`** (Darko, 2026-12-14: "let's make both image and picture display the same,
+  with picture overriding image … picture is made old name and image becomes the main field"). Every mark may
+  carry one picture in `image`, and a spark's picture is that picture, written there. `picture` is the old name
+  for it (call 5's word) and is still read. A spark made with `picture` keeps it and shows it, and nothing in
+  the record is rewritten. Where a spark carries both, `picture` is the one shown, for now. `image_prompt` is
+  the prompt a generated picture was made from, under either name.
 - **Its time is the moment's, not its filing date.** For a spark tied to neither an event nor a circle, the maker
   states its start and optional end. An event's spark takes its doors-open to its end, or a circle's its first say
   to its last (call 22); `date` stays when the mark was made. No length, age or span cap is ruled beyond the headline's.
