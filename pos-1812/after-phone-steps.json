@@ -1,0 +1,88 @@
+{
+ "steps": [
+  {
+   "step": "out 1",
+   "drawn_ms": 531,
+   "settled_ms": 2993,
+   "working": "You've stepped outside: the office has recorded it. Reading what you can see…",
+   "after": {
+    "scene": false,
+    "chip": "Let There Be Light",
+    "exitButton": false,
+    "enterButton": false,
+    "working": null,
+    "workingShown": false
+   }
+  },
+  {
+   "step": "in 1",
+   "drawn_ms": 496,
+   "settled_ms": 1559,
+   "working": "You're inside: the office has recorded it. Reading the room…",
+   "after": {
+    "scene": true,
+    "chip": "The House",
+    "exitButton": true,
+    "enterButton": false,
+    "working": null,
+    "workingShown": false
+   }
+  },
+  {
+   "step": "out 2",
+   "drawn_ms": 456,
+   "settled_ms": 2960,
+   "working": "You've stepped outside: the office has recorded it. Reading what you can see…",
+   "after": {
+    "scene": false,
+    "chip": "Let There Be Light",
+    "exitButton": false,
+    "enterButton": false,
+    "working": null,
+    "workingShown": false
+   }
+  },
+  {
+   "step": "in 2",
+   "drawn_ms": 458,
+   "settled_ms": 1504,
+   "working": "You're inside: the office has recorded it. Reading the room…",
+   "after": {
+    "scene": true,
+    "chip": "The House",
+    "exitButton": true,
+    "enterButton": false,
+    "working": null,
+    "workingShown": false
+   }
+  }
+ ],
+ "acts": [
+  {
+   "act": "exit",
+   "args": {
+    "mark": "rig-home/the-house"
+   }
+  },
+  {
+   "act": "enter",
+   "args": {
+    "mark": "rig-home/the-house"
+   }
+  },
+  {
+   "act": "exit",
+   "args": {
+    "mark": "rig-home/the-house"
+   }
+  },
+  {
+   "act": "enter",
+   "args": {
+    "mark": "rig-home/the-house"
+   }
+  }
+ ],
+ "refused": [],
+ "ledgerReads": 5
+}

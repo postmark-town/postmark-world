@@ -1,0 +1,30 @@
+{
+ "steps": [
+  {
+   "step": "out 1",
+   "drawn_ms": null,
+   "stuck_after_ms": 22571,
+   "after": {
+    "scene": true,
+    "chip": "The House",
+    "exitButton": true,
+    "enterButton": false,
+    "working": null,
+    "workingShown": false
+   },
+   "acts": [
+    "exit"
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "act": "exit",
+   "args": {
+    "mark": "rig-home/the-house"
+   }
+  }
+ ],
+ "refused": [],
+ "ledgerReads": 2
+}
