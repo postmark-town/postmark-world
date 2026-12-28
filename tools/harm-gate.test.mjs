@@ -66,6 +66,8 @@ function fixture(t, prefix = "postmark-harm-") {
 }
 
 const names = (out, name) => out.checks.find((c) => c.name === name);
+// POS-1628: main as the settlement's printout left it, carrying its ground welcomes (none): what a before-export at a commit reads them at
+const printedMain = (f) => { f.put("WORLD/ground-welcomes.json", "[]\n"); return f.commit("settlement: S8 printout — 0 written, 0 removed, 0 re-framed"); };
 
 test("a lawful crossing is NO HARM: a mark returns with the sweep saying so, and the base is read off the settlement commit", (t) => {
   const f = fixture(t);
@@ -308,18 +310,25 @@ test("REHEARSAL PAIR: the before-export is read at its commit, and the gate prin
   const dir = mkdtempSync(join(tmpdir(), "postmark-harm-rehearsal-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const before = join(dir, "before.json"), after = join(dir, "after.json");
+  // main as its last printout left it (POS-1628: a before-export at a commit reads the ground welcomes of the printout it reaches)
+  const main = printedMain(f);
   // the pull request's own hand: the lamp moved, and no act names it
   f.put(f.paths.lamp, record({ by: "alice", at: { x: 260, y: 200 }, extent: { w: 2, h: 2 }, body: "a lamp, moved" }));
   f.fold();
   f.commit("a pull request that moves a mark");
-  writeFileSync(before, JSON.stringify(exportSnapshot(f.repo, f.base)));
+  writeFileSync(before, JSON.stringify(exportSnapshot(f.repo, main)));
   writeFileSync(after, JSON.stringify(exportSnapshot(f.repo)));
   const was = JSON.parse(readFileSync(before, "utf8"));
-  assert.equal(was.ref, f.base, "the export names the full sha it was read at");
+  assert.equal(was.ref, main, "the export names the full sha it was read at");
   assert.deepEqual(was.marks.find((m) => m.id === "alice/the-lamp").at, { x: 1200, y: 2200 }, "read at the commit (framed: the district stands at 1000,2000), not off the working tree");
 
   const red = harmGateOnSnapshots({ repo: f.repo, before, after, acts: {}, stakes: f.stakesPath, lint: false });
-  assert.equal(red.base, f.base, "the gate's base is the before-export's commit");
+  assert.equal(red.base, main, "the gate's base is the before-export's commit");
+  assert.deepEqual(red.ground_welcomes, { printout: { settlement: 8, commit: main }, pairs: 0, bound: 0, removed: 0, unbound: 0 });
+  // POS-1628: a before commit no printout stands behind is COULD NOT GATE, never the tip's own relation and never a pass
+  writeFileSync(before, JSON.stringify(exportSnapshot(f.repo, f.base)));
+  assert.throws(() => harmGateOnSnapshots({ repo: f.repo, before, after, acts: {}, stakes: f.stakesPath, lint: false }), /could not gate: .*no settlement printout is reachable from/);
+  writeFileSync(before, JSON.stringify(exportSnapshot(f.repo, main)));
   assert.match(names(red, "moved").rows.join("\n"), /^alice\/the-lamp: 1200,2200 -> 1260,2200 \(no act names it\)$/m);
 
   const clean = harmGateOnSnapshots({ repo: f.repo, before: after, after, acts: {}, stakes: f.stakesPath, lint: false });
@@ -474,6 +483,7 @@ test("WLD-234 · classifyTakes: a row's class from the registry, `unregistered` 
 
 test("WLD-234 · THE SNAPSHOT PAIR reads the same class off the registry at the before-export's commit (its callers unchanged)", (t) => {
   const f = fixture(t);
+  printedMain(f);
   const { base, take } = homeRows(f);
   const acts = officeActs(take(6));
   const dir = mkdtempSync(join(tmpdir(), "postmark-harm-pair-"));

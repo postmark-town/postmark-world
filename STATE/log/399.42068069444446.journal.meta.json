@@ -1,0 +1,12 @@
+{
+  "crossing": 399.42068069444446,
+  "source": "dynamic.db/journal",
+  "grammar": "one line per journal row, in seq order; `standing` and `witnesses` are the-witnessed-line's anchor+offset, pinned at the write instant and carried here unchanged",
+  "as_of_world": "7e634ffc2ccb4a576fa7e200352fc906c0435593",
+  "first_seq": 104801,
+  "last_seq": 104801,
+  "event_count": 1,
+  "counts": {
+    "walk": 1
+  }
+}

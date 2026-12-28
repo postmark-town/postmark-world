@@ -140,7 +140,9 @@ test('"a parcel with an `image:` shows that image exactly where any sited mark w
   assert.equal(mounted, 2, "both marks mounted a picture");
   const [house, ground] = figures;
   assert.equal(ground.gone, false, "the parcel's figure was not thrown away");
-  assert.equal(ground.child.src, SHELF);
+  // the page's own /shelf/ address (POS-1930: one address per picture), for a parcel as for a house
+  assert.equal(ground.child.src, markImagePath({ image: SHELF }));
+  assert.ok(ground.child.src.startsWith(SHELF_ROUTE));
   assert.equal(ground.child.src, house.child.src, "the same URL reaches the same <img src> either way");
   assert.equal(ground.child.loading, house.child.loading);
   assert.equal(ground.child.decoding, house.child.decoding);

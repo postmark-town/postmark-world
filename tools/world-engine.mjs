@@ -256,7 +256,14 @@ export function buildHeightfield({ controlPoints, power = DIALS.idw_power, k = D
     }
     return farOk ? farSearch(x, y) : scanAll(x, y);
   }
-  return { elevationAt, controlPoints: cps };
+  // A FIELD THIS FUNCTION BUILT IS ONE THE SIGHT LINES MAY REUSE (POS-1767, § SIGHT REUSE below). Its answer depends on
+  // nothing but these copied points, so they are frozen with it, and the field is frozen too: no caller can move a point or
+  // swap its elevationAt after a ray was read off it. A field built anywhere else is not registered and is read as before.
+  for (const c of cps) Object.freeze(c);
+  Object.freeze(cps);
+  const field = Object.freeze({ elevationAt, controlPoints: cps });
+  SIGHT_REUSE.set(field, { elevationAt, index: new Map(), slots: null, hits: 0, misses: 0, samples: 0, evicted: 0 });
+  return field;
 }
 
 const GRID_MIN_POINTS = 64;       // below this the full scan is already cheap
@@ -749,16 +756,113 @@ export function statusAt({ x, y, groundH, eyeH, heightfield, light, fog, fogCeil
 // Samples the heightfield along the ray; the target is occluded if the ground
 // between rises above the straight eye→target sight line. Flat-earth (curvature
 // negligible at town scale). Returns clearance in metres (>0 clear, <0 blocked).
+//
+// ── SIGHT REUSE: A RAY ALREADY TRACED OVER THE SAME GROUND IS NOT TRACED AGAIN (POS-1767) ──
+//
+// On 21 December, with three evening events gathering residents, 90% of the live office's main thread was here: every act's
+// answer opens the actor's eyes (fieldOfView), every mark in sight is a ray, and every ray samples the ground every los_step_m
+// (Jetto's profile: elevationAt 46%, lineOfSight 11%). Residents who gather stand where the event's walk put them, often the
+// same point, and act again and again from it, so the same rays are traced over the same ground answer after answer.
+//
+// A ray is a pure function of its eight numbers and the ground. So a field `buildHeightfield` made (frozen with its points,
+// above) keeps the rays traced over it: keyed by the EXACT arguments (each number's own 64 bits, § the key, so -0 apart from 0),
+// with no rounding, no window in time, and the sampling untouched. Every other law
+// fieldOfView applies (fog, the Mists, light, the frame, shelter, at-feet, ranking, the budget) runs as before on every answer;
+// only the ground under a ray is not walked twice. A field built anywhere else, or a ray with an argument that is not a number,
+// is traced exactly as before.
+//
+// BOUNDED: at most SIGHT_RAY_CAPACITY rays per field, the least recently asked dropped first. 131,072 holds about thirty
+// standpoints' worth of a town of four thousand marks (one standpoint is one ray per mark in sight), so the residents of several
+// gatherings at once, in about 20 MB at most (measured: tools/perf/sight-cost.mjs --fill). A ray is held as six numbers in one
+// Float64Array (its slot) under its fixed-size key, so what the reuse
+// keeps is the slot array and the keys, and nothing an answer was handed: every answer gets a ray built afresh from its slot, so
+// a caller that edits what it was told cannot change what the next one is told. The rays live in a WeakMap keyed by the field,
+// so a field the office no longer holds (a new settlement's world) is collected with all its rays.
+const SIGHT_REUSE = new WeakMap();
+export const SIGHT_RAY_CAPACITY = 131072;
+const RAY_SLOT = 6;                        // [kind, clearance, dist, occludeAt.x, occludeAt.y, occludeAt.ground]
+const RAY_NEAR = 0, RAY_CLEAR = 1, RAY_BLOCKED = 2;   // kind: closer than a step · clear · occluded (the only kind with occludeAt)
+// THE KEY IS THE EIGHT NUMBERS' OWN BITS: each double written into one Float64Array and read back as 32 UTF-16 code units, a
+// 32-character string no two different rays share (a double and its 64 bits are one-to-one; -0 has its own sign bit), the same
+// size for every ray however its numbers print, so the bound below is a bound in bytes too. Not a number: no key.
+const KEY_F64 = new Float64Array(8), KEY_U16 = new Uint16Array(KEY_F64.buffer);
+function rayKey(parts) {
+  for (let i = 0; i < 8; i += 1) {
+    if (typeof parts[i] !== "number") return null;
+    KEY_F64[i] = parts[i];
+  }
+  return String.fromCharCode.apply(null, KEY_U16);
+}
+// a traced ray into its slot, and a slot back into the very object traceSight returns (the same keys, in the same order)
+function rayKeep(slots, at, r) {
+  const o = at * RAY_SLOT;
+  if (!("occludeAt" in r)) { slots[o] = RAY_NEAR; slots[o + 2] = r.dist; return; }
+  slots[o] = r.visible ? RAY_CLEAR : RAY_BLOCKED; slots[o + 1] = r.clearance; slots[o + 2] = r.dist;
+  if (!r.visible) { slots[o + 3] = r.occludeAt.x; slots[o + 4] = r.occludeAt.y; slots[o + 5] = r.occludeAt.ground; }
+}
+function rayBack(slots, at) {
+  const o = at * RAY_SLOT, kind = slots[o];
+  if (kind === RAY_NEAR) return { visible: true, clearance: Infinity, dist: slots[o + 2] };
+  if (kind === RAY_CLEAR) return { visible: true, clearance: slots[o + 1], occludeAt: null, dist: slots[o + 2] };
+  return { visible: false, clearance: slots[o + 1], occludeAt: { x: slots[o + 3], y: slots[o + 4], ground: slots[o + 5] }, dist: slots[o + 2] };
+}
+// a ray the slots cannot hold exactly is traced every time: an occluded ray is always given its occludeAt by traceSight, so
+// this is only the guard that keeps the slot's three kinds the whole story
+const rayFits = (r) => !("occludeAt" in r) || (r.visible ? r.occludeAt === null : r.occludeAt !== null);
+
+/** What the reuse has done on a field, or null for a field that is not reused (built elsewhere). For tests and measurement. */
+export function sightReuseOf(heightfield) {
+  const r = SIGHT_REUSE.get(heightfield);
+  return r ? { capacity: SIGHT_RAY_CAPACITY, size: r.index.size, hits: r.hits, misses: r.misses, samples: r.samples, evicted: r.evicted } : null;
+}
+
 export function lineOfSight({ from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m }) {
+  const reuse = SIGHT_REUSE.get(heightfield);
+  const key = reuse && reuse.elevationAt === heightfield.elevationAt
+    ? rayKey([from?.x, from?.y, to?.x, to?.y, eyeH, targetTopM, step, clearanceM]) : null;
+  if (key === null) return traceSight(from, to, heightfield, eyeH, targetTopM, step, clearanceM);
+  const at = reuse.index.get(key);
+  if (at !== undefined) {
+    reuse.hits += 1;
+    reuse.index.delete(key);
+    reuse.index.set(key, at);        // the most recently asked goes last; the first in the index is the next dropped
+    return rayBack(reuse.slots, at);
+  }
+  reuse.misses += 1;
+  const traced = traceSight(from, to, heightfield, eyeH, targetTopM, step, clearanceM, reuse);
+  if (!rayFits(traced)) return traced;
+  let slot;
+  if (reuse.index.size >= SIGHT_RAY_CAPACITY) {
+    const oldest = reuse.index.keys().next().value;
+    slot = reuse.index.get(oldest);
+    reuse.index.delete(oldest);
+    reuse.evicted += 1;
+  } else {
+    slot = reuse.index.size;
+    // the slots grow by doubling, from 1,024 rays to the capacity, so a small world holds a small array
+    if (!reuse.slots || (slot + 1) * RAY_SLOT > reuse.slots.length) {
+      const grown = new Float64Array(Math.min(SIGHT_RAY_CAPACITY, Math.max(1024, 2 * (reuse.slots?.length ?? 0) / RAY_SLOT)) * RAY_SLOT);
+      if (reuse.slots) grown.set(reuse.slots);
+      reuse.slots = grown;
+    }
+  }
+  rayKeep(reuse.slots, slot, traced);
+  reuse.index.set(key, slot);
+  return traced;
+}
+
+// The ray itself, as it has always been traced. `count` (a field's reuse record) tallies the ground samples it takes.
+function traceSight(from, to, heightfield, eyeH, targetTopM, step, clearanceM, count = null) {
   const gx0 = heightfield.elevationAt(from.x, from.y);
   const gx1 = heightfield.elevationAt(to.x, to.y);
   const eye = gx0 + eyeH;
   const tgt = gx1 + targetTopM;
   const dx = to.x - from.x, dy = to.y - from.y;
   const dist = Math.hypot(dx, dy);
-  if (dist < step) return { visible: true, clearance: Infinity, dist };
+  if (dist < step) { if (count) count.samples += 2; return { visible: true, clearance: Infinity, dist }; }
   let minClear = Infinity, occludeAt = null;
   const n = Math.ceil(dist / step);
+  if (count) count.samples += n + 1;   // its two ends, and the n − 1 samples between
   for (let i = 1; i < n; i++) {
     const t = i / n;
     const sx = from.x + dx * t, sy = from.y + dy * t;

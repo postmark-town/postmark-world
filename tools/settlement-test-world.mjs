@@ -79,8 +79,13 @@ export function prepareCandidateWorld({ repo = ROOT, scratchParent = tmpdir() } 
   for (const dir of ["tools", "WORLD"]) cpSync(join(repo, dir), join(scratch, dir), { recursive: true });
   const stakes = join(scratch, "stakes.json");
   writeFileSync(stakes, JSON.stringify(rows, null, 1) + "\n");
+  // THE GROUND WELCOMES' FRAME (POS-1628): the scratch copy has no history, so a tree carrying WORLD/ground-welcomes.json is read at its
+  // printout through the repository and commit it was copied from, named here (marks-fold.mjs § THE SETTLEMENT'S GROUND WELCOMES). This
+  // is a committed tree, never a fresh printout's frame, and the fold refuses that road beside these.
+  const head = git(repo, ["rev-parse", "HEAD"]);
+  const source = head ? ["--welcomes-repo", repo, "--welcomes-at", head] : [];
   try {
-    execFileSync(process.execPath, [join(scratch, "tools", "marks-fold.mjs"), "--stakes", stakes], { cwd: scratch, stdio: ["ignore", "pipe", "pipe"] });
+    execFileSync(process.execPath, [join(scratch, "tools", "marks-fold.mjs"), "--stakes", stakes, ...source], { cwd: scratch, stdio: ["ignore", "pipe", "pipe"] });
   } catch (e) {
     const said = String(e.stderr ?? e.message).trim().split("\n");
     throw new Error(`the fold of this tree exited ${e.status ?? "abnormally"}: ${[...said.slice(0, 4), ...(said.length > 5 ? ["…"] : []), ...said.slice(-1)].join(" | ").slice(0, 500)}`);
@@ -113,6 +118,13 @@ export const inGithubActions = (env = process.env) => env.GITHUB_ACTIONS === "tr
 function main() {
   const args = process.argv.slice(2);
   const pretest = args.includes("--pretest");
+  // POS-1628: this folds a committed tree, whose ground welcomes are read at its printout through the source it names (§ prepareCandidateWorld);
+  // the fresh printout's own frame is never this road
+  if (args.includes("--printout-frame")) {
+    console.error("settlement-test-world: REFUSED — --printout-frame is the fresh printout's own fold, never a pretest of a committed tree; its ground welcomes are read at its printout");
+    console.error(`${REFUSAL_SENTINEL} ${JSON.stringify({ cause: "--printout-frame refused: a pretest reads a committed tree" })}`);
+    process.exit(2);
+  }
   const repo = resolve(args.find((a) => !a.startsWith("--")) ?? ROOT);
   if (pretest && !inGithubActions()) {
     console.log("settlement-test-world: NOT preparing (npm pretest outside GitHub Actions): the state this tree was handed is read as it is, never overwritten by the n-only composite. To prepare it yourself: node tools/settlement-test-world.mjs");

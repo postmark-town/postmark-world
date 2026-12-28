@@ -232,12 +232,28 @@ test("wiring: the closure is gone, and the one call site passes the looked-up ro
 // digest below by the same masked route (CREATURE_CSS and both of its neighbours untouched).
 // RE-PINNED FOR #5056 (the Telling cards' name buttons): `.wv-pick` and its focus ring, +265 bytes of added lines (119069 -> 119334); tools/viewer-shell-css.test.mjs
 // carries the account. CREATURE_CSS and both of its neighbours are untouched.
+// RE-PINNED FOR POS-1563/a (the walker's route keeps its colour "with contrast protection", Darko 2026-12-12): `.wv-walk-path-halo`
+// and its comment after `.wv-walk-path`, +352 bytes of added lines (119334 -> 119686); tools/viewer-shell-css.test.mjs carries the
+// account. CREATURE_CSS and both of its neighbours are untouched.
 // RE-PINNED FOR POS-1380 (the market tier is gold): the market's gold edge on cards, relation lines and attributes, and two comments reworded,
 // net +816 bytes (119334 -> 120150); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
+// RE-PINNED FOR THE MERGE OF train/2026-w53 3f60e75e INTO POS-1563 (World #498): POS-1380's 120150 plus the halo rule's +352 = 120502, the train's
+// masked text plus exactly that rule; tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
+// RE-PINNED FOR #5342 (the Farsighted Flea): the map's touch-action rule and the zoom pair's group, +498 bytes of added lines over train/2026-w52's 119069 (-> 119567);
+// tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
+// …and +203 for the #491 review's dimmed-at-the-end rule (119567 -> 119770); tools/viewer-shell-css.test.mjs carries the account.
+// RE-PINNED FOR THE #491 CARRY ONTO train/2026-w53 (POS-1616): week 53's 120150 plus #491's three rules and comments, +701 (-> 120851);
+// tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
+// RE-PINNED FOR THE MERGE OF train/2026-w53 d6600df1 (#510) INTO POS-1563 (World #498): the zoom's 120851 plus the halo rule's +352 = 121203, the
+// train's masked text plus exactly that rule; tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
 // RE-PINNED FOR THE FACE UNDER AN OPEN PILL: the pill's cap icon takes no pointer, one added rule and its comment, +285 bytes (120150 -> 120435);
 // tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
-const PINNED_MASKED_STYLE_SHA256 = "53d7fcebd045ed81666d5ad2bda384230b0e26104bb26ec12ce7108aacfdc346";
-const PINNED_MASKED_STYLE_BYTES = 120435;
+// RE-PINNED FOR THE MERGE OF train/2026-w53 50707e20 INTO POS-1628 (World #517): the train's 121203 plus #521's +285 = 121488, the train's
+// masked text plus exactly the cap rule; tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
+// RE-PINNED FOR THE MAP THAT MOVES WITHOUT A DRAG: the move buttons' group and its dimmed rule, the map's own focus ring, and the control row's
+// empty space given back to the map; ten added lines, +1004 (121488 -> 122492); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
+const PINNED_MASKED_STYLE_SHA256 = "982aa08e23401600c121192f347c4595c2577d2a6c459fac723279919eeac7b9";
+const PINNED_MASKED_STYLE_BYTES = 122492;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";
