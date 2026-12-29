@@ -1,5 +1,16 @@
 # LOGOS — the word above the world
 
+> **Read this first.** This folder holds the kinds and the law of **our first
+> world**, Let There Be Light. It isn't LOGOS itself.
+>
+> **LOGOS is what every world of Postmark shares,** and one page describes it:
+> [LOGOS: The Kinds](https://github.com/postmark-town/postmark-blueprints/blob/main/CORE/LOGOS/WHAT-LOGOS-IS.md).
+> Where this folder and that page disagree, the page is right.
+>
+> Everything else here is in force in this world, as it was. Another world may
+> add to it, change it or leave it out. The folder keeps its old name until it
+> is sorted.
+
 > **What this layer is.** Logos is whatever must exist *before* the world is
 > possible: the one node, the one primitive, the response function, the law of
 > canon. It is the generative layer. Logos is **never a mark**: a mark defining
