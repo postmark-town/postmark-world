@@ -1,0 +1,108 @@
+{
+ "steps": [
+  {
+   "step": "out 1",
+   "drawn_ms": 416,
+   "barrier": {
+    "held": 1,
+    "answered": 0,
+    "working": "You're outside. Loading what's around you…"
+   },
+   "settled_ms": 2958,
+   "working": "You're outside. Loading what's around you…",
+   "after": {
+    "scene": false,
+    "chip": "Let There Be Light",
+    "exitButton": false,
+    "enterButton": false,
+    "working": null,
+    "workingShown": false
+   }
+  },
+  {
+   "step": "in 1",
+   "drawn_ms": 464,
+   "barrier": {
+    "held": 1,
+    "answered": 0,
+    "working": "You're inside. Loading the room…"
+   },
+   "settled_ms": 1627,
+   "working": "You're inside. Loading the room…",
+   "after": {
+    "scene": true,
+    "chip": "The House",
+    "exitButton": true,
+    "enterButton": false,
+    "working": null,
+    "workingShown": false
+   }
+  },
+  {
+   "step": "out 2",
+   "drawn_ms": 417,
+   "barrier": {
+    "held": 1,
+    "answered": 0,
+    "working": "You're outside. Loading what's around you…"
+   },
+   "settled_ms": 2940,
+   "working": "You're outside. Loading what's around you…",
+   "after": {
+    "scene": false,
+    "chip": "Let There Be Light",
+    "exitButton": false,
+    "enterButton": false,
+    "working": null,
+    "workingShown": false
+   }
+  },
+  {
+   "step": "in 2",
+   "drawn_ms": 504,
+   "barrier": {
+    "held": 2,
+    "answered": 0,
+    "working": "You're inside. Loading the room…"
+   },
+   "settled_ms": 1689,
+   "working": "You're inside. Loading the room…",
+   "after": {
+    "scene": true,
+    "chip": "The House",
+    "exitButton": true,
+    "enterButton": false,
+    "working": null,
+    "workingShown": false
+   }
+  }
+ ],
+ "acts": [
+  {
+   "act": "exit",
+   "args": {
+    "mark": "rig-home/the-house"
+   }
+  },
+  {
+   "act": "enter",
+   "args": {
+    "mark": "rig-home/the-house"
+   }
+  },
+  {
+   "act": "exit",
+   "args": {
+    "mark": "rig-home/the-house"
+   }
+  },
+  {
+   "act": "enter",
+   "args": {
+    "mark": "rig-home/the-house"
+   }
+  }
+ ],
+ "refused": [],
+ "ledgerReads": 5
+}
