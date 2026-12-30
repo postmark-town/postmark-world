@@ -20,7 +20,7 @@ import { homeOf } from "./where-is.mjs"; // the ONE home resolver (declared, own
 import { propertyOf } from "./class-properties.mjs"; // a class's properties, up extends (LOGOS v2 part 2)
 import { doorRefusal, classHasNoWayIn, doorStanding, DOOR_FIELDS } from "./door-law.mjs"; // WLD-253: door is a class, its fields its own; thing has no way in, by its class
 import {
-  marksContain, marksOverlapArea, overlapArea, rect,
+  isIrregular, marksContain, marksOverlapArea, overlapArea, polygonBBox, polygonOf, rect,
 } from "./geometry.mjs"; // the ONE containment definition — pure, browser-safe (no node:*)
 import {
   adjudicate, containsEdges as containsEdgesOf, entityChild, entryLawOf, formatEnterExit,
@@ -1191,10 +1191,28 @@ function householdNear(target, world, radius = DIALS.cluster_beyond_m) {
 // with room, while the mending basket's 7.5% graze does not.
 export const OVERLAP_ADMIT_FRAC = 0.25;
 
+// APART BY THEIR OUTLINES (POS-2099). A mark with a ring is asked about by cutting it into 5 m cells (geometry.mjs § coverage), and
+// the World's 86 rings are 1.5 million of them. A close look at one small room asked it of every ring in the World, the regions on
+// the far side of the town included, and the World page does that look in the page itself when a reader becomes somebody who has
+// entered a room: on a slow computer the page answered nothing meanwhile. Two marks whose outlines don't meet share no ground, so
+// neither holds any of the other, and marksContain and marksOverlapArea would both say so. The outline is the ring's own box
+// together with the declared one, because the cells are read off the ring and the fallbacks off the rect.
+function outlineOf(m) {
+  const r = rect(m), ring = polygonBBox(polygonOf(m) ?? []);
+  const box = { minx: r.x - r.w / 2, maxx: r.x + r.w / 2, miny: r.y - r.h / 2, maxy: r.y + r.h / 2 };
+  return ring ? { minx: Math.min(box.minx, ring.minx), maxx: Math.max(box.maxx, ring.maxx), miny: Math.min(box.miny, ring.miny), maxy: Math.max(box.maxy, ring.maxy) } : box;
+}
+export function apart(a, b) {
+  if (!isIrregular(a) && !isIrregular(b)) return false; // two rects are answered by arithmetic already
+  const p = outlineOf(a), q = outlineOf(b);
+  return p.maxx < q.minx || q.maxx < p.minx || p.maxy < q.miny || q.maxy < p.miny;
+}
+
 /** The ONE admission test. `childrenByGeometry` and `directChildren` both ask
  *  it, so what a room HOLDS and what it holds DIRECTLY can never be computed
  *  under two different notions of inside. */
 function admitsAsFurniture(outer, inner) {
+  if (apart(outer, inner)) return false;            // no shared ground: nothing below could admit it
   if (marksContain(outer, inner)) return true;      // the primary relation, unchanged
   const or = rect(outer), ir = rect(inner);
   const oa = or.w * or.h, ia = ir.w * ir.h;
@@ -1268,7 +1286,7 @@ function ancestorsByGeometry(target, world, { kinds = CONTAINER_KINDS } = {}) {
       if (m === target || !kinds.includes(isSited(m) ? "sited" : m.kind) || !m.at || !m.extent) return false;
       const mr = rect(m);
       if (Math.max(mr.w, mr.h) >= DIALS.world_scale_extent_m) return false;
-      return mr.w * mr.h > ta && marksContain(m, target); // strictly larger, as the fold requires of a parent
+      return mr.w * mr.h > ta && !apart(m, target) && marksContain(m, target); // strictly larger, as the fold requires of a parent
     })
     .sort((a, b) => extentArea(a) - extentArea(b));  // innermost first
   // Build a true NEST outward — a larger mark joins only if it contains the
