@@ -147,7 +147,7 @@ const stopContext = (ids, active) => vm.createContext({
   clock: ids.clock, walkState: { timer: ids.walk }, lightsTimer: ids.lights,
   clearInterval: (id) => active.delete(id),
   document: { removeEventListener() {} }, window: { removeEventListener() {} },
-  onViewerKeydown() {}, onViewerResize() {}, onStoodOut() {}, bubbleResize: null,
+  onViewerKeydown() {}, onViewerResize() {}, resettleColumn() {}, onStoodOut() {}, bubbleResize: null,
   offViewerIdentity() {},   // WLD-249: the stop also unsubscribes the host's identity relabel
 });
 

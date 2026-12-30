@@ -54,7 +54,8 @@ after(() => { for (const stop of CLEANUP.reverse()) { try { stop(); } catch { /*
 
 async function bootStubAtlas() {
   const port = await freePort();
-  // the sheet names itself as the town's does (role="img" and a name), so (2) can see that the page keeps the sheet's own words
+  // the sheet names itself as the town's does (role="img" and a name), so (2) can see that the page keeps the sheet's own words (its role
+  // is "group" once mounted: the map holds the regions' buttons, tools/region-doors-by-keyboard.test.mjs)
   const SHEET = '<!doctype html><html><body><svg id="map-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 2400" role="img" aria-label="The ground of the rig">'
     + '<rect x="0" y="0" width="1500" height="2400" fill="#101418"/></svg></body></html>';
   const srv = createHttp((req, res) => {
@@ -169,7 +170,7 @@ test("(2) THE ARROW KEYS: the map is a Tab stop, keeping its own name for a scre
     const s = document.querySelector(".wv-minimap > svg");
     return { tab: s.getAttribute("tabindex"), role: s.getAttribute("role"), name: s.getAttribute("aria-label"), keys: s.getAttribute("aria-keyshortcuts") };
   });
-  assert.deepEqual(map, { tab: "0", role: "img", name: "The ground of the rig", keys: "ArrowUp ArrowDown ArrowLeft ArrowRight" },
+  assert.deepEqual(map, { tab: "0", role: "group", name: "The ground of the rig", keys: "ArrowUp ArrowDown ArrowLeft ArrowRight" },
     "a Tab stop that says which keys move it, under the sheet's own role and name (never written over)");
   // a click on the painting (where nothing is drawn) gives it the keyboard, so a laptop reader can click and then use the arrows
   const box = await page.locator(".wv-minimap > svg").boundingBox();

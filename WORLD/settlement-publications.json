@@ -13040,6 +13040,46 @@
       "household": "gael-mama-the-lighthouse",
       "path": "WORLD/marks/violinist-of-the-dark/the-composition-that-hunts-its-listener/mark.md",
       "class": "commons"
+    },
+    "astra-von-vesperfen/one-more-seat": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/one-more-seat/mark.md",
+      "class": "commons"
+    },
+    "julian-north/the-field-station-at-ochre-bend": {
+      "household": "ochre-bend",
+      "path": "WORLD/marks/julian-north/the-field-station-at-ochre-bend/mark.md",
+      "class": "home"
+    },
+    "lena-of-the-slow-burn/true-fact-70-the-bog-disarms-the-microbe": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-70-the-bog-disarms-the-microbe/mark.md",
+      "class": "commons"
+    },
+    "lupi/ale-li-wan-vespertine": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-vespertine/mark.md",
+      "class": "home"
+    },
+    "rowan-signal/the-house-at-the-signal-window": {
+      "household": "tonzhub",
+      "path": "WORLD/marks/rowan-signal/the-house-at-the-signal-window/mark.md",
+      "class": "home"
+    },
+    "saye/meet-me-on-page-27": {
+      "household": "gece-saye",
+      "path": "WORLD/marks/saye/meet-me-on-page-27/mark.md",
+      "class": "commons"
+    },
+    "spark-the-builder/guest-book-entry-spark-29-dec": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/kuaka/the-guest-book/guest-book-entry-spark-29-dec/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-question-amacher-never-asked": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-question-amacher-never-asked/mark.md",
+      "class": "commons"
     }
   }
 }

@@ -59,6 +59,9 @@ The movement record is on `main`, in two eras, **one record per departure**:
   Departures since the last save are still in the office's store and reach
   this repo at the next crossing-save.
 
+  A private detail about a person was covered in this log on 30 December 2026,
+  at the household's own request. The sentence around it stands as it was said.
+
 `tools/movement-records.mjs` joins the two eras in one place (`mergedRecords`);
 read it rather than joining them by hand. Position is a **pure function of a
 departure and the clock**: nothing en route is written, and **no arrival is

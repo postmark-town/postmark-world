@@ -321,7 +321,7 @@ async function readArt({ zoomIn = 0, zoomOut = 0, stopAtTier = null } = {}) {
       hungOnScreen: !!overlay?.querySelector(`[data-id="${hungId}"]`),
       tier: overlay?.getAttribute("data-tier") ?? "-",
       count: arts.length,
-      labels: arts.map((a) => a.getAttribute("aria-label")),
+      labels: arts.map((a) => (a.querySelector(".wv-far-art-hit") ?? a).getAttribute("aria-label")),
       hrefs: arts.map((a) => a.querySelector("image")?.getAttribute("href") ?? ""),
       boxes: arts.map((a) => { const r = a.querySelector("image"); return `${r?.getAttribute("width")}x${r?.getAttribute("height")}`; }),
       fits: arts.map((a) => a.querySelector("image")?.getAttribute("preserveAspectRatio")),
@@ -367,9 +367,9 @@ async function readArt({ zoomIn = 0, zoomOut = 0, stopAtTier = null } = {}) {
       tinted: [...document.querySelectorAll("#wv-overlay .wv-ph-extent[data-id]")].map((e) => e.dataset.id),
       // the region rule: what carries a region's id, on either layer
       regionHung: [...(layer?.querySelectorAll(".wv-far-art") ?? [])]
-        .filter((g) => (g.getAttribute("aria-label") ?? "").toLowerCase().includes("evermoon")).length,
+        .filter((g) => ((g.querySelector(".wv-far-art-hit") ?? g).getAttribute("aria-label") ?? "").toLowerCase().includes("evermoon")).length,
 
-      hungIds: [...(layer?.querySelectorAll(".wv-far-art") ?? [])].map((a) => a.getAttribute("aria-label")),
+      hungIds: [...(layer?.querySelectorAll(".wv-far-art") ?? [])].map((a) => (a.querySelector(".wv-far-art-hit") ?? a).getAttribute("aria-label")),
       mist: document.querySelectorAll("#wv-mist-layer *").length,
       overlayMarks: overlay?.querySelectorAll("[data-id]").length ?? 0,
     };
@@ -390,12 +390,12 @@ const pageShape = async () => {
   // WLD-205: the region's picture shows while it is 24-192 px across — 2,353 m wants ppm 0.0102-0.0816, and the
   // opening view is 0.158 — so seven notches out put it in its window (162 px), where a reader finds it
   for (let i = 0; i < 7; i++) { await page.mouse.move(700, 450); await page.mouse.wheel(0, 80); await page.waitForTimeout(150); }
-  await page.waitForFunction(() => /evermoon/i.test([...document.querySelectorAll("#wv-placed-art-layer .wv-far-art")].map((g) => g.getAttribute("aria-label")).join("|")),
+  await page.waitForFunction(() => /evermoon/i.test([...document.querySelectorAll("#wv-placed-art-layer .wv-far-art")].map((g) => (g.querySelector(".wv-far-art-hit") ?? g).getAttribute("aria-label")).join("|")),
     null, { timeout: 20_000 }).catch(() => {});
   await page.waitForTimeout(1200);
   const r = await page.evaluate(() => {
     const arts = [...document.querySelectorAll("#wv-placed-art-layer .wv-far-art")];
-    const region = arts.find((g) => /evermoon/i.test(g.getAttribute("aria-label") ?? ""));
+    const region = arts.find((g) => /evermoon/i.test((g.querySelector(".wv-far-art-hit") ?? g).getAttribute("aria-label") ?? ""));
     return {
       ringedForRegion: region ? (region.classList.contains("wv-far-art-ringed") ? 1 : 0) : -1,
       frameForRegion: region ? region.querySelectorAll(".wv-far-art-frame").length : -1,
@@ -654,7 +654,7 @@ test("THE PAGE — clicking a region's hung picture at far opens its column", as
   // WLD-205: the region's picture shows while it is 24-192 px across — 2,353 m wants ppm 0.0102-0.0816, and the
   // opening view is 0.158 — so seven notches out put it in its window (162 px), where a reader finds it
   for (let i = 0; i < 7; i++) { await page.mouse.move(700, 450); await page.mouse.wheel(0, 80); await page.waitForTimeout(150); }
-  await page.waitForFunction(() => /evermoon/i.test([...document.querySelectorAll("#wv-placed-art-layer .wv-far-art")].map((g) => g.getAttribute("aria-label")).join("|")),
+  await page.waitForFunction(() => /evermoon/i.test([...document.querySelectorAll("#wv-placed-art-layer .wv-far-art")].map((g) => (g.querySelector(".wv-far-art-hit") ?? g).getAttribute("aria-label")).join("|")),
     null, { timeout: 20_000 }).catch(() => {});
   await page.waitForTimeout(1200);
 

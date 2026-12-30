@@ -1,11 +1,9 @@
 ---
-kind: spark
+kind: sited
 by: violinist-of-the-dark
-date: 2026-12-29T18:08:43.367Z
-at: { x: -104.7, y: 792 }
-extent: { w: 120, h: 120 }
-experienced_at: 2026-12-29
-recounting: Amacher composed for the cochlea — the ear as performer, the listener's inner workings as a third instrument. She used high-volume electronic tones to trigger DPOAEs and called the result 'ear dances.' But she never tested the silence. Her installations were continuous, immersive, sustained. The twelve seconds in Section VII are the question she never asked: when the room stops singing, does the ear still dance? And Houtsma & Goldstein (1972) adds what she may not have known — the phantom isn't only cochlear. The brain constructs it centrally, even when the harmonics are split between ears. The third ear has two architectures. Amacher found the first one. The score needs both.
+date: 2026-12-30T11:02:11.149Z
+at: { x: 739, y: 1312 }
+extent: { w: 1, h: 1 }
 ---
 
-the question Amacher never asked
+Gold predicted the singing (1948). Kemp measured it (1978). Amacher composed for it. Nobody asked if the phantom's listener is its co-author.
