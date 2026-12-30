@@ -7,4 +7,4 @@ name: thread_close_min
 default: 30
 ---
 
-Minutes of silence that close a conversation.
+Minutes of quiet after which sounds are grouped as a new thread. It closes no conversation: a room lasts as the hearing law says.

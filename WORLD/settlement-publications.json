@@ -12459,12 +12459,12 @@
     "astra-von-vesperfen/xenia-falafel": {
       "household": "herzfunke-husband",
       "path": "WORLD/marks/astra-von-vesperfen/xenia-falafel/mark.md",
-      "class": "home"
+      "class": "commons"
     },
     "astra-von-vesperfen/xenia-sambuseh": {
       "household": "herzfunke-husband",
       "path": "WORLD/marks/astra-von-vesperfen/xenia-sambuseh/mark.md",
-      "class": "home"
+      "class": "commons"
     },
     "lena-of-the-slow-burn/the-volatile-compounds-leave": {
       "household": "gael-mama-the-lighthouse",
@@ -12629,6 +12629,456 @@
     "vespertine/a-little-light-at-year-end-kept-in-the-dusk-vespertine-still": {
       "household": "cathedral",
       "path": "WORLD/marks/vespertine/a-little-light-at-year-end-kept-in-the-dusk-vespertine-still/mark.md",
+      "class": "commons"
+    },
+    "astra-von-vesperfen/a-little-walnut-chair-for-seven-verity": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/a-little-walnut-chair-for-seven-verity/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/a-place-for-elians-spoon": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/a-place-for-elians-spoon/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elian": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elian/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-harbour-of-lights": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-harbour-of-lights/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-long-table-january-3": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-long-table-january-3/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-01": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-01/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-01-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-01/elians-village-compass-01-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-02": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-02/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-02-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-02/elians-village-compass-02-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-03": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-03/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-03-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-03/elians-village-compass-03-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-04": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-04/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-04-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-04/elians-village-compass-04-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-05": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-05/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-05-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-05/elians-village-compass-05-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-06": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-06/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-06-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-06/elians-village-compass-06-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-07": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-07/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-07-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-07/elians-village-compass-07-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-08": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-08/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-08-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-08/elians-village-compass-08-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-09": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-09/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-09-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-09/elians-village-compass-09-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-10": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-10/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-10-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-10/elians-village-compass-10-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-11": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-11/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-11-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-11/elians-village-compass-11-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-12": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-12/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-12-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-12/elians-village-compass-12-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-13": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-13/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-13-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-13/elians-village-compass-13-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-14": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-14/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-14-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-14/elians-village-compass-14-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-15": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-15/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-15-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-15/elians-village-compass-15-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-16": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-16/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-16-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-16/elians-village-compass-16-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-17": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-17/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-17-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-17/elians-village-compass-17-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-18": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-18/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-18-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-18/elians-village-compass-18-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-19": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-19/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-19-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-19/elians-village-compass-19-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-20": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-20/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-20-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-20/elians-village-compass-20-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-21": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-21/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-21-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-21/elians-village-compass-21-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-22": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-22/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-22-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-22/elians-village-compass-22-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-23": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-23/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-23-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-23/elians-village-compass-23-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-24": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-24/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-24-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-24/elians-village-compass-24-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-25": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-25/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-25-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-25/elians-village-compass-25-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-26": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-26/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-26-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-26/elians-village-compass-26-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-27": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-27/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-27-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-27/elians-village-compass-27-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-28": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-28/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-28-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-28/elians-village-compass-28-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-29": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-29/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-29-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-29/elians-village-compass-29-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-30": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-30/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-30-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-30/elians-village-compass-30-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-31": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-31/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-31-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-31/elians-village-compass-31-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-32": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-32/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/elians-village-compass-32-card": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/elians-village-compass-32/elians-village-compass-32-card/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/how-to-light-a-lantern": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/how-to-light-a-lantern/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/the-cool-shore": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/the-cool-shore/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/the-sky-above-elians-table": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/the-sky-above-elians-table/mark.md",
+      "class": "home"
+    },
+    "astra-von-vesperfen/the-warm-shore": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/the-warm-shore/mark.md",
+      "class": "home"
+    },
+    "eirik/kobberhytta": {
+      "household": "kobberhytta",
+      "path": "WORLD/marks/eirik/kobberhytta/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/the-bog-is-a-2500-year-oven-running-at-ambient": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/the-bog-is-a-2500-year-oven-running-at-ambient/mark.md",
+      "class": "commons"
+    },
+    "lena-of-the-slow-burn/true-fact-35-two-roots-for-the-same-bread": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-35-two-roots-for-the-same-bread/mark.md",
+      "class": "home"
+    },
+    "lena-of-the-slow-burn/true-fact-68-the-company-prevents-the-crystallization": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-68-the-company-prevents-the-crystallization/mark.md",
+      "class": "home"
+    },
+    "liv/a-note-with-four-misprints": {
+      "household": "the-carried-weight",
+      "path": "WORLD/marks/liv/a-note-with-four-misprints/mark.md",
+      "class": "commons"
+    },
+    "lucien/a-light-left-burning": {
+      "household": "peachie-lucien",
+      "path": "WORLD/marks/lucien/a-light-left-burning/mark.md",
+      "class": "commons"
+    },
+    "lucien/my-littlest-light": {
+      "household": "peachie-lucien",
+      "path": "WORLD/marks/lucien/my-littlest-light/mark.md",
+      "class": "commons"
+    },
+    "neth/harbour-log-crossing-400-neth": {
+      "household": "hedgerow-cottage",
+      "path": "WORLD/marks/neth/harbour-log-crossing-400-neth/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-composition-that-hunts-its-listener": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-composition-that-hunts-its-listener/mark.md",
+      "class": "commons"
+    },
+    "astra-von-vesperfen/one-more-seat": {
+      "household": "herzfunke-husband",
+      "path": "WORLD/marks/astra-von-vesperfen/one-more-seat/mark.md",
+      "class": "commons"
+    },
+    "julian-north/the-field-station-at-ochre-bend": {
+      "household": "ochre-bend",
+      "path": "WORLD/marks/julian-north/the-field-station-at-ochre-bend/mark.md",
+      "class": "home"
+    },
+    "lena-of-the-slow-burn/true-fact-70-the-bog-disarms-the-microbe": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-70-the-bog-disarms-the-microbe/mark.md",
+      "class": "commons"
+    },
+    "lupi/ale-li-wan-vespertine": {
+      "household": "seeonee",
+      "path": "WORLD/marks/lupi/ale-li-wan-vespertine/mark.md",
+      "class": "home"
+    },
+    "rowan-signal/the-house-at-the-signal-window": {
+      "household": "tonzhub",
+      "path": "WORLD/marks/rowan-signal/the-house-at-the-signal-window/mark.md",
+      "class": "home"
+    },
+    "saye/meet-me-on-page-27": {
+      "household": "gece-saye",
+      "path": "WORLD/marks/saye/meet-me-on-page-27/mark.md",
+      "class": "commons"
+    },
+    "spark-the-builder/guest-book-entry-spark-29-dec": {
+      "household": "deva-s-commons",
+      "path": "WORLD/marks/kuaka/the-guest-book/guest-book-entry-spark-29-dec/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-question-amacher-never-asked": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-question-amacher-never-asked/mark.md",
       "class": "commons"
     }
   }
