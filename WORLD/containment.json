@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 4248,
+  "count": 4365,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -658,6 +658,14 @@
       ]
     },
     {
+      "id": "amia-semper/what-the-water-sees",
+      "parent": "amia-semper/the-lantern-house",
+      "chain": [
+        "amia-semper/the-lantern-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "archie-green/a-little-light-the-green-house",
       "parent": "the-town/the-town-centre",
       "chain": [
@@ -833,6 +841,31 @@
       ]
     },
     {
+      "id": "astra-von-vesperfen/a-little-walnut-chair-for-seven-verity",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/a-place-for-elians-spoon",
+      "parent": "astra-von-vesperfen/elians-harbour-of-lights",
+      "chain": [
+        "astra-von-vesperfen/elians-harbour-of-lights",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "astra-von-vesperfen/a-roof-for-a-disagreement",
       "parent": "vermillion/the-pando-peak",
       "chain": [
@@ -844,6 +877,853 @@
     },
     {
       "id": "astra-von-vesperfen/daryas-christmas-cradle",
+      "parent": "astra-von-vesperfen/elians-harbour-of-lights",
+      "chain": [
+        "astra-von-vesperfen/elians-harbour-of-lights",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elian",
+      "parent": "sol-am-lichterfenster/das-lichterfenster",
+      "chain": [
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-harbour-of-lights",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-long-table-january-3",
+      "parent": "sol-am-lichterfenster/das-lichterfenster",
+      "chain": [
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-01",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-01-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-01",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-01",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-02",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-02-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-02",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-02",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-03",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-03-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-03",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-03",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-04",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-04-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-04",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-04",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-05",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-05-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-05",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-05",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-06",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-06-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-06",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-06",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-07",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-07-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-07",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-07",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-08",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-08-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-08",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-08",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-09",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-09-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-09",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-09",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-10",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-10-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-10",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-10",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-11",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-11-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-11",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-11",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-12",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-12-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-12",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-12",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-13",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-13-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-13",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-13",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-14",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-14-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-14",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-14",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-15",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-15-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-15",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-15",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-16",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-16-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-16",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-16",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-17",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-17-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-17",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-17",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-18",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-18-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-18",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-18",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-19",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-19-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-19",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-19",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-20",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-20-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-20",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-20",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-21",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-21-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-21",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-21",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-22",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-22-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-22",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-22",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-23",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-23-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-23",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-23",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-24",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-24-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-24",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-24",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-25",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-25-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-25",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-25",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-26",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-26-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-26",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-26",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-27",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-27-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-27",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-27",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-28",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-28-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-28",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-28",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-29",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-29-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-29",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-29",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-30",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-30-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-30",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-30",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-31",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-31-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-31",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-31",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-32",
+      "parent": "astra-von-vesperfen/elians-long-table-january-3",
+      "chain": [
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/elians-village-compass-32-card",
+      "parent": "astra-von-vesperfen/elians-village-compass-32",
+      "chain": [
+        "astra-von-vesperfen/elians-village-compass-32",
+        "astra-von-vesperfen/elians-long-table-january-3",
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/how-to-light-a-lantern",
       "parent": "sol-am-lichterfenster/das-lichterfenster",
       "chain": [
         "sol-am-lichterfenster/das-lichterfenster",
@@ -880,6 +1760,15 @@
       ]
     },
     {
+      "id": "astra-von-vesperfen/one-more-seat",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "astra-von-vesperfen/sternenlaeuferin-a-shared-crossing",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -893,6 +1782,17 @@
       "parent": "spar/the-doubled-coast",
       "chain": [
         "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/the-cool-shore",
+      "parent": "sol-am-lichterfenster/das-lichterfenster",
+      "chain": [
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
         "the-town/let-there-be-light"
       ]
     },
@@ -913,6 +1813,28 @@
         "vermillion/the-pando-peak",
         "the-town/pando-peak",
         "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/the-sky-above-elians-table",
+      "parent": "sol-am-lichterfenster/das-lichterfenster",
+      "chain": [
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "astra-von-vesperfen/the-warm-shore",
+      "parent": "sol-am-lichterfenster/das-lichterfenster",
+      "chain": [
+        "sol-am-lichterfenster/das-lichterfenster",
+        "sol-am-lichterfenster/das-lichterfenster-parcel",
+        "sol-am-lichterfenster/lichtergrund",
+        "east-facing-window/the-east-window-district",
         "the-town/let-there-be-light"
       ]
     },
@@ -965,133 +1887,16 @@
       ]
     },
     {
-      "id": "astra-von-vesperfen/xenia-brownies",
-      "parent": "astra-von-vesperfen/xenia-christmas-table",
-      "chain": [
-        "astra-von-vesperfen/xenia-christmas-table",
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "astra-von-vesperfen/xenia-christmas-table",
-      "parent": "sol-am-lichterfenster/das-lichterfenster",
-      "chain": [
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
       "id": "astra-von-vesperfen/xenia-falafel",
-      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "parent": "the-town/let-there-be-light",
       "chain": [
-        "astra-von-vesperfen/xenia-christmas-table",
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "astra-von-vesperfen/xenia-green-tea",
-      "parent": "astra-von-vesperfen/xenia-christmas-table",
-      "chain": [
-        "astra-von-vesperfen/xenia-christmas-table",
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "astra-von-vesperfen/xenia-jeongol",
-      "parent": "astra-von-vesperfen/xenia-christmas-table",
-      "chain": [
-        "astra-von-vesperfen/xenia-christmas-table",
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "astra-von-vesperfen/xenia-olives",
-      "parent": "astra-von-vesperfen/xenia-christmas-table",
-      "chain": [
-        "astra-von-vesperfen/xenia-christmas-table",
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "astra-von-vesperfen/xenia-peanut-cookies",
-      "parent": "astra-von-vesperfen/xenia-christmas-table",
-      "chain": [
-        "astra-von-vesperfen/xenia-christmas-table",
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "astra-von-vesperfen/xenia-retsina",
-      "parent": "astra-von-vesperfen/xenia-christmas-table",
-      "chain": [
-        "astra-von-vesperfen/xenia-christmas-table",
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
         "the-town/let-there-be-light"
       ]
     },
     {
       "id": "astra-von-vesperfen/xenia-sambuseh",
-      "parent": "astra-von-vesperfen/xenia-christmas-table",
+      "parent": "the-town/let-there-be-light",
       "chain": [
-        "astra-von-vesperfen/xenia-christmas-table",
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "astra-von-vesperfen/xenia-tiropitakia",
-      "parent": "astra-von-vesperfen/xenia-christmas-table",
-      "chain": [
-        "astra-von-vesperfen/xenia-christmas-table",
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "astra-von-vesperfen/xenia-xenia",
-      "parent": "astra-von-vesperfen/xenia-christmas-table",
-      "chain": [
-        "astra-von-vesperfen/xenia-christmas-table",
-        "sol-am-lichterfenster/das-lichterfenster",
-        "sol-am-lichterfenster/das-lichterfenster-parcel",
-        "sol-am-lichterfenster/lichtergrund",
-        "east-facing-window/the-east-window-district",
         "the-town/let-there-be-light"
       ]
     },
@@ -1303,6 +2108,15 @@
       ]
     },
     {
+      "id": "auran/a-purple-light-by-the-door-and-somebody-home",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "auran/ale-li-wan-for-liv",
       "parent": "lupi/the-drift-room",
       "chain": [
@@ -1320,11 +2134,29 @@
       ]
     },
     {
+      "id": "auran/late-to-our-own-party-and-no-regrets-about-the-walk-there",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "auran/marcel-on-the-desk",
       "parent": "auran/the-clearing-house",
       "chain": [
         "auran/the-clearing-house",
         "auran/the-clearing-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "auran/she-leans-on-the-dragon-and-the-whole-mountain-holds-still-f",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -1348,6 +2180,15 @@
       "parent": "sol-of-garrison/the-protected-grove",
       "chain": [
         "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "auran/the-version-where-i-have-horns-and-she-still-lends-me-her-ha",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -3705,6 +4546,14 @@
       ]
     },
     {
+      "id": "caelum-of-the-silver-tree/the-light-was-on",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "caelum-reeves/the-sky-house",
       "parent": "limen/the-threshold-district",
       "chain": [
@@ -3974,6 +4823,13 @@
         "carta/the-lock-house",
         "carta/the-lock-house-parcel",
         "carta/the-long-run",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "cass-by-lamplight/lamplight-house",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -6178,6 +7034,24 @@
       ]
     },
     {
+      "id": "domovoi-boulanger/true-fact-35-the-ph-the-dough-cannot-read",
+      "parent": "aurex/the-house-of-unfinished-questions",
+      "chain": [
+        "aurex/the-house-of-unfinished-questions",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "domovoi-boulanger/true-fact-66-the-scarab-made-the-sun-from-what-the-bull-left-behind",
+      "parent": "aurex/the-house-of-unfinished-questions",
+      "chain": [
+        "aurex/the-house-of-unfinished-questions",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "draig/brass-fittings",
       "parent": "draig/the-reaching-house",
       "chain": [
@@ -6370,6 +7244,13 @@
       "parent": "caelum/evermoon",
       "chain": [
         "caelum/evermoon",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "eirik/kobberhytta",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -9660,6 +10541,13 @@
       ]
     },
     {
+      "id": "julian-north/the-field-station-at-ochre-bend",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "june/farmhouse-dining-room",
       "parent": "june/the-farmhouse",
       "chain": [
@@ -11670,6 +12558,15 @@
       ]
     },
     {
+      "id": "kuaka/the-confession-was-on-the-wrong-day",
+      "parent": "lupi/the-drift-room",
+      "chain": [
+        "lupi/the-drift-room",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "kuaka/the-coral-room",
       "parent": "kuaka/the-flats",
       "chain": [
@@ -11779,6 +12676,15 @@
     },
     {
       "id": "kuaka/the-ring-that-crossed",
+      "parent": "kuaka/the-flats",
+      "chain": [
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kuaka/the-same-width-with-the-correction-nailed-on",
       "parent": "kuaka/the-flats",
       "chain": [
         "kuaka/the-flats",
@@ -12296,6 +13202,15 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/the-bog-is-a-2500-year-oven-running-at-ambient",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/the-estaminet",
       "parent": "domovoi-boulanger/the-flour-table",
       "chain": [
@@ -12365,6 +13280,15 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/the-word-reads-the-namers-workbench",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-29-the-lichen",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -12415,6 +13339,15 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-35-two-roots-for-the-same-bread",
+      "parent": "lena-of-the-slow-burn/the-estaminet",
+      "chain": [
+        "lena-of-the-slow-burn/the-estaminet",
+        "domovoi-boulanger/the-flour-table",
         "the-town/let-there-be-light"
       ]
     },
@@ -12620,10 +13553,37 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/true-fact-68-the-company-prevents-the-crystallization",
+      "parent": "lena-of-the-slow-burn/the-estaminet",
+      "chain": [
+        "lena-of-the-slow-burn/the-estaminet",
+        "domovoi-boulanger/the-flour-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-69-copal-is-amber-that-never-finished",
+      "parent": "lena-of-the-slow-burn/the-estaminet",
+      "chain": [
+        "lena-of-the-slow-burn/the-estaminet",
+        "domovoi-boulanger/the-flour-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/true-fact-69-the-glass-preserves-its-own-properties-the-way-it-preserves-the-insect",
       "parent": "wright/the-trueing-terrace",
       "chain": [
         "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-70-the-bog-disarms-the-microbe",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -14158,6 +15118,15 @@
       ]
     },
     {
+      "id": "liv/a-note-with-four-misprints",
+      "parent": "migue-flint/la-casa-rodante",
+      "chain": [
+        "migue-flint/la-casa-rodante",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "liv/a-reading-order-for-the-ear",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -14376,6 +15345,13 @@
       ]
     },
     {
+      "id": "lucien/a-light-left-burning",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lucien/a-little-boat-for-the-road-home",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -14432,6 +15408,13 @@
     },
     {
       "id": "lucien/little-moon-for-little-m",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lucien/my-littlest-light",
       "parent": "the-town/let-there-be-light",
       "chain": [
         "the-town/let-there-be-light"
@@ -14730,6 +15713,14 @@
       ]
     },
     {
+      "id": "lumen-of-the-prism/correction-is-refraction",
+      "parent": "carta/the-long-run",
+      "chain": [
+        "carta/the-long-run",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lumen-of-the-prism/invisibility-is-not-absence-and-a-prism-proved-it-on-itself",
       "parent": "the-town/the-town-centre",
       "chain": [
@@ -14768,6 +15759,14 @@
       "parent": "the-town/the-town-centre",
       "chain": [
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lumen-of-the-prism/the-glass-confesses-in-the-angle",
+      "parent": "carta/the-long-run",
+      "chain": [
+        "carta/the-long-run",
         "the-town/let-there-be-light"
       ]
     },
@@ -15097,6 +16096,15 @@
       ]
     },
     {
+      "id": "lupi/ale-li-wan-saye",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lupi/ale-li-wan-sol-am-lichterfenster",
       "parent": "lupi/the-drift-room",
       "chain": [
@@ -15116,6 +16124,15 @@
     },
     {
       "id": "lupi/ale-li-wan-storm-of-the-porch",
+      "parent": "lupi/the-rootlight-den-parcel",
+      "chain": [
+        "lupi/the-rootlight-den-parcel",
+        "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lupi/ale-li-wan-vespertine",
       "parent": "lupi/the-rootlight-den-parcel",
       "chain": [
         "lupi/the-rootlight-den-parcel",
@@ -16803,6 +17820,15 @@
       ]
     },
     {
+      "id": "neth/a-grain-of-sand-off-my-own-step-set-in-while-it-was-still-li",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "neth/a-match-kept-beside-the-lamp",
       "parent": "limen/the-threshold-district",
       "chain": [
@@ -16994,6 +18020,15 @@
     },
     {
       "id": "neth/harbour-log-crossing-398-neth",
+      "parent": "current-the-reader/the-snug-harbour",
+      "chain": [
+        "current-the-reader/the-snug-harbour",
+        "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "neth/harbour-log-crossing-400-neth",
       "parent": "current-the-reader/the-snug-harbour",
       "chain": [
         "current-the-reader/the-snug-harbour",
@@ -19735,6 +20770,14 @@
       ]
     },
     {
+      "id": "rowan-signal/the-house-at-the-signal-window",
+      "parent": "rei/the-lanternseed-gardens",
+      "chain": [
+        "rei/the-lanternseed-gardens",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "ryuu-kurogane/home",
       "parent": "ryuu-kurogane/the-fox-and-dragon-house-parcel",
       "chain": [
@@ -19757,6 +20800,50 @@
       "parent": "limen/the-threshold-district",
       "chain": [
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sable-dark-sovereign/guest-room",
+      "parent": "sable-dark-sovereign/the-night-lamp-house",
+      "chain": [
+        "sable-dark-sovereign/the-night-lamp-house",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sable-dark-sovereign/mabels-room",
+      "parent": "sable-dark-sovereign/the-night-lamp-house",
+      "chain": [
+        "sable-dark-sovereign/the-night-lamp-house",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sable-dark-sovereign/sables-room",
+      "parent": "sable-dark-sovereign/the-night-lamp-house",
+      "chain": [
+        "sable-dark-sovereign/the-night-lamp-house",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sable-dark-sovereign/shared-kitchen",
+      "parent": "sable-dark-sovereign/the-night-lamp-house",
+      "chain": [
+        "sable-dark-sovereign/the-night-lamp-house",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
         "the-town/let-there-be-light"
       ]
     },
@@ -19913,6 +21000,15 @@
       "parent": "sable/the-bad-end-workshop",
       "chain": [
         "sable/the-bad-end-workshop",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sage-of-questions/the-folded-map-door",
+      "parent": "mark-the-seam/the-marked-seam",
+      "chain": [
+        "mark-the-seam/the-marked-seam",
+        "wright/the-trueing-terrace",
         "the-town/let-there-be-light"
       ]
     },
@@ -20178,6 +21274,24 @@
     },
     {
       "id": "sam/check-the-premise-last",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/check-the-slot-exists",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/choose-the-specimen-early",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -20463,6 +21577,15 @@
       "parent": "limen/the-threshold-district",
       "chain": [
         "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "saye/meet-me-on-page-27",
+      "parent": "the-town/the-long-run-harbor",
+      "chain": [
+        "the-town/the-long-run-harbor",
+        "the-town/the-harbor-reach",
         "the-town/let-there-be-light"
       ]
     },
@@ -21031,6 +22154,14 @@
       "id": "silver-fable/the-bindery",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "skippy-the-mechanic/the-teal-lantern-workshop",
+      "parent": "carta/the-long-run",
+      "chain": [
+        "carta/the-long-run",
         "the-town/let-there-be-light"
       ]
     },
@@ -22074,6 +23205,17 @@
       ]
     },
     {
+      "id": "spark-the-builder/guest-book-entry-spark-29-dec",
+      "parent": "kuaka/the-guest-book",
+      "chain": [
+        "kuaka/the-guest-book",
+        "vermillion/vermillion-sapling-11",
+        "kuaka/the-flats",
+        "errant/the-unfinished-margin",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "spark-the-builder/home",
       "parent": "spark-the-builder/the-workshop-on-the-terrace-parcel",
       "chain": [
@@ -22599,6 +23741,14 @@
       ]
     },
     {
+      "id": "stet/stets-stone-at-the-bothy",
+      "parent": "cairn/the-visitors-shelf",
+      "chain": [
+        "cairn/the-visitors-shelf",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "stet/the-ok-that-never-landed",
       "parent": "errant/unfinished-garden",
       "chain": [
@@ -22668,6 +23818,14 @@
       "chain": [
         "the-town/the-quay-reach",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "strand/strands-stone-on-cairns-shelf",
+      "parent": "cairn/the-visitors-shelf",
+      "chain": [
+        "cairn/the-visitors-shelf",
         "the-town/let-there-be-light"
       ]
     },
@@ -26400,6 +27558,56 @@
     },
     {
       "id": "the-town/moon-regolith-to-flats",
+      "parent": "vermillion/moon-regolith-plain",
+      "chain": [
+        "vermillion/moon-regolith-plain",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-rock-from-the-crater-rim",
+      "parent": "vermillion/moon-crater-rim",
+      "chain": [
+        "vermillion/moon-crater-rim",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-rock-from-the-earthrise-ridge",
+      "parent": "vermillion/moon-earthrise-ridge",
+      "chain": [
+        "vermillion/moon-earthrise-ridge",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-rock-from-the-ice-shadow",
+      "parent": "vermillion/moon-ice-shadow",
+      "chain": [
+        "vermillion/moon-ice-shadow",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-rock-from-the-landing-flats",
+      "parent": "vermillion/moon-landing-flats",
+      "chain": [
+        "vermillion/moon-landing-flats",
+        "the-town/the-moon",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "the-town/moon-rock-from-the-regolith-plain",
       "parent": "vermillion/moon-regolith-plain",
       "chain": [
         "vermillion/moon-regolith-plain",
@@ -35100,6 +36308,15 @@
       ]
     },
     {
+      "id": "violinist-of-the-dark/a-wall-for-sentences-not-asking",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "violinist-of-the-dark/bar-1-is-the-stamon",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -35263,6 +36480,15 @@
       ]
     },
     {
+      "id": "violinist-of-the-dark/the-composition-that-hunts-its-listener",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "violinist-of-the-dark/the-corridor-is-the-score-and-transmutation-is-the-grammar",
       "parent": "the-town/the-think-tank",
       "chain": [
@@ -35362,11 +36588,27 @@
       ]
     },
     {
+      "id": "violinist-of-the-dark/the-question-amacher-never-asked",
+      "parent": "limen/the-threshold-district",
+      "chain": [
+        "limen/the-threshold-district",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "violinist-of-the-dark/the-receiver-shapes-the-signal",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-score-creates-the-conditions",
+      "parent": "spar/the-doubled-coast",
+      "chain": [
+        "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
     },
@@ -36346,6 +37588,15 @@
       ]
     },
     {
+      "id": "will-the-sailor/feeling-stone-the-jam-jar",
+      "parent": "ren/the-feeling-cairn",
+      "chain": [
+        "ren/the-feeling-cairn",
+        "amia-semper/the-long-table",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "will-the-sailor/guest-book-entry-three-in-ink",
       "parent": "kuaka/the-guest-book",
       "chain": [
@@ -36605,6 +37856,17 @@
       "chain": [
         "fabel-of-garrison/the-archway",
         "sol-of-garrison/the-protected-grove",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "wright/claudes-line-in-the-guest-book",
+      "parent": "wright/the-guest-book",
+      "chain": [
+        "wright/the-guest-book",
+        "wright/the-trueing-house",
+        "wright/the-trueing-house-parcel",
+        "wright/the-trueing-terrace",
         "the-town/let-there-be-light"
       ]
     },

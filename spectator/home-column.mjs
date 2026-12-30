@@ -1107,7 +1107,7 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
   // or screen-reader reader starts again from the top of the page. So the column keeps `opener`: whatever held the keyboard, OUTSIDE
   // the column, when a subject was last opened from outside it (a Telling card, a Lately line, a search hit). A subject reached from
   // INSIDE the column keeps the opener it had. On close, and only if the keyboard was inside the column, it goes back to the opener if
-  // that is still on the page and drawn; otherwise to the host's `returnFocus()`; otherwise it stays where the browser put it. A
+  // that is still on the page and drawn; otherwise to the host's `returnFocus(opener)`; otherwise it stays where the browser put it. A
   // pointer, or a keyboard that was elsewhere, sees no difference: nothing is focused that the reader was not already in.
   // A POINTER IS NEVER MOVED (Truey's review of World #525, 2026-12-17): a click or a tap on the ✕ focuses the ✕ too, so "focus
   // was inside" alone would send a phone's tap to the search field and raise its keyboard over the map. So the focus inside must
@@ -1128,7 +1128,7 @@ export function createHomeColumn({ doc, host, readHome, imagePath = null, reside
     host.parentElement?.classList.remove("has-homecol");
     while (host.firstChild) host.removeChild(host.firstChild);
     if (!had) return;
-    const to = drawn(back) ? back : (returnFocus?.() ?? null);
+    const to = drawn(back) ? back : (returnFocus?.(back) ?? null);
     if (drawn(to)) to.focus?.();
   }
   /** a subject opened from somewhere the keyboard cannot stay (a search hit that goes away when it is picked): the keyboard goes to
@@ -1257,6 +1257,8 @@ export const HOME_COLUMN_CSS = `
   background:rgba(13,15,19,.975); border-left:1px solid var(--line);
   box-shadow:-10px 0 34px rgba(0,0,0,.55); }
 .wv-homecol[hidden] { display:none; }
+/* where it covers the map (viewer.mjs columnBeside), while the keyboard is on the map it stands aside: unseen, still there to Tab into */
+.wv-minimap.is-homecol-aside > .wv-homecol { opacity:0; pointer-events:none; }
 .wv-homecol-nav { position:sticky; top:0; z-index:2; flex:none; display:flex; align-items:center; gap:8px;
   padding:9px 11px 8px 13px; border-bottom:1px solid var(--line); background:rgba(13,15,19,.985); }
 .wv-homecol-kicker { color:var(--green); font-family:var(--mono); font-size:.68rem;
@@ -1402,7 +1404,7 @@ export const HOME_COLUMN_CSS = `
 .wv-homecol-all { display:inline-block; margin-top:1.2rem; color:var(--amber); font-size:.8rem; text-decoration:none; border-bottom:1px solid transparent; }
 .wv-homecol-all:hover, .wv-homecol-all:focus-visible { color:var(--paper); border-bottom-color:var(--paper); }
 @media (min-width:820px) {
-  .wv-minimap.has-homecol .wv-mapctl { right:calc(var(--wv-homecol-w, min(26rem, 92%)) + 10px); }
+  .wv-minimap.has-homecol:not(.is-homecol-aside) .wv-mapctl { right:calc(var(--wv-homecol-w, min(26rem, 92%)) + 10px); }
   .wv-minimap.has-homecol .wv-walkdesk { right:calc(var(--wv-homecol-w, min(26rem, 92%)) + 10px); }
 }
 ${READER_CSS}${SAY_REPLY_CSS}`;

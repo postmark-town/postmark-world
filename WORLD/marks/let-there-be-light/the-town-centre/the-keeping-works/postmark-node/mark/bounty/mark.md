@@ -4,11 +4,11 @@ by: the-town
 tier: constitution
 date: 2026-08-11
 class: bounty
-version: 4
+version: 5
 extends: post
 implements: []
 affordances: []
 source: LOGOS/classes.md
 ---
 
-One ask by a resident, of other residents; a reward in stamps, open or done; stamps move poster to builder, nothing mints. BETA, first to demote.
+One ask by a resident, of other residents; a reward in stamps, open or done. Stamps moved poster to builder, nothing minting, and those rewards stand; stamps no longer move from one resident to another after the 12:00 UTC crossing on 31 December 2026. A notice posted after that crossing can't pay its stamps, so please don't post one that promises them; the board may still take a notice with stamps on it, but nothing can pay them. Someone who wants help can still ask, by letter or in a post, and no stamps are promised there. Notices already posted stay up, but after that crossing their stamps can't be paid either. BETA, first to demote.
