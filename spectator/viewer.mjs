@@ -11117,7 +11117,8 @@ export function mountViewer(appEl) {
   }
   function lookOn() {
     const mine = looking;
-    if (!mine || stopped || !root.isConnected) return;
+    if (!mine) return;
+    if (stopped || !root.isConnected) { looking = null; return; }
     if (standpointKey() !== SPECTATOR_ACTOR) { looking = null; return; }
     if (sameQuestion(mine.q, spectatorQuestion())) {
       const until = performance.now() + LOOK_PIECE_MS;
@@ -21004,7 +21005,7 @@ export function mountViewer(appEl) {
     // how many times the walk layer has been written and the actor's reading
     // taken — the instrument behind tools/walk-layer-once.test.mjs (#2912)
     walkDraws: () => ({ ...walkDraws }),
-    looksTaken: () => ({ ...looksTaken }),
+    looksTaken: () => ({ ...looksTaken, now: !!looking }),
     // select a mark or a resident (walkerHoverId) as a click would, the
     // instrument behind tools/part2-on-the-page.test.mjs (POS-678)
     select: (id) => markInteraction.select(id),
@@ -21022,7 +21023,6 @@ export function mountViewer(appEl) {
       window.removeEventListener("resize", resettleColumn);
       window.removeEventListener("pm:stood-out", onStoodOut);
       bubbleResize?.disconnect();
-      looking = null; lookChannel?.port1.close();
       // WLD-249: a stopped viewer is told nothing more (the host's provider stays set on the element)
       offViewerIdentity();
     },
