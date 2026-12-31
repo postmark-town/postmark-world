@@ -12454,6 +12454,19 @@ export function mountViewer(appEl) {
       Object.assign(view, { y: cy - h / 2, h });
       applyView();
     };
+    // THE LIST BENEATH TAKES HEIGHT, NEVER GROUND (POS-2116; Bevel: "preserve today's wider opening coverage"). The residents by mail are listed
+    // under the map and make its pane shorter. The map used to be left in the old pane's shape, or not, as the list or the map came first, and a phone
+    // that lost that race opened with whole regions cut off at its sides. Now the view widens by what the list took, and narrows again by what it gives
+    // back, so it covers the same ground whichever comes first. `px`: how much taller the list has become.
+    mapCtx.listGrew = (px) => {
+      const pane = boxEl.getBoundingClientRect();
+      if (!px || !pane.width || !pane.height) return;
+      if (zoomOutLimit > 1) {
+        const cx = view.x + view.w / 2, w = Math.min(outerViewWidth(), view.w * (pane.height + px) / pane.height);
+        Object.assign(view, { x: cx - w / 2, w });
+      }
+      mapCtx.refit();   // the height from the pane, about the same middle
+    };
     // a hand on the camera breaks the follow snap — silently, keeping the view
     // where the hand put it (fit is the only thing that zooms you back out)
     const breakFollow = () => { if (mapCtx.follow) { mapCtx.follow = false; $(root, ".wv-map-follow")?.classList.remove("on"); } };
@@ -12989,6 +13002,7 @@ export function mountViewer(appEl) {
     // shape the opening view to the pane the way every later change does, so the
     // first toggle is not also the first correction
     mapCtx.refit();
+    mapCtx.listGrew($(root, ".wv-bymail")?.offsetHeight ?? 0);   // the list was there first
     if (lastRadial) drawOverlay(lastRadial);
     // the conversations layer is on by default (POS-779), so it loads with the map, not on a first click
     syncDisplayControls();   // the speech bubbles' switch (in the Filters panel since CORE-147) follows the layer, remembered or default
@@ -14194,9 +14208,7 @@ export function mountViewer(appEl) {
     const tall = box.offsetHeight;
     list.innerHTML = byMailHTML(walkState.byMail, { nameOf: (h) => faceOf(h).name });
     box.hidden = walkState.byMail.length === 0;
-    // the list takes its room from the map's pane: the map takes the pane's new shape (refit: "the same pane always yields the same view"). It was left
-    // in the old one, bars at its sides, until a window was resized, or not, as the list or the map came first (POS-2116)
-    if (box.offsetHeight !== tall) mapCtx?.refit?.();
+    mapCtx?.listGrew?.(box.offsetHeight - tall);
   }
   // The same update that accepts a town answer takes its list: a resident with a real row is out of it from that moment.
   function takeByMail(townRows) {
