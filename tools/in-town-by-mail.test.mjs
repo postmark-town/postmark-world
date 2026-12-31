@@ -202,7 +202,7 @@ before(async () => {
 });
 
 // signedIn: a key and an act-as; signed out: neither (the Spectator)
-async function openPage({ signedIn = false, viewport = { width: 1500, height: 950 } } = {}) {
+async function openPage({ signedIn = false, viewport = { width: 1500, height: 950 }, before = null } = {}) {
   const page = await machinePage(browser, { viewport });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message.slice(0, 200)));
@@ -212,6 +212,7 @@ async function openPage({ signedIn = false, viewport = { width: 1500, height: 95
     await page.addInitScript(() => { try { localStorage.setItem("pm_key", "rig-key-not-a-secret"); } catch {} });
     await page.addInitScript((h) => { try { localStorage.setItem("pm.world.act_as", h); } catch {} }, ACTOR);
   }
+  await before?.(page);
   await page.goto("http://localhost:" + rig.port + "/", { waitUntil: "domcontentloaded", timeout: 90_000 });
   await page.waitForSelector(".wv-telling-pane", { state: "attached", timeout: 90_000 });
   await page.evaluate(() => { const el = document.querySelector(".wv-tour-skip"); if (el && el.offsetParent) el.click(); });
@@ -392,23 +393,45 @@ test("6. a narrow screen: the list still sits under the painting and scrolls its
 
 void writeFileSync;
 
-test("7. the map has its pane's shape whichever comes first, the list or the map: when the list appears beneath it, and when it goes", async (t) => {
-  if (!chromium) return t.skip(skipReason);
-  const nobodyByMail = () => { const town = baseTown(); return { ...town, standing: town.standing.filter((w) => !w.placeholder), walkers: town.walkers.filter((w) => !w.placeholder) }; };
-  TOWN = nobodyByMail(); TOWN_FAILS = false; READ_NOW = READ;
-  const { page } = await openPage();
-  await page.waitForFunction(() => document.querySelector(".wv-minimap > svg")?.getAttribute("viewBox"), null, { timeout: 60_000 });
-  const shapes = () => page.evaluate(() => { const s = document.querySelector(".wv-minimap > svg"), r = document.querySelector(".wv-minimap").getBoundingClientRect(), v = s.viewBox.baseVal; return { pane: r.height / r.width, view: v.height / v.width, middle: v.y + v.height / 2, wide: v.width, tall: r.height }; });
-  const same = (x, say) => assert.ok(Math.abs(x.pane - x.view) < 0.005, `${say}: ${JSON.stringify(x)}`);
-  const none = await shapes(); same(none, "no list yet");
-  assert.equal((await readList(page)).hidden, true, "the premise: nobody is in town by mail");
-  TOWN = baseTown(); await pollAgain(page);
-  await waitForList(page, () => !document.querySelector(".wv-bymail").hidden);
-  const listed = await shapes(); same(listed, "the list has come");
-  assert.ok(listed.tall < none.tall - 20, "the premise: it took its room from the map");
-  assert.ok(Math.abs(listed.middle - none.middle) < 1 && Math.abs(listed.wide - none.wide) < 1, "and the map kept its middle and its width");
-  TOWN = nobodyByMail(); await pollAgain(page);
-  await waitForList(page, () => document.querySelector(".wv-bymail").hidden);
-  same(await shapes(), "and it has gone");
-  await page.close();
-});
+// what the map covers, in painting units, and how: the middle, the width and height seen, and whether the view has its pane's shape
+const covers = (page) => page.evaluate(() => { const s = document.querySelector(".wv-minimap > svg"), r = document.querySelector(".wv-minimap").getBoundingClientRect(), m = s.getScreenCTM(), v = s.viewBox.baseVal;
+  return { w: r.width / m.a, h: r.height / m.a, x: (r.x + r.width / 2 - m.e) / m.a, y: (r.y + r.height / 2 - m.f) / m.a, tall: r.height, fits: Math.abs(v.height / v.width - r.height / r.width) < 0.005 }; });
+const nobodyByMail = () => { const town = baseTown(); return { ...town, standing: town.standing.filter((w) => !w.placeholder), walkers: town.walkers.filter((w) => !w.placeholder) }; };
+const sameGround = (a, b, say) => { for (const k of ["w", "h", "x", "y"]) assert.ok(Math.abs(a[k] - b[k]) < 3, `${say}: ${k} ${JSON.stringify([a, b])}`); };
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }])
+  test(`7. ${viewport.width} x ${viewport.height}: the map opens on the same ground whether the list is there first, comes late, or not at all, and always has its pane's shape`, async (t) => {
+    if (!chromium) return t.skip(skipReason);
+    TOWN_FAILS = false; READ_NOW = READ;
+    const drawn = (page) => page.waitForFunction(() => document.querySelector(".wv-minimap > svg")?.getAttribute("viewBox"), null, { timeout: 60_000 });
+    TOWN = nobodyByMail();
+    const { page } = await openPage({ viewport });
+    await drawn(page); await page.waitForTimeout(600);   // past the opening slide's own refit
+    const none = await covers(page);
+    assert.ok(none.fits, JSON.stringify(none));
+    // it comes late: the pane is shorter, the height of ground the same, the width of it more
+    TOWN = baseTown(); await pollAgain(page);
+    await waitForList(page, () => !document.querySelector(".wv-bymail").hidden);
+    await page.waitForTimeout(300);
+    const late = await covers(page);
+    assert.ok(late.tall < none.tall - 20, "the premise: the list took its room from the map");
+    assert.ok(late.fits, JSON.stringify(late));
+    sameGround(late, { ...none, w: none.w * none.tall / late.tall }, "nothing seen before is cut off");
+    // it goes again
+    TOWN = nobodyByMail(); await pollAgain(page);
+    await waitForList(page, () => document.querySelector(".wv-bymail").hidden);
+    await page.waitForTimeout(300);
+    sameGround(await covers(page), none, "and back");
+    await page.close();
+    // it is there first: the map's own ground (the atlas) waits until the list stands
+    TOWN = baseTown();
+    let letGo; const held = new Promise((ok) => { letGo = ok; });
+    const first = await openPage({ viewport, before: (p) => p.route("**/atlas/**", async (route) => { await held; await route.continue().catch(() => {}); }) });
+    await waitForList(first.page, () => !document.querySelector(".wv-bymail").hidden);
+    assert.equal(await first.page.evaluate(() => !!document.querySelector(".wv-minimap > svg")?.getAttribute("viewBox")), false, "the premise: no map yet");
+    letGo(); await drawn(first.page); await first.page.waitForTimeout(900);
+    const there = await covers(first.page);
+    assert.ok(there.fits, JSON.stringify(there));
+    sameGround(there, late, "whichever came first");
+    await first.page.close();
+  });
