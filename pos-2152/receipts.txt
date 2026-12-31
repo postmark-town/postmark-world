@@ -1,0 +1,11 @@
+POS-2152 pictures by tools/say-reply-route.test.mjs (tests 8 and 9; POS1602_SHOTS) on the real viewer served by spectator/server.mjs, the invented office stub, WORLD/world-state.json of the tree.
+before/: base 08c0487c703164eaf66a65d8751a71bae398f775, the same test file (from 6c36b252) copied in untracked; its assertions then fail, after the pictures.
+after/: 6c36b252ee55184acf5f08833bd06acfc6b1fc0e, the whole file 14/14.
+== before
+# POS2152-TIMING {"device":"1440","ms":[118,98,94,93,98],"median":98}
+# POS2152-RECEIPT {"device":"1440","human":{"words":"Speaking beside Rig Actor, in Cave Interior","voice":"human","choices":["yourself","as Rig Actor"],"seen":{"choices":true,"words":true,"send":true},"wordsInside":true},"resident":{"words":null,"voice":"resident","choices":["yourself","as Rig Actor"],"seen":{"choices":true,"words":false,"send":true},"wordsInside":true}}
+# POS2152-RECEIPT {"device":"390","human":{"words":"Speaking beside Rig Actor, in Cave Interior","voice":"human","choices":["yourself","as Rig Actor"],"seen":{"choices":true,"words":true,"send":true},"wordsInside":true},"resident":{"words":null,"voice":"resident","choices":["yourself","as Rig Actor"],"seen":{"choices":true,"words":false,"send":true},"wordsInside":true}}
+== after
+# POS2152-TIMING {"device":"1440","ms":[93,92,99,94,90],"median":93}
+# POS2152-RECEIPT {"device":"1440","human":{"words":"Speaking as yourself, beside Rig Actor, in Cave Interior","voice":"human","choices":["yourself","as Rig Actor"],"seen":{"choices":true,"words":true,"send":true},"wordsInside":true},"resident":{"words":"Speaking as Rig Actor","voice":"resident","choices":["yourself","as Rig Actor"],"seen":{"choices":true,"words":true,"send":true},"wordsInside":true}}
+# POS2152-RECEIPT {"device":"390","human":{"words":"Speaking as yourself, beside Rig Actor, in Cave Interior","voice":"human","choices":["yourself","as Rig Actor"],"seen":{"choices":true,"words":true,"send":true},"wordsInside":true},"resident":{"words":"Speaking as Rig Actor","voice":"resident","choices":["yourself","as Rig Actor"],"seen":{"choices":true,"words":true,"send":true},"wordsInside":true}}
