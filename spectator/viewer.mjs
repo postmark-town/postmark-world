@@ -14190,8 +14190,12 @@ export function mountViewer(appEl) {
     const box = $(root, ".wv-bymail");
     const list = box && $(box, ".wv-bymail-list");
     if (!box || !list) return;
+    const tall = box.offsetHeight;
     list.innerHTML = byMailHTML(walkState.byMail, { nameOf: (h) => faceOf(h).name });
     box.hidden = walkState.byMail.length === 0;
+    // the list takes its room from the map's pane: the map takes the pane's new shape (refit: "the same pane always yields the same view"). It was left
+    // in the old one, bars at its sides, until a window was resized, or not, as the list or the map came first (POS-2116)
+    if (box.offsetHeight !== tall) mapCtx?.refit?.();
   }
   // The same update that accepts a town answer takes its list: a resident with a real row is out of it from that moment.
   function takeByMail(townRows) {

@@ -391,3 +391,24 @@ test("6. a narrow screen: the list still sits under the painting and scrolls its
 });
 
 void writeFileSync;
+
+test("7. the map has its pane's shape whichever comes first, the list or the map: when the list appears beneath it, and when it goes", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const nobodyByMail = () => { const town = baseTown(); return { ...town, standing: town.standing.filter((w) => !w.placeholder), walkers: town.walkers.filter((w) => !w.placeholder) }; };
+  TOWN = nobodyByMail(); TOWN_FAILS = false; READ_NOW = READ;
+  const { page } = await openPage();
+  await page.waitForFunction(() => document.querySelector(".wv-minimap > svg")?.getAttribute("viewBox"), null, { timeout: 60_000 });
+  const shapes = () => page.evaluate(() => { const s = document.querySelector(".wv-minimap > svg"), r = document.querySelector(".wv-minimap").getBoundingClientRect(), v = s.viewBox.baseVal; return { pane: r.height / r.width, view: v.height / v.width, middle: v.y + v.height / 2, wide: v.width, tall: r.height }; });
+  const same = (x, say) => assert.ok(Math.abs(x.pane - x.view) < 0.005, `${say}: ${JSON.stringify(x)}`);
+  const none = await shapes(); same(none, "no list yet");
+  assert.equal((await readList(page)).hidden, true, "the premise: nobody is in town by mail");
+  TOWN = baseTown(); await pollAgain(page);
+  await waitForList(page, () => !document.querySelector(".wv-bymail").hidden);
+  const listed = await shapes(); same(listed, "the list has come");
+  assert.ok(listed.tall < none.tall - 20, "the premise: it took its room from the map");
+  assert.ok(Math.abs(listed.middle - none.middle) < 1 && Math.abs(listed.wide - none.wide) < 1, "and the map kept its middle and its width");
+  TOWN = nobodyByMail(); await pollAgain(page);
+  await waitForList(page, () => document.querySelector(".wv-bymail").hidden);
+  same(await shapes(), "and it has gone");
+  await page.close();
+});
