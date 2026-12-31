@@ -886,6 +886,26 @@ export function lodScore({ extentM, distM, weight = 0, dials = DIALS, dimming = 
   return angular * stamp * dimming;
 }
 
+// THE ONE SIGHT LINE A LOOK TAKES TO A MARK: fieldOfView's, and sightLinesAhead's, so the two can never ask for different rays.
+function sightLineTo(observer, mk, to, heightfield, dials) {
+  return lineOfSight({ from: observer, to, heightfield, eyeH: dials.eye_height_m, targetTopM: markTop(mk, dials), step: dials.los_step_m, clearanceM: dials.los_clearance_m });
+}
+/**
+ * THE SIGHT LINES OF A LOOK, AHEAD OF IT, ONE AT A TIME (POS-2116). Nearly all of a look's cost is the ground under its rays, and a ray traced once
+ * over a field this engine built is kept (§ SIGHT REUSE). So a caller that must not stand still, the World page, walks this between its other
+ * work, a line at each `next()`, and then takes the ordinary look, which finds its rays traced. IT ANSWERS NOTHING: what is seen, ranked and told is
+ * fieldOfView's alone, and a line this misses, or traces for nothing, changes no answer. A field whose rays are not kept has none to trace ahead.
+ */
+export function* sightLinesAhead(observer, world, { dials = DIALS } = {}) {
+  if (!SIGHT_REUSE.has(world?.heightfield)) return;
+  for (const mk of world.marks) {
+    if (!mk.at || mk.far || markExtent(mk) >= dials.world_scale_extent_m) continue;
+    if (Math.hypot(mk.at.x - observer.x, mk.at.y - observer.y) > dials.max_sight_m) continue;
+    sightLineTo(observer, mk, mk.at, world.heightfield, dials);
+    yield;
+  }
+}
+
 // ───────────────────────── 2+4. FIELD OF VIEW + radial serialize ────────────
 // observer: { x, y, name? }
 // world:    { marks, terrain, heightfield, light, fogCeilingM } — marks are the
@@ -1011,7 +1031,7 @@ export function fieldOfView(observer, world, { crossing = 0, budget = DIALS.cont
 
     // terrain occlusion (the FOV over the heightfield) — every lean honored from
     // `dials` so a dev-pane override changes the sightline too, not just the ranking
-    const los = lineOfSight({ from: observer, to: seenAt, heightfield, eyeH: dials.eye_height_m, targetTopM: markTop(mk, dials), step: dials.los_step_m, clearanceM: dials.los_clearance_m });
+    const los = sightLineTo(observer, mk, seenAt, heightfield, dials);
 
     const score = lodScore({ extentM, distM, weight: mk.weight, dials, dimming: rankDimming });
     bareScore.set(mk.id, lodScore({ extentM, distM, weight: 0, dials, dimming: rankDimming }));
