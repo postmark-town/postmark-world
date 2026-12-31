@@ -26,7 +26,7 @@ import { openYourEyes, investigate, containmentChain, mistsSentence, veilSentenc
 import { ringRoomOf, ringRoomOutline } from "../tools/portals.mjs"; // a creature's ring stops at its room's walls (WLD-25)
 import { isDoorMark } from "../tools/door-law.mjs"; // a door keeps its own map marker, by its class (WLD-253)
 import { assembleWorld } from "../tools/world-build.mjs";
-import { DIALS, bearingDeg, quantizeBearing, mistsAt, mistsHere, mistsRoad } from "../tools/world-engine.mjs";
+import { DIALS, bearingDeg, quantizeBearing, mistsAt, mistsHere, mistsRoad, sightLinesAhead } from "../tools/world-engine.mjs";
 import { marksContain, pointInPolygon, pointInRect, polygonBBox, polygonOf, rect } from "../tools/geometry.mjs"; // read-only: home color + point-destination labels
 import { propertyOf, propertyValue } from "../tools/class-properties.mjs"; // a class's properties, up extends (LOGOS v2 part 2); a property's value as the record writes it
 import { markStanding } from "../tools/mark-standing.mjs"; // the ONE standing rule: in a parcel's directory → home
@@ -11141,14 +11141,72 @@ export function mountViewer(appEl) {
   // opens itself take the same stack (enterStackOf), or the page would draw a
   // narrower world than the office answers for the same reader.
   let eyesMemo = null;
+  const looksTaken = { inPieces: 0, whole: 0 };   // looks begun in pieces, and looks taken at one go: the instrument behind tools/look-in-pieces.test.mjs
+  function eyesQuestion(standpoint, name, entered) {
+    return { worldState: data.worldState, skeleton: data.skeleton, crossing: state.crossing, dials: state.dials, x: standpoint.x, y: standpoint.y, name, entered: entered.join("\n") };
+  }
+  const sameQuestion = (a, b) => !!a && !!b && Object.keys(a).every((k) => a[k] === b[k]);
   function eyesAt(standpoint, name, key) {
     const entered = enterStackOf(key);
-    const q = { worldState: data.worldState, skeleton: data.skeleton, crossing: state.crossing, dials: state.dials, x: standpoint.x, y: standpoint.y, name, entered: entered.join("\n") };
-    const m = eyesMemo;
-    if (m && Object.keys(q).every((k) => m.q[k] === q[k])) return m.e;
-    const e = openYourEyes({ x: standpoint.x, y: standpoint.y, name }, world, { crossing: state.crossing, dials: state.dials, budget: state.dials.context_budget, entered });
+    const q = eyesQuestion(standpoint, name, entered);
+    if (sameQuestion(q, eyesMemo?.q)) return eyesMemo.e;
+    // (the page may have put the same fold together again since a look in pieces began: the look ends on the world whose rays it traced)
+    const opened = (world) => openYourEyes({ x: standpoint.x, y: standpoint.y, name }, world, { crossing: state.crossing, dials: state.dials, budget: state.dials.context_budget, entered });
+    const traced = !!looking?.last && sameQuestion(q, looking.q);
+    if (!traced) looksTaken.whole += 1;
+    const e = opened(sameQuestion(q, looking?.q) ? looking.world : world);
     eyesMemo = { q, e };
+    looking = null;
     return e;
+  }
+  // ── A LOOK NOBODY HAS OPENED IS TAKEN IN PIECES (POS-2116, POS-2107) ─────
+  //
+  // With the Telling folded, as a visitor finds it, the look still decides which dozen marks around the standpoint are drawn and which ground
+  // answers a pointer. Taken whole it stood in front of the map and of the column just asked for: seconds on an ordinary laptop. So the map
+  // and the column come first, the look's sight lines are traced a few milliseconds at a time (sightLinesAhead), and then the ordinary look is taken,
+  // whose rays are ready by then. Until it lands the page holds LOOKING: no told mark, no old dot, no old ground, and the pane says it is looking.
+  //
+  // Whatever makes it another question ends it: the World, the crossing, the dials, the standpoint, what is entered, or a resident chosen. The
+  // question is compared before every piece, so an answer is never drawn on a frame it was not asked for.
+  const LOOKING = Object.freeze({ within: Object.freeze([]), byBearing: Object.freeze({}), observer: Object.freeze({}), counts: Object.freeze({}) });
+  const LOOK_PIECE_MS = 8, LOOK_PIECE_LINES = 60;   // the lines, for a clock that stands still within a task
+  let looking = null;      // { q, key, world, lines, last } while one is being taken; `last` on its last step, the look itself
+  let lookChannel = null, lookIsDue = false;
+  // the next piece, after whatever the browser has waiting: a message is not held back the way a timer is
+  function lookSoon() {
+    if (lookIsDue) return;
+    lookIsDue = true;
+    if (!lookChannel) { lookChannel = new MessageChannel(); lookChannel.port1.onmessage = () => { lookIsDue = false; lookOn(); }; }
+    lookChannel.port2.postMessage(0);
+  }
+  const spectatorQuestion = () => { const at = { x: state.cam.x, y: state.cam.y }; return eyesQuestion(at, observerNameFor(SPECTATOR_ACTOR, at), enterStackOf(SPECTATOR_ACTOR)); };
+  /** Whether this look is taken in pieces, begun here if it is not under way: a spectator's, with the Telling folded, not yet known. */
+  function lookInPieces(standpoint, name, key) {
+    if (key !== SPECTATOR_ACTOR || !state.paintingOnly || looking?.last) return false;
+    const q = eyesQuestion(standpoint, name, enterStackOf(key));
+    if (sameQuestion(q, eyesMemo?.q)) return false;
+    if (!looking) {   // (one under way for another question is dropped at its next piece, and the redraw begins this one)
+      looksTaken.inPieces += 1;
+      looking = { q, world, lines: sightLinesAhead({ x: standpoint.x, y: standpoint.y }, world, { dials: state.dials }), last: false };
+      lookSoon();
+    }
+    return true;
+  }
+  function lookOn() {
+    const mine = looking;
+    if (!mine || stopped || !root.isConnected) return;
+    if (standpointKey() !== SPECTATOR_ACTOR) { looking = null; return; }
+    if (sameQuestion(mine.q, spectatorQuestion())) {
+      const until = performance.now() + LOOK_PIECE_MS;
+      for (let n = 0; n < LOOK_PIECE_LINES && performance.now() < until; n += 1) {
+        if (mine.lines.next().done) { mine.last = true; break; }
+      }
+      if (!mine.last) { lookSoon(); return; }
+    } else looking = null;   // asked of another moment: the redraw asks again, of this one
+    const y = window.scrollY;
+    if (state.view === "telling") renderTelling();
+    window.scrollTo(0, y);
+    if (looking === mine) looking = null;
   }
   function composeTelling(box, standpoint, key) {
     const hasIdentity = identityResolved();
@@ -11241,6 +11299,10 @@ export function mountViewer(appEl) {
         box.innerHTML = chips + `<div class="wv-quiet">opening your eyes…</div>`;
       }
       return null;
+    }
+    if (lookInPieces(standpoint, name, key)) {
+      box.innerHTML = chips + `<div class="wv-quiet">opening your eyes…</div>`;
+      return LOOKING;
     }
     const e = eyesAt(standpoint, name, key);
     // the display selection takes the non-matches out of the one radial both the list and the painting are built from (the memoised read is not touched)
@@ -20947,6 +21009,7 @@ export function mountViewer(appEl) {
     // how many times the walk layer has been written and the actor's reading
     // taken — the instrument behind tools/walk-layer-once.test.mjs (#2912)
     walkDraws: () => ({ ...walkDraws }),
+    looksTaken: () => ({ ...looksTaken }),
     // select a mark or a resident (walkerHoverId) as a click would, the
     // instrument behind tools/part2-on-the-page.test.mjs (POS-678)
     select: (id) => markInteraction.select(id),
@@ -20963,6 +21026,7 @@ export function mountViewer(appEl) {
       window.removeEventListener("resize", onViewerResize);
       window.removeEventListener("pm:stood-out", onStoodOut);
       bubbleResize?.disconnect();
+      looking = null; lookChannel?.port1.close();
       // WLD-249: a stopped viewer is told nothing more (the host's provider stays set on the element)
       offViewerIdentity();
     },
