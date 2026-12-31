@@ -11219,7 +11219,7 @@ export function mountViewer(appEl) {
     if (key !== SPECTATOR_ACTOR || !state.paintingOnly || looking?.last) return false;
     const q = eyesQuestion(standpoint, name, enterStackOf(key));
     if (sameQuestion(q, eyesMemo?.q)) return false;
-    if (!looking) {   // (one under way for another question is dropped at its next piece, and the redraw begins this one)
+    if (!sameQuestion(q, looking?.q)) {   // one under way for another question ends here
       looksTaken.inPieces += 1;
       looking = { q, world, lines: sightLinesAhead({ x: standpoint.x, y: standpoint.y }, world, { dials: state.dials }), last: false };
       lookSoon();
@@ -11240,7 +11240,7 @@ export function mountViewer(appEl) {
     } else looking = null;   // asked of another moment: the redraw asks again, of this one
     const y = window.scrollY;
     if (state.view === "telling") renderTelling();
-    window.scrollTo(0, y);
+    if (window.scrollY !== y) window.scrollTo(0, y);   // only if the redraw moved the page: a set scroll stops a finger's
     if (looking === mine) looking = null;
   }
   function composeTelling(box, standpoint, key) {
