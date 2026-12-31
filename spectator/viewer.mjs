@@ -51,6 +51,7 @@ import { creatureSilhouette, roomInMists, bakeRoomSurround, MISTS_PAINT, bakeShe
 // so the one thing that module may never do is parse a string as HTML — see its
 // header, and tools/home-column.test.mjs, which proves it cannot.
 import { createHomeColumn, speakerFaceEl, homeHandleForParcel, isParcelMark, HOME_COLUMN_CSS } from "./home-column.mjs";
+import { speakerIdentity } from "./circle-reader.mjs";   // a host's whole speaker identity, made safe (WLD-248), for the SAY sheet's voice line (POS-2152)
 // WLD-249: the host's whole speaker identity, per viewer: the shell's one-argument mount cannot take it as an option, so a host sets it here (before the
 // mount or after it), and the open column relabels in place. Exported from this module, the shell's public one.
 import { setViewerIdentityForSpeaker, viewerIdentityFor, onViewerIdentity } from "./viewer-identity.mjs";
@@ -894,27 +895,32 @@ export function sayEnvelope({ voice = SAY_VOICE.HUMAN, text = "", replyTo = null
  */
 export function shoulderWords({ name = "", place = null, atOrigin = false } = {}) {
   const who = String(name ?? "").trim();
-  return who ? `Speaking ${besidePhrase(who, place, atOrigin)}` : "";
+  return who ? `Speaking beside ${who}${placePhrase(place, atOrigin)}` : "";
 }
-/** "beside Kogane, in the Swallets": the shoulder and its place, in the office's place words, as shoulderWords and voiceWords both say them. PURE. */
-function besidePhrase(who, place, atOrigin) {
-  if (atOrigin) return `beside ${who}, at the Origin`;
+/** ", in the Swallets": where the shoulder stands, in the office's place words, as shoulderWords and voiceParts both say it; "" while unknown. PURE. */
+function placePhrase(place, atOrigin) {
+  if (atOrigin) return ", at the Origin";
   const where = String(place ?? "").trim();
-  if (!where) return `beside ${who}`;
-  const worded = /^(near|aboard) /.test(where) ? where : where === "open ground" ? "on open ground" : `in ${where}`;
-  return `beside ${who}, ${worded}`;
+  if (!where) return "";
+  return `, ${/^(near|aboard) /.test(where) ? where : where === "open ground" ? "on open ground" : `in ${where}`}`;
 }
 /**
  * WHO WILL SPEAK, said in the SAY sheet before anything is sent (POS-2152). The Act As row chooses the resident; it does not choose the voice, which is
  * the sheet's own choice, "yourself" by default. A first-time reader with Act As set to a resident took that resident to be the speaker, so the sheet's
  * line names the voice itself: "Speaking as yourself, beside Kogane, in the Swallets" (the signed-in human, beside the chosen resident, where the office
- * says they stand), or "Speaking as Kogane" for the resident's own voice. The same voice sayEnvelope sends: `name` is the shoulder for "yourself" and the
- * Act-As resident for their own voice. PURE.
+ * says they stand), or "Speaking as Kogane" for the resident's own voice. The same voice sayEnvelope sends: the resident is the shoulder for "yourself"
+ * and the Act-As resident for their own voice. The words around the resident, so the sheet can put the resident there in the page's own form (a host's
+ * whole identity, or the World page's face and name): `before` + the resident + `after`. PURE.
  */
+export function voiceParts({ voice = SAY_VOICE.HUMAN, place = null, atOrigin = false } = {}) {
+  return voice === SAY_VOICE.HUMAN ? { before: "Speaking as yourself, beside ", after: placePhrase(place, atOrigin) } : { before: "Speaking as ", after: "" };
+}
+/** The same line as plain words, with the resident named: "Speaking as yourself, beside Kogane, in the Swallets" · "Speaking as Kogane". PURE. */
 export function voiceWords({ voice = SAY_VOICE.HUMAN, name = "", place = null, atOrigin = false } = {}) {
   const who = String(name ?? "").trim();
   if (!who) return "";
-  return voice === SAY_VOICE.HUMAN ? `Speaking as yourself, ${besidePhrase(who, place, atOrigin)}` : `Speaking as ${who}`;
+  const { before, after } = voiceParts({ voice, place, atOrigin });
+  return before + who + after;
 }
 /** Point 7: the office stood the voice at the Origin, {0,0} where the ferry lands (a listen's `where`). PURE. */
 export const atTheOrigin = (where) => Number(where?.x) === 0 && Number(where?.y) === 0 && where?.x !== undefined && where?.y !== undefined;
@@ -16757,7 +16763,12 @@ export function mountViewer(appEl) {
   });
   // WLD-249: when this viewer's host sets (or sets again, or clears) its speaker identity, the open conversation's labels are drawn again in place
   // (the column's speakers row, plain lines and its reader's bylines): no remount, no read, the camera and selection untouched
-  const offViewerIdentity = onViewerIdentity(appEl, () => { if (!stopped) homeColumn.refreshIdentities(); });
+  const offViewerIdentity = onViewerIdentity(appEl, () => {
+    if (stopped) return;
+    homeColumn.refreshIdentities();
+    const sheet = root.querySelector(".wv-say-sheet");   // POS-2152: the SAY sheet's voice line names its resident in the host's form too; redrawn, nothing read
+    if (sheet) drawSayLine(sheet);
+  });
   // What the column would show for this selection, or null if this selection is
   // not a parcel. The home sited on the ground supplies the title and the lead
   // picture — the same two the map's own home card already draws from it — and
@@ -20128,8 +20139,42 @@ export function mountViewer(appEl) {
   let sayVoice = SAY_VOICE.HUMAN;
   let sayBeside = null;
   let shoulderAsk = 0;                 // a later ask supersedes an earlier answer
+  let sayRead = null;                  // POS-2152: the office's answer about where the shoulder stands, { beside, here, at, defect }, or null until it lands
   const myResidents = () => (state.whoami?.handles ?? []).map(String);
   const residentName = (h) => faceOf(h).name || h;
+  /**
+   * POS-2152: the sheet's line saying who will speak, drawn from the sheet's own state and READING NOTHING, so a host's identity that changes later
+   * redraws it in place. The resident is named as every speaker on this page is: the host's whole identity when it set one (WLD-249: picture, name and
+   * page, in the site's one form), otherwise the World page's own face and name. One face either way: a host identity carries its own picture.
+   */
+  function drawSayLine(sheet) {
+    const shoulder = sheet ? $(sheet, ".wv-say-shoulder") : null;
+    if (!shoulder) return;
+    const human = sayVoice === SAY_VOICE.HUMAN, handle = human ? sayBeside : state.handle;
+    const old = [...shoulder.querySelectorAll(":scope > .wv-say-line-face, :scope > .wv-say-shoulder-words")];
+    const hadFocus = old.some((n) => n.contains(document.activeElement));
+    old.forEach((n) => n.remove());
+    shoulder.hidden = !handle;
+    if (!handle) return;
+    const read = human && sayRead?.beside === handle ? sayRead : null;
+    const { before, after } = voiceParts({ voice: sayVoice, place: read?.here ?? null, atOrigin: atTheOrigin(read?.at) });
+    const tail = read?.defect ? ` — ${read.defect}` : after;   // a refused read claims no place, and the voice is still said
+    const words = document.createElement("span");
+    words.className = "wv-say-shoulder-words";
+    const identity = speakerIdentity(identityForSpeaker, handle);
+    if (identity) {
+      words.append(before, identity, tail);
+      shoulder.prepend(words);
+    } else {
+      const f = faceOf(handle);
+      const face = speakerFaceEl(document, { name: f.name, monogram: f.monogram, color: f.color, picture: f.avatar ?? null }, (u) => markImagePath({ image: u }));
+      face.classList.add("wv-say-line-face");
+      words.textContent = before + residentName(handle) + tail;
+      shoulder.prepend(face, words);
+    }
+    // a reader on the resident's link keeps the keyboard through a redraw (a place that lands, a host identity that changes)
+    if (hadFocus) words.querySelector("a[href], button, [tabindex]:not([tabindex='-1'])")?.focus();
+  }
   /** the voice choice and, for "yourself", the shoulder line with its face and switch: drawn from the sheet's state, its words as text, never markup */
   function renderSayVoice(sheet) {
     if (!sheet) return;
@@ -20157,19 +20202,12 @@ export function mountViewer(appEl) {
     const human = sayVoice === SAY_VOICE.HUMAN;
     const text = $(sheet, ".wv-say-text");
     if (text) text.placeholder = human ? "say something beside them…" : "say something where you stand…";
-    // POS-2152: the line says who will speak in either voice, with that face: yourself beside the chosen resident, or the Act-As resident's own voice
+    // POS-2152: the line says who will speak in either voice: yourself beside the chosen resident, or the Act-As resident's own voice (drawSayLine)
     while (shoulder.firstChild) shoulder.removeChild(shoulder.firstChild);
-    const face = human ? sayBeside : state.handle;
-    shoulder.hidden = !face;
+    sayRead = null;                    // the place is asked again below, never carried from another shoulder
     if (!human) $(sheet, ".wv-say-roomnote")?.setAttribute("hidden", "");
-    if (!face) return;
-    const f = faceOf(face);
-    shoulder.appendChild(speakerFaceEl(document, { name: f.name, monogram: f.monogram, color: f.color, picture: f.avatar ?? null }, (u) => markImagePath({ image: u })));
-    const words = document.createElement("span");
-    words.className = "wv-say-shoulder-words";
-    words.textContent = voiceWords({ voice: sayVoice, name: residentName(face) });   // the place follows from the office's read (askShoulder), never guessed here
-    shoulder.appendChild(words);
-    if (!human) return;
+    drawSayLine(sheet);
+    if (!human || !sayBeside) return;
     if (myResidents().length > 1) {
       const pick = document.createElement("select");
       pick.className = "wv-say-shoulder-pick";
@@ -20202,14 +20240,12 @@ export function mountViewer(appEl) {
       if (!r.ok && read && !read.error) read = { error: "bounce", defect: `the office answered ${r.status}` };
     } catch { read = null; }
     if (mine !== shoulderAsk || !sheet.isConnected || sayVoice !== SAY_VOICE.HUMAN || sayBeside !== beside) return;
-    const words = $(sheet, ".wv-say-shoulder-words");
     const refused = !read || read.error || read.defect;
-    if (words) {
-      // the voice is said whatever the read answers (POS-2152): a refusal names no place, and a place never takes the speaker's words away
-      words.textContent = refused
-        ? `${voiceWords({ name: residentName(beside) })} — ${String(read?.defect ?? "the office could not say where")}`   // no place claimed
-        : voiceWords({ name: residentName(beside), place: read.you?.here ?? null, atOrigin: atTheOrigin(read.you?.at) });
-    }
+    // the voice is said whatever the read answers (POS-2152): a refusal names no place, and a place never takes the speaker's words away
+    sayRead = refused
+      ? { beside, here: null, at: null, defect: String(read?.defect ?? "the office could not say where") }   // no place claimed
+      : { beside, here: read.you?.here ?? null, at: read.you?.at ?? null, defect: null };
+    drawSayLine(sheet);
     const note = $(sheet, ".wv-say-roomnote");
     if (!note) return;
     const roomId = sayReplyTo ? homeColumn.reader?.()?.getState?.()?.roomId : null;

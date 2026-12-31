@@ -140,7 +140,7 @@ const answerSay = (door, body, authorized) => {
   return [200, sayResult({ text: body.text, replyTo: body.reply_to, last: HUMAN_LINE(body.with) })];
 };
 
-const OFFICE = { says: [], takes: 0, shoulderFor: {} };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
+const OFFICE = { says: [], takes: 0, shoulderFor: {}, v2: {} };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
 async function bootStubOffice() {
   const port = await freePort();
   const srv = createHttp((req, res) => {
@@ -168,6 +168,7 @@ async function bootStubOffice() {
     if (url.pathname === "/world/apex") {
       if (url.searchParams.get("read") === "take") OFFICE.takes += 1;
       // POS-2152: the bare read beside a resident, held back or refused for one resident only (the Act-As resident's own reads are never touched)
+      if (url.searchParams.get("read_shape") === "v2") { const h = url.searchParams.get("handle") ?? ""; OFFICE.v2[h] = (OFFICE.v2[h] ?? 0) + 1; }   // reads beside each resident, counted
       const late = url.searchParams.get("read_shape") === "v2" ? OFFICE.shoulderFor[url.searchParams.get("handle")] : null;
       if (late?.refuse) return setTimeout(() => send({ error: "bounce", defect: late.refuse }, 403), late.delay ?? 0);
       if (late?.delay) return setTimeout(() => send(READ), late.delay);
@@ -640,6 +641,10 @@ const sheetVoice = (page) => page.evaluate(() => {
     choices: [...s.querySelectorAll(".wv-say-who-opt")].map((b) => b.textContent),
     seen: { choices: [...s.querySelectorAll(".wv-say-who-opt")].every(inView), words: inView(w), send: inView(send) },
     wordsInside: !!w && w.getBoundingClientRect().right <= sr.right + 0.5 && w.scrollWidth <= w.clientWidth + 1,
+    // nothing between the sheet and the page runs out sideways or has been scrolled sideways to show it (the rail shifting is that, seen)
+    sideways: (() => { const out = []; for (let n = s; n && n !== document.documentElement; n = n.parentElement) { if (n.scrollLeft !== 0 || (n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).overflowX !== "visible")) out.push(`${n.tagName.toLowerCase()}.${String(n.className).split(" ")[0]} ${n.scrollLeft}/${n.scrollWidth}/${n.clientWidth}`); } if (document.documentElement.scrollWidth > innerWidth) out.push("page"); return out; })(),
+    host: w?.querySelector("[data-host-identity]")?.getAttribute("data-host-identity") ?? null,
+    faces: row ? row.querySelectorAll(".wv-sp-face, [data-host-identity] img").length : 0,
   };
 });
 async function openSheet(page, phone) {
@@ -745,7 +750,80 @@ for (const [label, device] of [["desktop 1440", P1440], ["phone 390", PHONE]]) {
     if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, `pos2152-${phone ? "390" : "1440"}-resident-long.png`) }); }
     assert.equal(v.words, `Speaking as ${name}`, "the whole name");
     assert.ok(v.wordsInside, "wrapped inside the sheet, not cut: " + JSON.stringify(v));
-    assert.ok(v.seen.words && v.seen.send, "the line and the send on screen: " + JSON.stringify(v));
+    assert.deepEqual(v.seen, { choices: true, words: true, send: true }, "both choices, the line and the send on screen and not covered: " + JSON.stringify(v));
+    assert.deepEqual(v.sideways, [], "the long name on the voice button wraps in the sheet: nothing runs out or is scrolled sideways, the rail stays where it is");
+    // and the keyboard goes on from the choice into the words (the send is disabled until there are words, so it takes no Tab yet)
+    await press(page, '.wv-say-sheet .wv-say-who-opt[aria-pressed="true"]', { phone });
+    const reach = [];
+    for (let i = 0; i < 6 && reach.at(-1) !== "wv-say-text"; i++) { await page.keyboard.press("Tab"); reach.push(await page.evaluate(() => { const a = document.activeElement; return a?.classList?.contains("wv-say-who-opt") ? `voice:${a.dataset.sayVoice}` : a?.classList?.[0] ?? a?.tagName?.toLowerCase(); })); }
+    assert.equal(reach.at(-1), "wv-say-text", "Tab moves on from the choice into the words: " + JSON.stringify(reach));
+    assert.deepEqual(page.__errors, [], "no page errors");
+    await page.close();
+  });
+}
+
+// POS-2152 with CORE-178: the voice line names its resident as every speaker on the page is named. Where the host has set its whole identity (WLD-249's
+// public setter, on the same served viewer module the shell imports), the line holds that node: a picture, the name in the resident's colour, underlined,
+// and their page. Here an invented host stands in for the Site's: a link for a resident with a page, as the Site's form gives one. Without a host, the
+// World page's own face and name. CAN FAIL: the line keeping its own text when a host identity is set; two faces; a refused or returned read dropping
+// the host's node; a host identity set later not reaching the open line, or reaching it only by reading again; the link out of the keyboard's reach.
+const setHost = (page, on) => page.evaluate(async (yes) => {
+  const { setViewerIdentityForSpeaker } = await import("/world-engine/spectator/viewer.mjs");
+  const PAGES = { "rig-actor": ["Rig Actor", "#d65f3f"], "rig-mate": ["Rig Mate", "#3fa7d6"] };
+  setViewerIdentityForSpeaker(document.getElementById("app"), yes ? (h) => {
+    const known = PAGES[h];
+    const el = document.createElement(known ? "a" : "span");
+    el.setAttribute("data-host-identity", h);
+    if (!known) { el.textContent = h; return el; }
+    el.href = `/residents/${h}/`;
+    el.style.cssText = `color:${known[1]};text-decoration:underline;`;
+    const pic = document.createElement("img");
+    pic.alt = ""; pic.width = 14; pic.height = 14; pic.style.cssText = `border-radius:50%;margin-right:3px;vertical-align:-2px;background:${known[1]};`;
+    pic.src = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+    el.append(pic, known[0]);
+    return el;
+  } : null);
+}, on);
+for (const [label, device] of [["desktop 1440", P1440], ["phone 390", PHONE]]) {
+  test(`10. POS-2152 · ${label}: a host's identity names the resident in the voice line in both voices, through a returned and a refused read; set or cleared later it relabels without a read; its link takes the keyboard`, async (t) => {
+    if (!chromium) return t.skip(skipReason);
+    const phone = device === PHONE;
+    OFFICE.shoulderFor = {}; OFFICE.v2 = {};
+    const page = await openViewer({ device });
+    await setHost(page, true);
+    await openSheet(page, phone);
+    await settled(page, /Cave Interior/);
+    let v = await sheetVoice(page);
+    assert.deepEqual([v.host, v.words, v.faces], ["rig-actor", "Speaking as yourself, beside Rig Actor, in Cave Interior", 1], "the host's node stands for the resident, one face: " + JSON.stringify(v));
+    // the keyboard reaches the resident's page link from the voice choice
+    await press(page, '.wv-say-sheet .wv-say-who-opt[aria-pressed="true"]', { phone });
+    const reach = [];
+    for (let i = 0; i < 4 && reach.at(-1) !== "host"; i++) { await page.keyboard.press("Tab"); reach.push(await page.evaluate(() => (document.activeElement?.hasAttribute?.("data-host-identity") ? "host" : document.activeElement?.className ?? ""))); }
+    assert.equal(reach.at(-1), "host", "Tab reaches the resident's link in the line: " + JSON.stringify(reach));
+    // the resident's own voice: the same form
+    await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(2)", { phone });
+    v = await sheetVoice(page);
+    assert.deepEqual([v.host, v.words, v.faces], ["rig-actor", "Speaking as Rig Actor", 1]);
+    // a refused read beside Rig Mate: the host's node, the voice, the office's defect, no place
+    OFFICE.shoulderFor = { [MATE]: { refuse: "the office could not read where Rig Mate stands" } };
+    await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(1)", { phone });
+    await press(page, ".wv-say-sheet .wv-say-shoulder-pick", { phone });
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await settled(page, /could not read where/);
+    v = await sheetVoice(page);
+    assert.deepEqual([v.host, v.words], ["rig-mate", "Speaking as yourself, beside Rig Mate — the office could not read where Rig Mate stands"]);
+    // the host clears its identity, then sets it again: the open line follows each time, and nothing is read for it
+    const reads = OFFICE.v2[MATE] ?? 0;
+    await setHost(page, false);
+    v = await sheetVoice(page);
+    assert.deepEqual([v.host, v.words, v.faces], [null, "Speaking as yourself, beside Rig Mate — the office could not read where Rig Mate stands", 1], "cleared: the World page's own face and name, the same words");
+    await setHost(page, true);
+    v = await sheetVoice(page);
+    assert.equal(v.host, "rig-mate", "set again: the host's node is back in the open line");
+    assert.equal(OFFICE.v2[MATE] ?? 0, reads, "relabelling read nothing");
+    assert.deepEqual(v.sideways, [], "nothing runs out sideways");
+    OFFICE.shoulderFor = {};
     assert.deepEqual(page.__errors, [], "no page errors");
     await page.close();
   });
