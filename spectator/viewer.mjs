@@ -11193,17 +11193,22 @@ export function mountViewer(appEl) {
     looking = null;
     return e;
   }
-  // ── A LOOK NOBODY HAS OPENED IS TAKEN IN PIECES (POS-2116, POS-2107) ─────
+  // ── A VISITOR'S LOOK IS TAKEN IN PIECES (POS-2116, POS-2107, POS-2099) ────
   //
   // With the Telling folded, as a visitor finds it, the look still decides which dozen marks around the standpoint are drawn and which ground
   // answers a pointer. Taken whole it stood in front of the map and of the column just asked for: seconds on an ordinary laptop. So the map
   // and the column come first, the look's sight lines are traced a few milliseconds at a time (sightLinesAhead), and then the ordinary look is taken,
   // whose rays are ready by then. Until it lands the page holds LOOKING: no told mark, no old dot, no old ground, and the pane says it is looking.
   //
+  // With the Telling open it is the same (POS-2099): whole, the look held every press that came after it, the way back to a resident first of all,
+  // for 24 seconds in a browser that runs scripts uncompiled. The words come later on a slow machine; the page answers meanwhile.
+  //
   // Whatever makes it another question ends it: the World, the crossing, the dials, the standpoint, what is entered, or a resident chosen. The
   // question is compared before every piece, so an answer is never drawn on a frame it was not asked for.
   const LOOKING = Object.freeze({ within: Object.freeze([]), byBearing: Object.freeze({}), observer: Object.freeze({}), counts: Object.freeze({}) });
-  const LOOK_PIECE_MS = 8, LOOK_PIECE_LINES = 60;   // the lines, for a clock that stands still within a task
+  // [ms, sight lines] at most in one piece; the lines, for a clock that stands still within a task. With the Telling open somebody waits for the
+  // words, so the pieces are larger: a slow machine draws the whole page between any two, and at 8 ms the words took 33 seconds there.
+  const LOOK_PIECE = { folded: [8, 60], open: [200, 400] };
   let looking = null;      // { q, key, world, lines, last } while one is being taken; `last` on its last step, the look itself
   let lookChannel = null, lookIsDue = false;
   // the next piece, after whatever the browser has waiting: a message is not held back the way a timer is
@@ -11214,9 +11219,9 @@ export function mountViewer(appEl) {
     lookChannel.port2.postMessage(0);
   }
   const spectatorQuestion = () => { const at = { x: state.cam.x, y: state.cam.y }; return eyesQuestion(at, observerNameFor(SPECTATOR_ACTOR, at), enterStackOf(SPECTATOR_ACTOR)); };
-  /** Whether this look is taken in pieces, begun here if it is not under way: a spectator's, with the Telling folded, not yet known. */
+  /** Whether this look is taken in pieces, begun here if it is not under way: a spectator's, not yet known. */
   function lookInPieces(standpoint, name, key) {
-    if (key !== SPECTATOR_ACTOR || !state.paintingOnly || looking?.last) return false;
+    if (key !== SPECTATOR_ACTOR || looking?.last) return false;
     const q = eyesQuestion(standpoint, name, enterStackOf(key));
     if (sameQuestion(q, eyesMemo?.q)) return false;
     if (!sameQuestion(q, looking?.q)) {   // one under way for another question ends here
@@ -11232,8 +11237,8 @@ export function mountViewer(appEl) {
     if (stopped || !root.isConnected) { looking = null; return; }
     if (standpointKey() !== SPECTATOR_ACTOR) { looking = null; return; }
     if (sameQuestion(mine.q, spectatorQuestion())) {
-      const until = performance.now() + LOOK_PIECE_MS;
-      for (let n = 0; n < LOOK_PIECE_LINES && performance.now() < until; n += 1) {
+      const [ms, most] = state.paintingOnly ? LOOK_PIECE.folded : LOOK_PIECE.open, until = performance.now() + ms;
+      for (let n = 0; n < most && performance.now() < until; n += 1) {
         if (mine.lines.next().done) { mine.last = true; break; }
       }
       if (!mine.last) { lookSoon(); return; }

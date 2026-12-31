@@ -1,4 +1,4 @@
-// look-in-pieces.test.mjs — a visitor's page doesn't stand still for a look nobody has opened (POS-2116, POS-2107).
+// look-in-pieces.test.mjs — a visitor's page doesn't stand still for a look, folded away or open (POS-2116, POS-2107, POS-2099).
 //
 // A spectator's look, what can be seen from a spot, follows some 2,500 sight lines over the ground and took seconds on an ordinary laptop. The page
 // took it whole before it drew the map, and again before it opened the column of a search result, though the Telling it writes is folded away for a
@@ -13,6 +13,7 @@
 //   · viewer.mjs § composeTelling: the whole look at once                                    → THE MAP FIRST, A RESULT'S COLUMN FIRST
 //   · viewer.mjs § LOOKING: the last look's radial instead                                   → A RESULT'S COLUMN FIRST
 //   · viewer.mjs § lookOn: don't compare the question                                        → THE WORLD CHANGES
+//   · viewer.mjs § lookInPieces: only while the Telling is folded                            → AN OPEN TELLING
 // (With the last one the answer would still be right, since the last step always asks the question of that moment. What comes back is the
 // standstill, a look taken at one go, so the page counts those.)
 //
@@ -84,9 +85,16 @@ before(async () => {
 });
 const SKIP = "NO PLAYWRIGHT: whether a visitor's map and column come before the look is unguarded on this machine";
 
-/** The World page as a visitor. `held`: the look's pieces wait until the test lets them go. `open`: the Telling stands open, so the look is taken whole, as ever. */
-async function visit({ held = false, open = false } = {}) {
+/** The World page as a visitor. `held`: the look's pieces wait until the test lets them go. `open`: the Telling stands open. `whole`: a page served
+ *  without the pieces, which takes its look at one go: what the others are held against. */
+const IN_PIECES = "if (lookInPieces(standpoint, name, key)) {";
+async function visit({ held = false, open = false, whole = false } = {}) {
   const page = await machinePage(browser, { viewport: { width: 1500, height: 950 } });
+  if (whole) await page.route("**/viewer.mjs*", async (route) => {
+    const r = await route.fetch(), body = await r.text();
+    assert.equal(body.split(IN_PIECES).length, 2, "the one line that takes a look in pieces");
+    await route.fulfill({ response: r, body: body.replace(IN_PIECES, "if (false) {") });
+  });
   page.__errors = []; page.on("pageerror", (e) => page.__errors.push(e.message));
   await page.addInitScript(([held, open]) => {
     if (open) { try { localStorage.setItem("pm_world_painting_only", "0"); } catch { /* none */ } }
@@ -118,8 +126,9 @@ const column = (page) => page.evaluate(() => { const c = document.querySelector(
 
 test("THE MAP FIRST: it is drawn while the look is still under way, the pane says so, and in the end map and Telling are the whole look's", async (t) => {
   if (!chromium) return t.skip(SKIP);
-  const whole = await visit({ open: true });
+  const whole = await visit({ open: true, whole: true });
   await landed(whole); await settled(whole);
+  assert.ok((await looks(whole)).whole > 0 && (await looks(whole)).inPieces === 0, "the premise: this page took its look at one go");
   const want = { map: await onMap(whole), text: await pane(whole) }, brings = toldAt({ x: 0, y: 0 });
   await whole.close();
   const page = await visit({ held: true });
@@ -212,6 +221,24 @@ test("THE TELLING OPENED EARLY says it is still looking, and fills when the look
   await page.evaluate(() => window.__letGo());
   await landed(page);
   assert.ok((await pane(page)).length > 500);
+  assert.deepEqual(page.__errors, []);
+  await page.close();
+});
+
+test("AN OPEN TELLING: the map stands and the page answers while the look is under way, and its words are the whole look's", async (t) => {
+  if (!chromium) return t.skip(SKIP);
+  const whole = await visit({ open: true, whole: true });
+  await landed(whole); await settled(whole);
+  const want = { map: await onMap(whole), text: await pane(whole) };
+  await whole.close();
+  const page = await visit({ held: true, open: true });
+  await settled(page);
+  assert.match(await pane(page), /opening your eyes…/);
+  assert.ok((await onMap(page)).length > 50, "the map is not waiting for the look");
+  await page.evaluate(() => window.__letGo());
+  await landed(page); await settled(page);
+  assert.deepEqual({ map: await onMap(page), text: await pane(page) }, want, "mark for mark and word for word");
+  assert.equal((await looks(page)).whole, 0, "no look was taken at one go");
   assert.deepEqual(page.__errors, []);
   await page.close();
 });
