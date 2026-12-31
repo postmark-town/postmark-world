@@ -11095,7 +11095,9 @@ export function mountViewer(appEl) {
   // Whatever makes it another question ends it: the World, the crossing, the dials, the standpoint, what is entered, or a resident chosen. The
   // question is compared before every piece, so an answer is never drawn on a frame it was not asked for.
   const LOOKING = Object.freeze({ within: Object.freeze([]), byBearing: Object.freeze({}), observer: Object.freeze({}), counts: Object.freeze({}) });
-  const LOOK_PIECE_MS = 8, LOOK_PIECE_LINES = 60;   // the lines, for a clock that stands still within a task
+  // a piece ends at 60 lines (some 10 ms on an ordinary machine) or, on a slow one, at 32 ms: at 8 the look took twice as long to land there, and a
+  // press was answered no sooner. The lines also serve a clock that stands still within a task.
+  const LOOK_PIECE_MS = 32, LOOK_PIECE_LINES = 60;
   let looking = null;      // { q, key, world, lines, last } while one is being taken; `last` on its last step, the look itself
   let lookChannel = null, lookIsDue = false;
   // the next piece, after whatever the browser has waiting: a message is not held back the way a timer is
