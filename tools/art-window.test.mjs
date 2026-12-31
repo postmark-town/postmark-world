@@ -476,6 +476,8 @@ test("THE PAGE — a non-default window moves the edges, with no reload", async 
 test("THE PAGE — a pan inside the margin rebuilds nothing; the window does not turn a drag into a redraw loop", async (t) => {
   if (!chromium) { t.skip(NO_PW); return; }
   const h = await openPage();
+  // the visitor's look lands after the map and draws once more (POS-2116): that redraw is the look's, not the pan's
+  await h.page.waitForFunction(() => { const l = window.__pmViewer.looksTaken(); return l.inPieces + l.whole > 0 && !l.now; }, null, { timeout: 60_000 });
   await h.settle();
   await h.page.evaluate(() => {
     window.__rebuilds = 0;
