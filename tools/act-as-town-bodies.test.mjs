@@ -348,3 +348,34 @@ test("3. panned away, the housemate stays drawn and an edge chevron points at th
   assert.ok(!r.edge.some((e) => e.handle === TOWNIE || e.handle === NEAR), "and nobody else gets one");
   assert.deepEqual(errors, [], "no page errors");
 });
+
+// THE WAY BACK DOESN'T WAIT FOR THE LOOK (POS-2099). A resident pressed Spectator and then themselves again, and the page stood still for 25 seconds:
+// the Spectator's look over the whole town was taken at one go, and their second press waited behind it. The look is held back here, so nothing but
+// a press the page answers at once gets through, with the Telling folded and open.
+test("the way back from Spectator to the resident is answered while the Spectator's look is still under way, and the look is dropped", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  for (const open of [false, true]) {
+    const say = open ? "the Telling open" : "the Telling folded";
+    const { page, errors } = await openPage({ signedIn: true });
+    if (open) await page.click(".wv-telling-toggle");
+    // the page's one use of a message to itself is the look's next piece
+    await page.evaluate(() => { window.__waiting = []; const post = MessagePort.prototype.postMessage;
+      MessagePort.prototype.postMessage = function (...a) { window.__waiting.push(() => post.apply(this, a)); };
+      window.__letGo = () => { MessagePort.prototype.postMessage = post; for (const go of window.__waiting.splice(0)) go(); }; });
+    const press = (who) => page.evaluate((h) => document.querySelector(`[data-act-as="${h}"]`).click(), who);
+    const stands = (who) => page.waitForFunction((h) => document.querySelector(`[data-act-as="${h}"]`)?.getAttribute("aria-pressed") === "true"
+      && document.querySelector(".wv-telling-pane:not([hidden])")?.dataset.standpoint === h, who, { timeout: 20_000 });
+    const looks = () => page.evaluate(() => window.__pmViewer.looksTaken());
+    await press("__spectator__");
+    await page.waitForFunction(() => window.__waiting.length > 0, null, { timeout: 60_000 });
+    assert.equal((await looks()).now, true, `${say}: the premise, a look under way`);
+    await press(ACTOR);
+    await stands(ACTOR);
+    await page.evaluate(() => window.__letGo());
+    await page.waitForFunction(() => window.__pmViewer.looksTaken().now === false, null, { timeout: 20_000 });
+    await stands(ACTOR);
+    assert.equal((await looks()).whole, 0, `${say}: and no look was taken at one go`);
+    assert.deepEqual(errors, [], `${say}: no page errors`);
+    await page.close();
+  }
+});
