@@ -894,12 +894,27 @@ export function sayEnvelope({ voice = SAY_VOICE.HUMAN, text = "", replyTo = null
  */
 export function shoulderWords({ name = "", place = null, atOrigin = false } = {}) {
   const who = String(name ?? "").trim();
-  if (!who) return "";
-  if (atOrigin) return `Speaking beside ${who}, at the Origin`;
+  return who ? `Speaking ${besidePhrase(who, place, atOrigin)}` : "";
+}
+/** "beside Kogane, in the Swallets": the shoulder and its place, in the office's place words, as shoulderWords and voiceWords both say them. PURE. */
+function besidePhrase(who, place, atOrigin) {
+  if (atOrigin) return `beside ${who}, at the Origin`;
   const where = String(place ?? "").trim();
-  if (!where) return `Speaking beside ${who}`;
+  if (!where) return `beside ${who}`;
   const worded = /^(near|aboard) /.test(where) ? where : where === "open ground" ? "on open ground" : `in ${where}`;
-  return `Speaking beside ${who}, ${worded}`;
+  return `beside ${who}, ${worded}`;
+}
+/**
+ * WHO WILL SPEAK, said in the SAY sheet before anything is sent (POS-2152). The Act As row chooses the resident; it does not choose the voice, which is
+ * the sheet's own choice, "yourself" by default. A first-time reader with Act As set to a resident took that resident to be the speaker, so the sheet's
+ * line names the voice itself: "Speaking as yourself, beside Kogane, in the Swallets" (the signed-in human, beside the chosen resident, where the office
+ * says they stand), or "Speaking as Kogane" for the resident's own voice. The same voice sayEnvelope sends: `name` is the shoulder for "yourself" and the
+ * Act-As resident for their own voice. PURE.
+ */
+export function voiceWords({ voice = SAY_VOICE.HUMAN, name = "", place = null, atOrigin = false } = {}) {
+  const who = String(name ?? "").trim();
+  if (!who) return "";
+  return voice === SAY_VOICE.HUMAN ? `Speaking as yourself, ${besidePhrase(who, place, atOrigin)}` : `Speaking as ${who}`;
 }
 /** Point 7: the office stood the voice at the Origin, {0,0} where the ferry lands (a listen's `where`). PURE. */
 export const atTheOrigin = (where) => Number(where?.x) === 0 && Number(where?.y) === 0 && where?.x !== undefined && where?.y !== undefined;
@@ -20140,18 +20155,21 @@ export function mountViewer(appEl) {
     who.appendChild(choice(SAY_VOICE.HUMAN, "yourself"));
     if (state.handle) who.appendChild(choice(SAY_VOICE.RESIDENT, `as ${residentName(state.handle)}`));
     const human = sayVoice === SAY_VOICE.HUMAN;
-    shoulder.hidden = !human;
     const text = $(sheet, ".wv-say-text");
     if (text) text.placeholder = human ? "say something beside them…" : "say something where you stand…";
-    if (!human) { $(sheet, ".wv-say-roomnote")?.setAttribute("hidden", ""); return; }
+    // POS-2152: the line says who will speak in either voice, with that face: yourself beside the chosen resident, or the Act-As resident's own voice
     while (shoulder.firstChild) shoulder.removeChild(shoulder.firstChild);
-    if (!sayBeside) return;
-    const f = faceOf(sayBeside);
+    const face = human ? sayBeside : state.handle;
+    shoulder.hidden = !face;
+    if (!human) $(sheet, ".wv-say-roomnote")?.setAttribute("hidden", "");
+    if (!face) return;
+    const f = faceOf(face);
     shoulder.appendChild(speakerFaceEl(document, { name: f.name, monogram: f.monogram, color: f.color, picture: f.avatar ?? null }, (u) => markImagePath({ image: u })));
     const words = document.createElement("span");
     words.className = "wv-say-shoulder-words";
-    words.textContent = shoulderWords({ name: residentName(sayBeside) });   // the place follows from the office's read (askShoulder), never guessed here
+    words.textContent = voiceWords({ voice: sayVoice, name: residentName(face) });   // the place follows from the office's read (askShoulder), never guessed here
     shoulder.appendChild(words);
+    if (!human) return;
     if (myResidents().length > 1) {
       const pick = document.createElement("select");
       pick.className = "wv-say-shoulder-pick";
@@ -20187,9 +20205,10 @@ export function mountViewer(appEl) {
     const words = $(sheet, ".wv-say-shoulder-words");
     const refused = !read || read.error || read.defect;
     if (words) {
+      // the voice is said whatever the read answers (POS-2152): a refusal names no place, and a place never takes the speaker's words away
       words.textContent = refused
-        ? `${shoulderWords({ name: residentName(beside) })} — ${String(read?.defect ?? "the office could not say where")}`   // no place claimed
-        : shoulderWords({ name: residentName(beside), place: read.you?.here ?? null, atOrigin: atTheOrigin(read.you?.at) });
+        ? `${voiceWords({ name: residentName(beside) })} — ${String(read?.defect ?? "the office could not say where")}`   // no place claimed
+        : voiceWords({ name: residentName(beside), place: read.you?.here ?? null, atOrigin: atTheOrigin(read.you?.at) });
     }
     const note = $(sheet, ".wv-say-roomnote");
     if (!note) return;
@@ -20213,8 +20232,10 @@ export function mountViewer(appEl) {
     // The head is deliberately SHORT. The stake sheet puts the mark's name here
     // because it opens from relation lines and attribute rows where "this mark"
     // is anybody's guess; a say has no subject but the speaker, and the speaker
-    // is named in the Act As row an inch above. Handle plus a long verb wrapped
-    // to three lines in a rail this narrow — seen in the shot, not reasoned out.
+    // is named in the sheet's own line below ("Speaking as yourself, beside …"
+    // or "Speaking as …", POS-2152), not by the Act As row above, which picks
+    // the resident and not the voice. Handle plus a long verb wrapped to three
+    // lines in a rail this narrow — seen in the shot, not reasoned out.
     sheet.innerHTML = `<div class="wv-act-head"><b>say</b><span class="wv-act-verb">where you stand</span>`
       + `<button type="button" class="wv-act-close" aria-label="Close">×</button></div>`
       // Said BEFORE the box, not after: the town's own habit is to disclose at
@@ -20223,7 +20244,8 @@ export function mountViewer(appEl) {
       // THE NUMBERS ARE THE OFFICE'S (POS-678): the say class's dials (dialOf, the
       // /world/dials table first), else the conversations read's; never the page's own
       + `<p class="wv-act-note wv-say-note">${esc(sayNote())}</p>`
-      // WLD-219: who speaks (yourself, or the Act-As resident's own voice) and, for yourself, beside whom and where; filled by renderSayVoice
+      // WLD-219: who speaks (yourself, or the Act-As resident's own voice) and, for yourself, beside whom and where; the line under the choice says the
+      // voice in words in either case (POS-2152); filled by renderSayVoice
       + `<div class="wv-act-row wv-say-who" role="group" aria-label="who speaks"></div>`
       + `<div class="wv-act-row wv-say-shoulder" aria-live="polite"></div>`
       + `<p class="wv-act-note wv-say-roomnote" hidden></p>`

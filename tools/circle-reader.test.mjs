@@ -2496,6 +2496,40 @@ test("WLD-219 §3, §7 and §8 · the box's words: 'Speaking beside Kogane, in t
   assert.equal(shoulderInRoom({ read: atOrigin, roomVoices: shown, earshotM: 60 }), false, "control: no thread given, distance decides");
 });
 
+// POS-2152 (a tester's first visit, blueprints discussion 315): with Act As set to a resident, she took Say to speak as that resident. The Act As row picks
+// the resident; Say's voice is the sheet's own choice, "yourself" by default. The sheet's line now names the voice: "Speaking as yourself, beside …" or
+// "Speaking as …". The rule is the pure voiceWords; the wiring is pinned in the source (the page run in say-reply-route.test.mjs is the behavioural reader).
+// CAN FAIL: a line that names a resident without saying who speaks; a resident voice with no line; a returned or refused read that writes a different
+// voice, or none; a line whose resident isn't the one the envelope sends; the old comment's claim that the Act As row names the speaker.
+test("POS-2152 · the sheet says who will speak before sending: 'Speaking as yourself, beside …' for the human's voice, 'Speaking as …' for the resident's own; the line and the envelope name one voice", async () => {
+  const { voiceWords, shoulderWords, SAY_VOICE } = await import("../spectator/viewer.mjs");
+  assert.equal(voiceWords({ name: "Kogane", place: "the Swallets" }), "Speaking as yourself, beside Kogane, in the Swallets", "yourself is the default voice");
+  assert.equal(voiceWords({ voice: SAY_VOICE.HUMAN, name: "Kogane" }), "Speaking as yourself, beside Kogane", "the place not yet known: no place made up, the voice still said");
+  assert.equal(voiceWords({ voice: SAY_VOICE.RESIDENT, name: "Kogane", place: "the Swallets" }), "Speaking as Kogane", "the resident's own voice");
+  assert.equal(voiceWords({ name: "" }), "");
+  // the shoulder and its place are worded exactly as the ruled shoulder words (which stay as they are for the Site's Conversations box)
+  for (const place of ["the Swallets", "The Snug, the Swallets", "near the Long Run Harbor", "aboard the Mail Boat", "open ground", null]) {
+    for (const atOrigin of [false, true]) {
+      assert.equal(voiceWords({ name: "Kogane", place, atOrigin }), shoulderWords({ name: "Kogane", place, atOrigin }).replace(/^Speaking beside /, "Speaking as yourself, beside "), `${place} ${atOrigin}`);
+    }
+  }
+  assert.equal(shoulderWords({ name: "Kogane", place: "the Swallets" }), "Speaking beside Kogane, in the Swallets", "the shared shoulder words are unchanged");
+  // WIRING (SOURCE PINS): the line's resident is the one sayEnvelope sends (the shoulder for yourself, the Act-As resident for their own voice), in either voice
+  const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
+  const render = SRC.slice(SRC.indexOf("function renderSayVoice"), SRC.indexOf("async function askShoulder"));
+  assert.match(render, /const face = human \? sayBeside : state\.handle;/, "the face and words are the voice's resident");
+  assert.match(render, /words\.textContent = voiceWords\(\{ voice: sayVoice, name: residentName\(face\) \}\);/, "the line says the voice as the sheet holds it");
+  assert.equal(/shoulder\.hidden = !human;/.test(render), false, "the resident's own voice has its line too");
+  const send = SRC.slice(SRC.indexOf("async function sendSay"), SRC.indexOf("// ───────── records this page could not read"));
+  assert.match(send, /sayEnvelope\(\{ voice: sayVoice, text, replyTo: sayReplyTo \? sayReplyTo\.id : null, beside: sayBeside, actAs: state\.handle \}\)/, "and the envelope is built from the same voice, shoulder and Act-As resident, unchanged");
+  // a returned read writes the voice in both its arms, and only while the sheet is still on that voice and shoulder
+  const ask = SRC.slice(SRC.indexOf("async function askShoulder"), SRC.indexOf("function openSayBox()"));
+  assert.match(ask, /if \(mine !== shoulderAsk \|\| !sheet\.isConnected \|\| sayVoice !== SAY_VOICE\.HUMAN \|\| sayBeside !== beside\) return;/, "a late read never writes over a voice or shoulder chosen since");
+  assert.match(ask, /\? `\$\{voiceWords\(\{ name: residentName\(beside\) \}\)\} — \$\{String\(read\?\.defect/, "a refused read keeps the voice and claims no place");
+  assert.match(ask, /: voiceWords\(\{ name: residentName\(beside\), place: read\.you\?\.here \?\? null, atOrigin: atTheOrigin\(read\.you\?\.at\) \}\);/, "a place read keeps the voice");
+  assert.equal(/is named in the Act As row/.test(SRC), false, "the viewer no longer says the Act As row names the speaker");
+});
+
 // LAW (Jetto's ruling on World #486's review, 2026-12-10): "Opening a box mustn't announce a person in a room." "take the place from the apex's bare read,
 // which hears through heardAt and marks no one present". A listen (say with no words) is presence on the office (voices.mjs touch(…, "listened")).
 test("WLD-219 · FALSIFIER: opening the box writes no presence: its one request is the apex's bare read (GET, no act, no body); the old wordless listen is caught by the same check", async () => {

@@ -140,7 +140,7 @@ const answerSay = (door, body, authorized) => {
   return [200, sayResult({ text: body.text, replyTo: body.reply_to, last: HUMAN_LINE(body.with) })];
 };
 
-const OFFICE = { says: [], takes: 0 };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
+const OFFICE = { says: [], takes: 0, shoulderFor: {} };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
 async function bootStubOffice() {
   const port = await freePort();
   const srv = createHttp((req, res) => {
@@ -165,7 +165,14 @@ async function bootStubOffice() {
     }
     if (url.pathname === "/ops/whoami") return send({ principal: false, household: "rig-house", handles: [ACTOR, MATE] });
     if (url.pathname === "/world/my-marks") return send({ drafts: [], docket: [], published: [], backed: [], counts: { drafts: 0, docket: 0, published: 0, backed: 0 }, complete: true });
-    if (url.pathname === "/world/apex") { if (url.searchParams.get("read") === "take") OFFICE.takes += 1; return send(READ); }
+    if (url.pathname === "/world/apex") {
+      if (url.searchParams.get("read") === "take") OFFICE.takes += 1;
+      // POS-2152: the bare read beside a resident, held back or refused for one resident only (the Act-As resident's own reads are never touched)
+      const late = url.searchParams.get("read_shape") === "v2" ? OFFICE.shoulderFor[url.searchParams.get("handle")] : null;
+      if (late?.refuse) return setTimeout(() => send({ error: "bounce", defect: late.refuse }, 403), late.delay ?? 0);
+      if (late?.delay) return setTimeout(() => send(READ), late.delay);
+      return send(READ);
+    }
     if (url.pathname === "/world/present") return send({ at: 187.5, residents: [] });
     if (url.pathname === "/world/walkers") return send({ at: 187.5, walkers: [], standing: [{ handle: ACTOR, x: STAND.x, y: STAND.y, standing: true }] });
     if (url.pathname === "/world/conversations") {
@@ -599,7 +606,7 @@ for (const [label, device, kind, fonts] of [["desktop 1500", DESKTOP, "spaced", 
     await page.waitForTimeout(300);
     f = await chooserFit(page, name);
     assert.deepEqual([f.pick.value, f.focused], [ACTOR, true], "the keyboard's choice, focus kept: " + JSON.stringify(f));
-    assert.match(f.words.text, /^Speaking beside Rig Actor\b/, "and the words follow it");
+    assert.match(f.words.text, /^Speaking as yourself, beside Rig Actor\b/, "and the words follow it");
 
     // the send is the chosen resident's, unchanged: one human say beside rig-mate after choosing it again with the keyboard
     await page.keyboard.press("ArrowDown");
@@ -608,6 +615,137 @@ for (const [label, device, kind, fonts] of [["desktop 1500", DESKTOP, "spaced", 
     await sayIt(page, "Beside the long name.");
     assert.deepEqual(OFFICE.says.map((r) => [r.door, r.body?.with, r.body?.human]), [["/world/say", MATE, true]], "one say, beside the resident chosen, through the same door");
     if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.locator(".wv-say-sheet .wv-say-shoulder-pick").scrollIntoViewIfNeeded(); await page.screenshot({ path: join(SHOTS, `pos1612-${phone ? "phone" : "desktop"}-${kind}-${fonts}.png`) }); }
+    assert.deepEqual(page.__errors, [], "no page errors");
+    await page.close();
+  });
+}
+
+// ── POS-2152: who will speak, said before sending ─────────────────────────────────────────────────────────────────────────────────────────────
+// A tester's first visit (blueprints discussion 315): with Act As set to a resident, she took Say to speak as that resident. The Act As row picks the
+// resident; the voice is the sheet's own choice, "yourself" by default, and the sheet's line now says it: "Speaking as yourself, beside Rig Actor, in Cave
+// Interior", or "Speaking as Rig Actor" for the resident's own voice. At 1440 × 900 (the rail's sheet) and 390 × 844 (a Reply's), by real presses: the line
+// in each voice, the same envelopes as before for the same choices, a read held back while the voice changes (it never writes over the voice chosen since),
+// a refused read (the voice still said, no place), and a long name read whole in the resident's line with fallback faces. The pictures are taken first, so
+// the same run at the base commit gives the before pictures. POS2152_TIMING=1 times opening the sheet to its settled line (1440 only).
+// CAN FAIL: a line that doesn't say who speaks; the resident's voice with no line; a late or refused read that names a different voice or none; a line and
+// an envelope naming different voices.
+const P1440 = { viewport: { width: 1440, height: 900 } };
+const sheetVoice = (page) => page.evaluate(() => {
+  const s = document.querySelector(".wv-say-sheet"), w = s?.querySelector(".wv-say-shoulder-words"), row = s?.querySelector(".wv-say-shoulder"), send = s?.querySelector(".wv-say-send");
+  if (!s) return null;
+  const sr = s.getBoundingClientRect(), inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); const at = document.elementFromPoint(r.left + Math.min(r.width / 2, 20), r.top + r.height / 2); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && r.left >= -0.5 && r.right <= innerWidth + 0.5 && !!at && (el.contains(at) || at.contains(el)); };
+  return {
+    words: row && !row.hidden ? w?.textContent ?? "" : null,
+    voice: s.querySelector('.wv-say-who-opt[aria-pressed="true"]')?.dataset.sayVoice ?? null,
+    choices: [...s.querySelectorAll(".wv-say-who-opt")].map((b) => b.textContent),
+    seen: { choices: [...s.querySelectorAll(".wv-say-who-opt")].every(inView), words: inView(w), send: inView(send) },
+    wordsInside: !!w && w.getBoundingClientRect().right <= sr.right + 0.5 && w.scrollWidth <= w.clientWidth + 1,
+  };
+});
+async function openSheet(page, phone) {
+  if (phone) {
+    await openConversation(page, { phone: true });
+    await press(page, '.wv-homecol .cr-reply[data-reply="50101"]', { phone: true });
+    await page.waitForFunction(() => document.querySelector(".wv-say-sheet")?.closest("[data-circle-reader] [data-say]")?.getAttribute("data-say") === "50101", null, { timeout: 10_000 });
+  } else {
+    await press(page, '.wv-actions [data-action-verb="say"]');
+    await page.waitForSelector(".wv-say-sheet .wv-say-who-opt", { timeout: 10_000 });
+  }
+}
+const settled = (page, re) => page.waitForFunction((src) => { const w = document.querySelector(".wv-say-sheet .wv-say-shoulder-words"); return !!w && new RegExp(src).test(w.textContent); }, re.source, { timeout: 10_000 });
+const draft = async (page, words) => { await page.locator(".wv-say-sheet .wv-say-text").fill(""); await page.locator(".wv-say-sheet .wv-say-text").click(); await page.keyboard.type(words); };
+const inFrame = (page) => page.evaluate(() => document.querySelector(".wv-say-sheet .wv-say-send")?.scrollIntoView({ block: "nearest" }));
+
+for (const [label, device] of [["desktop 1440", P1440], ["phone 390", PHONE]]) {
+  test(`8. POS-2152 · ${label}: the sheet says who will speak before sending, in either voice; the envelopes are the ones they were; a late or refused read leaves the voice said`, async (t) => {
+    if (!chromium) return t.skip(skipReason);
+    const phone = device === PHONE, tag = phone ? "390" : "1440";
+    OFFICE.shoulderFor = {};
+    const page = await openViewer({ device });
+    if (!phone && process.env.POS2152_TIMING) {
+      // the same open, five times, to its settled line (the bare read answered): the page's own render of the sheet and its line, the office a local stub
+      const ms = [];
+      for (let i = 0; i < 5; i++) {
+        const t0 = performance.now();
+        await openSheet(page, false);
+        await settled(page, /Cave Interior/);
+        ms.push(Math.round(performance.now() - t0));
+        await press(page, ".wv-say-sheet .wv-act-close");
+        await page.waitForFunction(() => !document.querySelector(".wv-say-sheet"), null, { timeout: 5000 });
+      }
+      console.log(`POS2152-TIMING ${JSON.stringify({ device: tag, ms, median: [...ms].sort((a, b) => a - b)[2] })}`);
+    }
+    await openSheet(page, phone);
+    await settled(page, /Cave Interior/);
+    // THE PICTURES FIRST (a run at the base takes the same ones): yourself, then the resident's own voice, each with a draft so the send is live
+    await draft(page, "The lamp by the door is lit.");
+    await inFrame(page);
+    const human = await sheetVoice(page);
+    if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, `pos2152-${tag}-yourself.png`) }); }
+    await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(2)", { phone });   // "as Rig Actor"
+    await page.waitForFunction(() => document.querySelector('.wv-say-sheet .wv-say-who-opt[aria-pressed="true"]')?.dataset.sayVoice === "resident", null, { timeout: 5000 });
+    await inFrame(page);
+    const resident = await sheetVoice(page);
+    if (SHOTS) await page.screenshot({ path: join(SHOTS, `pos2152-${tag}-resident.png`) });
+    console.log(`POS2152-RECEIPT ${JSON.stringify({ device: tag, human, resident })}`);
+
+    assert.equal(human.voice, "human", "yourself is the default, as before");
+    assert.equal(human.words, "Speaking as yourself, beside Rig Actor, in Cave Interior", "the line says who speaks: the signed-in person, beside the Act As resident");
+    assert.deepEqual(human.choices, ["yourself", "as Rig Actor"], "the choices are the ones they were");
+    assert.deepEqual(human.seen, { choices: true, words: true, send: true }, "the choices, the line and the send are on screen and not covered: " + JSON.stringify(human));
+    assert.equal(resident.words, "Speaking as Rig Actor", "the resident's own voice says so");
+    assert.deepEqual(resident.seen, { choices: true, words: true, send: true }, "and is on screen: " + JSON.stringify(resident));
+
+    // THE ENVELOPES, unchanged for the same choices: the resident's own voice through the apex, yourself through the flat door with its shoulder
+    OFFICE.says.length = 0;
+    await press(page, ".wv-say-sheet .wv-say-send", { phone });
+    await waitOr(page, () => { const a = document.querySelector(".wv-say-sheet .wv-act-answer"); return !!a && !a.hidden && !/carrying it/.test(a.textContent); }, null, 10_000);
+    await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(1)", { phone });   // "yourself"
+    await settled(page, /^Speaking as yourself, beside Rig Actor, in Cave Interior$/);
+    await sayIt(page, "Beside you.");
+    assert.deepEqual(OFFICE.says.map((r) => [r.door, r.body?.handle ?? null, r.body?.args?.text ?? null, r.body?.human ?? null, r.body?.with ?? null, r.body?.text ?? null]), [
+      ["/world/apex", ACTOR, "The lamp by the door is lit.", null, null, null],
+      ["/world/say", null, null, true, ACTOR, "Beside you."],
+    ], "each voice through its own door, with the resident the line named");
+
+    // A READ HELD BACK: beside Rig Mate (whose read the office holds 1.5 s), then the resident's own voice before it answers: the late answer writes nothing
+    OFFICE.shoulderFor = { [MATE]: { delay: 1500 } };
+    await press(page, ".wv-say-sheet .wv-say-shoulder-pick", { phone });
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await settled(page, /^Speaking as yourself, beside Rig Mate$/);   // said at once, before the place is known
+    await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(2)", { phone });
+    await page.waitForTimeout(2000);
+    assert.equal((await sheetVoice(page)).words, "Speaking as Rig Actor", "the held read answered and wrote nothing over the voice chosen since");
+    await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(1)", { phone });
+    assert.match((await sheetVoice(page)).words, /^Speaking as yourself, beside Rig Mate/, "back to yourself: said at once");
+    await settled(page, /^Speaking as yourself, beside Rig Mate, in Cave Interior$/);
+    // A READ REFUSED: the voice is still said, and no place is claimed
+    OFFICE.shoulderFor = { [MATE]: { refuse: "the office could not read where Rig Mate stands" } };
+    await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(2)", { phone });
+    await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(1)", { phone });
+    await settled(page, /the office could not read where/);
+    assert.equal((await sheetVoice(page)).words, "Speaking as yourself, beside Rig Mate — the office could not read where Rig Mate stands");
+    OFFICE.shoulderFor = {};
+    assert.deepEqual(page.__errors, [], "no page errors");
+    await page.close();
+  });
+}
+
+for (const [label, device] of [["desktop 1440", P1440], ["phone 390", PHONE]]) {
+  test(`9. POS-2152 · ${label}, an unbroken long name, fallback faces: the resident's own voice reads its whole name in the line, inside the sheet`, async (t) => {
+    if (!chromium) return t.skip(skipReason);
+    const phone = device === PHONE, name = LONG_COMPANIONS.unbroken;
+    const page = await openViewer({ device, meta: { ...META, residents: { ...META.residents, [ACTOR]: { ...META.residents[ACTOR], name } } }, blockFonts: true });
+    await openSheet(page, phone);
+    await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(2)", { phone });
+    await page.waitForFunction(() => document.querySelector('.wv-say-sheet .wv-say-who-opt[aria-pressed="true"]')?.dataset.sayVoice === "resident", null, { timeout: 5000 });
+    await inFrame(page);
+    const v = await sheetVoice(page);
+    if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, `pos2152-${phone ? "390" : "1440"}-resident-long.png`) }); }
+    assert.equal(v.words, `Speaking as ${name}`, "the whole name");
+    assert.ok(v.wordsInside, "wrapped inside the sheet, not cut: " + JSON.stringify(v));
+    assert.ok(v.seen.words && v.seen.send, "the line and the send on screen: " + JSON.stringify(v));
     assert.deepEqual(page.__errors, [], "no page errors");
     await page.close();
   });
