@@ -11075,9 +11075,11 @@ export function mountViewer(appEl) {
     const held = walkNoteHeld;
     if (!held) return;
     if (held.handle !== state.handle) { dropWalkNote(); return; }
-    // the mark's card the reader can see (the pinned bubble, the phone's column), not a folded copy of it elsewhere on the page
+    // where the reader sees the mark: its column (which holds the selected mark, and its door), else a card of it that is drawn, not a folded copy
+    const seen = (el) => !!el && el.getClientRects().length > 0;
+    const column = markInteraction.getState().selectedId === held.markId ? [...root.querySelectorAll(".wv-homecol")].find(seen) : null;
     const cards = [...root.querySelectorAll(".wv-card[data-id]")].filter((el) => el.dataset.id === held.markId);
-    const card = cards.find((el) => el.getClientRects().length) ?? cards[0] ?? null;
+    const card = column ?? cards.find(seen) ?? cards[0] ?? null;
     if (!card || card.querySelector(".wv-cross-sheet[data-walk-note]")) return;
     root.querySelectorAll(".wv-cross-sheet[data-walk-note]").forEach((n) => n.remove());   // one note, where it is seen
     placeCrossingSheet(card, held.html, { scroll: false });
@@ -18082,6 +18084,7 @@ export function mountViewer(appEl) {
     const column = chooserColumnView(selected) ?? convoColumnView(selected) ?? parcelColumnView(selected) ?? regionColumnView(selected) ?? creatureColumnView(selected) ?? residentColumnView(selected) ?? markColumnView(selected);
     const was = homeColumn.shownKey();
     if (column) homeColumn.open(column); else homeColumn.close();
+    reseatWalkNote();   // POS-2176: a rebuilt column gets the walk's note back
     if (homeColumn.shownKey() !== was) settleColumn(null);   // another subject, or none: nothing stands aside for the last one
     renderConvoWash(); // the selected thread keeps its wash drawn, and clearing the selection takes it away
     // ── AND THE MAP HAS TO HEAR ABOUT IT (2026-09-12) ─────────────────────

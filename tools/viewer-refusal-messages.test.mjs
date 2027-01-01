@@ -176,9 +176,12 @@ async function press(page, sel, phone) {
   const x = b.x + b.width / 2, y = b.y + b.height / 2;
   const hit = await el.evaluate((e, [px, py]) => { const at = document.elementFromPoint(px, py); const r = e.getBoundingClientRect(); return { hits: !!at && (e === at || e.contains(at)), w: r.width, h: r.height }; }, [x, y]);
   assert.ok(hit.hits, `the centre of ${sel} is ${sel} itself, not something over it: ` + JSON.stringify(hit));
+  console.log(`POS2176-PRESS ${JSON.stringify({ sel, by: phone ? "touchscreen.tap" : "mouse.click", at: [Math.round(x), Math.round(y)], ...hit })}`);
   if (phone) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y);
   return hit;
 }
+/** wait for `sel` as the reader sees it: any match drawn on the page, not only the first (which may be a folded copy) */
+const shown = (page, sel, timeout) => page.locator(`${sel} >> visible=true`).first().waitFor({ state: "visible", timeout });
 const shot = async (page, name) => { if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, `${name}.png`) }); } };
 
 /** the refusal on the room card, measured where it is drawn */
@@ -230,20 +233,22 @@ for (const [tag, device] of SIZES) {
   });
 }
 
-/** the walk's note in the gatehouse's card, wherever the page draws that card (the pinned bubble, or the phone's column) */
+/** the walk's note for the gatehouse, anywhere on the page (its column holds the selected mark; a card of it elsewhere may be folded away) */
 const walkNote = (page) => page.evaluate(([mark, words]) => {
-  const sheets = [...document.querySelectorAll(`.wv-card[data-id="${mark}"] .wv-cross-sheet`)].filter((s) => /^on the way/.test(s.querySelector(".wv-cross-head")?.textContent ?? "") && s.textContent.includes(words));
+  const sheets = [...document.querySelectorAll(`.wv-cross-sheet[data-for="${mark}"]`)].filter((s) => /^on the way/.test(s.querySelector(".wv-cross-head")?.textContent ?? "") && s.textContent.includes(words));
   const s = sheets[0] ?? null, r = s?.getBoundingClientRect();
-  return { count: sheets.length, shown: !!s && r.width > 0 && r.height > 0, text: s?.textContent ?? null, close: !!s?.querySelector("[data-walk-note-close]") };
+  return { count: sheets.length, shown: !!s && r.width > 0 && r.height > 0, inColumn: !!s?.closest(".wv-homecol"), text: s?.textContent ?? null, close: !!s?.querySelector("[data-walk-note-close]") };
 }, [DOOR.id, REFUSED_WORDS]);
+/** the gatehouse's own controls, as the page draws them: its door and the walk it offers, and the note's close */
+const DOOR_ENTER = `[data-enter="${DOOR.id}"]`, DOOR_WALK = `[data-walk-enter="${DOOR.id}"]`, NOTE_CLOSE = `.wv-cross-sheet[data-for="${DOOR.id}"] [data-walk-note-close]`;
 /** select the gatehouse (as a click on it would: the page's own selection, the setup's only instrument), then enter, then the offered walk */
 async function walkAndBeRefused(page, rig, phone) {
   await page.evaluate((id) => window.__pmViewer.select(id), DOOR.id);
-  await page.waitForSelector(`.wv-card[data-id="${DOOR.id}"] [data-enter]`, { state: "visible", timeout: 30_000 });
-  await press(page, `.wv-card[data-id="${DOOR.id}"] [data-enter]`, phone);
-  await page.waitForSelector(`.wv-card[data-id="${DOOR.id}"] [data-walk-enter]`, { state: "visible", timeout: 15_000 });
+  await shown(page, DOOR_ENTER, 30_000);
+  await press(page, DOOR_ENTER, phone);
+  await shown(page, DOOR_WALK, 15_000);
   const before = rig.office.ledgerReads;
-  await press(page, `.wv-card[data-id="${DOOR.id}"] [data-walk-enter]`, phone);
+  await press(page, DOOR_WALK, phone);
   // the crossings are read again at once after the walk (the office answers immediately), then the page draws
   const deadline = Date.now() + 15_000;
   while (rig.office.ledgerReads <= before && Date.now() < deadline) await page.waitForTimeout(50);
@@ -274,12 +279,13 @@ for (const [tag, device] of SIZES) {
     assert.ok(note.shown && note.count === 1, "and after the page's ordinary refresh: " + JSON.stringify(note));
     // ITS OWN CLOSE: a real press on a phone; the keyboard on a desktop (focus it by Tab from the note's body, then Enter)
     if (phone) {
-      const hit = await press(page, `.wv-card[data-id="${DOOR.id}"] [data-walk-note-close]`, true);
+      const hit = await press(page, NOTE_CLOSE, true);
       assert.ok(hit.w >= 32 && hit.h >= 32, "a target a finger can take: " + JSON.stringify(hit));
     } else {
-      await page.locator(`.wv-card[data-id="${DOOR.id}"] [data-walk-note-close]`).focus();
+      await page.locator(NOTE_CLOSE + " >> visible=true").first().focus();
       const focused = await page.evaluate(() => document.activeElement?.hasAttribute?.("data-walk-note-close") ?? false);
       assert.ok(focused, "the close takes the keyboard's focus");
+      console.log(`POS2176-PRESS ${JSON.stringify({ sel: NOTE_CLOSE, by: "focus, then keyboard Enter", focused })}`);
       await page.keyboard.press("Enter");
     }
     await page.waitForTimeout(300);
@@ -307,9 +313,9 @@ test("3. POS-2176 · moving on takes the note away and it does not come back: an
   await readsSettled(page);
   assert.equal((await walkNote(page)).count, 0, "another mark chosen: the note went, and coming back to the gatehouse does not bring it");
   // a new act at the same door: its own answer (the offer to walk), and no old note beside it
-  await page.waitForSelector(`.wv-card[data-id="${DOOR.id}"] [data-enter]`, { state: "visible", timeout: 30_000 });
-  await press(page, `.wv-card[data-id="${DOOR.id}"] [data-enter]`, false);
-  await page.waitForSelector(`.wv-card[data-id="${DOOR.id}"] [data-walk-enter]`, { state: "visible", timeout: 15_000 });
+  await shown(page, DOOR_ENTER, 30_000);
+  await press(page, DOOR_ENTER, false);
+  await shown(page, DOOR_WALK, 15_000);
   assert.equal((await walkNote(page)).count, 0, "only the new act's answer");
   assert.deepEqual(page.__errors, [], "no page errors");
   await page.close();
