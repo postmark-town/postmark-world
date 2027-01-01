@@ -6065,6 +6065,14 @@ export function enterSheetHTML(answer = {}, markId = "", { nameOf, into = null }
 export const walkEntryOf = (answer = {}) =>
   answer?.entry && typeof answer.entry === "object" ? answer.entry : (answer ?? {});
 
+/** Whether a walk's answer is an entry the door refused: the one "on the way" the page holds until it is read (POS-2176). Pure.
+ *  Not a terms ask (it waits for the walker's word), not an entry queued for the arrival (the arrival enters, and the note's news is over),
+ *  and not a bare answer with no entry block. */
+export function walkEntryRefused(answer = {}) {
+  const entry = answer?.entry && typeof answer.entry === "object" ? answer.entry : null;
+  return !!entry && !isTermsAsk(entry) && entry.queued_for_arrival !== true;
+}
+
 /** The sheet a walk-there-and-enter answer gets. Pure.
  *
  *  A TERMS door asks with the same sheet the enter button gets, and its accept
@@ -7441,13 +7449,15 @@ ${WV_ENTER_CSS}
 .wv-int-exit.wv-room-card-exit .ctl:hover { color:#0d1426; background:#d4a862; border-color:#d4a862; }
 .wv-int-exit.wv-room-card-exit .ctl[disabled] { background:#e8c48b; border-color:#e8c48b; }
 /* A REFUSAL ON THE PLATE FITS ITS CARD (POS-2176). The exit row is flex:none, so the door's sentence set its width and ran past the card, off a
-   phone and over the map. With a refusal (or the dungeon's ask) in it, the plate wraps and the row lends its children to the plate's own line: the
-   button stays beside the name, and the words take a line of their own under both, inside the card, wrapped whole. */
-.wv-bubble.wv-room-card.is-plate { flex-wrap:wrap; }
+   phone and over the map. Only while a refusal (or the dungeon's ask) is in it, the plate is two columns and a line under them, and the row lends
+   its children to the plate: the name in a column that shortens as it always did, the button beside it, and the words on a line of their own
+   under both, inside the card, wrapped whole. Without one, the plate is the single row it was. */
+.wv-bubble.wv-room-card.is-plate:has(> .wv-room-card-exit > .wv-int-refused, > .wv-room-card-exit > .wv-exit-confirm-sheet) {
+  display:grid; grid-template-columns:minmax(0, max-content) max-content; justify-content:start; align-items:center; column-gap:4px; }
 .wv-room-card.is-plate .wv-int-exit.wv-room-card-exit:has(> .wv-int-refused, > .wv-exit-confirm-sheet) { display:contents; }
 .wv-room-card.is-plate .wv-room-card-exit:has(> .wv-int-refused, > .wv-exit-confirm-sheet) > .wv-int-exit-btn { margin:4px 6px 4px 2px; }
 .wv-room-card.is-plate .wv-room-card-exit > .wv-int-refused,
-.wv-room-card.is-plate .wv-room-card-exit > .wv-exit-confirm-sheet { flex:1 1 100%; min-width:0; box-sizing:border-box; margin:2px 0 0; padding:0 9px 8px; white-space:normal; overflow-wrap:anywhere; }
+.wv-room-card.is-plate .wv-room-card-exit > .wv-exit-confirm-sheet { grid-column:1 / -1; width:0; min-width:100%; box-sizing:border-box; margin:2px 0 0; padding:0 9px 8px; white-space:normal; overflow-wrap:anywhere; }
 /* the walk's "on the way" note carries its own close (POS-2176): a real target on a phone */
 .wv-cross-sheet .wv-cross-close { float:right; min-width:32px; min-height:32px; margin:-8px -8px 0 6px; padding:0; border:0; background:transparent;
   color:inherit; font:inherit; font-size:.9rem; line-height:1; cursor:pointer; opacity:.75; }
@@ -9803,7 +9813,8 @@ export function mountViewer(appEl) {
     ? state.crossing
     : occupancyHorizon(enterExitLedger.acts, fractionalCrossing()));
   const markInteraction = createMarkInteractionStore();
-  let walkNoteHeld = null;   // POS-2176: the walk's "on the way" note the page keeps until it is read: { markId, html, handle, selected } (see reseatWalkNote)
+  let walkNoteHeld = null;   // POS-2176: the walk's "on the way" note the page keeps until it is read: { markId, html, handle, actAs } (see reseatWalkNote)
+  let walkNoteAct = 0;       // POS-2176: counts the reader's moves on (an act at a door, a walk, a step outside, another mark, another actor); a walk's answer lands only on its own
 
   // ───────── data + world (feature-detected source) ─────────
   async function fetchJson(paths) {
@@ -10992,7 +11003,7 @@ export function mountViewer(appEl) {
     // the fold, which is the other half of this fix.
     const liveCard = () => liveMarkCard(root, markId, clicked);
     const label = button?.textContent;
-    dropWalkNote();   // POS-2176: a new act at a door; the walk's older note does not stand beside it
+    movedOn();   // POS-2176: a new act at a door; the walk's older note, or its late answer, does not stand beside it
     if (button) { button.disabled = true; button.textContent = accept ? "crossing…" : "at the door…"; }
     const clearSheet = () => liveCard()?.querySelector(".wv-cross-sheet")?.remove();
     try {
@@ -11063,19 +11074,25 @@ export function mountViewer(appEl) {
   // the walkers poll already does. A terms door answers the walk with its
   // terms; the same sheet renders them, and accept resends the walk with the
   // walker's word.
-  // THE NOTE THAT STAYS TO BE READ (POS-2176). When the walk stands and the entry at its end is refused (or queued), "on the way" carries the
-  // door's words, and the page redraws the card it sits in as soon as it reads the crossings again, which took the note with it, at once when the
-  // office answers quickly. So the note is held here and put back, without moving anyone's view, after every redraw of its mark's card, until the
-  // reader closes it, or moves on: another act at a door or a walk there, another mark selected, another resident acted as. (Its state,
-  // walkNoteHeld, is declared beside markInteraction, before any render can run.)
+  // THE NOTE THAT STAYS TO BE READ (POS-2176). When the walk stands and the entry at its end is refused, "on the way" carries the door's words,
+  // and the page redraws the card it sits in as soon as it reads the crossings again, which took the note with it, at once when the office
+  // answers quickly. So that note is held here and put back, without moving anyone's view, after every redraw of its mark's card, until the
+  // reader closes it, or moves on: another act at a door or a walk there, another mark selected, another resident acted as. Only the refused
+  // entry is held (walkEntryRefused): a queued entry's news ends when the arrival enters, and a terms ask waits for the walker's word, so both
+  // keep the lifetime they had. A walk's answer that lands after the reader has moved on installs nothing (walkNoteAct, counted from the
+  // press): it would be an old answer over a newer one. (The state is declared beside markInteraction, before any render can run.)
   function dropWalkNote() {
     walkNoteHeld = null;
     root.querySelectorAll(".wv-cross-sheet[data-walk-note]").forEach((n) => n.remove());
   }
+  function movedOn() {
+    walkNoteAct += 1;
+    dropWalkNote();
+  }
   function reseatWalkNote() {
     const held = walkNoteHeld;
     if (!held) return;
-    if (held.handle !== state.handle) { dropWalkNote(); return; }
+    if (held.handle !== state.handle || held.actAs !== state.actAs) { dropWalkNote(); return; }
     // where the reader sees the mark: its column (which holds the selected mark, and its door), else a card of it that is drawn, not a folded copy
     const seen = (el) => !!el && el.getClientRects().length > 0;
     const column = markInteraction.getState().selectedId === held.markId ? [...root.querySelectorAll(".wv-homecol")].find(seen) : null;
@@ -11085,27 +11102,33 @@ export function mountViewer(appEl) {
     root.querySelectorAll(".wv-cross-sheet[data-walk-note]").forEach((n) => n.remove());   // one note, where it is seen
     placeCrossingSheet(card, held.html, { scroll: false });
   }
-  markInteraction.subscribe((v) => { if (walkNoteHeld && v.selectedId !== walkNoteHeld.selected) dropWalkNote(); });
+  let walkNoteSelected = markInteraction.getState().selectedId;
+  markInteraction.subscribe((v) => { if (v.selectedId !== walkNoteSelected) { walkNoteSelected = v.selectedId; movedOn(); } });
   async function walkThereAndEnter(markId, { accept = false, into = null, button = null } = {}) {
     if (markId === WORLD_ROOT_ID) return;   // the town: nothing to walk to and enter (see crossInto)
     const sheet = button?.closest?.(".wv-cross-sheet");
     const clicked = button?.closest?.(".wv-card, .wv-homecol") ?? null;
     const liveCard = () => liveMarkCard(root, markId, clicked);   // see crossInto
-    dropWalkNote();   // a new act: an older answer never stands beside it
+    movedOn();   // a new act: an older answer never stands beside it
+    const sent = { act: walkNoteAct, handle: state.handle, actAs: state.actAs };
     if (button) { button.disabled = true; button.textContent = "setting out…"; }
     try {
       const response = await apexAct("walk", { mark_id: markId, enter_on_arrival: true, ...(into ? { into } : {}), ...(accept ? { accept: true } : {}) });
       const answer = response?.body ?? {};
       if (answer.error === "bounce") throw new Error([answer.defect, answer.hint].filter(Boolean).join(" — "));
+      // still this walk's moment: nothing moved on while the office answered (no other act, mark or actor since the press)
+      const current = sent.act === walkNoteAct && sent.handle === state.handle && sent.actAs === state.actAs;
       ownWalkDeclared(state.handle, answer);   // drawn from what it declared (row 69)
       sheet?.remove();
       // the door's answer is the walk's `entry` (WLD-48), so the sheet reads it there
-      const terms = isTermsAsk(walkEntryOf(answer));
-      const html = walkEnterSheetHTML(answer, markId, { closable: !terms });
-      placeCrossingSheet(liveCard(), html, { button });
+      const terms = isTermsAsk(walkEntryOf(answer)), held = walkEntryRefused(answer);
+      const html = walkEnterSheetHTML(answer, markId, { closable: held });
+      if (current) placeCrossingSheet(liveCard(), html, { button });
       positionBubbles();
-      if (terms) return;
-      walkNoteHeld = { markId, html, handle: state.handle, selected: markInteraction.getState().selectedId };
+      // an answer the reader has moved on from declares its walk (drawn above, with any arrival it follows) and stops: no read and redraw that
+      // would sweep the newer act's own answer away
+      if (terms || !current) return;
+      if (held) walkNoteHeld = { markId, html, handle: state.handle, actAs: state.actAs };
       await loadEnterExitLedger();
       renderCurrent();
       reseatWalkNote();
@@ -11122,7 +11145,7 @@ export function mountViewer(appEl) {
     const room = markId && byId.get(markId);
     if (!room) return;
     const label = button?.textContent;
-    dropWalkNote();   // POS-2176: moving on
+    movedOn();   // POS-2176: moving on
     if (button) { button.disabled = true; button.textContent = "stepping outside…"; }
     try {
       const response = await apexAct("exit", { mark: markId, ...(confirm ? { confirm: true } : {}) });
@@ -19747,6 +19770,7 @@ export function mountViewer(appEl) {
     // gesture: selecting the selected thing is not a request for anything. The
     // recentre on a REAL switch is left exactly as it was.
     if (actor === state.actAs) return;
+    movedOn();   // POS-2176: another actor; the walk's note, or its late answer, was the last one's
     if (actor === SPECTATOR_ACTOR) {
       state.actAs = SPECTATOR_ACTOR;
       walkState.actorBound = false;
