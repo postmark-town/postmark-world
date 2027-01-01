@@ -1,0 +1,27 @@
+# A ready pull request says which issue it finishes (.github/scripts/done-line.mjs). It reads only the pull request's own text:
+# nothing of the pull request is run but this check itself. `pull_request`, never `pull_request_target`.
+# `synchronize` is here because a check belongs to one commit: without it, a push would leave the pull request without the check.
+name: done line
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft]
+concurrency:
+  group: done-line-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  done-line:
+    name: done line
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: node --test .github/scripts/done-line.test.mjs
+      - run: node .github/scripts/done-line.mjs "$GITHUB_EVENT_PATH"
