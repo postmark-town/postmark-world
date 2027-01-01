@@ -50,6 +50,11 @@ const KITCHEN = { id: `${HANDLE}/the-kitchen`, kind: "sited", tier: "home", by: 
 const SHELF = { id: `${HANDLE}/the-kitchen-shelf`, kind: "thing", tier: "home", by: HANDLE, household: HANDLE, at: { x: 201, y: 100 }, extent: { w: 2, h: 1 }, body: "The kitchen shelf.", holder: true };
 const WINDOW = { id: `${HANDLE}/the-kitchen-window`, kind: "thing", tier: "home", by: HANDLE, household: HANDLE, at: { x: 201.7, y: 98.7 }, extent: { w: 1.6, h: 1.6 }, body: "The kitchen window.", holder: true };
 const MARKS = [FRAME, REGION, HOUSE, KITCHEN, SHELF, WINDOW];
+// eleven jars on the floor, for the budget case: with the shelf and the window, thirteen things, one past the room
+// answer's budget (the engine's context_budget, 12)
+const JARS = Array.from({ length: 11 }, (_, i) => ({ id: `${HANDLE}/the-jar-${String(i + 1).padStart(2, "0")}`, kind: "thing", tier: "home", by: HANDLE, household: HANDLE,
+  at: { x: 198.6 + (i % 4) * 0.9, y: 101 + Math.floor(i / 4) * 0.5 }, extent: { w: 0.4, h: 0.4 }, body: `Jar ${i + 1}.` }));
+const ROOM_ANSWER_BUDGET = 12;
 const FOLD = { tick: 0, dials: {}, marks: MARKS, parcels: [{ id: HOUSE.id, household: HANDLE, at: HOUSE.at, extent: HOUSE.extent }], determined: {}, vague: [], rivalries: [], portfolios: {}, terrain_weight: {}, errors: [] };
 const SKELETON = { _grid: { cell_m: 1, scale: "5 m per atlas px", origin: "synthetic" }, elevation: { fog_ceiling_m: 22, quay_m: 5 },
   light: { dawn_pole_m: { x: 5075, y: 450 }, dark_pole_m: { x: -1900, y: 2150 } }, features: [], far_features: [], physics_registry: {} };
@@ -58,15 +63,21 @@ const SKELETON = { _grid: { cell_m: 1, scale: "5 m per atlas px", origin: "synth
 // markRecords(objects)). It names the house, the kitchen and the shelf; the window is not among its objects.
 const FOV = [HOUSE, KITCHEN, SHELF];
 const rowOf = (m) => ({ id: m.id, at: m.at, kind: m.kind, tier: m.tier, distance_m: Math.round(Math.hypot(m.at.x - SPOT.x, m.at.y - SPOT.y)), bearing: "N" });
-const READ = { handle: HANDLE, standpoint: { ...SPOT, stance: "embodied" }, within: [], nearby: FOV.map(rowOf),
-  records: Object.fromEntries([...townRegionMarks(MARKS), ...FOV].map((m) => [m.id, m])), telling: "The kitchen is warm.", present: { residents: [] },
-  actions: [{ action: "enter" }, { action: "exit" }] };
+// `withWindow`: the read's field of view names the window too (the office's live answer once it does).
+const readFor = (withWindow = false) => {
+  const fov = withWindow ? [...FOV, WINDOW] : FOV;
+  return { handle: HANDLE, standpoint: { ...SPOT, stance: "embodied" }, within: [], nearby: fov.map(rowOf),
+    records: Object.fromEntries([...townRegionMarks(MARKS), ...fov].map((m) => [m.id, m])), telling: "The kitchen is warm.", present: { residents: [] },
+    actions: [{ action: "enter" }, { action: "exit" }] };
+};
+const READ = readFor(false);
 // The household's own rows (/world/my-marks). With `thinWindow` the window's row is placed but carries no extent:
 // the field the town's record fills (TOWN_FILL_FIELDS), so until that record lands the window is not furniture.
 const mineRow = (m) => ({ id: m.id, kind: m.kind, body: m.body, at: m.at, extent: m.extent, stamps: 0, weight: 0 });
-const ownRows = (thinWindow) => [HOUSE, KITCHEN, SHELF, WINDOW].map((m) => {
+const ownRows = (thinWindow, jars = null) => [HOUSE, KITCHEN, SHELF, WINDOW, ...(jars ? JARS : [])].map((m) => {
   const row = mineRow(m);
   if (thinWindow && m.id === WINDOW.id) delete row.extent;
+  if (jars === "thin" && m.id.includes("/the-jar-")) delete row.extent;
   return row;
 });
 const ledger = (acts) => "# crossings\n\n" + acts.map(([n, act]) => `- 2026-08-20T0${n}:00:00.000Z · ${HANDLE} · ${act} ${KITCHEN.id} · at 13${n}.0000${act === "enters" ? " · word neutral" : ""}\n`).join("");
@@ -83,8 +94,14 @@ const freePort = () => new Promise((resolve, reject) => {
 /** `thinWindow`: the window's own row carries no extent. `townHasWindow`: the town's record holds the window (false:
  *  a record printed before it, so no fill can place it). `roomAnswer`: the office answers the room's own close look
  *  (/world/investigate, the engine's investigate shape: children as childRow, no extent) with both things; otherwise
- *  that door bounces, as an office that cannot open the room would. */
-async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false }) {
+ *  that door bounces, as an office that cannot open the room would.
+ *  THE FRONT DOOR (`frontDoor`), as the office's deploy keeps its hot World reads: the first answer at an address is
+ *  kept, and a later request at that same address is handed the kept answer, however old (past its short window the
+ *  real one hands the old answer to the first asker while it fetches again). `seedOld`: an address the page has asked
+ *  before (one without a fresh `after=`, the same at every load) already holds an older answer, the sparse one.
+ *  `liveWindow`: when the office's live answer names the window: "always", "never", or "afterEnter" (from the first
+ *  accepted enter on). */
+async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false, frontDoor = false, seedOld = false, liveWindow = "never", jars = null }) {
   const dir = mkdtempSync(join(tmpdir(), "pos2179-kitchen-"));
   CLEANUP.push(() => rmSync(dir, { recursive: true, force: true }));
   writeFileSync(join(dir, "world-state.json"), JSON.stringify(townHasWindow ? FOLD : { ...FOLD, marks: MARKS.filter((m) => m.id !== WINDOW.id) }));
@@ -92,9 +109,12 @@ async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false })
   writeFileSync(join(dir, "walk-ledger.md"), "# walks\n\nsynthetic: nobody has walked in the rig\n");
   writeFileSync(join(dir, "enter-exit-ledger.md"), ledger([]));
   const acts = [];
+  const kept = new Map();   // the front door's copies, by the whole address
   const door = {
     asked: [],
     investigated: [],   // every close look the page asked: [mark, handle]
+    reads: [],          // every resident read: { address, kept } (kept: the front door handed its kept answer)
+    windowLive: liveWindow === "always",
     cross(act) { acts.push([acts.length + 1, act]); writeFileSync(join(dir, "enter-exit-ledger.md"), ledger(acts)); },
   };
   const officePort = await freePort();
@@ -107,15 +127,29 @@ async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false })
     const send = (b, status = 200) => { res.writeHead(status, { "content-type": "application/json" }); res.end(JSON.stringify(b)); };
     if (url.pathname === "/ops/whoami") return send({ principal: "rig", handles: [HANDLE] });
     if (url.pathname === "/world/my-marks") {
-      return send({ drafts: [], docket: [], published: ownRows(thinWindow), backed: [], counts: { drafts: 0, docket: 0, published: 4, backed: 0 }, complete: true });
+      const published = ownRows(thinWindow, jars);
+      return send({ drafts: [], docket: [], published, backed: [], counts: { drafts: 0, docket: 0, published: published.length, backed: 0 }, complete: true });
     }
-    if (url.pathname === "/world/apex" && req.method === "GET") return send(READ);
+    if (url.pathname === "/world/apex" && req.method === "GET") {
+      const address = url.pathname + url.search;
+      const telling = url.searchParams.get("telling") === "true";
+      if (frontDoor && kept.has(address)) { if (telling) door.reads.push({ address, kept: true }); return send(kept.get(address)); }
+      const answer = seedOld && telling && !url.searchParams.has("after") ? readFor(false) : readFor(door.windowLive);
+      if (frontDoor) kept.set(address, answer);
+      if (telling) door.reads.push({ address, kept: false });
+      return send(answer);
+    }
     if (url.pathname === "/world/investigate") {
       door.investigated.push([url.searchParams.get("mark"), url.searchParams.get("handle")]);
       if (!roomAnswer || url.searchParams.get("mark") !== KITCHEN.id) return send({ error: "bounce", defect: "the rig's office opens only the kitchen, and only when asked to" }, 422);
       const childRow = (m) => ({ id: m.id, kind: m.kind, at: m.at, weight: 0, stamps: 0, body: m.body });
+      // nearest first, cut at the budget, and the cut said in `more` (world-verbs investigate)
+      const all = [SHELF, WINDOW, ...(jars ? JARS : [])]
+        .sort((a, b) => Math.hypot(a.at.x - KITCHEN.at.x, a.at.y - KITCHEN.at.y) - Math.hypot(b.at.x - KITCHEN.at.x, b.at.y - KITCHEN.at.y) || a.id.localeCompare(b.id));
+      const shown = all.slice(0, ROOM_ANSWER_BUDGET);
       return send({ id: KITCHEN.id, kind: KITCHEN.kind, household: HANDLE, at: KITCHEN.at, extent: KITCHEN.extent, body: KITCHEN.body,
-        predicates: [], children: [SHELF, WINDOW].map(childRow), parents: [{ id: HOUSE.id, kind: HOUSE.kind }], alongside: [] });
+        predicates: [], children: shown.map(childRow), parents: [{ id: HOUSE.id, kind: HOUSE.kind }], alongside: [],
+        more: { predicates: 0, children: all.length - shown.length } });
     }
     if (url.pathname === "/world/apex" && req.method === "POST") {
       let raw = "";
@@ -124,7 +158,7 @@ async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false })
         let body = {};
         try { body = JSON.parse(raw); } catch { /* an unreadable act is an empty one */ }
         door.asked.push(body.do);
-        if (body.do === "enter") { door.cross("enters"); return send({ did: "enter", within: [KITCHEN.id], result: { entered: KITCHEN.id } }); }
+        if (body.do === "enter") { door.cross("enters"); if (liveWindow === "afterEnter") door.windowLive = true; return send({ did: "enter", within: [KITCHEN.id], result: { entered: KITCHEN.id } }); }
         if (body.do === "exit") { door.cross("exits"); return send({ did: "exit", within: [], result: { exited: KITCHEN.id } }); }
         send({ error: "bounce", defect: "the rig's office takes only an enter or an exit" }, 422);
       });
@@ -267,6 +301,91 @@ test("THE ROOM'S OWN ANSWER NAMES BOTH, THE OUTDOOR READ ONLY THE SHELF: the fir
   } finally { await page.close().catch(() => {}); }
 });
 
+// THE CAUSE ON THE LIVE TOWN (the office's server log, read by time, size and the cache's own word): the read on
+// stepping outside was an OLDER answer handed out again by the front door's cache, not a narrower sight. The page
+// asked the same address every time (handle, crossing, telling), so an answer kept from before the load or the act
+// fitted it. Here the room's own answer is off and nothing else places the window, so only the read can: these two
+// hold the read's address, not the room's answer.
+test("THE FRONT DOOR KEEPS AN OLDER ANSWER AT THE READ'S ADDRESS: a freshly loaded page reads past it, and its first entry lists both", async (t) => {
+  if (!browser) return t.skip(SKIP);
+  const rig = await bootRig({ thinWindow: true, townHasWindow: false, frontDoor: true, seedOld: true, liveWindow: "always" });
+  const { page, errors } = await openPage(rig);
+  try {
+    await readsSettled(page);
+    await enter(page);
+    // ⚑ THE FLIP: drop readAddress from loadResidentRead → the read asks the address used before, the front door hands
+    //   it the older sparse answer, and the first entry stays "what is in here — 1"
+    await waitForListed(page, 2);
+    assert.deepEqual((await room(page)).listed, [SHELF.id, WINDOW.id]);
+    assert.ok(rig.door.reads.length >= 1 && rig.door.reads.every((r) => /[?&]after=/.test(r.address)), `every read asked this load's own address: ${JSON.stringify(rig.door.reads)}`);
+    assert.deepEqual(errors, [], "no page error");
+  } finally { await page.close().catch(() => {}); }
+});
+
+test("AFTER YOUR OWN ACT THE READ ASKS A NEW ADDRESS: the front door's copy from before the act never comes back", async (t) => {
+  if (!browser) return t.skip(SKIP);
+  // the office's live answer names the window from the first accepted enter on; the load's read, rightly, does not
+  const rig = await bootRig({ thinWindow: true, townHasWindow: false, frontDoor: true, liveWindow: "afterEnter" });
+  const { page, errors } = await openPage(rig);
+  try {
+    await readsSettled(page);
+    await enter(page);
+    await waitForListed(page, 1);
+    assert.deepEqual((await room(page)).listed, [SHELF.id], "the first entry draws from the load's read, which was true then");
+    await page.click(".wv-int-exit-btn", { timeout: 60_000 });
+    await page.waitForFunction(() => !document.querySelector(".wv-minimap.is-scene-mark"), null, { timeout: 60_000 });
+    await readsSettled(page);
+    await enter(page);
+    // ⚑ THE FLIP: drop the generation bump from actAnswered → the read after the exit asks the load's address, gets the
+    //   kept answer from before the enter, and the second entry stays "— 1"
+    await waitForListed(page, 2);
+    assert.deepEqual((await room(page)).listed, [SHELF.id, WINDOW.id], "the second entry lists both");
+    const addresses = rig.door.reads.map((r) => r.address);
+    assert.ok(new Set(addresses).size >= 2, `the read after the acts asked a new address: ${JSON.stringify(rig.door.reads)}`);
+    assert.ok(rig.door.reads.every((r) => !r.kept), `no read was handed a copy kept from before an act: ${JSON.stringify(rig.door.reads)}`);
+    assert.deepEqual(rig.door.asked, ["enter", "exit", "enter"]);
+    assert.deepEqual(errors, [], "no page error");
+  } finally { await page.close().catch(() => {}); }
+});
+
+// THE ROOM ANSWER'S BUDGET. The engine's investigate names at most context_budget (12) children, nearest first, and
+// says what it cut in `more.children`; the door takes no budget or offset. A thirteenth thing the index does not place
+// cannot come from that answer, so the list must not read as the whole room: it says so in the close look's own words.
+const heldBackLine = (page) => page.evaluate(() => document.querySelector(".wv-telling-pane .wv-int-held-back")?.textContent ?? null);
+test("THE ROOM ANSWER IS CUT AT ITS BUDGET AND THE INDEX LACKS THE REST: the list shows what it has and says more is held back", async (t) => {
+  if (!browser) return t.skip(SKIP);
+  // thirteen things; only the room's answer can place any but the shelf, and it names twelve, with `more.children: 1`
+  const rig = await bootRig({ thinWindow: true, townHasWindow: false, roomAnswer: true, jars: "thin" });
+  const { page, errors } = await openPage(rig);
+  try {
+    await readsSettled(page);
+    await enter(page);
+    await waitForListed(page, ROOM_ANSWER_BUDGET);
+    await readsSettled(page);
+    const r = await room(page);
+    assert.equal(r.listed.length, ROOM_ANSWER_BUDGET, "what the answer named");
+    assert.equal(r.label, `what is in here — ${ROOM_ANSWER_BUDGET}`);
+    // ⚑ THE FLIP: drop `heldBack` from composeInterior → twelve of thirteen read as the whole room, and this reds
+    assert.equal(await heldBackLine(page), "…and more the eye holds back — investigate deeper.", "the list does not claim to be the whole room");
+    assert.deepEqual(errors, [], "no page error");
+  } finally { await page.close().catch(() => {}); }
+});
+
+test("THE SAME CUT ANSWER, BUT THE INDEX PLACES ALL THIRTEEN: the list is whole, and says nothing is held back", async (t) => {
+  if (!browser) return t.skip(SKIP);
+  const rig = await bootRig({ thinWindow: false, townHasWindow: true, roomAnswer: true, jars: "placed" });
+  const { page, errors } = await openPage(rig);
+  try {
+    await readsSettled(page);
+    await enter(page);
+    await waitForListed(page, 13);
+    await readsSettled(page);
+    assert.equal((await room(page)).label, "what is in here — 13");
+    assert.equal(await heldBackLine(page), null, "a whole list is not told it is held back");
+    assert.deepEqual(errors, [], "no page error");
+  } finally { await page.close().catch(() => {}); }
+});
+
 test("THE CONTROL: with everything in hand before entry, the first entry lists both, and so does the next", async (t) => {
   if (!browser) return t.skip(SKIP);
   const rig = await bootRig({ thinWindow: false });
@@ -295,7 +414,16 @@ test("[pin] the two seams: the read's record load composes an open room again, a
   assert.match(settled, /if \(onResidentPath\(\) && townHousesPending\) \{ try \{ await townHousesPending; \} catch \{/);
   assert.ok(settled.indexOf("await townHousesPending") < settled.indexOf('#wv-crossing-working")?.remove()'), "the wait comes before the line is removed");
   // the room's own answer: asked by the reader's handle, added to the index's children, never under the lens
-  assert.match(SOURCE, /fetch\(officeUrl\(`\/world\/investigate\?mark=\$\{encodeURIComponent\(roomId\)\}&handle=\$\{encodeURIComponent\(handle\)\}`\)/);
+  assert.match(SOURCE, /fetch\(readAddress\(officeUrl\(`\/world\/investigate\?mark=\$\{encodeURIComponent\(roomId\)\}&handle=\$\{encodeURIComponent\(handle\)\}`\)\)/);
+  // the reads' generation: this load's nonce and the act count make the address; the read key carries it; an older
+  // generation never lays the index; every answered act moves it on
+  assert.match(SOURCE, /const readAddress = \(url\) => perActAddress\(url, `\$\{perActNonce\}\.g\$\{readGeneration\}`\);/);
+  assert.match(SOURCE, /const p = fetch\(readAddress\(url\), \{ headers: authHeaders\(\), credentials: "same-origin" \}\)/);
+  assert.match(SOURCE, /\$\{state\.outsider \? "#" \+ OUTSIDER_LENS : ""\}#g\$\{readGeneration\}`;/);
+  assert.match(SOURCE, /if \(askedGeneration === readGeneration && readStillWanted\(/);
+  assert.match(SOURCE, /if \(raw\.error !== "bounce"\) \{ readGeneration \+= 1; forgetCloseLooks\(\);/);
+  // the room's answer is this office's, reader's, crossing's and generation's
+  assert.match(SOURCE, /const k = `\$\{officeBase\(\)\}\|\$\{handle\}\|\$\{state\.crossing\}\|g\$\{readGeneration\}\|\$\{roomId\}`;/);
   assert.match(SOURCE, /const own = onResidentPath\(\) && !state\.outsider \? roomAnswer\(roomId\) : null;/);
   assert.match(SOURCE, /if \(isMark\(c\) && c\.at && !children\.some\(\(k\) => k\.id === c\.id\)\) children\.push/);
   assert.match(settled, /if \(onResidentPath\(\) && roomAnswerPending\) \{ try \{ await roomAnswerPending; \}/);

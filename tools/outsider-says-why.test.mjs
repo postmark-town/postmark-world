@@ -108,6 +108,7 @@ function pageHarness() {
     const state = { handle: "rig-actor", crossing: 500, outsider: false, view: "telling", paintingOnly: false };
     const walkState = { walkers: [{ handle: "rig-actor" }] };
     const readCache = new Map(), readPending = new Map();
+    let readGeneration = 0; const readAddress = (url) => url;   // POS-2179's read generation; its address is held in room-inventory-first-entry
     let readError = null, byId, homeSet, mapCtx = {}, lastRadial = null, settleTimer = null;
     const mineSet = { marks: new Map() };
     let townSeen = null;   // the record's ids the lens keeps your rows by (postmark#4479); not in hand here
