@@ -62,6 +62,7 @@ const RATE = 4;
 // the column that gives the keyboard back (tools/panel-gives-focus-back.test.mjs)
 // the regions' buttons by keyboard (tools/region-doors-by-keyboard.test.mjs)
 // POS-1812's own crossing drawn from its answer (tools/own-crossing-answer.test.mjs)
+// POS-2179's room list on the first entry (tools/room-inventory-first-entry.test.mjs)
 // and POS-2176's refusals that fit and stay (tools/viewer-refusal-messages.test.mjs)
 const SWEPT = [
   "tools/act-as-town-bodies.test.mjs", "tools/art-window.test.mjs", "tools/backdrop-without-text.test.mjs", "tools/conversation-pages.test.mjs", "tools/dungeon-page.test.mjs",
@@ -81,6 +82,7 @@ const SWEPT = [
   "tools/panel-gives-focus-back.test.mjs",
   "tools/region-doors-by-keyboard.test.mjs",
   "tools/own-crossing-answer.test.mjs",
+  "tools/room-inventory-first-entry.test.mjs",
   "tools/viewer-refusal-messages.test.mjs",
 ];
 // the one deliberate exception, by name: lite-mode's slow machine is the slow clock, SET (WLD-170), with no CPU throttle

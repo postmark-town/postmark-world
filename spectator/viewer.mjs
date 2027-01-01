@@ -9788,6 +9788,14 @@ export function mountViewer(appEl) {
   // the reads after acts each ask an address no earlier read of this page has asked (§ perActAddress)
   const perActNonce = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
   let perActReads = 0;
+  // THE READS' GENERATION (POS-2179). The front door keeps the hot World reads per address and, past a short while, hands
+  // the first asker the OLD answer while it fetches the new one, so a page that asks rarely can get an answer from before
+  // its own last act or its own load (Leo's outside list, the room drawn from it, the porch after a reload). The resident
+  // read and the room's own answer therefore ask an address of this page's load and its acts: `perActNonce` (new at every
+  // load) and this number (up by one at each answered act, § actAnswered). Between those boundaries the address is stable,
+  // so the ordinary re-reads still share the front door's copy; the offices read no `after` (an undeclared key is ignored).
+  let readGeneration = 0;
+  const readAddress = (url) => perActAddress(url, `${perActNonce}.g${readGeneration}`);
   // HOW OFTEN THE WALK LAYER'S WORK IS DONE (#2912). Counters, not behaviour:
   // the page tests read them through the dev handle to prove a wheel tick with
   // no data change does none of this work, and a walkers answer does it once.
@@ -10702,7 +10710,22 @@ export function mountViewer(appEl) {
     // back to the folded mark it names; the shaped entry stands in only when the
     // fold has nothing under that id.
     const children = (found.children ?? []).map((c) => (isEntity(c) ? c : { ...(byId.get(c.id) ?? c) }));
+    // and what the room's own answer names that the index did not place (POS-2179, § roomAnswer): the reader's own
+    // sight of this room, added and never substituted; asked for here when it is not in hand, composed again when it lands
+    const own = onResidentPath() && !state.outsider ? roomAnswer(roomId) : null;
+    for (const c of own?.children ?? []) {
+      if (!isMark(c) || !c.at || children.some((k) => k.id === c.id)) continue;
+      // the fuller record when the page holds one, but never one that has lost the answer's place: a row the index
+      // holds without `at` (a thin record) keeps the room answer's own `at`, or it is dropped as unplaced
+      const held = byId.get(c.id);
+      children.push(held ? { ...held, ...(held.at ? {} : { at: c.at }) } : { ...c });
+    }
     const { things, bodies } = interiorFurniture({ room, children });
+    // THE ROOM'S ANSWER HAS A BUDGET (the engine's context_budget) and says what it cut (`more.children`). When it holds
+    // more than the list shows, the list is not the whole room, and it says so in the words a close look already uses;
+    // the door takes no budget or offset, so the rest cannot be asked for here.
+    const answered = own && !own.error ? (own.children ?? []).length + Math.max(0, Number(own.more?.children ?? 0)) : 0;
+    const heldBack = Number(own?.more?.children ?? 0) > 0 && things.length < answered;
     const nameOf = (id) => markName(byId.get(id) ?? { id }).name;
     // NO EXIT HERE, AND NO NAME (POS-206): the room card on the painting carries
     // the room's head and the one way out, in every view mode — see syncRoomCard.
@@ -10711,6 +10734,7 @@ export function mountViewer(appEl) {
       + (things.length
         ? `<div class="wv-section-lbl">what is in here — ${things.length}</div>`
           + `<div class="wv-cards">${things.map((t) => markCell(byId.get(t.id) ?? t, { role: "fov" })).join("")}</div>`
+          + (heldBack ? `<div class="wv-quiet wv-int-held-back">…and more the eye holds back — investigate deeper.</div>` : "")
         : `<div class="wv-int-empty">Nothing of the record stands in here yet.</div>`);
     foldRenderedPredicates(box);
     mountMarkImages(box);
@@ -15953,7 +15977,8 @@ export function mountViewer(appEl) {
       for (const r of raw.result?.creatures ?? raw.creatures ?? []) creatureReads.delete(r?.id);
     }
     // an act may have moved what someone holds: the close looks and your hands are asked again
-    if (raw.error !== "bounce") { forgetCloseLooks(); loadHands({ fresh: true }); }
+    // and the reads after it ask a new address (§ readGeneration): the front door's copy of the last one predates this act
+    if (raw.error !== "bounce") { readGeneration += 1; forgetCloseLooks(); loadHands({ fresh: true }); }
   }
 
   async function loadActorHome() {
@@ -19467,7 +19492,8 @@ export function mountViewer(appEl) {
     // THE OFFICE IS PART OF WHOSE READ IT IS (WLD-29 first review, R2): a read
     // and its digests are one office's answer, never another's — switching the
     // office base asks again rather than serving the last office's law.
-    return `${officeBase()}#${residentReadKey({ handle, crossing: state.crossing })}${state.outsider ? "#" + OUTSIDER_LENS : ""}`;   // a lens read is its own answer (WLD-26)
+    // and the generation (§ readGeneration): a read asked before your last act is not the one after it, in hand or in flight
+    return `${officeBase()}#${residentReadKey({ handle, crossing: state.crossing })}${state.outsider ? "#" + OUTSIDER_LENS : ""}#g${readGeneration}`;   // a lens read is its own answer (WLD-26)
   }
 
   /**
@@ -19481,13 +19507,15 @@ export function mountViewer(appEl) {
     // crossing this answer will belong to — never read again after the await
     const askedOffice = officeBase();
     const askedLens = !!state.outsider;   // and the lens it was asked under (WLD-110 F1)
+    const askedGeneration = readGeneration;   // and the generation (§ readGeneration): an older one never lays the index
     if (readCache.has(key)) return Promise.resolve(readCache.get(key));
     if (readPending.has(key)) return readPending.get(key);
     // NO x/y. The office stands the resident where their BODY is and refuses
     // to do otherwise; asking for both is a 422, which is how I found out.
     const url = officeUrl(`/world/apex?handle=${encodeURIComponent(handle)}`
       + `&crossing=${state.crossing}&telling=true${lensQuery(askedLens)}`);
-    const p = fetch(url, { headers: authHeaders(), credentials: "same-origin" })
+    // asked at this load's and this act's own address, so the front door has no older answer kept for it (§ readGeneration)
+    const p = fetch(readAddress(url), { headers: authHeaders(), credentials: "same-origin" })
       .then(async (r) => {
         if (!r.ok) throw new Error(`the office answered ${r.status}`);
         const read = await r.json();
@@ -19502,10 +19530,13 @@ export function mountViewer(appEl) {
         // "what is this id", and on this path this is the only thing that fills
         // it — the records the read carries, plus the resident's own rows.
         // `homeSet` follows from the same set, so green still means home.
-        if (readStillWanted({ handle, office: askedOffice, lens: askedLens }, { handle: state.handle, office: officeBase(), lens: !!state.outsider })) {
+        if (askedGeneration === readGeneration && readStillWanted({ handle, office: askedOffice, lens: askedLens }, { handle: state.handle, office: officeBase(), lens: !!state.outsider })) {
           byId = residentById(read, mineForSight(askedLens, mineSet.marks, townSeen));
           layPrinted({ read });  // the read's own records carry the fold's tier (POS-1628); the portfolio's raw rows never do
-          loadTownHouses();      // once; fills + repaints when it lands
+          // once; fills + repaints when it lands. A ROOM OPEN WHEN IT LANDS IS COMPOSED AGAIN (POS-2179): the fill can give your
+          // own rows the extent or placement that makes them furniture, and a room's list and floor are composed from the index,
+          // not repainted from it, so the repaint alone kept "what is in here — 1" under a window the index now placed in the room.
+          loadTownHouses()?.then(() => { if (interiorByKey.has(standpointKey())) renderCurrent(); });
           loadHands();           // your hands and the ground in reach (LOGOS v2 part 2)
           withTownHouses();      // and at once, when it already has
           homeSet = buildHomeSet(allMarks());
@@ -19610,6 +19641,37 @@ export function mountViewer(appEl) {
       .finally(() => investigatePending.delete(id));
     investigatePending.set(id, p);
     return p;
+  }
+  // THE ROOM'S OWN ANSWER (POS-2179). On the resident path a room was composed from the index alone (the read's records
+  // plus your own rows), and the read names only what its field of view carries, so a thing the room holds could be
+  // missing from the list while the room's own answer (this same door, the close look at the room) named it. This is
+  // that answer, for the reader who is in the room: asked by their handle, per crossing, once per room. It adds to the
+  // index's children in composeInterior and never replaces them; the door takes no lens, so under the lens it is not used.
+  const roomAnswers = new Map();   // `${office}|${handle}|${crossing}|g${generation}|${roomId}` → the answer, or { error }, or the pending promise
+  let roomAnswerPending = null;
+  function roomAnswer(roomId) {
+    const handle = state.handle;
+    if (!handle || !roomId) return null;
+    // whose answer it is: this office, this reader, this crossing, this generation (asked again after your act, §
+    // readGeneration), this room; never under the lens, where composeInterior does not ask
+    const k = `${officeBase()}|${handle}|${state.crossing}|g${readGeneration}|${roomId}`;
+    const got = roomAnswers.get(k);
+    if (got && !(got instanceof Promise)) return got;
+    if (got) return null;
+    const p = fetch(readAddress(officeUrl(`/world/investigate?mark=${encodeURIComponent(roomId)}&handle=${encodeURIComponent(handle)}`)),
+      { headers: authHeaders(), credentials: "same-origin" })
+      .then(async (r) => { const a = r.ok ? await r.json() : null; return a && !a.error ? a : { error: a?.defect ?? a?.error ?? `the office answered ${r.status}` }; })
+      .catch((e) => ({ error: String(e?.message ?? e).slice(0, 120) }))
+      .then((a) => {
+        roomAnswers.set(k, a);
+        if (roomAnswerPending === p) roomAnswerPending = null;
+        // the room still open for this reader is composed again with what its own answer names
+        if (state.handle === handle && interiorByKey.get(standpointKey())?.room?.id === roomId) renderCurrent();
+        return a;
+      });
+    roomAnswers.set(k, p);
+    roomAnswerPending = p;
+    return null;
   }
 
   // The acting resident, as a body on the map. `stance: "embodied"` is the
@@ -20632,6 +20694,11 @@ export function mountViewer(appEl) {
       pending = readPending.get(key);
     }
     if (pending) { try { await pending; } catch { /* the pane says what failed */ } }
+    // and the town's record, while it is still landing (POS-2179): a room draws from what the page holds, and that record can
+    // still place your own things in it; until it lands the room may not be whole, so the line still says the room is loading
+    if (onResidentPath() && townHousesPending) { try { await townHousesPending; } catch { /* the map says what failed */ } }
+    // and the room's own answer, when the room asked for it (§ roomAnswer): until it lands the list may not be whole
+    if (onResidentPath() && roomAnswerPending) { try { await roomAnswerPending; } catch { /* the room keeps the index's list */ } }
     if (press !== workingPress) return;                       // a later press took the line over while this one's reads landed
     root.querySelector("#wv-crossing-working")?.remove();   // gone, not hidden: a `hidden` the page's own styles can outrank
   }
