@@ -10686,7 +10686,11 @@ export function mountViewer(appEl) {
     // sight of this room, added and never substituted; asked for here when it is not in hand, composed again when it lands
     const own = onResidentPath() && !state.outsider ? roomAnswer(roomId) : null;
     for (const c of own?.children ?? []) {
-      if (isMark(c) && c.at && !children.some((k) => k.id === c.id)) children.push({ ...(byId.get(c.id) ?? c) });
+      if (!isMark(c) || !c.at || children.some((k) => k.id === c.id)) continue;
+      // the fuller record when the page holds one, but never one that has lost the answer's place: a row the index
+      // holds without `at` (a thin record) keeps the room answer's own `at`, or it is dropped as unplaced
+      const held = byId.get(c.id);
+      children.push(held ? { ...held, ...(held.at ? {} : { at: c.at }) } : { ...c });
     }
     const { things, bodies } = interiorFurniture({ room, children });
     // THE ROOM'S ANSWER HAS A BUDGET (the engine's context_budget) and says what it cut (`more.children`). When it holds

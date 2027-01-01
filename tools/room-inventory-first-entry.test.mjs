@@ -64,10 +64,13 @@ const SKELETON = { _grid: { cell_m: 1, scale: "5 m per atlas px", origin: "synth
 const FOV = [HOUSE, KITCHEN, SHELF];
 const rowOf = (m) => ({ id: m.id, at: m.at, kind: m.kind, tier: m.tier, distance_m: Math.round(Math.hypot(m.at.x - SPOT.x, m.at.y - SPOT.y)), bearing: "N" });
 // `withWindow`: the read's field of view names the window too (the office's live answer once it does).
-const readFor = (withWindow = false) => {
+// `thinRecord`: the read's records also carry the window as a thin record, with no place (no `at`, no extent), so the
+// page's index holds a row for it that cannot be placed.
+const readFor = (withWindow = false, thinRecord = false) => {
   const fov = withWindow ? [...FOV, WINDOW] : FOV;
+  const thin = thinRecord && !withWindow ? [{ id: WINDOW.id, kind: WINDOW.kind, tier: WINDOW.tier, by: WINDOW.by, body: WINDOW.body }] : [];
   return { handle: HANDLE, standpoint: { ...SPOT, stance: "embodied" }, within: [], nearby: fov.map(rowOf),
-    records: Object.fromEntries([...townRegionMarks(MARKS), ...fov].map((m) => [m.id, m])), telling: "The kitchen is warm.", present: { residents: [] },
+    records: Object.fromEntries([...townRegionMarks(MARKS), ...fov, ...thin].map((m) => [m.id, m])), telling: "The kitchen is warm.", present: { residents: [] },
     actions: [{ action: "enter" }, { action: "exit" }] };
 };
 const READ = readFor(false);
@@ -101,7 +104,7 @@ const freePort = () => new Promise((resolve, reject) => {
  *  before (one without a fresh `after=`, the same at every load) already holds an older answer, the sparse one.
  *  `liveWindow`: when the office's live answer names the window: "always", "never", or "afterEnter" (from the first
  *  accepted enter on). */
-async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false, frontDoor = false, seedOld = false, liveWindow = "never", jars = null }) {
+async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false, frontDoor = false, seedOld = false, liveWindow = "never", jars = null, readWindowThin = false }) {
   const dir = mkdtempSync(join(tmpdir(), "pos2179-kitchen-"));
   CLEANUP.push(() => rmSync(dir, { recursive: true, force: true }));
   writeFileSync(join(dir, "world-state.json"), JSON.stringify(townHasWindow ? FOLD : { ...FOLD, marks: MARKS.filter((m) => m.id !== WINDOW.id) }));
@@ -134,7 +137,7 @@ async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false, f
       const address = url.pathname + url.search;
       const telling = url.searchParams.get("telling") === "true";
       if (frontDoor && kept.has(address)) { if (telling) door.reads.push({ address, kept: true }); return send(kept.get(address)); }
-      const answer = seedOld && telling && !url.searchParams.has("after") ? readFor(false) : readFor(door.windowLive);
+      const answer = seedOld && telling && !url.searchParams.has("after") ? readFor(false) : readFor(door.windowLive, readWindowThin);
       if (frontDoor) kept.set(address, answer);
       if (telling) door.reads.push({ address, kept: false });
       return send(answer);
@@ -276,9 +279,16 @@ test("THE RECORD LANDS AFTER THE FIRST ENTRY: the open room lists and draws both
 // that changed". The room's list followed the outdoor read's index, not the room's own answer. Here the room answer
 // is complete, the outdoor read names the shelf alone, and nothing else places the window (its own row has no extent
 // and the town's record predates it), so only the room's own answer can put it on the list.
-test("THE ROOM'S OWN ANSWER NAMES BOTH, THE OUTDOOR READ ONLY THE SHELF: the first entry lists both, and so does the next", async (t) => {
+// Two ways the index can hold the window unusably: its own row without an extent, or a row without a place at all
+// (a thin record). The second is the one where resolving the answer's child to the index's row must keep the answer's
+// own `at` (⚑ THE FLIP for it: push `byId.get(c.id) ?? c` as it stood → the unplaced row is pushed, interiorFurniture
+// drops it, and the list stays "— 1").
+for (const [variant, extra] of [
+  ["its own row has no extent", {}],
+  ["the index holds it with no place", { readWindowThin: true }],
+]) test(`THE ROOM'S OWN ANSWER NAMES BOTH, THE OUTDOOR READ ONLY THE SHELF (${variant}): the first entry lists both, and so does the next`, async (t) => {
   if (!browser) return t.skip(SKIP);
-  const rig = await bootRig({ thinWindow: true, townHasWindow: false, roomAnswer: true });
+  const rig = await bootRig({ thinWindow: true, townHasWindow: false, roomAnswer: true, ...extra });
   const { page, errors } = await openPage(rig);
   try {
     await readsSettled(page);
@@ -425,7 +435,8 @@ test("[pin] the two seams: the read's record load composes an open room again, a
   // the room's answer is this office's, reader's, crossing's and generation's
   assert.match(SOURCE, /const k = `\$\{officeBase\(\)\}\|\$\{handle\}\|\$\{state\.crossing\}\|g\$\{readGeneration\}\|\$\{roomId\}`;/);
   assert.match(SOURCE, /const own = onResidentPath\(\) && !state\.outsider \? roomAnswer\(roomId\) : null;/);
-  assert.match(SOURCE, /if \(isMark\(c\) && c\.at && !children\.some\(\(k\) => k\.id === c\.id\)\) children\.push/);
+  assert.match(SOURCE, /if \(!isMark\(c\) \|\| !c\.at \|\| children\.some\(\(k\) => k\.id === c\.id\)\) continue;/);
+  assert.match(SOURCE, /children\.push\(held \? \{ \.\.\.held, \.\.\.\(held\.at \? \{\} : \{ at: c\.at \}\) \} : \{ \.\.\.c \}\);/, "an index row without a place keeps the answer's `at`");
   assert.match(settled, /if \(onResidentPath\(\) && roomAnswerPending\) \{ try \{ await roomAnswerPending; \}/);
   // and no eyes indoors: the interior still returns before the read branch (R15)
   assert.match(SOURCE, /if \(insideOf\) \{\n\s*const interior = composeInterior\(box, insideOf, key\);\n\s*if \(interior\) return interior\.radial;/);
