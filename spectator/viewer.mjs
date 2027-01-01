@@ -19428,7 +19428,10 @@ export function mountViewer(appEl) {
         if (readStillWanted({ handle, office: askedOffice, lens: askedLens }, { handle: state.handle, office: officeBase(), lens: !!state.outsider })) {
           byId = residentById(read, mineForSight(askedLens, mineSet.marks, townSeen));
           layPrinted({ read });  // the read's own records carry the fold's tier (POS-1628); the portfolio's raw rows never do
-          loadTownHouses();      // once; fills + repaints when it lands
+          // once; fills + repaints when it lands. A ROOM OPEN WHEN IT LANDS IS COMPOSED AGAIN (POS-2179): the fill can give your
+          // own rows the extent or placement that makes them furniture, and a room's list and floor are composed from the index,
+          // not repainted from it, so the repaint alone kept "what is in here — 1" under a window the index now placed in the room.
+          loadTownHouses()?.then(() => { if (interiorByKey.has(standpointKey())) renderCurrent(); });
           loadHands();           // your hands and the ground in reach (LOGOS v2 part 2)
           withTownHouses();      // and at once, when it already has
           homeSet = buildHomeSet(allMarks());
@@ -20554,6 +20557,9 @@ export function mountViewer(appEl) {
       pending = readPending.get(key);
     }
     if (pending) { try { await pending; } catch { /* the pane says what failed */ } }
+    // and the town's record, while it is still landing (POS-2179): a room draws from what the page holds, and that record can
+    // still place your own things in it; until it lands the room may not be whole, so the line still says the room is loading
+    if (onResidentPath() && townHousesPending) { try { await townHousesPending; } catch { /* the map says what failed */ } }
     if (press !== workingPress) return;                       // a later press took the line over while this one's reads landed
     root.querySelector("#wv-crossing-working")?.remove();   // gone, not hidden: a `hidden` the page's own styles can outrank
   }
