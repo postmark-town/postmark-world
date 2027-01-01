@@ -2501,11 +2501,14 @@ Rendered as `the-town/downed-not-dead`. Ruled by the founder 2026-08-26.
   door too, unless the thing is that household's own (next).
 - **You can always take your own thing back out** (Darko, 2026-12-23: *"8-11
   yes"*, POS-1804; 2026-12-29: *"recs are good"*, CORE-414). The household
-  that owns a thing now may take it, by its name, out of any holder: open or
-  shut, its own or another household's, standing in the World or carried by
-  somebody. Owning it now is what counts (**Maker and owner**, below): a maker
-  who has given a thing away has no such right, and whoever it was given to
-  has. The ordinary reach holds, to the holder or to whoever carries it.
+  that owns a thing now may take it, by its name, out of any holder that is a
+  thing (a box, a basket, a bowl): open or shut, its own or another
+  household's, standing in the World or carried by somebody. A resident's
+  hands are no such holder: what somebody has taken is answered by the owner's
+  word (**Maker and owner**, below), never by a take. Owning it now is what
+  counts: a maker who has given a thing away has no such right, and whoever it
+  was given to has. The ordinary reach holds, to the holder or to whoever
+  carries it.
   - **A holder that `keeps` what goes in keeps it from its owner too,** for as
     long as that holder stands.
   - **When the holder has left the World, or is no longer a holder, distance
@@ -2514,7 +2517,9 @@ Rendered as `the-town/downed-not-dead`. Ruled by the founder 2026-08-26.
     whether somebody still carries what is left of the holder or has let it
     go. Looking at your own things says which of them are in a holder that has
     left, and that you can take them. A thing in a holder inside that one
-    counts as in it, unless the inner holder keeps it. All this holds until
+    counts as in it, however deep, unless a holder on the way still stands and
+    `keeps` what goes in. One that has itself left, or is no longer a holder,
+    stops nobody. All this holds until
     the World has the holder again, also while its maker has put it forward
     anew. A holder that has never stood in the World has not left it.
   - **It is the owner's right and nobody else's.** Whoever carries the holder
