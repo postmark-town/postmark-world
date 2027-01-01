@@ -1,0 +1,46 @@
+POS-2176 picture receipts. Page test: tools/viewer-refusal-messages.test.mjs (World #653).
+Invented fixtures: a stub Office on 127.0.0.1 answers at once (no held read); the exit refusal words are staged as the Office's answer.
+The side rail's red line about /WORLD/walk-ledger.md is the stub's empty walk read, the page's own 'not silent' notice; it is not part of this change.
+
+== before: main 7f972607 with the test copied in untracked (0 pass, 5 fail)
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"mouse.click","at":[438,71],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":1,"size":"1440","text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":false,"insideScreen":true,"wrapped":true,"buttonBesideName":false,"sideways":false,"card":{"left":225,"right":641},"note":{"left":249,"right":773}}
+not ok 1 - 1. POS-2176 · 1440: a refused step outside says the door's whole sentence inside its card, beside the button, one refusal at a time
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"touchscreen.tap","at":[226,152],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":1,"size":"390","text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":false,"insideScreen":false,"wrapped":true,"buttonBesideName":false,"sideways":false,"card":{"left":13,"right":377},"note":{"left":37,"right":561}}
+not ok 2 - 1. POS-2176 · 390: a refused step outside says the door's whole sentence inside its card, beside the button, one refusal at a time
+POS2176-PRESS {"sel":"[data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":"[data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":2,"size":"1440","reread":true,"count":0,"shown":false,"inColumn":false,"text":null,"close":false}
+not ok 3 - 2. POS-2176 · 1440: a walk's refused entry says "on the way" and stays through the read after it and a refresh, until its own close is pressed
+POS2176-PRESS {"sel":"[data-enter=\\"rig-keep/the-gatehouse\\"]","by":"touchscreen.tap","at":[208,89],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":"[data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"touchscreen.tap","at":[121,821],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":2,"size":"390","reread":true,"count":0,"shown":false,"inColumn":false,"text":null,"close":false}
+not ok 4 - 2. POS-2176 · 390: a walk's refused entry says "on the way" and stays through the read after it and a refresh, until its own close is pressed
+POS2176-PRESS {"sel":"[data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":"[data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+not ok 5 - 3. POS-2176 · moving on takes the note away and it does not come back: another mark selected, then a new act at the same door shows only its own answer
+
+== after: 4095c5ca (5 pass)
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"mouse.click","at":[438,32],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":1,"size":"1440","text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":true,"insideScreen":true,"wrapped":true,"buttonBesideName":true,"sideways":false,"card":{"left":225,"right":641},"note":{"left":228,"right":640}}
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"mouse.click","at":[438,29],"hits":true,"w":109.328125,"h":21.71875}
+ok 12 - 1. POS-2176 · 1440: a refused step outside says the door's whole sentence inside its card, beside the button, one refusal at a time
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"touchscreen.tap","at":[226,152],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":1,"size":"390","text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":true,"insideScreen":true,"wrapped":true,"buttonBesideName":true,"sideways":false,"card":{"left":13,"right":377},"note":{"left":16,"right":376}}
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"touchscreen.tap","at":[226,149],"hits":true,"w":109.328125,"h":21.71875}
+ok 13 - 1. POS-2176 · 390: a refused step outside says the door's whole sentence inside its card, beside the button, one refusal at a time
+POS2176-PRESS {"sel":"[data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":"[data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":2,"size":"1440","reread":true,"count":1,"shown":true,"inColumn":true,"text":"✕on the waythe gatehouse is barred to strangers after darknothing is queued: the mark refuses you as its law stands now. Its own words are above. Nothing has been entered","close":true}
+POS2176-PRESS {"sel":".wv-cross-sheet[data-for=\\"rig-keep/the-gatehouse\\"] [data-walk-note-close]","by":"focus, then keyboard Enter","focused":true}
+ok 14 - 2. POS-2176 · 1440: a walk's refused entry says "on the way" and stays through the read after it and a refresh, until its own close is pressed
+POS2176-PRESS {"sel":"[data-enter=\\"rig-keep/the-gatehouse\\"]","by":"touchscreen.tap","at":[208,89],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":"[data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"touchscreen.tap","at":[121,821],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":2,"size":"390","reread":true,"count":1,"shown":true,"inColumn":true,"text":"✕on the waythe gatehouse is barred to strangers after darknothing is queued: the mark refuses you as its law stands now. Its own words are above. Nothing has been entered","close":true}
+POS2176-PRESS {"sel":".wv-cross-sheet[data-for=\\"rig-keep/the-gatehouse\\"] [data-walk-note-close]","by":"touchscreen.tap","at":[370,724],"hits":true,"w":32,"h":32}
+ok 15 - 2. POS-2176 · 390: a walk's refused entry says "on the way" and stays through the read after it and a refresh, until its own close is pressed
+POS2176-PRESS {"sel":"[data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":"[data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-PRESS {"sel":"[data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+ok 16 - 3. POS-2176 · moving on takes the note away and it does not come back: another mark selected, then a new act at the same door shows only its own answer
