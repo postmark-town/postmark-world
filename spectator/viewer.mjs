@@ -9673,7 +9673,11 @@ export function mountViewer(appEl) {
   // holds the fold, so the resolver reads it. The resident path holds a read —
   // thin nearby entries that carry no predicates — and the one full copy of the
   // record it has is the world-state it loaded for the town's houses, so it asks
-  // that. No read is widened for it. Until it lands, it asks what the page holds.
+  // that. No read is widened for it. Until it lands, it asks the fold
+  // a Spectator left in hand, and only without one the list the page holds
+  // (POS-2099): the town's homes are worked out once per record, and
+  // `allMarks()` is a new array every time, so over a whole fold each house
+  // card worked out the whole town again, and the page stood still for minutes.
   // the sources householdHomeAt reads: the fold where one is in hand (its
   // parcels in claim order, its registry), else the record the resident path
   // loaded for the town's houses, else the marks the page holds
@@ -9683,8 +9687,7 @@ export function mountViewer(appEl) {
     return { marks: allMarks() };
   }
   function homesOf(parcelId) {
-    if (onResidentPath()) return homesOfParcel(parcelId, townWorld ?? allMarks());
-    return homesOfParcel(parcelId, data?.worldState ?? allMarks());
+    return homesOfParcel(parcelId, (onResidentPath() ? townWorld : null) ?? data?.worldState ?? allMarks());
   }
   // THE CARD'S PICTURE: the first resident's, holder first, from the household's
   // record (POS-219), else the house they declared; with nobody at home, the
