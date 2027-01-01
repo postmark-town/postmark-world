@@ -11,7 +11,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, unlin
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { harmGate, harmGateOnSnapshots, defaultBase, judge, classifyTakes, MASS_TAKE, MASS_TAKE_OK_ENV } from "./harm-gate.mjs";
+import { harmGate, harmGateOnSnapshots, defaultBase, judge, classifyTakes, MASS_TAKE, MASS_TAKE_OK_ENV, ROUGHNESS } from "./harm-gate.mjs";
 import { snapshotFromTree } from "./marks-fold.mjs";
 import { withTool } from "./engine-files.mjs";
 import { exportSnapshot } from "./snapshot-export.mjs";
@@ -124,6 +124,31 @@ test("MOVED, the verb's claim: a frame that left and a child the sweep says it r
   const red = harmGate({ repo: f.repo, sweep: { reframed: [{ id: "hal/the-parcel" }] }, base: "HEAD~2" });
   assert.equal(red.ok, false);
   assert.match(names(red, "moved").rows.join("\n"), /^hal\/the-parcel: 900,2450 -> 900,2460 \(re-expressed by the verb, and it moved — the verb's claim is broken\)$/m);
+});
+
+test("MOVED, a number's own roughness: a re-framed mark may differ by less than a millionth of a metre, and nothing else may (POS-2212)", () => {
+  const moved = (was, now, sweep = { reframed: [{ id: "rei/the-stall" }] }, ring = [null, null]) => {
+    const at = (p, points) => new Map([["rei/the-stall", { at: p, points }]]);
+    return judge({ before: at(was, ring[0]), after: at(now, ring[1]), sweep }).checks.find((c) => c.name === "moved");
+  };
+  const was = { x: 12.3, y: 7.7 };
+  // the real case: measured from a mark at (-53.7, -880.2), and read back
+  const back = { x: (was.x - -53.7) + -53.7, y: (was.y - -880.2) + -880.2 };
+  assert.notDeepEqual(back, was, "this place has no exact number in that frame");
+  assert.equal(moved(was, back).ok, true);
+  // a straight line, not each axis: under the limit on both, over it together
+  assert.equal(moved({ x: 0, y: 0 }, { x: 0.6e-6, y: 0.6e-6 }).ok, true);
+  assert.equal(moved({ x: 0, y: 0 }, { x: 0.8e-6, y: 0.8e-6 }).ok, false);
+  assert.equal(moved({ x: 0, y: 0 }, { x: ROUGHNESS, y: 0 }).ok, false, "at the limit is a move");
+  assert.match(moved({ x: 0, y: 0 }, { x: 0, y: 2e-6 }).rows[0], /the verb's claim is broken/);
+  // a place that is no number is never near
+  for (const bad of [NaN, Infinity, undefined, "12.3"]) assert.equal(moved(was, { x: bad, y: 7.7 }).ok, false, String(bad));
+  // a tiny move that no act names is a move
+  for (const sweep of [{}, { reframed: [{ id: "somebody/else" }] }]) assert.match(moved(was, back, sweep).rows[0], /no act names it/);
+  // a ring is held exactly, whatever the place
+  const ring = [[0, 0], [1, 0], [1, 1]];
+  assert.equal(moved(was, back, undefined, [ring, ring]).ok, true);
+  assert.equal(moved(was, back, undefined, [ring, [[0, 0], [1, 0], [1, 1.0000000001]]]).ok, false);
 });
 
 test("THE ACTS ARE HELD TO THE TREE: a mark they say was written that does not stand, a mark they say was removed that still stands", (t) => {

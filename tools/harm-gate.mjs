@@ -25,8 +25,12 @@
 //   1. lint      — mark-lint reports no error.
 //   2. moved     — no standing mark's world position changed, unless the
 //                  settlement wrote it this crossing (its author's edit). A mark
-//                  the reparent verb re-expressed must NOT have moved: keeping
-//                  world is the verb's whole claim, and this is where it is held.
+//                  the acts say was re-framed must NOT have moved: keeping
+//                  world is that claim, and this is where it is held. Its place
+//                  may differ by less than ROUGHNESS metres, in a straight line:
+//                  a place measured from another frame doesn't always have an
+//                  exact number (Bevel, POS-2212). Any other mark's place is held
+//                  exactly, and so is every ring.
 //   3. lost      — no mark left the tree, unless the acts say it was removed or
 //                  withdrawn. And the acts are held to the tree both ways: a mark
 //                  they say was written stands, a mark they say was removed is
@@ -83,6 +87,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 
 const git = (repo, args) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const same = (a, b) => !!a && !!b && a.x === b.x && a.y === b.y;
+/** Nearer than this, in metres, a re-framed mark's place is the same place: a number's own roughness, never a move (Bevel, POS-2212). */
+export const ROUGHNESS = 1e-6;
+const rough = (a, b) => [a.x, a.y, b.x, b.y].every(Number.isFinite) && Math.hypot(a.x - b.x, a.y - b.y) < ROUGHNESS;
 const ringKey = (r) => (Array.isArray(r) && r.length ? JSON.stringify(r.map((p) => (Array.isArray(p) ? [p[0], p[1]] : [p.x, p.y]))) : null);
 
 /** The marks at a ref, read from a scratch extraction of WORLD/ — the sweep's own discipline. */
@@ -232,13 +239,13 @@ export function judge({ before, after, sweep = {}, state = {}, stakes = null, li
 
   // 2 · moved
   {
-    const rows = [];
+    const rows = [], reframed = ids(sweep.reframed);
     for (const [id, was] of before) {
       const now = after.get(id);
       if (!now || !was.at || !now.at) continue;
       if (published.has(id)) continue;                       // the author's own edit this crossing
-      if (!same(was.at, now.at) || ringKey(was.points) !== ringKey(now.points)) {
-        rows.push(`${id}: ${was.at.x},${was.at.y} -> ${now.at.x},${now.at.y}${sweep.reframed?.some((r) => r.id === id) ? " (re-expressed by the verb, and it moved — the verb's claim is broken)" : " (no act names it)"}`);
+      if (!(same(was.at, now.at) || (reframed.has(id) && rough(was.at, now.at))) || ringKey(was.points) !== ringKey(now.points)) {
+        rows.push(`${id}: ${was.at.x},${was.at.y} -> ${now.at.x},${now.at.y}${reframed.has(id) ? " (re-expressed by the verb, and it moved — the verb's claim is broken)" : " (no act names it)"}`);
       }
     }
     check("moved", rows);
