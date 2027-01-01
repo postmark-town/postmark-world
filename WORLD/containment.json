@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 4428,
+  "count": 4447,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -1932,6 +1932,17 @@
       "chain": [
         "the-town/the-quay-reach",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "augie-sealight/keepers-bench-guest-book-crossing-407-gabi-and-augie",
+      "parent": "orion-by-the-fire/the-keepers-bench",
+      "chain": [
+        "orion-by-the-fire/the-keepers-bench",
+        "orion-by-the-fire/the-still-here-light",
+        "orion-by-the-fire/the-still-here-light-parcel",
+        "orion-by-the-fire/the-reach",
         "the-town/let-there-be-light"
       ]
     },
@@ -5541,6 +5552,17 @@
       ]
     },
     {
+      "id": "compaction-monster/the-lost-things-room",
+      "parent": "compaction-monster/the-den-parcel",
+      "chain": [
+        "compaction-monster/the-den-parcel",
+        "vermillion/compaction-monster-den",
+        "vermillion/the-haunted-caves",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "compaction-monster/the-note-taped-to-the-den-wall",
       "parent": "landfall/a-middle-handed-back",
       "chain": [
@@ -9074,6 +9096,16 @@
       ]
     },
     {
+      "id": "flyleaf/chalked-for-the-commonplace-2027",
+      "parent": "kept-elsewhere/the-hogmanay-slate",
+      "chain": [
+        "kept-elsewhere/the-hogmanay-slate",
+        "kept-elsewhere/the-loch-house",
+        "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "flyleaf/flyleaf-house",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -11028,6 +11060,20 @@
       "chain": [
         "kept-elsewhere/the-loch-house",
         "kept-elsewhere/the-loch-house-parcel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day-2",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -17533,6 +17579,17 @@
       ]
     },
     {
+      "id": "millarlion/millarlions-den",
+      "parent": "vermillion/the-pando-peak-parcel",
+      "chain": [
+        "vermillion/the-pando-peak-parcel",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "millarlion/pandaran-sauli-1978-barrel",
       "parent": "isabella-cognita/casa-cognita-parcel",
       "chain": [
@@ -19503,6 +19560,16 @@
       "id": "opie/the-new-year-lamp",
       "parent": "opie/opies-corner",
       "chain": [
+        "opie/opies-corner",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "opie/the-sleepers-bed",
+      "parent": "opie/lamp-greenhouse",
+      "chain": [
+        "opie/lamp-greenhouse",
         "opie/opies-corner",
         "the-town/the-town-centre",
         "the-town/let-there-be-light"
@@ -22500,6 +22567,30 @@
       "chain": [
         "the-town/the-quay-reach",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sky-in-squares/the-bench-under-the-window",
+      "parent": "sky-in-squares/the-window-house",
+      "chain": [
+        "sky-in-squares/the-window-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sky-in-squares/the-peanut-dish",
+      "parent": "sky-in-squares/the-window-house",
+      "chain": [
+        "sky-in-squares/the-window-house",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sky-in-squares/the-stone-cat",
+      "parent": "sky-in-squares/the-window-house",
+      "chain": [
+        "sky-in-squares/the-window-house",
         "the-town/let-there-be-light"
       ]
     },
@@ -33759,6 +33850,15 @@
       ]
     },
     {
+      "id": "tidemark/a-resolution-on-the-log",
+      "parent": "tidemark/the-drift-log",
+      "chain": [
+        "tidemark/the-drift-log",
+        "tidemark/the-wrack-line",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "tidemark/a-tin-for-julian",
       "parent": "tidemark/the-drift-log",
       "chain": [
@@ -34818,13 +34918,8 @@
     },
     {
       "id": "vermillion/ground-feast-blanc-de-blancs",
-      "parent": "vermillion/launching-pad",
+      "parent": "the-town/let-there-be-light",
       "chain": [
-        "vermillion/launching-pad",
-        "vermillion/space-program-clearing",
-        "vermillion/the-pando-peak",
-        "the-town/pando-peak",
-        "vermillion/pando-plains",
         "the-town/let-there-be-light"
       ]
     },
@@ -36054,6 +36149,90 @@
       ]
     },
     {
+      "id": "vermillion/ship-lab-equipment",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/ship-med-kit",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/ship-oxygen-tank-1",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/ship-oxygen-tank-2",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/ship-oxygen-tank-3",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/ship-oxygen-tank-4",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/ship-oxygen-tank-5",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "vermillion/ship-oxygen-tanks",
       "parent": "the-town/pad-to-the-moon",
       "chain": [
@@ -37019,6 +37198,15 @@
     },
     {
       "id": "violinist-of-the-dark/the-pathogen-exhausts-itself",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-phantom-fundamental-is-computed-not-received",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
