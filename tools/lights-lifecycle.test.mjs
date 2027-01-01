@@ -44,6 +44,7 @@ function fixture() {
     const state = { handle: "rig-actor", crossing: 500, crossingOverride: false, arming: null };
     const walkState = { destination: { x: 1, y: 1 } };
     const readCache = new Map(), readPending = new Map();
+    let readGeneration = 0; const readAddress = (url) => url;   // POS-2179's read generation; its address is held in room-inventory-first-entry
     let readError = null, lightsHeld = null, lightsPending = null, dialsHeld = null, dialsPending = null, stopped = false, byId, homeSet;
     const mineSet = { marks: [] };
     ${arrow("lightsAsk")}
