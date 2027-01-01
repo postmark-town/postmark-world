@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       only: { description: "cases, split by |", required: false, default: "" }
+      test: { description: "1 to run the page test without and with the mend", required: false, default: "0" }
       site: { description: "1 to build the town's page around it", required: false, default: "0" }
       slow: { description: "how many times slower", required: false, default: "6" }
 permissions:
@@ -23,7 +24,14 @@ jobs:
           git clone -q --depth 1 -b train/2026-w54 https://github.com/postmark-town/postmark-site.git "$RUNNER_TEMP/site" && cd "$RUNNER_TEMP/site" && npm ci --no-audit --no-fund
           rm -rf node_modules/postmark-world && mkdir node_modules/postmark-world && (cd "$GITHUB_WORKSPACE" && tar -c --exclude=.git --exclude=node_modules .) | tar -x -C node_modules/postmark-world
           PUBLIC_CHANNEL=snapshot npm run build 2>&1 | tail -5; ls dist-town/world | head
+      - name: the page test, without and with the mend
+        if: inputs.test == '1'
+        run: |
+          echo "== without the mend"; node --test tools/act-as-town-bodies.test.mjs 2>&1 | grep -vE "^\s*$|duration_ms" | head -70
+          cp spectator/viewer-mended.mjs spectator/viewer.mjs
+          echo "== with the mend"; for i in 1 2 3; do node --test tools/act-as-town-bodies.test.mjs 2>&1 | grep -vE "^\s*$" | head -60; done
       - name: record
+        if: inputs.test != '1'
         env: { ONLY: "${{ inputs.only }}", SLOW: "${{ inputs.slow }}" }
         run: |
           if [ "${{ inputs.site }}" = 1 ]; then export DIST="$RUNNER_TEMP/site/dist-town"; fi; node tools/zz-record.mjs
