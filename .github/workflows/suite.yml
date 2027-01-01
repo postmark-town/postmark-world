@@ -16,6 +16,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: the town's page around it, built from its committed data
+        run: |
+          git clone -q --depth 1 -b train/2026-w54 https://github.com/postmark-town/postmark-site.git "$RUNNER_TEMP/site" && cd "$RUNNER_TEMP/site" && npm ci --no-audit --no-fund
+          rm -rf node_modules/postmark-world && mkdir node_modules/postmark-world && (cd "$GITHUB_WORKSPACE" && tar -c --exclude=.git --exclude=node_modules .) | tar -x -C node_modules/postmark-world
+          PUBLIC_CHANNEL=snapshot npm run build 2>&1 | tail -5; ls dist-town/world | head
       - name: record
         env: { ONLY: "${{ inputs.only }}", SLOW: "${{ inputs.slow }}" }
-        run: node tools/zz-record.mjs
+        run: DIST="$RUNNER_TEMP/site/dist-town" node tools/zz-record.mjs
