@@ -184,8 +184,14 @@ import { MARK_ICON_CSS } from "../spectator/mark-icons.mjs";
 // and a two-line comment. +444 bytes (122492 -> 122936). Measured by this test's own masked emission; nothing else in STYLE moved.
 // AND FOR THAT RING OVER A PART-FADED PICTURE (the same change, Truey's review): two rules on `.wv-art-fade` that leave the ring whole and the picture at its
 // share, +141 bytes (122936 -> 123077). Measured the same way; nothing else in STYLE moved.
-const PINNED_MASKED_STYLE_SHA256 = "3b3656fcfe5909190c6b3c532bde2e0682f2efc2627e73d1eac62718ff1779b6";
-const PINNED_MASKED_STYLE_BYTES = 123077;
+// RE-PINNED FOR READABLE REFUSALS (POS-2176, tools/viewer-refusal-messages.test.mjs), knowingly, an INTENDED change to STYLE over main's 123077
+// (3b3656fc…): only while the room plate's exit row holds a refusal or the dungeon's ask, the plate is two columns and a line under them and the row
+// lends its children to it (four rules over six lines, and a four-line comment); and the walk's note gets its close (two rules over three lines, and a one-line comment). Fourteen
+// added lines, none removed, +1773 bytes (123077 -> 124850). Measured as this test measures: each tree's own mountViewer emission under a stub DOM,
+// HOME_COLUMN_CSS and MARK_ICON_CSS masked, sha256 of the result. On main at 7f972607 that gives 3b3656fc…/123077 (the pin it replaces), and a line
+// diff of main's masked text against this change's is exactly those fourteen added lines.
+const PINNED_MASKED_STYLE_SHA256 = "8baef39e38c91b199c8724044e3d72d3de80e0dd05f59c17958554c2da54d38e";
+const PINNED_MASKED_STYLE_BYTES = 124850;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";
