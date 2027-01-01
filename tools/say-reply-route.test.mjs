@@ -723,7 +723,8 @@ test("two says out at once, every pair of ends, in either order and either voice
   await page.close();
 });
 
-test("a say the box no longer holds is told apart, by its words: typed past, sent past, sent again by hand, and landed by its other try", async (t) => {
+// POS-2235 SOAK (this branch only, never merged): TAP 10, 60 consecutive executions in one run.
+for (let soak = 1; soak <= 60; soak++) test(`a say the box no longer holds is told apart, by its words: typed past, sent past, sent again by hand, and landed by its other try · soak ${soak}/60`, async (t) => {
   if (!chromium) return t.skip(skipReason);
   const page = await openViewer(), gates = [];
   const text = () => page.locator(".wv-say-sheet .wv-say-text");
@@ -807,7 +808,8 @@ test("one try after another: a later try refused before the office reads the key
   await page.close();
 });
 
-test("the office's 'too many calls' is a refusal with its reason, by either voice; after a lost answer it judges its own try alone", async (t) => {
+// POS-2235 SOAK (this branch only, never merged): TAP 12, 60 consecutive executions in one run.
+for (let soak = 1; soak <= 60; soak++) test(`the office's 'too many calls' is a refusal with its reason, by either voice; after a lost answer it judges its own try alone · soak ${soak}/60`, async (t) => {
   if (!chromium) return t.skip(skipReason);
   const page = await openViewer();
   const see = () => page.evaluate(() => { const s = document.querySelector(".wv-say-sheet"), a = s.querySelector(".wv-act-answer"); return { box: s.querySelector(".wv-say-text").value, told: a.hidden ? "" : a.textContent, cls: a.className }; });
