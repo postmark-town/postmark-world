@@ -171,10 +171,23 @@ async function openPage(rig, device) {
 async function press(page, sel, phone) {
   const el = page.locator(`${sel} >> visible=true`).first();   // the one the reader sees (a mark's card can also stand folded elsewhere)
   await el.scrollIntoViewIfNeeded();
-  const b = await el.boundingBox();
-  assert.ok(b, `${sel} is on the page to press`);
-  const x = b.x + b.width / 2, y = b.y + b.height / 2;
-  const hit = await el.evaluate((e, [px, py]) => { const at = document.elementFromPoint(px, py); const r = e.getBoundingClientRect(); return { hits: !!at && (e === at || e.contains(at)), w: r.width, h: r.height }; }, [x, y]);
+  // a column slides in and a pane folds away over a few frames: measure once the control has stopped moving and nothing is passing over it
+  const probe = async () => {
+    const b = await el.boundingBox();
+    if (!b) return { b: null, hit: { hits: false } };
+    const x = b.x + b.width / 2, y = b.y + b.height / 2;
+    return { b, x, y, hit: await el.evaluate((e, [px, py]) => { const at = document.elementFromPoint(px, py); const r = e.getBoundingClientRect(); return { hits: !!at && (e === at || e.contains(at)), w: r.width, h: r.height }; }, [x, y]) };
+  };
+  let seen = await probe();
+  for (const until = Date.now() + 5_000; Date.now() < until;) {
+    await page.waitForTimeout(120);
+    const next = await probe();
+    const still = !!seen.b && !!next.b && ["x", "y", "width", "height"].every((k) => Math.abs(seen.b[k] - next.b[k]) < 0.5);
+    seen = next;
+    if (still && seen.hit.hits) break;
+  }
+  assert.ok(seen.b, `${sel} is on the page to press`);
+  const { x, y, hit } = seen;
   assert.ok(hit.hits, `the centre of ${sel} is ${sel} itself, not something over it: ` + JSON.stringify(hit));
   console.log(`POS2176-PRESS ${JSON.stringify({ sel, by: phone ? "touchscreen.tap" : "mouse.click", at: [Math.round(x), Math.round(y)], ...hit })}`);
   if (phone) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y);
@@ -239,8 +252,8 @@ const walkNote = (page) => page.evaluate(([mark, words]) => {
   const s = sheets[0] ?? null, r = s?.getBoundingClientRect();
   return { count: sheets.length, shown: !!s && r.width > 0 && r.height > 0, inColumn: !!s?.closest(".wv-homecol"), text: s?.textContent ?? null, close: !!s?.querySelector("[data-walk-note-close]") };
 }, [DOOR.id, REFUSED_WORDS]);
-/** the gatehouse's own controls, as the page draws them: its door and the walk it offers, and the note's close */
-const DOOR_ENTER = `[data-enter="${DOOR.id}"]`, DOOR_WALK = `[data-walk-enter="${DOOR.id}"]`, NOTE_CLOSE = `.wv-cross-sheet[data-for="${DOOR.id}"] [data-walk-note-close]`;
+/** the gatehouse's own controls, where the page puts them for a selected mark: its column's door and the walk offered there, and the note's close */
+const DOOR_ENTER = `.wv-homecol [data-enter="${DOOR.id}"]`, DOOR_WALK = `.wv-homecol [data-walk-enter="${DOOR.id}"]`, NOTE_CLOSE = `.wv-cross-sheet[data-for="${DOOR.id}"] [data-walk-note-close]`;
 /** select the gatehouse (as a click on it would: the page's own selection, the setup's only instrument), then enter, then the offered walk */
 async function walkAndBeRefused(page, rig, phone) {
   await page.evaluate((id) => window.__pmViewer.select(id), DOOR.id);
