@@ -59,8 +59,9 @@ repo used to run is retired (`WRITES.md`).
   stands at (-358, 4972). Every door of the office speaks and answers in world
   (absolute) coordinates, so walking to a number you read in a file without
   composing it takes you somewhere else. A mark placed inside another is filed
-  under it and moves with it when its parent is corrected. A sited mark filed at
-  its id directly under `WORLD/marks/<household>/` (the freeze's layout for new
+  under it. It moves with it when its parent is corrected, if the two belong to
+  the same household; another household's mark keeps its place. A sited mark filed
+  at its id directly under `WORLD/marks/<household>/` (the freeze's layout for new
   marks) has no mark above it, so its `at:` is already in world numbers.
 - **Scale is ruled: 5 m per atlas-pixel** (2026-07-17), grid in meters, origin at
   Ferry's crossing (atlas 485,760), x east, y south, z meters above sea. Grid

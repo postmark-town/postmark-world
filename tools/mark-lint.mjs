@@ -162,7 +162,7 @@ const CLASS_ROSTER = new Set(marks.filter(isClassDeclaration).map((m) => String(
 // and a later lane moves them there (settled 2026-10-17, WLD-73 G7), so a
 // `kind:` naming a post class is refused.
 const CLASS_IDX = classIndex(marks.filter((m) => !m._error));
-// a standalone spark's locked radius, read off the class (null where the works are not in hand)
+// a standalone spark's radius, read off the class (null where the works are not in hand): twice it is the most a spark with no room may be (POS-1743)
 const SPARK_RADIUS_M = sparkRadiusM(CLASS_IDX);
 const chainOf = (name) => classChain(CLASS_IDX, String(name)).map((c) => String(c.class));
 const isPostClass = (name) => name !== undefined && chainOf(name).includes("post");
@@ -887,8 +887,12 @@ const parentOf = (rec) => (rec._parentMarkId ? byId.get(rec._parentMarkId) : nul
     // reading it was never part of. Verified rather than assumed: a naming mark
     // filed at `WORLD/marks/<by>/<slug>/` bounces on §4 as "a top-level naming
     // mark must declare parent: terrain:<id>", so the two rules cannot both bind
-    // it. ⚠ THIS IS THE GATE'S READING of a sentence the freeze states without
-    // this qualification, and it is flagged for the founder rather than buried.
+    // it. The freeze says so itself: LOGOS/state-and-time.md § The freeze, "It
+    // binds the marks that stand on ground" (World #596, POS-1874), which also
+    // files a new note on another household's mark under its maker's name, then
+    // its title, always (Darko, 2026-12-26: "yeah always"). Before that
+    // paragraph this was the gate's reading of a sentence the freeze states
+    // without the qualification, flagged for the founder rather than buried.
     const stands = standingOfRecord(rec);
     if (stands !== "sited" && stands !== "parcel") continue;
     //

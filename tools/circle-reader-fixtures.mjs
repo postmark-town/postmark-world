@@ -138,3 +138,31 @@ export const yoursRoom = () => {
   return r;
 };
 export const brokenRoom = () => { const r = roomFind(); r.find.history = "unavailable"; r.find.circles.broken = [{ id: 50110, reply_to: 50106, handle: "claran", at: iso(10), note: "this say replies to one this read does not hold; read it with say { circle: <its id> }" }]; r.find.history = "folded"; return r; };
+
+// ── postmark#5395: a FULL room, served a page of NAMED stubs at a time ──
+// `total` top circles in start order; each page holds `size` of them. The first page also lists every id left in `more_circles` (as the office
+// always has) and names the next page in `elsewhere_next`; a later page (`after`, only ever a served one) says which page it is in
+// `elsewhere_after`. Openers and handles are invented; no two openers are the same, so a page drawn twice or out of order is visible.
+export const FULL_ROOM_ID = "t20261205-current-hearth";
+const FULL_PEOPLE = ["bramble-tess", "otto", "mabel", "ivo", "sunny", "pell", "dace", "rook", "fern", "quill", "tamsin"];
+export const fullStub = (n) => stub(70001 + n, FULL_PEOPLE[n % FULL_PEOPLE.length], `Opener number ${n}: the kettle by the window is on, and there is room on the bench for anyone.`.slice(0, 80) + "…", 1 + (n % 4), 1 + (n % 3), iso(20 + n), iso(20 + n, 30));
+export function fullRoomPage({ total = 22, size = 5, firstSize = size, after = null, paging = true } = {}) {
+  const ids = Array.from({ length: total }, (_, n) => 70001 + n);
+  const from = after == null ? 0 : ids.indexOf(Number(after)) + 1;
+  const here = ids.slice(from, from + (after == null ? firstSize : size));
+  const left = ids.slice(from + here.length);
+  const circles = {
+    room: { says: total * 2, people: FULL_PEOPLE.length, top_circles: total }, yours: null, lines: [], folded: [],
+    elsewhere: here.map((id) => fullStub(id - 70001)),
+    // Dom's brief: the bare ids ride on the first page only; a paging office says how many are left, and says null when none are
+    ...(left.length && !(paging && after != null) ? { more_circles: left } : {}),
+    ...(paging ? { elsewhere_next: left.length ? { room: FULL_ROOM_ID, after: here.at(-1), remaining: left.length } : null } : {}),
+    ...(paging && after != null ? { elsewhere_after: Number(after) } : {}),
+    counts: { lines: 0, folded_branches: 0, folded_says: 0, elsewhere: total }, budget: { bytes: 8192, used: 8000 },
+  };
+  return {
+    now: iso(60), earshot_m: 60, settlement_since: iso(0),
+    find: { room: { ...ROOM, id: FULL_ROOM_ID, place: "the Hearth Room", voice_count: total * 2 }, ...(after != null ? { after: Number(after) } : {}),
+      history: left.length ? "folded" : "complete", source: "record", circles },
+  };
+}

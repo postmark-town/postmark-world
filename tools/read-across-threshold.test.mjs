@@ -30,10 +30,15 @@ test("a step in drops it too; an unmoved stack keeps every read", () => {
   assert.deepEqual(readsAcrossThresholds([], () => [], () => [D]), []);
 });
 
-test("pins: the ledger's landing drops the reads its crossings made stale, never on the first landing", () => {
-  const i = SOURCE.indexOf("async function loadEnterExitLedger()");
+test("pins: the crossings' landing drops the reads they made stale, never on the first landing; the ledger's read and your own answered crossing both land through it", () => {
+  // POS-1812: one landing (landCrossings), for the ledger as read and for the reader's own crossing drawn from its answer
+  const i = SOURCE.indexOf("function landCrossings()");
   const body = SOURCE.slice(i, SOURCE.indexOf("\n  }\n", i));
   assert.match(body, /const kept = enterExitEpoch > 0 \? \[\.\.\.readCache\.keys\(\)\] : \[\];/);
   assert.match(body, /const stacksBefore = new Map\(kept\.map\([\s\S]*?enterStackOf\(h\)\]\)\);\s*enterExitLedger = \{/, "the stacks are read before the new acts land");
   assert.match(body, /for \(const k of readsAcrossThresholds\(kept, \(h\) => stacksBefore\.get\(h\), enterStackOf\)\) readCache\.delete\(k\);/);
+  const load = SOURCE.slice(SOURCE.indexOf("async function loadEnterExitLedger("), SOURCE.indexOf("function renderEnterExitPanel()"));
+  assert.match(load, /enterExitRead = \{ acts: parsed\.acts[\s\S]*?landCrossings\(\);/, "the ledger's read lands through it");
+  const own = SOURCE.slice(SOURCE.indexOf("function ownCrossingAnswered("), SOURCE.indexOf("function crossingWorking("));
+  assert.match(own, /landCrossings\(\);/, "and so does the reader's own answered crossing");
 });

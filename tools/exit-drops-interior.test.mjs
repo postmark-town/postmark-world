@@ -15,7 +15,11 @@
 // (loadEnterExitLedger, then renderCurrent):
 //
 //   PAGE EXIT    the room card's own "step outside" (stepOutside, the door asks
-//                first and "go" sends confirm:true).
+//                first and "go" sends confirm:true). Since POS-1812 it draws the
+//                exit from the office's answer first (ownCrossingAnswered), then
+//                makes the same two calls; this rig's answer names no `within`,
+//                so here the ledger it reads is what draws the exit, as before
+//                (tools/own-crossing-answer.test.mjs holds the answer's road).
 //   LEDGER EXIT  a door or CLI exit (confirm:true) the page never saw happen; it
 //                learns it when its 30 s tick re-reads the crossings (play fix 57).
 //

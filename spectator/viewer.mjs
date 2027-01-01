@@ -35,7 +35,7 @@ import { crossingsOnSegment, waterFeatures, seaFeature } from "../tools/water.mj
 // the town's own roster of regions, stated once in the record's own view: a water
 // mark carries a ring too, and the sea is not a region anyone is filed under
 import { REGION_SLUGS } from "../tools/region-outsiders.mjs";
-import { parseEnterExitLedger, occupancyAt, occupantsOf, withinOf, isMark, isEntity, entryLawOf, edgeArticle, endsInStop } from "../tools/enter-exit.mjs";
+import { parseEnterExitLedger, occupancyAt, occupantsOf, withinOf, isMark, isEntity, entryLawOf, edgeArticle, endsInStop, stampAt } from "../tools/enter-exit.mjs";
 import { deslugMarkId, resolveMarkName } from "../tools/mark-name.mjs";
 // WHERE A RECORD MAY BE READ FROM — one decision, in one place, with the
 // guardrail it answers to quoted in its header ("tags only, never main tip").
@@ -813,6 +813,8 @@ export function worldSayAnswer(answer = {}, { nameOf = null } = {}) {
   // name and says so in `note`; the browser shows that sentence as served and never works the link out itself.
   const said = answer.said && typeof answer.said === "object" ? answer.said : null;
   const notes = [said?.note, said?.id_note].filter((n) => typeof n === "string" && n.trim()).map((n) => n.trim());
+  // a spent retry key's receipt (`duplicate`): it landed the first time. Who is near NOW is not who heard it, so only that is said.
+  if (answer.duplicate === true) return { kind: "success", text: "said: your words had already reached the room, so they weren't said a second time.", voices, listeners, where, said, notes };
   return {
     kind: "success",
     text: `said${where ? ` at ${where}` : ""} · ${heard}`,
@@ -884,6 +886,76 @@ export function sayEnvelope({ voice = SAY_VOICE.HUMAN, text = "", replyTo = null
   // no resident to stand beside (none chosen and no Act As): REFUSED here, never sent without one (the office would pick, which is town 4780)
   if (!shoulder) return { door: null, body: null, refused: "choose one of your residents to speak beside first — nothing was sent" };
   return { door: SAY_DOOR.HUMAN, body: { human: true, with: shoulder, ...args } };
+}
+
+// ── A SAY WHOSE ANSWER GOT LOST ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// On a slow evening the office can write a say to the record and lose the answer on the way back. The sheet read a dropped connection, a gateway's page
+// and an office 500 as a refusal, the words stayed in the box, and a second press put them on the record twice. The Site's Conversations box has the same
+// two rules (postmark-site src/lib/say-once.mjs); the office keeps the key (postmark-office src/voices.mjs § THE RETRY KEY, POS-265, 30 minutes).
+
+/**
+ * Could this answer have come AFTER the voice landed? No answer (`null`), one that could not be read (`unreadable`, officeCall's own word), any 5xx (the
+ * office writes the say, then composes the reply), and anything that is neither a receipt nor a refusal: JSON that parses is not yet an answer (`null`,
+ * `[]`, `{}`, a string). A receipt says `spoke: true`; a refusal is a bounce, a `defect`, or `spoke: false`. PURE. `body` is the say verb's own.
+ */
+export function sayAnswerLost(response) {
+  if (!response || response.unreadable === true || Number(response.status) >= 500) return true;
+  const b = response.body;
+  if (!b || typeof b !== "object" || Array.isArray(b)) return true;
+  if (b.error === "bounce" || servedText(b.defect) || b.spoke === false) return false;
+  return b.spoke !== true || Number(response.status) >= 400;
+}
+
+/** The sheet's words for it: what is known, and what to do. The last sentence is true because the same say carries the same key (sayKeeper), and only as far
+ *  as that goes: the office keeps a key 30 minutes, this page keeps it until it is left or reloaded, and a say changed in any way is another say. */
+export const SAY_UNSURE = "not sure that was said: this page got no clear answer from the town, so your words may already be in the room. "
+  + "If you don't see them there, press \"say it\" again without changing anything. Within half an hour of first sending them, and without leaving or "
+  + "reloading this page, they won't be said twice.";
+
+/**
+ * The retry keys of the says not yet known to have landed. `keyed(envelope)` hands sayEnvelope's envelope back with a `nonce` where its door reads
+ * one (the flat door's body, the apex's `args`): the same key while the very same say is sent again, another for a say that differs in anything.
+ * EACH SAY HAS ITS OWN: a second say sent while the first still waits neither takes nor clears the first one's key.
+ * `answered(envelope, kind)` is called ONCE for every try that was `keyed`, whatever came back, and answers what is known of the SAY by now, which can be
+ * more than this one answer tells: "success" once ANY try's receipt has come (the office says a key's words once); else "unsure" once ANY try of it was
+ * unsure, until a receipt settles it (no try's refusal unsays a lost answer, at the same time or later: the office can refuse a try BEFORE it reads the key,
+ * a sign-in refused as 401 among them, office src/server.mjs, so such a refusal is about that try, not about the say that may already be in the room;
+ * Bevel's third read of #572); else its own kind.
+ * A key is let go when its say has landed AND no try of it is still out, so the same words said again on purpose after that are a new say. A refused say
+ * spends no key, so its key is kept and need not be.
+ */
+export function sayKeeper(mint = () => `world-say-${globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`}`) {
+  const held = new Map();   // the say, as sent → { nonce, out: tries not yet answered, landed, lost }
+  return {
+    keyed(env) {
+      if (!env?.door) return env;
+      const sig = JSON.stringify(env);
+      if (!held.has(sig)) held.set(sig, { nonce: mint(), out: 0, landed: false, lost: false });
+      const say = held.get(sig), { nonce } = say;
+      say.out += 1;
+      return env.door === SAY_DOOR.HUMAN ? { ...env, body: { ...env.body, nonce } } : { ...env, args: { ...env.args, nonce } };
+    },
+    answered(env, kind) {
+      const nonce = env?.body?.nonce ?? env?.args?.nonce;
+      for (const [sig, say] of held) {
+        if (say.nonce !== nonce) continue;
+        say.out -= 1;
+        if (kind === "success") say.landed = true;
+        if (kind === "unsure") say.lost = true;
+        if (say.landed && say.out <= 0) held.delete(sig);
+        return say.landed ? "success" : say.lost ? "unsure" : kind;
+      }
+      return kind;
+    },
+  };
+}
+
+/** The sheet's reading of a door's whole response: lost, or what worldSayAnswer makes of its body. PURE. `response` as officeCall answers. */
+export function sayReceipt(response, options = {}) {
+  if (!sayAnswerLost(response)) return worldSayAnswer(response.body, options);
+  const words = !response || response.unreadable ? null : servedText(response.body?.defect);     // the office's own, when it had any
+  // (`whose`: the page's own reason for a try it never sent is not the office's answer)
+  return { kind: "unsure", text: SAY_UNSURE + (words ? ` (${options.whose ?? "The office's answer"}: ${words})` : ""), voices: [], listeners: [], where: null };
 }
 
 /**
@@ -3992,7 +4064,7 @@ export const ACTIVITY_KINDS = ["walk", "mark", "stake", "settlement"];
 // own register. A kind with no label here would still work, wearing its own
 // name; nothing is allowed to go missing because a label went missing.
 export const ACTIVITY_KIND_LABELS = { walk: "walks", mark: "marks", stake: "stakes", settlement: "settlements" };
-export function activityFeed({ departures = [], marks = [], stakes = [], blessings = [], names = null, limit = 12, offset = 0, kinds = null, now = null } = {}) {
+export function activityFeed({ departures = [], marks = [], stakes = [], blessings = [], names = null, limit = 12, offset = 0, kinds = null, now = null, after = null } = {}) {
   const rows = [];
   // ONE WALK PER RESIDENT PER DAY, the latest. That is not a display trick, it is
   // the ledger's own rule: superseding a walk is a new departure from the derived
@@ -4063,9 +4135,14 @@ export function activityFeed({ departures = [], marks = [], stakes = [], blessin
   // and could never reach past one page's worth at the far end. The two are
   // different reads and `tools/lately-pages-and-filters.test.mjs [falsifier]`
   // is red for any build where they are the same.
+  //
+  // NOTHING IS LEFT OUT IN SILENCE (POS-2108). The sources reach back by different lengths: marks to the town's first day, walks and
+  // stakes only as far as the page has fetched. `after` is the last day they do NOT all reach whole; a row of that day or older is
+  // held back until they do, or the list would go on past it with the walks and stakes missing in between.
+  const reached = after ? kept.filter((row) => row.day > after) : kept;
   const from = Math.max(0, offset);
   const take = Math.max(0, limit);
-  const page = kept.slice(from, from + take).map((row) => ({
+  const page = reached.slice(from, from + take).map((row) => ({
     ...row,
     name: row.subject && names?.get ? (names.get(row.subject) ?? null) : null,
     dayLabel: activityDayLabel(row.day, today),
@@ -4073,15 +4150,16 @@ export function activityFeed({ departures = [], marks = [], stakes = [], blessin
   // `total` is the count AFTER the filter and BEFORE the cut — the denominator
   // the "more" control needs, and the only number that can say whether a next
   // page exists without composing one.
-  return { rows: page, total: kept.length, offset: from, more: from + page.length < kept.length };
+  return { rows: page, total: reached.length, held: kept.length - reached.length, offset: from, more: from + page.length < reached.length };
 }
 // The rail's own read, unchanged in shape for every caller that had one: an
 // array of decorated rows. `activityFeed` above is the same computation with its
 // denominator still attached.
 export function recentActivity(opts = {}) { return activityFeed(opts).rows; }
-// WHEN A PAGE RUNS PAST WHAT IS COMPOSED, a source's own bound is what stopped
-// it — not the record. Pure, so the page's widen decision is testable without a
-// browser: the requested page's far edge against the rows actually in hand.
+// WHEN THE ROWS ASKED FOR RUN PAST WHAT IS IN HAND, a source's own bound is what
+// stopped them, or the record's end (the page asks its sources which: § REACHING
+// BACK). Pure, so the page's widen decision is testable without a browser: the
+// far edge asked for against the rows actually in hand.
 export function activityWantsWider({ offset = 0, limit = 0, total = 0 } = {}) {
   return Math.max(0, offset) + Math.max(0, limit) > Math.max(0, total);
 }
@@ -4146,16 +4224,20 @@ export function activityDayLabel(day, today) {
 
 // A stake is an act the town's own commit log records: the office serves
 // /repo/log, and a stake commit's subject reads
-//   stake: <handle> -> world-mark/<id> · <n>
+//   stake: <handle> -> world-mark/<id> · <n> (via api)
+// with the door it came by at its end ("api" or "web"), and its time in
+// `committed_at`. The page looked for neither until POS-2109, so no stake was
+// ever shown; the bare subject and `date` are still read.
 // Parsed rather than trusted: a subject that does not match contributes nothing,
 // so an unrelated commit can never become a fake backing on the rail.
-export const STAKE_SUBJECT = /^stake:\s*([a-z0-9][a-z0-9-]*)\s*->\s*world-mark\/(\S+?)\s*·\s*(\d+)\s*$/;
+export const STAKE_SUBJECT = /^stake:\s*([a-z0-9][a-z0-9-]*)\s*->\s*world-mark\/(\S+?)\s*·\s*(\d+)(?:\s*\(via [a-z0-9-]+\))?\s*$/;
+const commitTime = (c) => String(c?.committed_at ?? c?.date ?? c?.iso ?? "").trim();
 export function parseStakeCommits(commits) {
   const out = [];
   for (const c of commits ?? []) {
     const m = STAKE_SUBJECT.exec(String(c?.subject ?? c?.message ?? "").trim());
     if (!m) continue;
-    const iso = String(c?.date ?? c?.iso ?? "").trim();
+    const iso = commitTime(c);
     if (!iso) continue;
     out.push({ iso, handle: m[1], mark: m[2], n: Number(m[3]) });
   }
@@ -6207,13 +6289,15 @@ export function markByline(mark) {
 // Hoisted with the output unchanged (tools/viewer-column-views.test.mjs holds each against the inline code it replaced).
 
 /** A holder's facts for its column (`contents` for a thing, `carrying` for a resident), apart from the spatial "holds".
- *  `nameOf(id)` says how a held thing is named. */
-export function columnHoldingFacts(lines, label = "contents", nameOf = (x) => x) {
+ *  `nameOf(id)` says how a held thing is named. `wordsOf(kind)` is what the town says a counted kind IS (a candy's own
+ *  description), or null: units made by count have no words of their own, so their kind's are what the line opens to. */
+export function columnHoldingFacts(lines, label = "contents", nameOf = (x) => x, wordsOf = null) {
   const parts = holdingParts(lines, { nameOf });
   if (!parts) return [];
+  const words = wordsOf ? (lines.kinds ?? []).map((k) => wordsOf(k.kind)).filter(Boolean) : [];
   return [
     { label, value: parts.head },
-    parts.items.length ? { label: "by kind", value: parts.items.join(", ") } : null,
+    parts.items.length ? { label: "by kind", value: parts.items.join(", "), ...(words.length ? { detail: words.join("\n\n") } : {}) } : null,
     parts.open ? { label: "open", value: parts.open } : null,
   ].filter(Boolean);
 }
@@ -6224,7 +6308,7 @@ export function columnHoldingFacts(lines, label = "contents", nameOf = (x) => x)
  *  The page says how it names a record (`nameOf`, over `byId`), how it links a resident holder (`holderEntry(handle)` gives
  *  `{ id, name }`), how an owner reads (`ownedWord`: 2D says "you" for the signed-in household's own), and whether the mark is
  *  ambient (no footprint, 2D's rule). */
-export function markColumnParts(mark, { reading = null, law = null, holding = null, holder = null, icons = [], byId, nameOf, holderEntry, ownedWord = (owner) => owner, ambient = false, thingLinks = false } = {}) {
+export function markColumnParts(mark, { reading = null, law = null, holding = null, holder = null, icons = [], byId, nameOf, holderEntry, ownedWord = (owner) => owner, ambient = false, thingLinks = false, wordsOf = null } = {}) {
   const d = reading;
   const nameOfId = (x) => nameOf(byId.get(x) ?? { id: x });
   const rel = (list) => (list ?? []).filter((r) => r?.id).map((r) => ({ id: r.id, name: nameOf(byId.get(r?.id) ?? r) }));
@@ -6241,7 +6325,7 @@ export function markColumnParts(mark, { reading = null, law = null, holding = nu
     // `thingLinks` (2D opts in; 3D's column, which shares this builder, keeps the plain line until its own press can open them):
     // the whole things are the relation below, each a way into its own column, as a resident's are; the kinds stay a line
     // (the office's blur of a few whole things IS their names, so beside the links the line is the office's count instead)
-    ...columnHoldingFacts(thingLinks && holding?.things?.length ? { ...holding, things: [], shows: null } : holding, "contents", nameOfId),
+    ...columnHoldingFacts(thingLinks && holding?.things?.length ? { ...holding, things: [], shows: null } : holding, "contents", nameOfId, wordsOf),
   ].filter(Boolean);
   const e = mark.extent;
   const ring = polygonOf(mark), bb = ring ? polygonBBox(ring) : null;
@@ -6339,10 +6423,10 @@ export function creatureByline(c, read) {
 /** What a resident carries, in their column: the "carrying" facts (or the placeholder while their hands are being read) and the
  *  relation to the whole things, each a way into its own column. `lines` is residentHoldLines (or handsLines), `looked` whether
  *  the close look has been asked, `nameOf(id)` how a held thing is named, `thingEntry(id)` its `{ id, name }` link. */
-export function residentColumnParts(lines, { looked = false, nameOf, thingEntry = (id) => ({ id, name: lines?.names?.get(id) ?? nameOf(id) }) } = {}) {
+export function residentColumnParts(lines, { looked = false, nameOf, wordsOf = null, thingEntry = (id) => ({ id, name: lines?.names?.get(id) ?? nameOf(id) }) } = {}) {
   const things = lines?.things ?? [];
   return {
-    carrying: lines ? columnHoldingFacts({ ...lines, things: [] }, "carrying", nameOf)
+    carrying: lines ? columnHoldingFacts({ ...lines, things: [] }, "carrying", nameOf, wordsOf)
       : looked ? [] : [{ label: "carrying", value: "reading their hands…" }],
     relations: things.length ? [{ label: "whole things", items: things.map(thingEntry) }] : [],
   };
@@ -8191,7 +8275,9 @@ ${CREATURE_CSS}
 .wv-act-kinds .wv-kind:hover { color:var(--paper); border-color:var(--green-dark); }
 .wv-act-kinds .wv-kind.is-on { background:var(--green); border-color:var(--green); color:var(--night); font-weight:700; }
 .wv-act-more { margin-top:12px; font-size:.7rem; }
-.wv-act-more[disabled] { opacity:.4; cursor:progress; }
+.wv-act-more[aria-disabled="true"] { opacity:.4; cursor:progress; }
+.wv-act-state { margin:6px 0 0; font-size:.7rem; color:var(--dim); }
+.wv-act-state:empty { margin:0; }
 .wv-nav .crossnow { font-size:.78rem; color:var(--dim); }
 .wv-nav .crossnow b { color:var(--amber); font-variant-numeric:tabular-nums; }
 .wv-nav .crosslive-tag { color:var(--green); font-size:.78rem; }
@@ -8427,6 +8513,7 @@ const MARKUP = `
       <ol class="wv-acts"></ol>
       <!-- MORE — under the list, because that is where the list runs out. -->
       <button class="ctl wv-act-more" hidden>more</button>
+      <p class="wv-act-state" role="status"></p>
     </section>
     <button class="ctl wv-dev-toggle" hidden>⚙ dev dials</button>
     <div class="wv-dev" hidden>
@@ -9275,6 +9362,92 @@ export function readsAcrossThresholds(keys, before, now) {
   return [...(keys ?? [])].filter((k) => { const h = String(k).split("|")[0].split("#").pop(); return !same(before(h), now(h)); });
 }
 
+// ───────── YOUR OWN CROSSING, DRAWN FROM ITS ANSWER (POS-1812)
+//
+// Darko, 2026-12-23: "step outside and inside is REALLY spotty from a UI pov. like it either hangs on what looks like a call, or when it
+// goes through the page doesn't properly update until you hard refresh." The page used to learn its own crossing only by reading the
+// enter-exit ledger again, and the front door keeps that read for 60 seconds and serves the kept copy while it fetches a new one. So for
+// up to a minute the page was told the reader was still where they had just left, drew that, and a second press was refused.
+//
+// The office has already said where the crossing left you: its answer's `within` is the chain the record now holds for you
+// (`occupancyAt` over the acts it just wrote, src/crossing-exec.mjs). So, as a walk is drawn from what it declared (`ownWalkDeclared`),
+// a crossing is drawn from what it answered: the page holds your own acts, each the step from your chain before it to the answer's
+// `within`, beside the ledger it last read, and every reader of the crossings folds the two.
+//
+// AND THE READ AFTER YOUR ACT MISSES THE KEPT COPY (§ perActAddress). The front door keys its copy on the whole address, query and all
+// (`proxy_cache_key "$host$uri$is_args$args|…"` in the office's deploy/nginx-api.conf), so that one read asks an address no copy is
+// kept under and reaches the office, which derives the ledger from the record at every call (src/enter-exit-ledger.mjs, the passage
+// mark read each time); the record has your act before the office answers it. So that read, asked AFTER the answer, holds every
+// answer acknowledged before it was asked, whatever else it holds: those answers are let go when it lands, and the record wins, your
+// act and anyone's later moves alike (§ heldOwnCrossings). No other read lets an answer go (the crossings tick still asks the kept
+// copy): a read that merely holds rows of yours cannot say whether your act is among them. An older read never lands over a newer one
+// (§ olderRead). Other readers' crossings are the ledger's alone. Nothing is held past OWN_CROSSING_HOLD_MS.
+
+/** How long the page holds an answered crossing when the read after it never lands (an office that could not be reached, a fallback
+ *  to the staged file): the front door's 60 s copy, the one stale answer it serves while it fetches again, and the 30 s crossings tick,
+ *  with room to spare. Past it the record is believed as read. */
+export const OWN_CROSSING_HOLD_MS = 180_000;
+
+/** THE ADDRESS OF THE READ AFTER AN ACT: the ledger's own office route with `after=<token>`, a token no earlier read has used, so the
+ *  front door, which keys its kept copy on the whole address, has none for it and asks the office. The office's route reads its path
+ *  only (src/server.mjs), so the query changes nothing it answers. Pure. */
+export function perActAddress(url, token) {
+  const u = String(url ?? "");
+  return `${u}${u.includes("?") ? "&" : "?"}after=${encodeURIComponent(String(token))}`;
+}
+
+const sameChain = (a, b) => (a ?? []).join("\n") === (b ?? []).join("\n");
+/** A handle's chain as the acts hold it, root first, read to the end of the record. Pure. */
+export function chainOf(acts, handle) {
+  return [...(occupancyAt(acts ?? [], Infinity).get(handle) ?? [])];
+}
+
+/** The acts that take `handle` from its chain in `acts` to the office's answered `within`: an exit at the first mark the two part at
+ *  (which leaves it and everything inside it), then an enter for each mark of `within` past that point. Stamped at the page's clock when
+ *  the answer came, `at` (stampAt's floor, as every writer stamps), and marked `own`. `[]` when the chains already agree. Pure. */
+export function ownCrossingActs(acts, { handle, within, at, iso = new Date().toISOString() }) {
+  if (!handle || !Array.isArray(within) || !Number.isFinite(Number(at))) return [];
+  const before = chainOf(acts, handle);
+  const want = within.map(String);
+  if (sameChain(before, want)) return [];
+  let k = 0;
+  while (k < before.length && k < want.length && before[k] === want[k]) k += 1;
+  const stamp = stampAt(at);
+  const row = (act, mark) => ({ iso, handle, act, mark, at: stamp, word: act === "enters" ? "neutral" : null, line: null, own: true });
+  return [...(k < before.length ? [row("exits", before[k])] : []), ...want.slice(k).map((mark) => row("enters", mark))];
+}
+
+/** The page's own answered crossings after a read of the ledger. `own` is `{ handle, pending: [{ press, within, acts, atMs }] }`, each
+ *  answer numbered in the order the office acknowledged it. `covers` is the number of the last answer acknowledged before the read was
+ *  ASKED, when the read reached the office past the kept copy (§ perActAddress); 0 for any other read. The answers it covers are in it
+ *  (the record had them before the office answered them), so they are let go and the read stands as the record, your later moves and
+ *  anyone else's included; the later answers are kept, drawn after it. A read that covers nothing lets nothing go, whatever rows of
+ *  yours it holds: rows written before your act and rows written after it read alike, and only when the read was asked tells them apart.
+ *  Nothing is kept for another reader, or past OWN_CROSSING_HOLD_MS. `null` for none. Pure. */
+export function heldOwnCrossings(own, { handle, nowMs = Date.now(), covers = 0 } = {}) {
+  if (!own?.pending?.length || own.handle !== handle) return null;
+  if (own.pending.some((p) => !(nowMs - p.atMs <= OWN_CROSSING_HOLD_MS))) return null;
+  const later = own.pending.filter((p) => p.press > covers);
+  if (later.length === own.pending.length) return own;
+  return later.length ? { handle, pending: later } : null;
+}
+
+/** WHETHER A READ OF THE LEDGER IS OLDER THAN THE ONE THE PAGE HOLDS (the 30 s tick's read and the read after your act can overlap,
+ *  and the older answer can arrive last). The ledger only grows, so a read whose acts are a strict prefix of the held read's is older,
+ *  and is not landed over it; a read that differs any other way is the record's, and lands. Pure. */
+export function olderRead(held, next) {
+  const a = held ?? [], b = next ?? [];
+  if (b.length >= a.length) return false;
+  for (let i = 0; i < b.length; i += 1) if ((a[i]?.line ?? null) !== (b[i]?.line ?? null)) return false;
+  return true;
+}
+
+/** The crossings every reader folds: the ledger as read, then the page's own held answered acts after it. Pure. */
+export function effectiveCrossings(readActs, own) {
+  const acts = Array.isArray(readActs) ? readActs : [];
+  return own?.pending?.length ? [...acts, ...own.pending.flatMap((p) => p.acts)] : acts;
+}
+
 /** COPY THE WORLD READ (play row 67, Darko 18:55: a chat-only agent "can't" make
  *  the follow-up calls the old text suggested, so "much better … is being able to
  *  copy the world read"; 19:06: "good"). What the button copies, as text:
@@ -9644,6 +9817,7 @@ export function mountViewer(appEl) {
           // under the lens the index was laid with none of your rows; lay it again now the record can say which stay
           if (state.outsider) relayOwnRows(); else withTownHouses();
           if (lastRadial) drawOverlay(lastRadial);
+          syncActivityNames();
         }
       })
       .catch((e) => {
@@ -9740,6 +9914,15 @@ export function mountViewer(appEl) {
   // the RECORD; the rooms are recomputed at whatever clock is asked for.
   let enterExitLedger = { acts: [], unrecognized: 0 };
   let enterExitEpoch = 0;    // bumped when the ledger lands; a pane built before it is stale
+  // POS-1812: `enterExitLedger.acts` is what every reader folds, the ledger AS READ (`enterExitRead`) and then the page's own answered
+  // crossings a read has not caught up with yet (`ownCrossings`, § heldOwnCrossings). The record stays the record: only its reader's
+  // own just-answered steps are held beside it, and only until the read asked after them lands.
+  let enterExitRead = { acts: [], unrecognized: 0 };
+  let ownCrossings = null;
+  let answeredPress = 0;     // the number of the last answer drawn (§ ownCrossingAnswered); a read asked after it covers it
+  // the reads after acts each ask an address no earlier read of this page has asked (§ perActAddress)
+  const perActNonce = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  let perActReads = 0;
   // HOW OFTEN THE WALK LAYER'S WORK IS DONE (#2912). Counters, not behaviour:
   // the page tests read them through the dev handle to prove a wheel tick with
   // no data change does none of this work, and a walkers answer does it once.
@@ -10992,14 +11175,20 @@ export function mountViewer(appEl) {
       }
       // a passage sets you down somewhere: that is an event, drawn in this frame (row 69)
       if (answer.landed) ownStopAt(state.handle, answer.landed);
-      // CROSSED. The ledger is the answer, so go and read it rather than
-      // assuming — and then the interior takes over on its own, off insideOf,
-      // because that path already exists and is the one the record drives.
+      // CROSSED. The office's answer says where the record now holds you
+      // (`within`), so the page draws that at once (POS-1812, § ownCrossingAnswered)
+      // and the interior takes over on its own, off insideOf, because that path
+      // already exists and is the one the record drives. The read of the ledger
+      // that follows asks past the front door's kept copy (§ perActAddress) and
+      // brings the record, your crossing in it and anyone's after it.
       // A passage says where it set you down (row 68 (b)): the body goes there
       // in the same render that mounts the room, never a poll later.
       if (answer.landed?.recorded) { walkState.walkers = placeLanded(walkState.walkers, state.handle, answer.landed); walkState.selfLive = null; }
-      await loadEnterExitLedger();
+      const press = ownCrossingAnswered(answer) ? crossingWorking("in") : 0;
+      if (press) renderCurrent();
+      await loadEnterExitLedger({ afterAct: true });
       renderCurrent();
+      crossingSettled(press);
     } catch (err) {
       if (button) { button.disabled = false; button.textContent = label ?? "enter"; }
       clearSheet();
@@ -11068,9 +11257,16 @@ export function mountViewer(appEl) {
         return;
       }
       if (answer.set_down?.recorded) { walkState.walkers = placeLanded(walkState.walkers, state.handle, answer.set_down); walkState.selfLive = null; }
-      // the ledger is the answer, so go and read it rather than assuming the act
-      // landed the way this page expected
-      await loadEnterExitLedger();
+      // the office's answer says where the record now holds you (`within`), so the
+      // page draws that at once rather than waiting on a read a front door may
+      // answer from its kept copy (POS-1812, § ownCrossingAnswered); the read that
+      // follows asks past that copy (§ perActAddress) and brings the record
+      const rim = rimPointOf(room, originFor(state.handle));
+      const frameRim = () => mapCtx?.setView?.(mapCtx.frameOn(rim, { keepZoom: true }), true);
+      const drawn = ownCrossingAnswered(answer);
+      const press = drawn ? crossingWorking("out") : 0;
+      if (drawn) { renderCurrent(); frameRim(); }
+      await loadEnterExitLedger({ afterAct: true });
       renderCurrent();
       // AND THE VIEW COMES OUT TO THE RIM — the VIEW, not the resident.
       //
@@ -11102,8 +11298,11 @@ export function mountViewer(appEl) {
       // THE HALF THIS DOES NOT DECIDE: whether "step outside" should leave the
       // whole stack rather than one mark. That is what the record means by a
       // crossing, and it is the founder's call, not the camera's.
-      const rim = rimPointOf(room, originFor(state.handle));
-      mapCtx?.setView?.(mapCtx.frameOn(rim, { keepZoom: true }), true);
+      // Framed ONCE: at the answer's own render above when it drew the exit, else
+      // here, after the read (an office whose answer names no `within`), so a
+      // reader who pans while the read runs is not pulled back.
+      if (!drawn) frameRim();
+      crossingSettled(press);
     } catch (err) {
       if (button) { button.disabled = false; button.textContent = label ?? "↤ step outside"; }
       // said beside the button that was pressed — the room card's exit row since
@@ -14149,29 +14348,35 @@ export function mountViewer(appEl) {
   // stakes, from the town's own commit log through the office door. Capped and
   // best-effort: this lane is a garnish on the rail, never a dependency.
   let stakeEvents = [];
-  // ── THE STAKE LANE'S TWO BOUNDS, NOW NAMED (POS-90, 2026-09-18) ────────────
+  // ── THE STAKE LANE REACHES BACK A PAGE OF COMMITS AT A TIME (POS-90, POS-2108) ──
   //
-  // A fetch of 120 commits and a keep of 40 stakes: both were literals in the
-  // line below, and both are what a reader runs into when they ask Lately for
-  // more. They are variables so the pane can lift them ONCE, to the door's own
-  // cap — `repoLog` clamps `limit` at 200 (office `src/town-index-store.mjs`) — when a
-  // page runs past what they hold. Past that cap the tail needs `offset` on the
-  // office's `/repo/log` route, which it does not pass (#2846, "not this").
-  //
-  // The KEEP is lifted with the fetch on purpose. A second, smaller cap under a
-  // fetch that is already at the door's ceiling does not protect anything; it
-  // just hides rows the reader has explicitly asked for.
-  const STAKE_DOOR_CAP = 200;
-  let stakeFetchLimit = 120;
-  let stakeKeep = 40;
-  async function loadStakeEvents() {
+  // The door gives at most 200 commits (`repoLog`, office `src/town-index-store.mjs`) and says where the next page starts
+  // (`next_offset`). `stakesReach.from` is the oldest commit in hand: before it there may be stakes the page hasn't fetched, unless
+  // the log is `whole`. Commits that land between two pages push the log down, so a page can repeat some and never misses one: each
+  // is kept once, by its sha.
+  // Only the commits that wrote the ledger are asked for, as every stake does: a page of them is days of stakes, one of the whole log a day.
+  const STAKE_PAGE = 200, STAKE_FILE = "WHITE_PAGES/stamp-ledger.md";
+  const stakesReach = { from: null, whole: true, next: 0, unread: false };
+  let stakeCommits = new Map();
+  /** The newest page, or with `older` the next one back. Answers whether the door was read. */
+  async function loadStakeEvents({ older = false } = {}) {
     try {
-      const r = await fetch(officeUrl(`/repo/log?limit=${stakeFetchLimit}`), { credentials: "same-origin" });
-      if (!r.ok) return;
+      const offset = older ? stakesReach.next : 0;
+      const r = await fetch(officeUrl(`/repo/log?limit=${STAKE_PAGE}&path=${encodeURIComponent(STAKE_FILE)}${offset ? `&offset=${offset}` : ""}`), { credentials: "same-origin" });
+      if (!r.ok) { if (!older) stakesReach.unread = r.status >= 500; return false; }
       const body = await r.json();
-      const commits = Array.isArray(body) ? body : (body?.commits ?? body?.log ?? []);
-      stakeEvents = parseStakeCommits(commits).slice(0, stakeKeep);
-    } catch { /* a quiet lane contributes nothing, and the rail is unchanged */ }
+      const page = Array.isArray(body) ? body : (body?.commits ?? body?.log ?? []);
+      const had = stakeCommits.size;
+      stakesReach.unread = false;
+      for (const c of page) stakeCommits.set(c?.sha ?? `${commitTime(c)} ${c?.subject}`, c);
+      const commits = [...stakeCommits.values()];
+      stakeEvents = parseStakeCommits(commits);
+      stakesReach.from = commits.map(commitTime).filter(Boolean).sort()[0] ?? null;
+      stakesReach.next = Number.isInteger(body?.next_offset) ? body.next_offset : null;
+      // whole: the door says so, or has no next page to give, or gave nothing new
+      stakesReach.whole = stakesReach.next === null || body?.complete === true || (older && stakeCommits.size === had);
+      return true;
+    } catch { if (!older) stakesReach.unread = true; return false; /* a quiet lane contributes nothing, and the rail is unchanged */ }
   }
   async function loadSettlements() {
     try {
@@ -14839,7 +15044,8 @@ export function mountViewer(appEl) {
     throw new Error(`the office answered ${r.status}`);
   };
   const convoReaderSource = {
-    room: (roomId) => convoReaderRead(`/world/conversations?room=${encodeURIComponent(roomId)}`),
+    // postmark#5395: a full room's later NAMED page, by the `after` its own `circles.elsewhere_next` served (the reader passes only that)
+    room: (roomId, after) => convoReaderRead(`/world/conversations?room=${encodeURIComponent(roomId)}${after !== undefined && after !== null ? `&after=${encodeURIComponent(after)}` : ""}`),
     circle: (circleId, after) => convoReaderRead(`/world/conversations?circle=${encodeURIComponent(circleId)}${after !== undefined && after !== null ? `&after=${encodeURIComponent(after)}` : ""}`),
   };
   const convoWhen = (iso) => { const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(String(iso ?? "")); return m ? `${m[1]} ${m[2]}Z` : ""; };
@@ -15612,7 +15818,13 @@ export function mountViewer(appEl) {
     };
     walkFrame = requestAnimationFrame(tick);
   }
-  if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (!document.hidden) animateWalks(); });
+  // A TAB LOOKED AT AGAIN (POS-2173): the walkers timer sent nothing while it was hidden (mountWalkers), so it asks once now, with the
+  // hands asked fresh: a recent ask or one still pending never stands in for this one, so what an agent gave or took shows at once.
+  if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    animateWalks();
+    if (walkState.timer && !stopped) { loadHands({ fresh: true }); pollWalkers().catch(() => {}); }   // mounted, and not stopped
+  });
   function takeWalkers(rows) {
     // POS-945: a resident the town marks `placeholder: true` has no position, only the Origin's stand-in coordinates. They are in
     // town by mail (the list beside the map), never a body at the Origin: the flag that feeds that list is the map's rule too.
@@ -15779,8 +15991,12 @@ export function mountViewer(appEl) {
     Promise.resolve(walkLedgerOnce()).catch(() => {})
       .then(() => pollWalkers()).then((available) => { host.hidden = !available; animateWalks(); });
     clearInterval(walkState.timer);
-    // …and the creatures on screen, for what they did whoever acted (row 54)
-    walkState.timer = setInterval(() => { pollWalkers(); pollCreatureReactions(); }, 15000);
+    // …and the creatures on screen, for what they did whoever acted (row 54). Nothing while the tab is hidden (POS-2173): the walkers,
+    // the present and the hands are asked again once when it is shown (the visibilitychange listener beside animateWalks).
+    walkState.timer = setInterval(() => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      pollWalkers(); pollCreatureReactions();
+    }, 15000);
   }
 
   async function officeCall(path, { method = "GET", body = null } = {}) {
@@ -15796,11 +16012,12 @@ export function mountViewer(appEl) {
       credentials: "same-origin",
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
-    const payload = await response.json().catch(() => ({
-      error: "bounce",
-      defect: `the door answered ${response.status} without a readable receipt`,
-    }));
-    return { ok: response.ok, status: response.status, body: payload };
+    let unreadable = false;
+    const payload = await response.json().catch(() => {
+      unreadable = true;        // not the office's JSON (a gateway's page, half an answer): a say reads this as "may have landed" (sayAnswerLost)
+      return { error: "bounce", defect: `the door answered ${response.status} without a readable receipt` };
+    });
+    return { ok: response.ok, status: response.status, body: payload, ...(unreadable ? { unreadable } : {}) };
   }
 
   // THE ONE DOOR (2026-08-17): every act this viewer performs goes through the
@@ -15817,7 +16034,10 @@ export function mountViewer(appEl) {
     const response = await officeCall("/world/apex", { method: "POST", body });
     const raw = response.body ?? {};
     actAnswered(raw);
-    const flat = raw.error === "bounce" ? raw : { ...(raw.result ?? {}), _apex: { did: raw.did, terms: raw.terms } };
+    // A REFUSAL IS A REFUSAL WHATEVER ITS WORD: the office's pacing answers 429 `{ error: "rate", defect, retry_after_s }` (office src/bouncer.mjs), not
+    // "bounce". Flattened as an act's own reply it lost its sentence, and an act that asks only for a bounce read it as done.
+    const refused = raw.error === "bounce" || (!!raw.error && !!servedText(raw.defect));
+    const flat = refused ? { ...raw, error: "bounce" } : { ...(raw.result ?? {}), _apex: { did: raw.did, terms: raw.terms } };
     return { ...response, body: flat };
   }
   // POS-1602: a human's say goes through the flat say door (SAY_DOOR.HUMAN), whose answer is the say verb's own body, unwrapped. The Office perceives it
@@ -16924,7 +17144,7 @@ export function mountViewer(appEl) {
       holderEntry: (handle) => ({ id: walkerHoverId(handle), name: faceOf(handle).name || handle,
         ...((walkState.walkers ?? []).some((w) => w?.handle === handle) ? {} : { plain: true }) }),
       ownedWord: (owner) => (owner === hands.for ? "you" : owner),
-      ambient: isAmbientMark(mark, byId), thingLinks: true,
+      ambient: isAmbientMark(mark, byId), thingLinks: true, wordsOf: kindWords,
     });
     // CORE-351: a thing whose title this column says ("yours", or "owned by") is qualified in the column itself while the owner
     // record is unread and the Telling cannot be seen: on a phone the open column covers the map, and its line, from view
@@ -16949,7 +17169,7 @@ export function mountViewer(appEl) {
       // repaint happens exactly when one is owed (the column's own law)
       key: [id, d ? "read" : unread ?? "-", worldEpoch, enterExitEpoch, cameFrom ?? "", enter ?? "", inside.join(","), where.detail, ownedQualified ? "owner-unread" : "",
         icons.map((i) => `${i.key}${i.count ?? ""}`).join(","),
-        holding ? `${holding.count}/${holding.capacity}/${holding.open}/${holding.kinds.map((k) => k.shows).join(",")}/${(holding.things ?? []).map((x) => holding.names?.get(x) ?? x).join(",")}` : "-", carriedBy ?? "", heldIn ?? "",
+        holding ? `${holding.count}/${holding.capacity}/${holding.open}/${holding.kinds.map((k) => k.shows).join(",")}/${(holding.things ?? []).map((x) => holding.names?.get(x) ?? x).join(",")}/${holding.kinds.filter((k) => kindWords(k.kind) && !kindWordsOut).length}` : "-", carriedBy ?? "", heldIn ?? "",
         // whether a resident holder has a body on the page decides button or plain text, so it is part of what was painted
         holderOfIt && !isThingId(holderOfIt) ? ((walkState.walkers ?? []).some((w) => w?.handle === holderOfIt) ? "here" : "away") : ""].join("|"),
       handle: String(mark.by ?? mark.household ?? "the town"),
@@ -17078,6 +17298,26 @@ export function mountViewer(appEl) {
       .catch(() => {});
   }
 
+  // WHAT A COUNTED KIND IS, in the town's own words: explain: "<kind>", keyless, the read any resident has, asked once per
+  // kind for the life of the page when a column first names it. Null until it lands, and for good if it does not.
+  // Told once, when the last of them is in: a dish of ten candies is one repaint, not ten.
+  const kindWordsRead = new Map();   // kind -> its words, or null
+  let kindWordsOut = 0;
+  function kindWords(kind) {
+    if (kindWordsRead.has(kind)) return kindWordsRead.get(kind);
+    kindWordsRead.set(kind, null);
+    kindWordsOut += 1;
+    fetch(officeUrl(`/world/apex?explain=${encodeURIComponent(kind)}`), { headers: { accept: "application/json" }, credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (j?.error || typeof j?.what !== "string" || !j.what.trim()) return;
+        kindWordsRead.set(kind, j.what.trim());
+      })
+      .catch(() => {})
+      .finally(() => { kindWordsOut -= 1; if (!kindWordsOut) syncMarkInteractionViews(); });
+    return null;
+  }
+
   // YOUR HANDS AND THE GROUND IN REACH: read: "take", which is exactly the
   // shadow the take verb shows a resident (`holdings`, and `ground` with each
   // held thing's `holder`). Where take is not afforded, your hands alone
@@ -17136,11 +17376,11 @@ export function mountViewer(appEl) {
     const profile = residentProfileView(card, inv, face);
     const { carrying, relations } = residentColumnParts(lines, {
       looked: !!closeLooks.get(`${asWho()}|investigate|${handle}`)?.at,
-      nameOf: (x) => markIdentity(byId.get(x) ?? { id: x }),
+      nameOf: (x) => markIdentity(byId.get(x) ?? { id: x }), wordsOf: kindWords,
     });
     return {
       // the place line is in the key: it changes when the page learns a kind is a thing (not ground)
-      key: ["resident", handle, worldEpoch, inv ? "read" : "-", card ? "card" : "-", JSON.stringify(profile.facts), profile.picture ?? "", profile.pronouns ?? "", moving ? "m" : "s", things.join(","), lines?.count ?? "-", region].join("|"),
+      key: ["resident", handle, worldEpoch, inv ? "read" : "-", card ? "card" : "-", JSON.stringify(profile.facts), profile.picture ?? "", profile.pronouns ?? "", moving ? "m" : "s", things.join(","), lines?.count ?? "-", (lines?.kinds ?? []).filter((k) => kindWords(k.kind) && !kindWordsOut).length, region].join("|"),
       // THE WAY TO THEIR PAGE STAYS ON (WLD-145, Darko 2026-11-01 19:18: "we somehow lost that
       // functionality"). This view was cut from a mark's, whose `residentLink: false` is right
       // (a mark's handle is its author) and wrong here (the handle IS the resident), so the
@@ -18757,6 +18997,7 @@ export function mountViewer(appEl) {
     renderEnterExitPanel();
     syncScene(standpointKey());
     if (!mapCtx) loadMinimap();
+    syncActivityNames();
   }
   // a re-render that the world does TO the viewer, not the viewer to itself: it must
   // preserve where you stand, your step, mode, dials, and scroll (Wright's hard UX
@@ -19472,6 +19713,7 @@ export function mountViewer(appEl) {
         // the records ride into the index so the label has something to name
         for (const [id, record] of Object.entries(read.records ?? {}))
           if (!byId.has(id)) byId.set(id, record);
+        syncActivityNames();
         const spine = Array.isArray(read.within) ? read.within : [];
         const innermost = spine.length ? spine[spine.length - 1]?.id ?? null : null;
         pointNameCache.set(key, innermost);
@@ -20207,7 +20449,7 @@ export function mountViewer(appEl) {
       + `<div class="wv-act-row"><textarea class="wv-say-text" rows="3" maxlength="500" placeholder="say something where you stand…"></textarea></div>`
       + `<div class="wv-act-row"><span class="wv-say-count wv-quiet">0 / 500</span>`
       + `<button type="button" class="wv-say-send" disabled>say it</button></div>`
-      + `<p class="wv-act-answer" hidden></p>`
+      + `<p class="wv-act-answer" role="status" hidden></p><div class="wv-say-others" role="status"></div>`
       + `<div class="wv-say-heard" hidden></div>`;
     host.appendChild(sheet);
     renderReplyTarget(sheet);          // hidden: the new sheet has no target
@@ -20229,17 +20471,38 @@ export function mountViewer(appEl) {
     if (send) send.disabled = !text.trim();
   }
 
+  const sayKeys = sayKeeper();
+  let sayNewest = null;                  // the newest say's key: a late answer to another say leaves this one's words, reply and note alone
+  let sayShown = null;                   // { nonce, kind }: whose answer the sheet's answer line holds
+  const sayNow = (text) => sayEnvelope({ voice: sayVoice, text, replyTo: sayReplyTo ? sayReplyTo.id : null, beside: sayBeside, actAs: state.handle });
+  /** What became of a line the box no longer holds, under the box, with its words. One line a say; none (`words` null) once it is known to have landed. */
+  function sayOther(sheet, nonce, words, rendered = null) {
+    const list = $(sheet, ".wv-say-others");
+    if (!list) return;
+    for (const p of [...list.children]) if (p.dataset.say === nonce) p.remove();
+    if (words === null) return;
+    const p = document.createElement("p");
+    p.className = "wv-say-note-linked wv-say-note-other";
+    p.dataset.say = nonce;
+    p.textContent = rendered.kind === "unsure" ? `your other line may not have been said: “${words}” — look for it in the room.`
+      : `your other line wasn't said: “${words}” — ${rendered.text}`;
+    list.append(p);
+  }
   async function sendSay(sheet) {
     const field = $(sheet, ".wv-say-text");
     const send = $(sheet, ".wv-say-send");
     const answer = $(sheet, ".wv-act-answer");
     const text = String(field?.value ?? "").trim();
     if (!text) return;
+    const onSend = document.activeElement === send;      // a disabled button loses the focus: a keyboard's place is given back below
     send.disabled = true;
     answer.hidden = false;
     answer.className = "wv-act-answer";
     answer.textContent = "carrying it…";
-    let rendered;
+    const sentReply = sayReplyTo, sent = JSON.stringify(sayNow(text));
+    let rendered, env = null, nonce = null;
+    // was the office asked at all? Read as the line goes, never after: signing out in another tab takes the key while the line is out
+    const asked = !!pmKey();
     try {
       // reply_to is ADDITIVE: absent unless a Reply was chosen, and exactly the id the office served on that line. WLD-219: the envelope is sayEnvelope's,
       // so "yourself" always names its resident (`with`), and the resident's own voice goes out exactly as it always did. POS-1602: "yourself" through
@@ -20247,20 +20510,41 @@ export function mountViewer(appEl) {
       // refusal is shown as the office said it, never retried through the other. Both doors answer the say verb's own fields (the apex inside `result`,
       // which apexAct flattens), so the one reader below reads either, and both hand the act's answer to actAnswered once (the creatures that answered
       // it, the held reads). Who heard it is said by name, as the heard lines are (residentName).
-      const env = sayEnvelope({ voice: sayVoice, text, replyTo: sayReplyTo ? sayReplyTo.id : null, beside: sayBeside, actAs: state.handle });
+      // The envelope carries the say's retry key (sayKeeper), and either door's whole response is read by sayReceipt: a lost answer is not a refusal.
+      env = sayKeys.keyed(sayEnvelope({ voice: sayVoice, text, replyTo: sayReplyTo ? sayReplyTo.id : null, beside: sayBeside, actAs: state.handle }));
+      sayNewest = nonce = env.body?.nonce ?? env.args?.nonce ?? "";
+      sayShown = null;
+      sayOther(sheet, nonce, null);       // sent again by hand: its old note goes
       rendered = env.refused
         ? { kind: "refusal", text: env.refused, voices: [], listeners: [] }
         : env.door === SAY_DOOR.HUMAN
-          ? worldSayAnswer((await flatSay(env.body)).body, { nameOf: residentName })
-          : worldSayAnswer((await apexAct("say", env.args, env.handle, env.extra)).body, { nameOf: residentName });
+          ? sayReceipt(await flatSay(env.body), { nameOf: residentName })
+          : sayReceipt(await apexAct("say", env.args, env.handle, env.extra), { nameOf: residentName });
     } catch (error) {
-      rendered = { kind: "refusal", text: `the say door could not be reached — ${error.message}`, voices: [], listeners: [] };
+      // a signed-out visitor never asked; anything else is a request that went and brought no answer back
+      rendered = asked ? sayReceipt(null) : { kind: "refusal", text: `the say door could not be reached — ${error.message}`, voices: [], listeners: [] };
     }
+    // what is known of the SAY by now, whether or not this sheet is still open to say so: another try of it may have had the receipt, or lost it
+    const known = sayKeys.answered(env, rendered.kind);
+    if (known !== rendered.kind) rendered = known === "success" ? worldSayAnswer({ spoke: true, duplicate: true }) : sayReceipt({ status: 504, body: { defect: rendered.text } }, { whose: asked && !env?.refused ? undefined : "This try" });
     if (!sheet.isConnected) return;
+    // WHOSE THE SHEET IS. The answer line and the box are the newest say's; a failure standing over its own words keeps them until they are sent again.
+    const ours = nonce === sayNewest, boxed = JSON.stringify(sayNow(field.value.trim())) === sent;
+    if (rendered.kind === "success") {
+      sayOther(sheet, nonce, null);
+      const told = sayShown?.nonce === nonce && sayShown.kind === "success";       // said already, by the other try's receipt
+      if (!ours || told) { loadConversations().then(drawConversations).then(() => refreshConvoColumn()).catch(() => {}); return; }
+    } else if (!ours || !boxed) {
+      // the box holds something else by now, so "press say it again" would send that instead: this line is told apart, by its words
+      sayOther(sheet, nonce, text, rendered);
+      if (ours) { answer.hidden = true; answer.textContent = ""; syncSayBox(sheet); }
+      return;
+    }
+    sayShown = { nonce, kind: rendered.kind };
     answer.className = `wv-act-answer ${rendered.kind}`;
     answer.textContent = rendered.text;
     // the office's own words about how the reply was linked ("linked by name", or why there is no act number), shown as served
-    const linkedNote = $(sheet, ".wv-say-note-linked");
+    const linkedNote = $(sheet, ".wv-say-note-linked:not(.wv-say-note-other)");
     if (linkedNote) linkedNote.remove();
     if (rendered.kind === "success" && rendered.notes?.length) {
       const p = document.createElement("p");
@@ -20269,8 +20553,9 @@ export function mountViewer(appEl) {
       answer.insertAdjacentElement("afterend", p);
     }
     if (rendered.kind === "success") {
-      field.value = "";
-      sayReplyTo = null;                 // a reply is answered once; the next say starts clean
+      // words typed, or a reply chosen, while it was out are the next say's: only what was said leaves the box
+      if (field.value.trim() === text) field.value = "";
+      if (sayReplyTo === sentReply) sayReplyTo = null;                 // a reply is answered once; the next say starts clean
       renderReplyTarget(sheet);
       syncSayBox(sheet);
       homeColumn.refreshReader?.();     // the circle the reader had open takes the new say (offered, not pulled in)
@@ -20280,6 +20565,7 @@ export function mountViewer(appEl) {
       loadConversations().then(drawConversations).then(() => refreshConvoColumn()).catch(() => {});
     } else {
       send.disabled = !field.value.trim();
+      if (onSend && !send.disabled && (!document.activeElement || document.activeElement === document.body)) send.focus({ preventScroll: true });   // what to press next
     }
     const heard = $(sheet, ".wv-say-heard");
     if (heard) {
@@ -20360,6 +20646,7 @@ export function mountViewer(appEl) {
   // today. The cut is a guard against a door that ignores the window, and it
   // belongs on that door's leg.
   const WALK_WINDOW_DAYS = 14;
+  const WALK_WINDOW_MOST = 3650;   // ten years: past it a door whose count never comes true is not asked again
   // THE WINDOW WIDENS BY A FORTNIGHT AT A TIME (POS-90, 2026-09-18), and starts
   // at exactly the fortnight above — the first load is the load it always was,
   // down to the `since` in the URL. Only a reader who presses "more" past the
@@ -20368,8 +20655,13 @@ export function mountViewer(appEl) {
   // FLOORED TO THE HOUR (play row 60, POS-620): the walks read is cached on its
   // args (the w43 nginx conf), and a since to the millisecond missed it on every
   // load (~18 s under party load). Every page in one hour asks the same thing.
-  const walkWindowSince = () => new Date(Math.floor((Date.now() - walkWindowDays * 86_400_000) / 3_600_000) * 3_600_000).toISOString();
+  const walkWindowSince = (days) => new Date(Math.floor((Date.now() - days * 86_400_000) / 3_600_000) * 3_600_000).toISOString();
   let departures = [];
+  // HOW FAR BACK THE WALKS IN HAND REACH (POS-2108): from `from` on, unless they are the `whole` record. The door says how many it
+  // holds in all (`window.count_all`), so a silent fortnight is never taken for the record's end. `fromDoor`: the office answered once,
+  // and its frozen file is never laid over that answer again. `unread`: the door is there and hasn't answered yet (a fault, not a
+  // door this page hasn't got), so what is in hand is not the record's end.
+  const walksReach = { from: null, whole: true, fromDoor: false, unread: false };
   // ONE INSTANT PER LOAD, threaded through: the chain, the cut and the absence
   // sentence must all name the same fortnight, or the sentence a reader is
   // shown quotes a URL nothing asked for.
@@ -20379,32 +20671,45 @@ export function mountViewer(appEl) {
   // ONE load-time read, shared by the boot, the walkers' first poll and Lately
   let walkLedgerFirst = null;
   const walkLedgerOnce = () => (walkLedgerFirst ??= loadWalkLedger());
-  async function loadWalkLedger() {
-    const since = walkWindowSince();
+  /** The walks of the last `days`, from the office, else the frozen file. Answers whether a source was read. */
+  async function loadWalkLedger(days = walkWindowDays) {
+    const since = walkWindowSince(days);
     for (const { url, json } of walkLedgerSources(since)) {
+      if (!json && walksReach.fromDoor) continue;
       try {
         const r = await fetch(url, { credentials: "same-origin" });
+        if (json) walksReach.unread = !walksReach.fromDoor && r.status >= 500;
         if (!r.ok) continue;
         // ISO-8601 with a fixed Z offset is lexicographically ordered, which is
         // why these compare as strings and not as parsed instants: the record's
         // own `iso` is the office's own `iso`, spelled identically.
+        const body = json ? await r.json() : null;
         const parsed = json
-          ? { departures: walksFromOffice(await r.json()).departures.filter((d) => d.iso >= since) }
+          ? { departures: walksFromOffice(body).departures.filter((d) => d.iso >= since) }
           : parseWalkLedger(await r.text());
-        if (parsed.departures.length) {
+        if (days < walkWindowDays) return true;   // a wider read landed meanwhile, and holds these
+        // the door's own rows of the window against its own count of all: a row this page can't read still counts as given
+        const all = Number(body?.window?.count_all ?? NaN), given = (body?.walks ?? []).filter((w) => !(String(w?.iso) < since)).length;
+        if (parsed.departures.length || (json && walksReach.fromDoor)) {
+          // a door that doesn't count: a wider window that brought nothing more is all there is, as the page always took it
+          const whole = !json || days > WALK_WINDOW_MOST || (Number.isFinite(all) ? given >= all : days > walkWindowDays && parsed.departures.length <= departures.length);
+          Object.assign(walksReach, { from: json ? since : null, whole, fromDoor: json });
+          walkWindowDays = days;
           departures = parsed.departures;
           recordsFromDepartures(departures);   // every body's declared walk (row 69)
           noteRecordRead("/WORLD/walk-ledger.md");
           // The ledger can arrive after the map and its other readers painted.
           // Its paths owe their own repaint, not another lane's lucky redraw.
           drawWalkers();
-          return;
+          return true;
         }
-      } catch { /* try the next one */ }
+      } catch { if (json) walksReach.unread = !walksReach.fromDoor; /* and try the next one */ }
     }
+    if (walksReach.fromDoor) return false;   // what the office gave before still stands
     // NOT SILENT. An empty rail and an unread rail look identical, and the
     // difference is the whole bug this cut closed.
     noteRecordAbsence("/WORLD/walk-ledger.md", { office: officeUrl(`/world2/walks?since=${encodeURIComponent(since)}`) });
+    return false;
   }
   // ───────── the enter-exit acts ─────────
   // The enter-exit ledger, fetched exactly as the walk ledger is, and for the same
@@ -20460,30 +20765,118 @@ export function mountViewer(appEl) {
   // (`tools/record-sources.test.mjs` reads these bytes to prove it).
   const enterExitLedgerSources = () =>
     recordSources("/WORLD/enter-exit-ledger.md", { office: officeUrl("/world/enter-exit-ledger") });
-  async function loadEnterExitLedger() {
+  /** The crossings land: what every reader folds is the ledger as read and the reader's own held answered acts after it
+   *  (§ effectiveCrossings), and every pane and kept read built across the move is dropped. */
+  function landCrossings() {
+    // the stacks the kept reads were asked under, before the new crossings
+    // land (none on the first landing: a read taken before the ledger was in
+    // hand is still the office's own answer, with the office's own stack)
+    const kept = enterExitEpoch > 0 ? [...readCache.keys()] : [];
+    const stacksBefore = new Map(kept.map((k) => String(k).split("|")[0].split("#").pop()).map((h) => [h, enterStackOf(h)]));
+    enterExitLedger = { acts: effectiveCrossings(enterExitRead.acts, ownCrossings), unrecognized: enterExitRead.unrecognized };
+    enterExitEpoch += 1;   // every pane built before this one is stale
+    // …and so is every kept read whose reader stepped in or out (row 3)
+    for (const k of readsAcrossThresholds(kept, (h) => stacksBefore.get(h), enterStackOf)) readCache.delete(k);
+  }
+  /** YOUR OWN CROSSING, FROM ITS ANSWER (POS-1812): an accepted enter or exit's `within` is where the record now holds the reader, so
+   *  the page draws it at once, and holds it until the read asked after it lands (§ ownCrossingActs, § heldOwnCrossings). An answer
+   *  that names no `within` (an office older than the field) holds nothing, and the read that follows decides, as before. */
+  function ownCrossingAnswered(answer) {
+    const handle = state.handle;
+    if (!handle || !Array.isArray(answer?.within)) return false;
+    const acts = ownCrossingActs(enterExitLedger.acts, { handle, within: answer.within, at: fractionalCrossing() });
+    if (!acts.length) return false;
+    const base = ownCrossings?.handle === handle ? ownCrossings : { handle, pending: [] };
+    answeredPress += 1;
+    ownCrossings = { ...base, pending: [...base.pending, { press: answeredPress, within: answer.within.map(String), acts, atMs: Date.now() }] };
+    landCrossings();
+    return true;
+  }
+  /** STILL WORKING, SAID PLAINLY (POS-1812: "it either hangs on what looks like a call"). The act took a second or two; the reads that
+   *  follow it (the ledger, then what you can see from where you now stand) take a few more, and nothing on the page said so once the
+   *  button had gone. A status line says it from the answer until those reads have landed (§ crossingSettled). Not a second door: it
+   *  says what the office already answered and what the page is still reading, nothing else. Each press that shows it owns it, by
+   *  number, and the line is the latest press's: a second press made while the first one's reads still run takes it over, and only
+   *  its own settling removes it (§ crossingSettled). Returns that number. */
+  let workingPress = 0;
+  function crossingWorking(way) {
+    let el = root.querySelector("#wv-crossing-working");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "wv-crossing-working";
+      el.className = "wv-crossing-working";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      // its own style, inline: one transient line, so the page's STYLE (pinned byte for byte, tools/viewer-shell-css.test.mjs) is unchanged
+      el.style.cssText = "position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:60; max-width:min(92vw, 520px);"
+        + " padding:8px 14px; border:1px solid var(--amber-dark); border-radius:10px; background:var(--night); color:var(--paper);"
+        + " font-size:.86rem; line-height:1.35; box-shadow:0 4px 18px rgba(0,0,0,.35); pointer-events:none;";
+      root.appendChild(el);
+    }
+    el.textContent = way === "in"
+      ? "You're inside. Loading the room…"
+      : "You're outside. Loading what's around you…";
+    workingPress += 1;
+    return workingPress;
+  }
+  /** …until the reads it was waiting on have landed: the ledger (awaited by the caller) and, when the render asks one, the reader's own
+   *  read from the new standpoint. A render asks it within a moment (stepping out, the telling asks what you can see); a room entered may
+   *  ask none (its pane draws from what the page holds). So the line waits a short moment for that read to be asked, and then for it to
+   *  land if it was; it never says the page is reading what it is not. `press` is the number crossingWorking gave this press (0 for a
+   *  press that showed no line): a press whose line a later press has taken over leaves it alone, so the line stays while the later
+   *  press's reads run. */
+  async function crossingSettled(press) {
+    if (!press || press !== workingPress) return;
+    const key = residentStandpointKey(null, state.handle);
+    const askedBy = Date.now() + 1000;
+    let pending = readPending.get(key);
+    while (!pending && onResidentPath() && !readCache.has(key) && Date.now() < askedBy) {
+      await new Promise((r) => setTimeout(r, 100));
+      pending = readPending.get(key);
+    }
+    if (pending) { try { await pending; } catch { /* the pane says what failed */ } }
+    if (press !== workingPress) return;                       // a later press took the line over while this one's reads landed
+    root.querySelector("#wv-crossing-working")?.remove();   // gone, not hidden: a `hidden` the page's own styles can outrank
+  }
+  /** `afterAct`: this is THE read after the page's own accepted act (crossInto, stepOutside), asked once per act, at an address of its
+   *  own (§ perActAddress) so it reaches the office past the front door's kept copy; any other read asks the plain address. */
+  async function loadEnterExitLedger({ afterAct = false } = {}) {
+    // the answers acknowledged before this read is asked: the record already holds them (§ heldOwnCrossings)
+    const covers = afterAct ? answeredPress : 0;
+    const token = afterAct ? `${perActNonce}.${(perActReads += 1)}` : null;
     for (const { url, json } of enterExitLedgerSources()) {
       try {
-        // NO-STORE, and this one is load-bearing rather than tidy. This file is
-        // re-read IMMEDIATELY after a crossing is written, so a cached copy is a
-        // page telling a resident they are still outside a door they just walked
-        // through. The local rigs already answer no-store; the site serves the
-        // ledger as a static file behind an edge that caches, so the freshness
-        // has to be asked for HERE, at the one reader that needs it.
-        const r = await fetch(url, { credentials: "same-origin", cache: "no-store" });
+        // NO-STORE: this file is re-read right after a crossing is written, and
+        // the browser must not add a kept copy of its own. It does not reach a
+        // front door's: the office's nginx keeps this read for 60 s and serves the
+        // kept copy while it fetches again (POS-1812). The read after an act asks
+        // its own address, which has no kept copy (§ perActAddress); only the
+        // office's leg does: a staged file is a photograph, never the record after
+        // an act, so it lets no answer go.
+        const fresh = afterAct && json;
+        const r = await fetch(fresh ? perActAddress(url, token) : url, { credentials: "same-origin", cache: "no-store" });
         if (!r.ok) continue;
         // the office answers JSON carrying the ledger text; a file IS the text
-        const text = json ? String((await r.json())?.ledger ?? "") : await r.text();
+        const body = json ? await r.json() : null;
+        const text = json ? String(body?.ledger ?? "") : await r.text();
         if (json && !text) continue;   // an office that answered with no ledger is not an answer
         const parsed = parseEnterExitLedger(text);
-        // the stacks the kept reads were asked under, before the new crossings
-        // land (none on the first landing: a read taken before the ledger was in
-        // hand is still the office's own answer, with the office's own stack)
-        const kept = enterExitEpoch > 0 ? [...readCache.keys()] : [];
-        const stacksBefore = new Map(kept.map((k) => String(k).split("|")[0].split("#").pop()).map((h) => [h, enterStackOf(h)]));
-        enterExitLedger = { acts: parsed.acts, unrecognized: parsed.unrecognized.length };
-        enterExitEpoch += 1;   // every pane built before this one is stale
-        // …and so is every kept read whose reader stepped in or out (row 3)
-        for (const k of readsAcrossThresholds(kept, (h) => stacksBefore.get(h), enterStackOf)) readCache.delete(k);
+        // AN OFFICE THAT COULD NOT READ THE RECORD says so in its answer (src/enter-exit-ledger.mjs: `derived.journal_unread`, with
+        // `incomplete: true`) and serves the frozen era alone, still a 200. That is not the record after your act: it lets no answer go.
+        const unread = !!(body?.derived?.journal_unread || body?.derived?.incomplete);
+        // POS-1812: the reader's own answered crossings stay beside the ledger until the read asked after them lands; then the record
+        // wins (§ heldOwnCrossings). Let go even when the read is older than the one held: the newer one holds them too.
+        const held = heldOwnCrossings(ownCrossings, { handle: state.handle, nowMs: Date.now(), covers: fresh && !unread ? covers : 0 });
+        // AN OLDER READ NEVER LANDS OVER A NEWER ONE (§ olderRead): the 30 s tick's read and the read after an act can overlap, and the
+        // older answer can arrive last; the page keeps the newer record it holds rather than painting the reader back
+        if (olderRead(enterExitRead.acts, parsed.acts)) {
+          if (held !== ownCrossings) { ownCrossings = held; landCrossings(); }
+          noteRecordRead("/WORLD/enter-exit-ledger.md");
+          return;
+        }
+        enterExitRead = { acts: parsed.acts, unrecognized: parsed.unrecognized.length };
+        ownCrossings = held;
+        landCrossings();
         noteRecordRead("/WORLD/enter-exit-ledger.md");
         return;
       } catch { /* try the next one */ }
@@ -20527,21 +20920,18 @@ export function mountViewer(appEl) {
   // a rail is not a place, and a link to this page should not carry one
   // reader's pane settings to another.
   //
-  //   `activityPages`  how many pages of fourteen the reader has asked for
+  //   `activityAsked`  how many rows the reader has asked for: fourteen, and
+  //                    fourteen more than were shown at each press
   //   `activityKind`   which kind they chose; null is all
-  //   `activityTotal`  what the last compose had in hand, AFTER the filter —
-  //                    the denominator the "more" control reads
   //
-  // The pane re-renders on every arrival (the gate above says why), so a full
-  // render has to reproduce every page the reader has opened. It composes them
-  // one page at a time, each at its own `offset`. That is the same list a
-  // single wider cut would give and it is not the same read: paging walks past
-  // a source's bound, a wider cut cannot. `tools/lately-pages-and-filters.test.mjs
-  // [falsifier]` is red for any build where the two are the same thing.
+  // The pane re-renders on every arrival (the gate above says why), and a press
+  // on "more" is that same render with more asked for: ONE list, cut once, so
+  // no row is jumped over or shown twice when a source reaches further back and
+  // older acts land among the ones on show (POS-2108). A bound of ours is not
+  // passed by asking for more rows; it is passed by fetching (§ REACHING BACK).
   const ACTIVITY_PAGE = 14;
   let activityKind = null;
-  let activityPages = 1;
-  let activityTotal = 0;
+  let activityAsked = ACTIVITY_PAGE;
   // THE STRIKE ASKS THE TOWN (#2913). A Spectator's `byId` is the fold's
   // index; a resident's is their own read, so a whole-town set is in hand
   // only when a detour loaded the fold, and without one no row is struck —
@@ -20551,7 +20941,7 @@ export function mountViewer(appEl) {
   // pin would be struck for its first hours, when it is most walked to.
   const activityTown = () =>
     (onResidentPath() ? (world?.marks ? new Set(world.marks.map((m) => m.id)) : null) : byId);
-  // ONE PAGE OF THE RAIL, at its own offset and under the reader's filter.
+  // THE RAIL, as many rows as were asked for, under the reader's filter.
   // LATELY READS THE RESIDENT'S READ, NOT THE SEARCH INDEX. `allMarks()` is the
   // right painting set, but a resident's painting deliberately adds every town
   // house and parcel so search and navigation can find them (`withTownHouses`).
@@ -20565,7 +20955,7 @@ export function mountViewer(appEl) {
     const read = readCache.get(residentStandpointKey(standpoint, state.handle));
     return [...residentById(read ?? {}, mineForSight(state.outsider, mineSet.marks, townSeen)).values()];
   }
-  function composeActivity(page) {
+  function composeActivity(limit = activityAsked) {
     const marks = activityMarks();
     return activityFeed({
       departures,
@@ -20577,8 +20967,9 @@ export function mountViewer(appEl) {
       blessings: settleState.recent,
       names: new Map(marks.map((m) => [m.id, markName(m).name])),
       kinds: activityKind ? [activityKind] : null,
-      limit: ACTIVITY_PAGE,
-      offset: page * ACTIVITY_PAGE,
+      limit,
+      // one kind alone is its own source's newest run, with nothing missing in it
+      after: activityKind ? null : activityHorizon(),
     });
   }
   // ONE ROW, ONE SPELLING. A full render and an appended page both come through
@@ -20587,26 +20978,40 @@ export function mountViewer(appEl) {
   // `data-kind` (POS-90) is the one thing added to the markup: the kind was
   // already carried as a class and a class is a style hook, so a reader asking
   // "is every row on this rail a stake?" had to know which of four class names
-  // to ask for. Additive — every class, span and word below is untouched.
+  // to ask for. Additive when it came: it changed no class, span or word.
+  //
+  // THE NAME IS THE BUTTON HERE TOO (WCAG 2.1.1 and 4.1.2; the Telling cards'
+  // own rule, #5056). It was a span the click handler opened, so a pointer had a
+  // way in and a keyboard had none: Tab went from the last chip to "more", past
+  // every name. A name that opens its mark is a real button now, in the cards'
+  // `.wv-pick`, and Enter and Space press it natively. ONLY A NAME THAT OPENS IS
+  // ONE: a retired mark keeps its struck name, and a mark that is not in the
+  // reader's own read (a resident's is partial) is plain words, as a walk toward
+  // bare ground is, because pressing either does nothing.
+  const activityOpens = (id) => !!id && byId.has(id);   // the click handler's own test
   function activityLineHTML(row, town) {
     const gone = actSubjectGone(row.subject, byId, town);
     const subject = row.name ?? (row.subject ? deslugMarkId(row.subject) : "");
+    const id = esc(row.subject);
+    const named = activityOpens(row.subject) ? `<button type="button" class="what wv-pick" data-id="${id}">${esc(subject)}</button>`
+      : gone ? `<span class="what" data-id="${id}">${esc(subject)}</span>`
+      : `<span data-id="${id}">${esc(subject)}</span>`;
     const what = row.kind === "walk"
-      ? (subject ? `set out for <span class="what" data-id="${esc(row.subject)}">${esc(subject)}</span>`
+      ? (subject ? `set out for ${named}`
         // "set out for at TC" is what "for" plus a position-phrase gets you; the
       // formatter's job is to say where a point IS, and toward reads correctly
       // against every answer it gives, including the one at the origin.
       : `set out toward ${esc((formatCardinalPosition(row.toward) || "open ground").replace(/^at /, ""))}`)
       : row.kind === "stake"
       ? (subject
-        ? `backed <span class="what" data-id="${esc(row.subject)}">${esc(subject)}</span>`
+        ? `backed ${named}`
           + (row.amount ? ` <span class="wv-act-n">✦${row.amount}</span>` : "")
         : `backed a mark${row.amount ? ` <span class="wv-act-n">✦${row.amount}</span>` : ""}`)
       : row.kind === "settlement"
       // no author: the keeper's gate is not a resident, so the line is about
       // what landed rather than who did it
       ? `<span class="wv-act-bless">S${esc(row.n)} blessed</span>`
-      : `wrote <span class="what" data-id="${esc(row.subject)}">${esc(subject)}</span>`;
+      : `wrote ${named}`;
     const cls = row.kind === "walk" ? "is-walk"
       : row.kind === "stake" ? "is-stake"
       : row.kind === "settlement" ? "is-settlement"
@@ -20623,24 +21028,77 @@ export function mountViewer(appEl) {
     const box = $(root, ".wv-act-kinds");
     if (!box) return;
     box.hidden = !shown && !activityKind;
-    box.innerHTML = [["", "all"], ...ACTIVITY_KINDS.map((k) => [k, ACTIVITY_KIND_LABELS[k] ?? k])]
-      .map(([kind, label]) => {
-        const on = (activityKind ?? "") === kind;
-        return `<button type="button" class="wv-kind${on ? " is-on" : ""}"`
-          + ` data-act-kind="${esc(kind)}" aria-pressed="${on}">${esc(label)}</button>`;
-      }).join("");
+    // Written once, then only turned on and off: a chip rebuilt under the
+    // keyboard that pressed it drops that keyboard on <body> (WCAG 2.4.3).
+    if (!box.firstElementChild) {
+      box.innerHTML = [["", "all"], ...ACTIVITY_KINDS.map((k) => [k, ACTIVITY_KIND_LABELS[k] ?? k])]
+        .map(([kind, label]) => `<button type="button" class="wv-kind" data-act-kind="${esc(kind)}">${esc(label)}</button>`).join("");
+    }
+    for (const chip of box.children) {
+      const on = (activityKind ?? "") === chip.dataset.actKind;
+      chip.classList.toggle("is-on", on);
+      chip.setAttribute("aria-pressed", String(on));
+    }
+  }
+  // ── A REDRAW KEEPS THE ROWS IT DOES NOT CHANGE (WCAG 2.4.3) ────────────────
+  // The names are places a keyboard can stand now, and the rail redraws on its
+  // own (a re-fold, a resident's read landing). A row whose words are the same
+  // keeps its node, and so its focus, and stays the opener a closing column
+  // gives the keyboard back to. When the row the keyboard stood on does change
+  // or leave, the keyboard goes to the same act's fresh name, else the name now
+  // in its place, else the chip that is on. A pointer's focus is never moved.
+  const activityLineWords = new WeakMap();   // a row's node → the markup it was made from
+  const byKeyboard = (node) => { try { return !!node?.matches?.(":focus-visible"); } catch { return false; } };
+  const activityNames = (list) => [...list.querySelectorAll("button.what")];
+  const actOf = (name) => `${name.closest("li")?.dataset.kind} ${name.closest("li")?.querySelector(".who")?.textContent} ${name.dataset.id}`;
+  const chipThatIsOn = () => root.querySelector('.wv-act-kinds [aria-pressed="true"]');
+  function activityLineNode(html) {
+    const mould = document.createElement("template");
+    mould.innerHTML = html;
+    const node = mould.content.firstElementChild;
+    activityLineWords.set(node, html);
+    return node;
+  }
+  function paintActivityRows(list, lines) {
+    const at = document.activeElement;
+    const stood = at && list.contains(at) && byKeyboard(at) ? { act: actOf(at), place: activityNames(list).indexOf(at) } : null;
+    const spare = new Map();
+    for (const node of list.children) {
+      const words = activityLineWords.get(node);
+      if (!spare.has(words)) spare.set(words, []);
+      spare.get(words).push(node);
+    }
+    const rows = lines.map((html) => spare.get(html)?.shift() ?? activityLineNode(html));
+    for (const left of spare.values()) for (const node of left) node.remove();
+    let next = list.firstElementChild;
+    for (const row of rows) {
+      if (row === next) next = next.nextElementSibling;
+      else list.insertBefore(row, next);
+    }
+    if (!stood || document.activeElement === at) return;
+    const names = activityNames(list);
+    const to = names.find((name) => actOf(name) === stood.act) ?? names[Math.min(stood.place, names.length - 1)] ?? chipThatIsOn();
+    to?.focus({ preventScroll: true });
   }
   // THE CONTROL IS OFFERED WHEN THERE IS MORE, OR WHEN A BOUND OF OURS IS WHAT
   // STOPPED IT. Hiding it in the second case would report the end of the town's
-  // record on the strength of a fortnight's window and a fetch of 120 commits.
+  // record on the strength of a fortnight's window and one page of commits.
   function renderActivityMore(feed) {
     const btn = $(root, ".wv-act-more");
     if (!btn) return;
-    const behind = feed?.more === true;
-    const stoppedByABound = activityCanWiden() && activityWantsWider({
-      offset: activityPages * ACTIVITY_PAGE, limit: ACTIVITY_PAGE, total: activityTotal,
-    });
-    btn.hidden = !(behind || stoppedByABound);
+    // A redraw nobody pressed can take the button away too: a keyboard standing
+    // on it goes to the chip that is on. A press hands its own on (`moreActivity`).
+    const stood = !moreIsOut && document.activeElement === btn && byKeyboard(btn);
+    btn.hidden = !(feed?.more === true || lanesShort().length > 0 || lanesUnread().length > 0);
+    if (stood && btn.hidden) chipThatIsOn()?.focus({ preventScroll: true });
+  }
+  // The index moves without the rail (a resident's read, the town's houses, a
+  // walk's far end), and a name is a button only while its mark is in it. So a
+  // paint asks whether any name says otherwise, and redraws the rail if one does.
+  function syncActivityNames() {
+    for (const name of $(root, ".wv-acts")?.querySelectorAll("[data-id]") ?? []) {
+      if (name.matches("button") !== activityOpens(name.dataset.id)) { renderActivity(); return; }
+    }
   }
   function renderActivity() {
     const box = $(root, ".wv-activity");
@@ -20653,14 +21111,9 @@ export function mountViewer(appEl) {
       return;
     }
     const town = activityTown();
-    let html = "", shown = 0, feed = null;
-    for (let page = 0; page < activityPages; page++) {
-      feed = composeActivity(page);
-      html += feed.rows.map((row) => activityLineHTML(row, town)).join("");
-      shown += feed.rows.length;
-      if (!feed.more) break; // the record ran out inside this page
-    }
-    activityTotal = feed?.total ?? 0;
+    const feed = composeActivity();
+    const lines = feed.rows.map((row) => activityLineHTML(row, town));
+    const shown = lines.length;
     // Hidden rather than empty: a heading over nothing reads as a thing that
     // broke. A page served without the ledger and before the fold simply has no
     // record to show yet, which is not the same as an empty one.
@@ -20671,59 +21124,95 @@ export function mountViewer(appEl) {
     // A CHOSEN KIND WITH NOTHING UNDER IT IS ALSO NOT NOTHING (POS-90): the
     // reader asked a question and the answer is none, so the pane stays up with
     // its chips and says so with an empty list rather than vanishing under them.
-    box.hidden = !shown && !recordAbsences.size && !activityKind;
+    // NOR IS A LIST WHOSE ROWS ARE ALL HELD BACK: "more" is the way to them.
+    box.hidden = !shown && !feed.held && !recordAbsences.size && !activityKind;
     renderRecordAbsences();
-    renderActivityKinds(shown);
-    list.innerHTML = html;
+    renderActivityKinds(shown || feed.held);
+    paintActivityRows(list, lines);
     renderActivityMore(feed);
   }
-  // ── WIDENING A SOURCE, ONCE ITS OWN BOUND IS WHAT STOPPED THE READER ───────
+  // ── REACHING BACK, ONCE A SOURCE'S OWN BOUND IS WHAT STOPPED THE READER ────
   //
-  // Two of the four sources are bounded HERE and nowhere else: the walk ledger
-  // by a fortnight and the stakes by the fetch this page asks for. Marks are
-  // the reader's own whole set and the blessings are whatever
-  // `/world/settlements` answered — neither carries a bound of ours to lift.
-  //
-  // The window widens a fortnight at a time and is SPENT when a wider one
-  // brings back no more departures: the record is finite, and a control that
-  // can always be pressed again is a control that lies about there being more.
-  // The stake fetch widens once, to the door's cap; past that the tail needs
-  // `offset` on the office's `/repo/log` route, which it does not pass.
-  let walkWindowSpent = false;
-  let stakeFetchSpent = false;
-  const activityCanWiden = () => !walkWindowSpent || !stakeFetchSpent;
-  async function widenActivitySources() {
-    if (!walkWindowSpent) {
-      const had = departures.length;
-      walkWindowDays += WALK_WINDOW_DAYS;
-      await loadWalkLedger();
-      if (departures.length <= had) walkWindowSpent = true;
+  // Two of the four sources are bounded HERE and nowhere else: the walks by a
+  // fortnight and the stakes by a page of commits. Marks are the reader's own
+  // whole set and the blessings are whatever `/world/settlements` answered —
+  // neither carries a bound of ours to lift. A source that never answered, or
+  // whose whole record is in hand, bounds nothing.
+  const LANES = [
+    { kind: "walk", reach: walksReach, first: () => loadWalkLedger(), older: (step) => loadWalkLedger(walkWindowDays + step * WALK_WINDOW_DAYS) },
+    { kind: "stake", reach: stakesReach, first: () => loadStakeEvents(), older: () => loadStakeEvents({ older: true }) },
+  ];
+  /** The sources of the reader's filter that hold more than the page has fetched. */
+  const lanesShort = () => LANES.filter(({ kind, reach }) => !reach.whole && reach.from && (!activityKind || activityKind === kind));
+  /** The last day those sources do not all reach whole, or null when nothing bounds the list. */
+  const activityHorizon = () => lanesShort().map(({ reach }) => activityDayKey(reach.from)).sort().at(-1) ?? null;
+  // UNTIL THE ROWS ASKED FOR ARE IN HAND, or the record has ended, or the door
+  // doesn't answer, or the press has had its rounds. Only the source that stops
+  // the list is asked, and the walks' window grows faster while it brings
+  // nothing. Three rounds: they cross fourteen silent weeks of walks, and a
+  // press never costs the office more than a handful of reads.
+  const PRESS_ROUNDS = 3;
+  /** The sources of the reader's filter that failed and have never answered: a press asks them again. */
+  const lanesUnread = () => LANES.filter(({ kind, reach }) => reach.unread && (!activityKind || activityKind === kind));
+  async function reachBack(asked) {
+    const kind = activityKind, inHand = () => composeActivity(asked).rows.length;
+    await Promise.all(lanesUnread().map((lane) => lane.first()));
+    let step = 1, rows = inHand();
+    for (let round = 0; round < PRESS_ROUNDS && activityWantsWider({ limit: asked, total: rows }); round++) {
+      const stopping = lanesShort().filter(({ reach }) => activityKind || activityDayKey(reach.from) === activityHorizon());
+      if (!stopping.length) break;
+      const read = await Promise.all(stopping.map((lane) => lane.older(step)));
+      if (kind !== activityKind) return true;   // the reader chose another list meanwhile
+      if (read.includes(false)) return false;
+      const now = inHand();
+      if (now === rows) step *= 2;
+      rows = now;
     }
-    if (!stakeFetchSpent) {
-      stakeFetchLimit = STAKE_DOOR_CAP;
-      stakeKeep = STAKE_DOOR_CAP;
-      await loadStakeEvents();
-      stakeFetchSpent = true;
-    }
+    return true;
   }
-  // MORE APPENDS. Every other path through this pane is a full render; this one
-  // adds the page the reader asked for and leaves the rows they are looking at
-  // where they are, nodes and all.
+  // MORE IS THE SAME LIST, LONGER. The render keeps the node of every row that
+  // is already there, so the reader's rows stay where they are.
+  //
+  // THE KEYBOARD THAT PRESSED IT KEEPS A PLACE. A disabled button lets go of
+  // focus, so while an older read is out it is `aria-disabled` and a second press
+  // is ignored; and when this was the last page the button goes away, so the
+  // keyboard goes to the first name it brought, else the chip that is on. While
+  // it stays, the new rows have pushed it down the page: it is scrolled to, so
+  // the place the keyboard holds can be seen (POS-2103).
+  let moreIsOut = false;
   async function moreActivity(btn) {
-    if (activityCanWiden() && activityWantsWider({
-      offset: activityPages * ACTIVITY_PAGE, limit: ACTIVITY_PAGE, total: activityTotal,
-    })) {
-      if (btn) { btn.disabled = true; btn.textContent = "…"; }
-      try { await widenActivitySources(); }
-      finally { if (btn) { btn.disabled = false; btn.textContent = "more"; } }
-    }
-    const next = composeActivity(activityPages);
-    activityTotal = next.total;
-    if (!next.rows.length) { renderActivityMore(next); return; }
-    activityPages += 1;
-    const list = $(root, ".wv-acts");
-    if (list) list.insertAdjacentHTML("beforeend", next.rows.map((row) => activityLineHTML(row, activityTown())).join(""));
-    renderActivityMore(next);
+    if (moreIsOut) return;
+    moreIsOut = true;
+    const list = $(root, ".wv-acts"), kind = activityKind, had = list?.children.length ?? 0;
+    const asked = had + ACTIVITY_PAGE;
+    const pressed = !!btn && document.activeElement === btn && byKeyboard(btn);
+    try {
+      let read = true;
+      if (lanesUnread().length || (composeActivity(asked).rows.length < asked && lanesShort().length)) {
+        if (btn) { btn.setAttribute("aria-disabled", "true"); btn.textContent = "…"; }
+        sayActivityState("Fetching older entries…");
+        try { read = await reachBack(asked); }
+        finally { if (btn) { btn.removeAttribute("aria-disabled"); btn.textContent = "more"; } sayActivityState(""); }
+      }
+      if (kind !== activityKind) return;
+      const last = list?.lastElementChild ?? null;
+      activityAsked = asked;
+      renderActivity();
+      // A PAUSE READS AS "KEEP LOOKING", NEVER AS "ENDED" (Bevel): "more" stays beside these words, and goes only at the record's end
+      const unread = lanesUnread().length > 0;
+      if (unread || ((list?.children.length ?? 0) <= had && lanesShort().length))
+        sayActivityState(read && !unread ? "Nothing older found yet. Press more to look further back." : "Older entries couldn't be fetched just now. Press more to try again.");
+      const at = document.activeElement;
+      if (!pressed || (at && at !== btn && at !== document.body)) return;   // the reader has moved on
+      if (!btn.hidden) { btn.scrollIntoView({ block: "nearest", behavior: "instant" }); return; }
+      let name = null;
+      for (let row = last?.nextElementSibling; row && !name; row = row.nextElementSibling) name = row.querySelector("button.what");
+      (name ?? chipThatIsOn())?.focus();
+    } finally { moreIsOut = false; }
+  }
+  function sayActivityState(words) {
+    const line = $(root, ".wv-act-state");
+    if (line && line.textContent !== words) line.textContent = words;
   }
   // A NEW FILTER IS A NEW READING. Keeping the reader's four pages across a
   // change of kind would open them on page four of a list they have never seen.
@@ -20731,7 +21220,8 @@ export function mountViewer(appEl) {
     const next = kind || null;
     if (next === activityKind) return;
     activityKind = next;
-    activityPages = 1;
+    activityAsked = ACTIVITY_PAGE;
+    sayActivityState("");
     renderActivity();
   }
 
@@ -20868,7 +21358,10 @@ export function mountViewer(appEl) {
       // and do not wait on them — only the rail does
       settlements.then(renderSettlementChip);
       Promise.allSettled([walkLedgerOnce(), settlements, loadStakeEvents()])
-        .then(() => { activityLanesSettled = true; renderActivity(); });
+        .then(() => {
+          activityLanesSettled = true;
+          renderActivity();
+        });
       // and the enter-exit acts, once THEY arrive. A full re-render rather than one
       // panel: the telling's own chip is downstream of this too, and the ledger
       // landing is exactly the "record moved" that the view cache invalidates on.
