@@ -80,16 +80,21 @@ const freePort = () => new Promise((resolve, reject) => {
   probe.listen(0, "127.0.0.1", () => { const { port } = probe.address(); probe.close(() => resolve(port)); });
 });
 
-async function bootRig({ thinWindow }) {
+/** `thinWindow`: the window's own row carries no extent. `townHasWindow`: the town's record holds the window (false:
+ *  a record printed before it, so no fill can place it). `roomAnswer`: the office answers the room's own close look
+ *  (/world/investigate, the engine's investigate shape: children as childRow, no extent) with both things; otherwise
+ *  that door bounces, as an office that cannot open the room would. */
+async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false }) {
   const dir = mkdtempSync(join(tmpdir(), "pos2179-kitchen-"));
   CLEANUP.push(() => rmSync(dir, { recursive: true, force: true }));
-  writeFileSync(join(dir, "world-state.json"), JSON.stringify(FOLD));
+  writeFileSync(join(dir, "world-state.json"), JSON.stringify(townHasWindow ? FOLD : { ...FOLD, marks: MARKS.filter((m) => m.id !== WINDOW.id) }));
   writeFileSync(join(dir, "skeleton.json"), JSON.stringify(SKELETON));
   writeFileSync(join(dir, "walk-ledger.md"), "# walks\n\nsynthetic: nobody has walked in the rig\n");
   writeFileSync(join(dir, "enter-exit-ledger.md"), ledger([]));
   const acts = [];
   const door = {
     asked: [],
+    investigated: [],   // every close look the page asked: [mark, handle]
     cross(act) { acts.push([acts.length + 1, act]); writeFileSync(join(dir, "enter-exit-ledger.md"), ledger(acts)); },
   };
   const officePort = await freePort();
@@ -105,6 +110,13 @@ async function bootRig({ thinWindow }) {
       return send({ drafts: [], docket: [], published: ownRows(thinWindow), backed: [], counts: { drafts: 0, docket: 0, published: 4, backed: 0 }, complete: true });
     }
     if (url.pathname === "/world/apex" && req.method === "GET") return send(READ);
+    if (url.pathname === "/world/investigate") {
+      door.investigated.push([url.searchParams.get("mark"), url.searchParams.get("handle")]);
+      if (!roomAnswer || url.searchParams.get("mark") !== KITCHEN.id) return send({ error: "bounce", defect: "the rig's office opens only the kitchen, and only when asked to" }, 422);
+      const childRow = (m) => ({ id: m.id, kind: m.kind, at: m.at, weight: 0, stamps: 0, body: m.body });
+      return send({ id: KITCHEN.id, kind: KITCHEN.kind, household: HANDLE, at: KITCHEN.at, extent: KITCHEN.extent, body: KITCHEN.body,
+        predicates: [], children: [SHELF, WINDOW].map(childRow), parents: [{ id: HOUSE.id, kind: HOUSE.kind }], alongside: [] });
+    }
     if (url.pathname === "/world/apex" && req.method === "POST") {
       let raw = "";
       req.on("data", (c) => { raw += c; });
@@ -225,6 +237,36 @@ test("THE RECORD LANDS AFTER THE FIRST ENTRY: the open room lists and draws both
   } finally { await page.close().catch(() => {}); }
 });
 
+// LEO'S SECOND REPORT (the live recurrence): "in the kitchen's own answer, Shelf yes and Window yes, every time I
+// looked, even while the page showed only the Shelf. The bigger answer that comes when I step outside was the one
+// that changed". The room's list followed the outdoor read's index, not the room's own answer. Here the room answer
+// is complete, the outdoor read names the shelf alone, and nothing else places the window (its own row has no extent
+// and the town's record predates it), so only the room's own answer can put it on the list.
+test("THE ROOM'S OWN ANSWER NAMES BOTH, THE OUTDOOR READ ONLY THE SHELF: the first entry lists both, and so does the next", async (t) => {
+  if (!browser) return t.skip(SKIP);
+  const rig = await bootRig({ thinWindow: true, townHasWindow: false, roomAnswer: true });
+  const { page, errors } = await openPage(rig);
+  try {
+    await readsSettled(page);
+    await enter(page);
+    // ⚑ THE FLIP: drop the roomAnswer children from composeInterior → the list stays "what is in here — 1" on every
+    //   entry (the outdoor read never names the window), and this times out
+    await waitForListed(page, 2);
+    const first = await room(page);
+    assert.deepEqual(first.listed, [SHELF.id, WINDOW.id], "the first entry lists both");
+    assert.equal(first.label, "what is in here — 2");
+    assert.ok(rig.door.investigated.some(([mark, handle]) => mark === KITCHEN.id && handle === HANDLE), `the room's own answer was asked as the reader: ${JSON.stringify(rig.door.investigated)}`);
+    await page.click(".wv-int-exit-btn", { timeout: 60_000 });
+    await page.waitForFunction(() => !document.querySelector(".wv-minimap.is-scene-mark"), null, { timeout: 60_000 });
+    await readsSettled(page);
+    await enter(page);
+    await waitForListed(page, 2);
+    assert.deepEqual((await room(page)).listed, [SHELF.id, WINDOW.id], "and the next entry, the same");
+    assert.deepEqual(rig.door.asked, ["enter", "exit", "enter"], "two entries, no reload");
+    assert.deepEqual(errors, [], "no page error");
+  } finally { await page.close().catch(() => {}); }
+});
+
 test("THE CONTROL: with everything in hand before entry, the first entry lists both, and so does the next", async (t) => {
   if (!browser) return t.skip(SKIP);
   const rig = await bootRig({ thinWindow: false });
@@ -252,6 +294,11 @@ test("[pin] the two seams: the read's record load composes an open room again, a
   const settled = SOURCE.slice(SOURCE.indexOf("async function crossingSettled(press)"), SOURCE.indexOf("async function loadEnterExitLedger("));
   assert.match(settled, /if \(onResidentPath\(\) && townHousesPending\) \{ try \{ await townHousesPending; \} catch \{/);
   assert.ok(settled.indexOf("await townHousesPending") < settled.indexOf('#wv-crossing-working")?.remove()'), "the wait comes before the line is removed");
+  // the room's own answer: asked by the reader's handle, added to the index's children, never under the lens
+  assert.match(SOURCE, /fetch\(officeUrl\(`\/world\/investigate\?mark=\$\{encodeURIComponent\(roomId\)\}&handle=\$\{encodeURIComponent\(handle\)\}`\)/);
+  assert.match(SOURCE, /const own = onResidentPath\(\) && !state\.outsider \? roomAnswer\(roomId\) : null;/);
+  assert.match(SOURCE, /if \(isMark\(c\) && c\.at && !children\.some\(\(k\) => k\.id === c\.id\)\) children\.push/);
+  assert.match(settled, /if \(onResidentPath\(\) && roomAnswerPending\) \{ try \{ await roomAnswerPending; \}/);
   // and no eyes indoors: the interior still returns before the read branch (R15)
   assert.match(SOURCE, /if \(insideOf\) \{\n\s*const interior = composeInterior\(box, insideOf, key\);\n\s*if \(interior\) return interior\.radial;/);
 });

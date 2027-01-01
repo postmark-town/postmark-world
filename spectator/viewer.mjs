@@ -10674,6 +10674,12 @@ export function mountViewer(appEl) {
     // back to the folded mark it names; the shaped entry stands in only when the
     // fold has nothing under that id.
     const children = (found.children ?? []).map((c) => (isEntity(c) ? c : { ...(byId.get(c.id) ?? c) }));
+    // and what the room's own answer names that the index did not place (POS-2179, § roomAnswer): the reader's own
+    // sight of this room, added and never substituted; asked for here when it is not in hand, composed again when it lands
+    const own = onResidentPath() && !state.outsider ? roomAnswer(roomId) : null;
+    for (const c of own?.children ?? []) {
+      if (isMark(c) && c.at && !children.some((k) => k.id === c.id)) children.push({ ...(byId.get(c.id) ?? c) });
+    }
     const { things, bodies } = interiorFurniture({ room, children });
     const nameOf = (id) => markName(byId.get(id) ?? { id }).name;
     // NO EXIT HERE, AND NO NAME (POS-206): the room card on the painting carries
@@ -19537,6 +19543,35 @@ export function mountViewer(appEl) {
     investigatePending.set(id, p);
     return p;
   }
+  // THE ROOM'S OWN ANSWER (POS-2179). On the resident path a room was composed from the index alone (the read's records
+  // plus your own rows), and the read names only what its field of view carries, so a thing the room holds could be
+  // missing from the list while the room's own answer (this same door, the close look at the room) named it. This is
+  // that answer, for the reader who is in the room: asked by their handle, per crossing, once per room. It adds to the
+  // index's children in composeInterior and never replaces them; the door takes no lens, so under the lens it is not used.
+  const roomAnswers = new Map();   // `${handle}|${crossing}|${roomId}` → the answer, or { error }, or the pending promise
+  let roomAnswerPending = null;
+  function roomAnswer(roomId) {
+    const handle = state.handle;
+    if (!handle || !roomId) return null;
+    const k = `${handle}|${state.crossing}|${roomId}`;
+    const got = roomAnswers.get(k);
+    if (got && !(got instanceof Promise)) return got;
+    if (got) return null;
+    const p = fetch(officeUrl(`/world/investigate?mark=${encodeURIComponent(roomId)}&handle=${encodeURIComponent(handle)}`),
+      { headers: authHeaders(), credentials: "same-origin" })
+      .then(async (r) => { const a = r.ok ? await r.json() : null; return a && !a.error ? a : { error: a?.defect ?? a?.error ?? `the office answered ${r.status}` }; })
+      .catch((e) => ({ error: String(e?.message ?? e).slice(0, 120) }))
+      .then((a) => {
+        roomAnswers.set(k, a);
+        if (roomAnswerPending === p) roomAnswerPending = null;
+        // the room still open for this reader is composed again with what its own answer names
+        if (state.handle === handle && interiorByKey.get(standpointKey())?.room?.id === roomId) renderCurrent();
+        return a;
+      });
+    roomAnswers.set(k, p);
+    roomAnswerPending = p;
+    return null;
+  }
 
   // The acting resident, as a body on the map. `stance: "embodied"` is the
   // read saying these coordinates are a person and not a camera; anything else
@@ -20560,6 +20595,8 @@ export function mountViewer(appEl) {
     // and the town's record, while it is still landing (POS-2179): a room draws from what the page holds, and that record can
     // still place your own things in it; until it lands the room may not be whole, so the line still says the room is loading
     if (onResidentPath() && townHousesPending) { try { await townHousesPending; } catch { /* the map says what failed */ } }
+    // and the room's own answer, when the room asked for it (§ roomAnswer): until it lands the list may not be whole
+    if (onResidentPath() && roomAnswerPending) { try { await roomAnswerPending; } catch { /* the room keeps the index's list */ } }
     if (press !== workingPress) return;                       // a later press took the line over while this one's reads landed
     root.querySelector("#wv-crossing-working")?.remove();   // gone, not hidden: a `hidden` the page's own styles can outrank
   }
