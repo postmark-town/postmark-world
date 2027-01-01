@@ -187,8 +187,9 @@ test("POS-2173 · visible, the walkers timer polls; hidden, its whole path asks 
 
   // 1 · visible: the timer's own poll arrives within a tick (the resident path: earshot and the town's bodies)
   const visibleFrom = Date.now();
-  await waitFor(() => since(visibleFrom, (p) => p.startsWith("/world/present")).length > 0, TICK_MS + 5000, "a visible tick's /world/present");
-  assert.ok(since(visibleFrom, (p) => p.startsWith("/world/walkers")).length > 0, "and /world/walkers with it: the timer is live on this page");
+  // the page sends the two side by side, so either may arrive first, or have arrived just before the counting began: both are waited for (POS-2221)
+  await waitFor(() => ["/world/present", "/world/walkers"].every((door) => since(visibleFrom, (p) => p.startsWith(door)).length > 0), TICK_MS + 5000,
+    "a visible tick's /world/present and /world/walkers: the timer is live on this page");
 
   // the hands asked just now, so HANDS_MS (30 s) has not passed when the tab comes back: only a fresh ask can answer then
   const askedAt = Date.now();
@@ -213,7 +214,8 @@ test("POS-2173 · visible, the walkers timer polls; hidden, its whole path asks 
   await waitFor(() => since(shownFrom, isTake).length > 0, 10_000, "the read=take on being shown again");
   await sleep(2500);
   assert.equal(since(shownFrom, isTake).length, 1, "POS-2173: \"… and sends one when it is shown again\": one, not two");
-  assert.ok(since(shownFrom, (p) => p.startsWith("/world/present")).length >= 1, "the walkers poll runs once on return too");
+  // sent beside the read=take, so it may arrive after it; the wait ends well before the timer's own next tick, which could not stand in for it
+  await waitFor(() => since(shownFrom, (p) => p.startsWith("/world/present")).length >= 1, 2500, "the walkers poll, which runs once on return too");
   assert.equal(await byKind("5 candies"), "5 candies", "what an agent gave while it was hidden shows without a reload");
   assert.deepEqual(errors, [], "no page errors");
 });
