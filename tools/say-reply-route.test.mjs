@@ -30,7 +30,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { townRegionMarks } from "../spectator/viewer.mjs";
 import { machineContext, NO_PLAYWRIGHT } from "./page-machine.mjs";
-import { TABLE, roomFind, circle50101 } from "./circle-reader-fixtures.mjs";
+import { TABLE, roomFind, circle50101, fullRoomPage } from "./circle-reader-fixtures.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SHOTS = process.env.POS1602_SHOTS ?? null;   // a folder for the local pictures, never a prod page
@@ -140,7 +140,19 @@ const answerSay = (door, body, authorized) => {
   return [200, sayResult({ text: body.text, replyTo: body.reply_to, last: HUMAN_LINE(body.with) })];
 };
 
-const OFFICE = { says: [], takes: 0 };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
+// `keys`: each say's retry key (viewer sayKeeper), kept apart so a test compares the say itself; `landed`: the words on the record; `lose`: the office takes
+// the say, writes it, and its answer never gets back ("drop" the connection, "page" a gateway's 504, "trip" the office's own 500; `{ raw }`, a 200 whose
+// JSON says nothing about the say); `hold`: by the say's words, a promise that keeps its answer until the test lets it go; `turns`: what becomes
+// of each say in the order they come, { end, gate }: "said", "refused", "lost" (it lands, its answer doesn't), "never" (dropped before the office has it),
+// or "early" (refused before the office reads the key: a sign-in refused as 401, office src/server.mjs, so a spent key says nothing of it)
+const OFFICE = { says: [], takes: 0, full: false, roomReads: [], keys: [], spent: new Set(), landed: [], lose: null, hold: {}, turns: [] };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
+// postmark#5395: with `full`, the room is a FULL one the office pages: 40 conversations, 10 named a page, the rest named by `elsewhere_next`
+const fullRoomBody = (after) => {
+  const r = fullRoomPage({ total: 40, size: 10, after });
+  r.find.room = { ...ROOM };
+  if (r.find.circles.elsewhere_next) r.find.circles.elsewhere_next.room = ROOM.id;
+  return r;
+};
 async function bootStubOffice() {
   const port = await freePort();
   const srv = createHttp((req, res) => {
@@ -157,9 +169,38 @@ async function bootStubOffice() {
         let body = null;
         try { body = JSON.parse(raw); } catch { /* recorded as null */ }
         const authorized = /^Bearer \S+/.test(String(req.headers.authorization ?? ""));
+        const holder = url.pathname === "/world/apex" ? body?.args : body, key = holder?.nonce;
+        if (holder) delete holder.nonce;
+        OFFICE.keys.push(key);
         OFFICE.says.push({ door: url.pathname, body, authorized });
-        const [code, answer] = answerSay(url.pathname, body, authorized);
-        send(answer, code);
+        const [code, answer] = answerSay(url.pathname, body, authorized), lose = OFFICE.lose, gate = OFFICE.hold[holder?.text];
+        const late = (go) => (gate ? gate.then(go) : go());
+        const turn = OFFICE.turns.shift();
+        if (turn) {
+          // as the office does, a spent key is read before anything else; a second receipt can be lost like a first one
+          if (turn.end === "early") return turn.gate.then(() => send({ error: "bounce", code: 401, defect: "that key is not a house's: sign in again" }, 401));
+          // the office's pacing answers before it reads the key too, in its own word (office src/bouncer.mjs: `error: "rate"`, not "bounce")
+          if (turn.end === "rate") return turn.gate.then(() => send({ error: "rate", defect: "this key's write budget is 40 calls per minute; try again in 12 seconds", retry_after_s: 12 }, 429));
+          const spent = OFFICE.spent.has(key), again = { ...(answer.result ?? answer), duplicate: true, nonce: key };
+          if (!spent && (turn.end === "said" || turn.end === "lost")) { OFFICE.spent.add(key); OFFICE.landed.push(holder.text); }
+          return turn.gate.then(() => {
+            if (turn.end === "lost" || turn.end === "never") { res.writeHead(504, { "content-type": "text/html" }); return res.end("<html>504 Gateway Time-out</html>"); }
+            if (spent) return send(answer.result ? { ...answer, result: again } : again);
+            return turn.end === "refused" ? send({ error: "bounce", defect: "the reed ring is quiet" }, 422) : send(answer);
+          });
+        }
+        if (code === 200 && key) {
+          // (a browser may send a POST again by itself when a kept connection drops, so while it is dropping, every try of this say is dropped)
+          if (OFFICE.lose === "drop") { if (!OFFICE.spent.has(key)) { OFFICE.spent.add(key); OFFICE.landed.push(holder.text); } return late(() => req.socket.destroy()); }
+          // THE OFFICE'S RETRY KEY (postmark-office src/voices.mjs § THE RETRY KEY): a spent key answers with the first say's receipt, and says nothing
+          if (OFFICE.spent.has(key)) { const again = { ...(answer.result ?? answer), duplicate: true, nonce: key }; return send(answer.result ? { ...answer, result: again } : again); }
+          OFFICE.spent.add(key); OFFICE.landed.push(holder.text);
+          if (OFFICE.lose === "once") { OFFICE.lose = null; return req.socket.destroy(); }
+          if (OFFICE.lose === "page") { res.writeHead(504, { "content-type": "text/html" }); return res.end("<html>504 Gateway Time-out</html>"); }
+          if (lose?.raw !== undefined) { res.writeHead(200, { "content-type": "application/json" }); return res.end(lose.raw); }
+          if (OFFICE.lose === "trip") return send({ error: "bounce", code: 500, defect: "the world door tripped" }, 500);
+        }
+        late(() => send(answer, code));
       });
       return;
     }
@@ -169,7 +210,11 @@ async function bootStubOffice() {
     if (url.pathname === "/world/present") return send({ at: 187.5, residents: [] });
     if (url.pathname === "/world/walkers") return send({ at: 187.5, walkers: [], standing: [{ handle: ACTOR, x: STAND.x, y: STAND.y, standing: true }] });
     if (url.pathname === "/world/conversations") {
-      if (url.searchParams.get("room") === ROOM.id) return send(roomBody());
+      if (url.searchParams.get("room") === ROOM.id) {
+        OFFICE.roomReads.push(url.searchParams.get("after"));
+        if (OFFICE.full) return send(fullRoomBody(url.searchParams.get("after")));
+        return send(roomBody());
+      }
       if (url.searchParams.get("circle") === "50101") return send(circle50101());
       if (url.searchParams.get("circle") === "50107") return send(circle50107());
       if (url.searchParams.has("room") || url.searchParams.has("circle")) return send({ error: "bounce", defect: "no such conversation in the rig" }, 422);
@@ -489,6 +534,310 @@ test("5. the resident's own voice still goes through the apex, unchanged; a huma
   await page.close();
 });
 
+for (const [label, device] of [["desktop 1500", DESKTOP], ["phone 390", PHONE]]) {
+  test(`a say whose answer is lost is never called unsaid; pressed again on the same words it is said once, by either voice · ${label}`, async (t) => {
+    if (!chromium) return t.skip(skipReason);
+    const page = await openViewer({ device });
+    await openConversation(page);
+    await press(page, '.wv-homecol .cr-reply[data-reply="50101"]');
+    await page.waitForSelector(".wv-say-sheet .wv-say-text", { timeout: 10_000 });
+    for (const [voice, door] of [[1, "/world/say"], [2, "/world/apex"]]) {
+      await press(page, `.wv-say-sheet .wv-say-who-opt:nth-child(${voice})`);
+      for (const [lose, raw] of [["drop"], ["page"], ["trip"], ["null", "null"], ["list", "[]"], ["empty", "{}"], ["string", '"said"'], ["no result", '{"did":"say","result":null}']]) {
+        Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: raw === undefined ? lose : { raw } });
+        const words = `Light them, ${lose} ${voice}.`;
+        await sayIt(page, words);
+        const unsure = await answerOf(page);
+        assert.match(unsure?.text ?? "", /^not sure that was said/, `${door}, ${lose}: ${JSON.stringify(unsure)}`);
+        assert.match(unsure.text, /press "say it" again without changing anything\. Within half an hour of first sending them, and without leaving or reloading this page, they won't be said twice\./, "and what to do, no further than the key goes");
+        assert.doesNotMatch(unsure.cls + unsure.text, /refusal|success|could not be reached|without a readable receipt|nothing was/, "not drawn as a refusal, nor as a success");
+        if (lose === "trip") assert.match(unsure.text, /the world door tripped/, "the office's own words, when it had any");
+        assert.equal((await sheetState(page)).draft, words, "the words stay");
+        if (device === DESKTOP && voice === 1 && lose === "page") await shot(page, "desktop-8-unsure");
+        OFFICE.lose = null;
+        await press(page, ".wv-say-sheet .wv-say-send");
+        await page.waitForFunction(() => /^said/.test(document.querySelector(".wv-say-sheet .wv-act-answer")?.textContent ?? ""), null, { timeout: 10_000 });
+        assert.ok(OFFICE.says.length >= 2 && OFFICE.says.every((x) => x.door === door), "two presses (and any try the browser made itself), one door");
+        assert.ok(OFFICE.keys[0] && new Set(OFFICE.keys).size === 1, "one key");
+        assert.deepEqual(OFFICE.landed, [words], `${door}, ${lose}: said ONCE`);
+        assert.equal((await answerOf(page)).text, "said: your words had already reached the room, so they weren't said a second time.");
+        assert.equal((await sheetState(page)).draft, "", "and the box is empty");
+      }
+    }
+    // from the keyboard, the place is kept on "say it" when the answer is lost or refused, so the next press is right there
+    for (const [lose, words] of [["page", "By key."], [null, "REFUSE"]]) {
+      await press(page, ".wv-say-sheet .wv-say-who-opt:nth-child(1)");
+      Object.assign(OFFICE, { says: [], keys: [], landed: [], lose });
+      await page.locator(".wv-say-sheet .wv-say-text").fill(words);
+      await page.locator(".wv-say-sheet .wv-say-send").focus();
+      await page.keyboard.press("Enter");
+      await page.waitForFunction(() => /^not sure|refused/.test(document.querySelector(".wv-say-sheet .wv-act-answer")?.textContent ?? ""), null, { timeout: 10_000 });
+      assert.equal(await page.evaluate(() => document.activeElement === document.querySelector(".wv-say-sheet .wv-say-send")), true, `${words}: still on "say it"`);
+    }
+    await page.locator(".wv-say-sheet .wv-say-text").fill("");
+    // one press, one dropped answer: where the browser sends the say again by itself, the key still lands it once
+    Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: "once" });
+    await sayIt(page, "One press.");
+    assert.deepEqual(OFFICE.landed, ["One press."], `one press is one line, over ${OFFICE.says.length} request(s)`);
+    if (OFFICE.says.length === 1) await press(page, ".wv-say-sheet .wv-say-send");
+    // the same words said again on purpose, after a landing, are a new say
+    Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: null });
+    await sayIt(page, "Twice on purpose."); await sayIt(page, "Twice on purpose.");
+    assert.deepEqual(OFFICE.landed, ["Twice on purpose.", "Twice on purpose."]);
+    assert.deepEqual(page.__errors, [], "no page errors");
+    await page.close();
+  });
+}
+
+test("a late answer settles its own say alone: with the sheet closed before it came, and with another say sent meanwhile", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const page = await openViewer();
+  await openConversation(page);
+  const holding = (words) => { let go; OFFICE.hold[words] = new Promise((ok) => { go = ok; }); return go; };
+  const open = async () => { await press(page, '.wv-actions [data-action-verb="say"]'); await page.waitForSelector(".wv-say-sheet .wv-say-text"); };
+  const send = async (words) => { await page.locator(".wv-say-sheet .wv-say-text").fill(words); await press(page, ".wv-say-sheet .wv-say-send"); };
+  const landed = (n) => t.waitFor(() => assert.equal(OFFICE.landed.length, n), { interval: 50, timeout: 10_000 });
+  const keysOf = (words) => OFFICE.says.flatMap((x, i) => ((x.body.text ?? x.body.args?.text) === words ? [OFFICE.keys[i]] : []));
+  for (const voice of [1, 2]) {
+    Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: null, hold: {} });
+    // closed while it waits; it lands; opened again, the same words are meant
+    const A = `Closed on ${voice}.`, letA = holding(A);
+    await open(); await press(page, `.wv-say-sheet .wv-say-who-opt:nth-child(${voice})`);
+    await send(A); await landed(1);
+    await press(page, ".wv-say-sheet .wv-act-close");
+    assert.equal(await page.locator(".wv-say-sheet").count(), 0, "the sheet is closed");
+    letA(); await page.waitForTimeout(500); OFFICE.hold = {};
+    await open(); await press(page, `.wv-say-sheet .wv-say-who-opt:nth-child(${voice})`);
+    await sayIt(page, A);
+    assert.deepEqual(OFFICE.landed, [A, A], "said again on purpose, it is said again");
+    assert.equal(new Set(keysOf(A)).size, 2, "under a new key");
+    // B sent, and lost, while A2 still waits; then A2 lands
+    const A2 = `Slow on ${voice}.`, B = `Lost on ${voice}.`, letA2 = holding(A2);
+    await send(A2); await landed(3);
+    await page.locator(".wv-say-sheet .wv-say-text").fill("");
+    OFFICE.lose = "page"; await sayIt(page, B); OFFICE.lose = null;
+    assert.match((await answerOf(page)).text, /^not sure that was said/);
+    letA2(); await page.waitForTimeout(500);
+    assert.equal((await sheetState(page)).draft, B, "B's words are still in the box");
+    assert.match((await answerOf(page)).text, /^not sure that was said/, "under B's own answer");
+    await press(page, ".wv-say-sheet .wv-say-send");
+    await waitOr(page, () => /^said/.test(document.querySelector(".wv-say-sheet .wv-act-answer")?.textContent ?? ""), null, 10_000);
+    assert.equal(new Set(keysOf(B)).size, 1, "B kept its key");
+    assert.deepEqual(OFFICE.landed, [A, A, A2, B], "each said ONCE");
+    // words typed while a say is out are the next say's
+    const A3 = `Typed past on ${voice}.`, letA3 = holding(A3);
+    await send(A3); await landed(5);
+    await page.locator(".wv-say-sheet .wv-say-text").fill("The next thing.");
+    letA3(); await waitOr(page, () => /^said/.test(document.querySelector(".wv-say-sheet .wv-act-answer")?.textContent ?? ""), null, 10_000);
+    assert.equal((await sheetState(page)).draft, "The next thing.", "they stay");
+    // and so is a line chosen to answer while a say is out
+    const A4 = `Before the reply on ${voice}.`, letA4 = holding(A4);
+    await send(A4); await landed(6);
+    await press(page, '.wv-homecol .cr-reply[data-reply="50101"]');
+    letA4(); await waitOr(page, () => /^said/.test(document.querySelector(".wv-say-sheet .wv-act-answer")?.textContent ?? ""), null, 10_000);
+    assert.ok((await sheetState(page)).replying, "the reply chosen since stays chosen");
+    await press(page, ".wv-say-sheet .wv-act-close");
+  }
+  OFFICE.hold = {};
+  assert.deepEqual(page.__errors, [], "no page errors");
+  await page.close();
+});
+
+// EVERY WAY TWO SAYS CAN CROSS, rather than the ones somebody thought of: each said, refused, landed with its answer lost, or dropped on the way; the same
+// say sent twice (the sheet closed and opened again between, as Bevel's case has it), or two says; answered in either order; in either voice. Then the
+// sheet is FOLLOWED: what the box still holds is sent again as it stands, and a line told apart under it is typed and sent again. Each say must end in the
+// room exactly ONCE, and none may be called refused, or said, when it wasn't.
+test("two says out at once, every pair of ends, in either order and either voice: followed, each is said exactly once", { timeout: 600_000 }, async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const page = await openViewer();
+  const ends = ["said", "refused", "lost", "never"]; let n = 0;
+  const text = () => page.locator(".wv-say-sheet .wv-say-text"), sendBtn = ".wv-say-sheet .wv-say-send";
+  const see = () => page.evaluate(() => { const s = document.querySelector(".wv-say-sheet"), a = s.querySelector(".wv-act-answer");
+    return { box: s.querySelector(".wv-say-text").value, told: a.hidden ? "" : a.textContent, others: [...s.querySelectorAll(".wv-say-note-other")].map((p) => p.textContent) }; });
+  const still = async () => { let last = ""; for (let i = 0; i < 60; i += 1) { await page.waitForTimeout(50); const now = JSON.stringify(await see()); if (now === last && !/carrying it/.test(now)) return JSON.parse(now); last = now; } return JSON.parse(last); };
+  const open = async (voice) => { await press(page, '.wv-actions [data-action-verb="say"]'); await page.waitForSelector(".wv-say-sheet .wv-say-text"); await press(page, `.wv-say-sheet .wv-say-who-opt:nth-child(${voice})`); };
+  const put = async (words) => { const left = OFFICE.turns.length; if (words !== null) await text().fill(words); await press(page, sendBtn); if (left) await t.waitFor(() => assert.equal(OFFICE.turns.length, left - 1), { interval: 20, timeout: 5_000 }); };
+  // (counted once the page has read an answer, so a slow machine is waited for and not guessed at)
+  await page.evaluate(() => { window.__answered = 0; const f = window.fetch; window.fetch = (...a) => { const r = f(...a); if (String(a[1]?.method).toUpperCase() === "POST") r.then((x) => x.clone().text()).catch(() => {}).finally(() => setTimeout(() => { window.__answered += 1; }, 30)); return r; }; });
+  const count = () => page.evaluate(() => window.__answered), answered = (k) => page.waitForFunction((x) => window.__answered >= x, k, { timeout: 30_000 });
+  // the 4x throttle sweep asks whether a slow page still works, which one voice answers
+  const voices = process.env.WORLD_PAGE_CPU_THROTTLE ? [2] : [1, 2];
+  for (const voice of voices) for (const same of [true, false]) for (const one of ends) for (const two of ends) for (const order of ["one first", "two first"]) {
+    const at = `voice ${voice}, ${same ? "the same say twice" : "two says"}: ${one} and ${two}, ${order}`, A = `Say ${++n} a.`, B = same ? A : `Say ${n} b.`;
+    let goOne, goTwo;
+    Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: null, hold: {}, turns: [{ end: one, gate: new Promise((r) => { goOne = r; }) }, { end: two, gate: new Promise((r) => { goTwo = r; }) }] });
+    await open(voice); await put(A);
+    // the same say goes again from a sheet opened afresh on odd turns, and from the same sheet on even ones
+    if (same && n % 2) { await press(page, ".wv-say-sheet .wv-act-close"); await open(voice); }
+    await put(B);
+    for (const go of order === "one first" ? [goOne, goTwo] : [goTwo, goOne]) { const had = await count(); go(); await answered(had + 1); }
+    const endOf = (words) => (same ? [one, two] : [words === A ? one : two]);
+    const lost = (e) => e === "lost" || e === "never";
+    for (let i = 0; ; i += 1) {
+      const now = await still();
+      assert.ok(i < 5, `${at}: never done (${JSON.stringify(now)})`);
+      if (/^(not sure|the reed ring)/.test(now.told)) {
+        assert.ok([A, B].includes(now.box), `${at}: the answer stands over its own words (${JSON.stringify(now)})`);
+        if (i === 0 && /^not sure/.test(now.told)) assert.ok(endOf(now.box).some(lost), `${at}: unsure of a say that was answered`);
+        if (/^the reed ring/.test(now.told)) assert.ok(endOf(now.box).every((e) => e === "refused"), `${at}: called refused`);
+        const had = await count(); await put(null); await answered(had + 1); continue;
+      }
+      assert.match(now.told, /^said/, `${at}: the last word is that it was said (${JSON.stringify(now)})`);
+      if (!now.others.length) break;
+      const [, sure, words] = /^your other line (wasn't said|may not have been said): “(.+?)”/.exec(now.others[0]);
+      assert.ok(endOf(words).every(sure === "wasn't said" ? (e) => e === "refused" : lost), `${at}: ${now.others[0]}`);
+      const had = await count(); await put(words); await answered(had + 1);
+    }
+    assert.deepEqual([...OFFICE.landed].sort(), same ? [A] : [A, B], `${at}: each said exactly once`);
+    await press(page, ".wv-say-sheet .wv-act-close");
+  }
+  assert.equal(n, 64 * voices.length); OFFICE.turns = [];
+  assert.deepEqual(page.__errors, [], "no page errors");
+  await page.close();
+});
+
+test("a say the box no longer holds is told apart, by its words: typed past, sent past, sent again by hand, and landed by its other try", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const page = await openViewer(), gates = [];
+  const text = () => page.locator(".wv-say-sheet .wv-say-text");
+  const see = () => page.evaluate(() => { const s = document.querySelector(".wv-say-sheet"), a = s.querySelector(".wv-act-answer");
+    return { box: s.querySelector(".wv-say-text").value, told: a.hidden ? "" : a.textContent, others: [...s.querySelectorAll(".wv-say-note-other")].map((p) => p.textContent), send: !s.querySelector(".wv-say-send").disabled }; });
+  const shows = (what, ok) => t.waitFor(async () => assert.ok(ok(await see()), `${what}: ${JSON.stringify(await see())}`), { interval: 50, timeout: 10_000 });
+  /** press "say it" on these words; the office does `end` with them when the returned gate is opened */
+  const send = async (words, end) => {
+    let go; OFFICE.turns.push({ end, gate: new Promise((r) => { go = r; }) }); gates.push(go);
+    await text().fill(words); await press(page, ".wv-say-sheet .wv-say-send"); await t.waitFor(() => assert.equal(OFFICE.turns.length, 0), { interval: 20, timeout: 5_000 });
+    return go;
+  };
+  const MAYBE = (words) => `your other line may not have been said: “${words}” — look for it in the room.`;
+  Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: null, hold: {}, turns: [] });
+  await press(page, '.wv-actions [data-action-verb="say"]'); await page.waitForSelector(".wv-say-sheet .wv-say-text");
+  // typed past: "press say it again" would send the new words, so the sheet doesn't say that
+  let go = await send("One.", "lost"); await text().fill("Typed since."); go();
+  await shows("typed past", (s) => s.others.length === 1 && s.others[0] === MAYBE("One.") && s.told === "" && s.box === "Typed since." && s.send);
+  // sent again by hand: its note goes as it leaves, and the same key makes it the same say
+  go = await send("One.", "said"); await shows("sent again", (s) => !s.others.length && /^carrying it/.test(s.told));
+  go(); await shows("landed before", (s) => /already reached the room/.test(s.told) && s.box === "");
+  assert.deepEqual(OFFICE.landed, ["One."]);
+  // sent past, and its words back in the box: the answer line is still the newer say's
+  const two = await send("Two.", "refused"), three = await send("Three.", "said"); await text().fill("Two."); two();
+  await shows("sent past", (s) => s.others[0] === "your other line wasn't said: “Two.” — the reed ring is quiet" && /^carrying it/.test(s.told) && s.box === "Two.");
+  three(); await shows("the newer one lands", (s) => /^said at/.test(s.told) && s.box === "Two." && s.others.length === 1);
+  // two tries of one say, then another: the first try is lost and told, the second try's receipt takes the note away
+  const a = await send("Four.", "lost"), b = await send("Four.", "said"), c = await send("Five.", "said");
+  a(); await shows("one try lost", (s) => s.others.includes(MAYBE("Four.")));
+  b(); await shows("the other landed", (s) => !s.others.some((o) => o.includes("Four.")));
+  c(); await shows("five", (s) => /^said at/.test(s.told));
+  // both tries landed: said once, told once
+  const d = await send("Six.", "said"), e = await send("Six.", "said"); d(); await shows("six", (s) => /^said at/.test(s.told)); e(); await page.waitForTimeout(600);
+  assert.match((await see()).told, /^said at/, "the second receipt adds nothing");
+  assert.deepEqual(OFFICE.landed, ["One.", "Three.", "Four.", "Five.", "Six."]);
+  assert.deepEqual(page.__errors, [], "no page errors");
+  await page.close();
+});
+
+// BEVEL'S THIRD READ OF #572: one try AFTER another. A lands and its answer is lost; A is sent again once that answer is in, and this try is refused
+// before the office reads its key (a sign-in refused as 401, office src/server.mjs): that refusal is about this try, so A stays "may not have been said"
+// until a receipt settles it. Then followed, A is in the room once. The matrix above can't see this: its office always reads a spent key first.
+test("one try after another: a later try refused before the office reads the key never calls a lost line unsaid; followed, it is said once", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const page = await openViewer();
+  const text = () => page.locator(".wv-say-sheet .wv-say-text");
+  const see = () => page.evaluate(() => { const s = document.querySelector(".wv-say-sheet"), a = s.querySelector(".wv-act-answer");
+    return { box: s.querySelector(".wv-say-text").value, told: a.hidden ? "" : a.textContent, others: [...s.querySelectorAll(".wv-say-note-other")].map((p) => p.textContent) }; });
+  const shows = (what, ok) => t.waitFor(async () => assert.ok(ok(await see()), `${what}: ${JSON.stringify(await see())}`), { interval: 50, timeout: 10_000 });
+  const send = async (words, end) => {
+    let go; OFFICE.turns.push({ end, gate: new Promise((r) => { go = r; }) });
+    await text().fill(words); await press(page, ".wv-say-sheet .wv-say-send"); await t.waitFor(() => assert.equal(OFFICE.turns.length, 0), { interval: 20, timeout: 5_000 });
+    return go;
+  };
+  const MAYBE = (words) => `your other line may not have been said: “${words}” — look for it in the room.`;
+  for (const voice of [1, 2]) for (const first of ["lost", "never"]) {
+    const at = `voice ${voice}, first ${first}`, A = `Early ${voice} ${first} a.`, C = `Early ${voice} ${first} c.`;
+    Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: null, hold: {}, turns: [] });
+    await press(page, '.wv-actions [data-action-verb="say"]'); await page.waitForSelector(".wv-say-sheet .wv-say-text");
+    await press(page, `.wv-say-sheet .wv-say-who-opt:nth-child(${voice})`);
+    // the first answer is lost
+    (await send(A, first))(); await shows(`${at}: lost`, (s) => /^not sure that was said/.test(s.told) && s.box === A);
+    // sent again once that is in; words typed while it waits; this try is refused before its key is read
+    const early = await send(A, "early"); await text().fill("Typed while it waited."); early();
+    await shows(`${at}: told apart`, (s) => s.others.length === 1 && s.box === "Typed while it waited.");
+    assert.equal((await see()).others[0], MAYBE(A), `${at}: never "wasn't said": A may be in the room`);
+    // followed: A typed and sent again is the same say, in the room once
+    (await send(A, "said"))(); await shows(`${at}: settled`, (s) => /^said/.test(s.told) && !s.others.length);
+    assert.deepEqual(OFFICE.landed, [A], `${at}: said once`);
+    assert.equal(new Set(OFFICE.keys).size, 1, `${at}: one key for every try`);
+    // the same with nothing typed: the answer line stays unsure, with the office's words for the try, and never "refused"
+    (await send(C, first))(); await shows(`${at}: C lost`, (s) => /^not sure that was said/.test(s.told));
+    (await send(C, "early"))(); await shows(`${at}: C early`, (s) => s.box === C && /that key is not a house's/.test(s.told));
+    assert.match((await see()).told, /^not sure that was said/, `${at}: the early refusal is not the say's last word`);
+    (await send(C, "said"))(); await shows(`${at}: C said`, (s) => /^said/.test(s.told) && s.box === "");
+    assert.deepEqual(OFFICE.landed, [A, C], `${at}: each said once`);
+    await press(page, ".wv-say-sheet .wv-act-close");
+  }
+  OFFICE.turns = [];
+  assert.deepEqual(page.__errors, [], "no page errors");
+  await page.close();
+});
+
+test("the office's 'too many calls' is a refusal with its reason, by either voice; after a lost answer it judges its own try alone", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const page = await openViewer();
+  const see = () => page.evaluate(() => { const s = document.querySelector(".wv-say-sheet"), a = s.querySelector(".wv-act-answer"); return { box: s.querySelector(".wv-say-text").value, told: a.hidden ? "" : a.textContent, cls: a.className }; });
+  const shows = (what, ok) => t.waitFor(async () => { const now = await see(); assert.ok(ok(now), `${what}: ${JSON.stringify(now)}`); }, { interval: 50, timeout: 10_000 });
+  const send = async (words, end) => { OFFICE.turns.push({ end, gate: Promise.resolve() }); await page.locator(".wv-say-sheet .wv-say-text").fill(words); await press(page, ".wv-say-sheet .wv-say-send"); };
+  const WAIT = /this key's write budget is 40 calls per minute; try again in 12 seconds/;
+  for (const voice of [1, 2]) {
+    Object.assign(OFFICE, { says: [], keys: [], landed: [], lose: null, hold: {}, turns: [] });
+    await press(page, '.wv-actions [data-action-verb="say"]'); await page.waitForSelector(".wv-say-sheet .wv-say-text");
+    await press(page, `.wv-say-sheet .wv-say-who-opt:nth-child(${voice})`);
+    const A = `Too fast ${voice}.`, B = `Lost, then too fast ${voice}.`;
+    await send(A, "rate"); await shows(`voice ${voice}: refused`, (s) => WAIT.test(s.told) && !/not sure/.test(s.told) && /refusal/.test(s.cls) && s.box === A);
+    await send(A, "said"); await shows(`voice ${voice}: said`, (s) => /^said/.test(s.told));
+    await send(B, "lost"); await shows(`voice ${voice}: lost`, (s) => /^not sure/.test(s.told));
+    await send(B, "rate"); await shows(`voice ${voice}: still unsure, with the reason`, (s) => /^not sure/.test(s.told) && WAIT.test(s.told));
+    await send(B, "said"); await shows(`voice ${voice}: settled`, (s) => /^said/.test(s.told) && s.box === "");
+    assert.deepEqual(OFFICE.landed, [A, B], `voice ${voice}: each said once`);
+    await press(page, ".wv-say-sheet .wv-act-close");
+  }
+  OFFICE.turns = [];
+  assert.deepEqual(page.__errors, [], "no page errors");
+  await page.close();
+});
+
+test("signed out in another tab while a line is out, and the connection cut: it may be in the room, and is never called unsaid", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const page = await openViewer();
+  const see = () => page.evaluate(() => { const s = document.querySelector(".wv-say-sheet"), a = s.querySelector(".wv-act-answer");
+    return { box: s.querySelector(".wv-say-text").value, told: a.hidden ? "" : a.textContent, others: [...s.querySelectorAll(".wv-say-note-other")].map((p) => p.textContent) }; });
+  const shows = (what, ok) => t.waitFor(async () => { const now = await see(); assert.ok(ok(now), `${what}: ${JSON.stringify(now)}`); }, { interval: 50, timeout: 10_000 });
+  const key = (v) => page.evaluate((k) => { if (k) localStorage.setItem("pm_key", k); else localStorage.removeItem("pm_key"); }, v);
+  const text = () => page.locator(".wv-say-sheet .wv-say-text"), say = () => press(page, ".wv-say-sheet .wv-say-send");
+  for (const voice of [1, 2]) for (const typed of [false, true]) {
+    const at = `voice ${voice}${typed ? ", other words typed" : ""}`, A = `Gone ${voice} ${typed}.`; let cut;
+    Object.assign(OFFICE, { says: [], keys: [], landed: [], turns: [], lose: "drop", hold: { [A]: new Promise((r) => { cut = r; }) } });
+    await press(page, '.wv-actions [data-action-verb="say"]'); await page.waitForSelector(".wv-say-sheet .wv-say-text");
+    await press(page, `.wv-say-sheet .wv-say-who-opt:nth-child(${voice})`);
+    await text().fill(A); await say(); await t.waitFor(() => assert.deepEqual(OFFICE.landed, [A]), { interval: 20, timeout: 5_000 });
+    await key(null); if (typed) await text().fill("Something else."); cut();
+    if (typed) { await shows(`${at}: told apart`, (s) => s.others.length === 1); assert.equal((await see()).others[0], `your other line may not have been said: “${A}” — look for it in the room.`, at); }
+    else await shows(`${at}: unsure`, (s) => /^not sure that was said/.test(s.told) && s.box === A);
+    // pressed again while still signed out: this try never went, which says nothing of the first, and the reason is not put in the office's mouth
+    const asked = OFFICE.says.length; await text().fill(A); await say();
+    await shows(`${at}: still unsure`, (s) => /^not sure that was said/.test(s.told) && /\(This try: .*sign in before asking/.test(s.told) && !/The office's answer/.test(s.told));
+    assert.equal(OFFICE.says.length, asked, `${at}: nothing was sent`);
+    // signed in again: the same say, the same key, one line in the room
+    OFFICE.lose = null; OFFICE.hold = {}; await key("rig-key-not-a-secret"); await say(); await shows(`${at}: settled`, (s) => /^said: your words had already/.test(s.told));
+    assert.deepEqual(OFFICE.landed, [A], `${at}: said once`); assert.equal(new Set(OFFICE.keys).size, 1, `${at}: one key`);
+    // CONTROL: a line that never had a sign-in behind it was never asked, and is a plain refusal
+    if (!typed) { await key(null); await text().fill("Never asked."); await say(); await shows(`${at}: never asked`, (s) => /^the say door could not be reached — sign in before asking/.test(s.told)); await key("rig-key-not-a-secret"); await text().fill(""); }
+    await press(page, ".wv-say-sheet .wv-act-close");
+  }
+  OFFICE.lose = null; OFFICE.hold = {};
+  assert.deepEqual(page.__errors, [], "no page errors");
+  await page.close();
+});
+
 /** the held-read refreshes the page asked for since `from`, once they have stopped arriving (a refresh is asked after the answer is drawn) */
 async function takesSince(from) {
   let last = -1;
@@ -612,3 +961,64 @@ for (const [label, device, kind, fonts] of [["desktop 1500", DESKTOP, "spaced", 
     await page.close();
   });
 }
+
+// ── postmark#5395: a FULL room in the column, named a page at a time, through the World page's own reader source ──
+// Current's room drew 18 named conversations and 104 buttons all called "Another conversation". With the office naming the rest a page at a time,
+// the column lists them, the page's own source asks each next page by the cursor the office served, and focus lands on the first conversation a
+// page added: by the keyboard, by a pointer, and by a finger on a phone, where no text field is ever focused (so no phone keyboard rises).
+const listed = (page) => page.evaluate(() => [...document.querySelectorAll(".wv-homecol [data-circle-reader] [data-circle-stub]")].map((n) => n.getAttribute("data-circle")));
+const focusedNow = (page) => page.evaluate(() => { const a = document.activeElement; return { tag: a?.tagName ?? null, key: a?.getAttribute?.("data-key") ?? null, field: !!a?.matches?.("input, textarea, [contenteditable='true'], select") }; });
+
+test("8. #5395 desktop: a full room is listed NAMED, never as 'Another conversation'; 'More conversations in this room' by the keyboard and by the pointer follows the served cursor, and focus lands on what is new", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  OFFICE.full = true; OFFICE.roomReads = [];
+  t.after(() => { OFFICE.full = false; });
+  const page = await openViewer({ actAs: null });
+  await openConversation(page);
+  assert.deepEqual((await listed(page)).length, 10, "the first page's ten");
+  assert.equal(await page.locator(".wv-homecol [data-circle-reader] [data-circle-more]").count(), 0, "not one bare 'Another conversation' button");
+  assert.equal((await page.locator(".wv-homecol [data-room-listed]").innerText()).trim(), "10 of 40 conversations listed.");
+  assert.equal((await page.locator('.wv-homecol [data-key="room-next"]').innerText()).trim(), "More conversations in this room (30 more)");
+  // the keyboard: focus the button, Enter
+  await page.locator('.wv-homecol [data-key="room-next"]').focus();
+  await page.keyboard.press("Enter");
+  await waitOr(page, () => document.querySelectorAll(".wv-homecol [data-circle-stub]").length === 20, null, 10_000);
+  const f1 = await focusedNow(page);
+  assert.equal(f1.key, "stub-70011", `focus on the first conversation the page added: ${JSON.stringify(f1)}`);
+  assert.ok(OFFICE.roomReads.includes("70010"), `the World page asked the next page by the served cursor: ${JSON.stringify(OFFICE.roomReads)}`);
+  await shot(page, "8-desktop-after-show-more");
+  // the pointer: the same control, pressed until the room is all listed
+  await press(page, '.wv-homecol [data-key="room-next"]');
+  await waitOr(page, () => document.querySelectorAll(".wv-homecol [data-circle-stub]").length === 30, null, 10_000);
+  await press(page, '.wv-homecol [data-key="room-next"]');
+  await waitOr(page, () => document.querySelectorAll(".wv-homecol [data-circle-stub]").length === 40 && !document.querySelector(".wv-homecol [data-room-pager]"), null, 15_000);
+  const ids = await listed(page);
+  assert.deepEqual(ids, Array.from({ length: 40 }, (_, n) => String(70001 + n)), "all forty, in the order they started, none twice");
+  const f2 = await focusedNow(page);
+  assert.equal(f2.key, "stub-70031", `focus on the first conversation the last page added: ${JSON.stringify(f2)}`);
+  assert.deepEqual(OFFICE.roomReads.filter((a) => a !== null), ["70010", "70020", "70030"], "every later page by its served cursor, once");
+  assert.deepEqual(page.__errors, [], "no page error");
+  await page.close();
+});
+
+test("9. #5395 phone (390 px, touch): 'More conversations in this room', tapped, adds the next page named and puts focus on its first conversation, never a text field", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  OFFICE.full = true; OFFICE.roomReads = [];
+  t.after(() => { OFFICE.full = false; });
+  const page = await openViewer({ device: PHONE, actAs: null });
+  await openConversation(page, { phone: true });
+  await press(page, '.wv-homecol [data-key="room-next"]', { phone: true });
+  await waitOr(page, () => document.querySelectorAll(".wv-homecol [data-circle-stub]").length === 20, null, 10_000);
+  const f = await focusedNow(page);
+  assert.equal(f.key, "stub-70011", `focus on the first new conversation: ${JSON.stringify(f)}`);
+  assert.equal(f.field, false, "never a text field, so a phone's keyboard does not rise over the column");
+  const box = await page.locator('.wv-homecol [data-key="stub-70011"]').boundingBox();
+  assert.ok(box && box.y < 844 && box.y + box.height > 0, `and it is on screen: ${JSON.stringify(box)}`);
+  for (const key of ["room-next"]) {
+    const b = await page.locator(`.wv-homecol [data-key="${key}"]`).boundingBox();
+    assert.ok(b && b.height >= 24 && b.width >= 24 && b.x >= 0 && b.x + b.width <= 390.5, `${key} is a whole, ≥ 24 px target at 390 px: ${JSON.stringify(b)}`);
+  }
+  await shot(page, "9-phone-after-show-more");
+  assert.deepEqual(page.__errors, [], "no page error");
+  await page.close();
+});

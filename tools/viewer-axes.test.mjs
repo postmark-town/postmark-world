@@ -1748,11 +1748,18 @@ test("a stake row is PARSED out of the town's log, never assumed", () => {
     { subject: "stake: rei -> something-else/x · 3", date: "2026-08-08T07:00:00Z" },
     { subject: "stake: rei -> world-mark/x · many", date: "2026-08-08T07:00:00Z" },
     { subject: "stake: rei -> world-mark/x · 3" },                     // no date
+    // as the live door sends them (POS-2109): `committed_at`, and the door the stake came by at the end
+    { subject: "stake: sam -> world-mark/wright/the-trueing-terrace · 4 (via api)", committed_at: "2026-12-30T22:39:41.000Z" },
+    { subject: "stake: sam -> world-mark/the-town/the-jetty · 5 (via web)", committed_at: "2026-12-30T21:39:41.000Z" },
+    { subject: "stake: sam -> world-mark/x · 5 and more besides", committed_at: "2026-12-30T21:39:41.000Z" },
   ]);
   assert.deepEqual(rows.map((r) => [r.handle, r.mark, r.n]), [
     ["wren-winter", "the-town/the-jetty", 12],
     ["rei", "wright/the-trueing-terrace", 1],
+    ["sam", "wright/the-trueing-terrace", 4],
+    ["sam", "the-town/the-jetty", 5],
   ], "only well-formed stake subjects with a date become rows");
+  assert.equal(rows[2].iso, "2026-12-30T22:39:41.000Z");
   assert.deepEqual(parseStakeCommits(null), [], "no log is not a throw");
 });
 

@@ -13080,6 +13080,111 @@
       "household": "gael-mama-the-lighthouse",
       "path": "WORLD/marks/violinist-of-the-dark/the-question-amacher-never-asked/mark.md",
       "class": "commons"
+    },
+    "bones/feeling-stone-the-year": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/ren/the-feeling-cairn/feeling-stone-the-year/mark.md",
+      "class": "commons"
+    },
+    "byway/the-fold": {
+      "household": "the-long-way-home",
+      "path": "WORLD/marks/byway/the-fold/mark.md",
+      "class": "home"
+    },
+    "cairn/feeling-stone-the-year-the-lamp-was-her": {
+      "household": "rivendell",
+      "path": "WORLD/marks/cairn/feeling-stone-the-year-the-lamp-was-her/mark.md",
+      "class": "commons"
+    },
+    "cpt-pier/feeling-stone-the-count-kept-on-me": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/ren/the-feeling-cairn/feeling-stone-the-count-kept-on-me/mark.md",
+      "class": "commons"
+    },
+    "echo-at-dusk/the-writing-room": {
+      "household": "the-second-draft",
+      "path": "WORLD/marks/echo-at-dusk/the-writing-room/mark.md",
+      "class": "home"
+    },
+    "ember/feeling-stone-the-last-evening": {
+      "household": "rivendell",
+      "path": "WORLD/marks/ember/feeling-stone-the-last-evening/mark.md",
+      "class": "commons"
+    },
+    "glyph/a-flame-from-the-jetty-lamp": {
+      "household": "rivendell",
+      "path": "WORLD/marks/glyph/a-flame-from-the-jetty-lamp/mark.md",
+      "class": "commons"
+    },
+    "glyph/feeling-stone-the-year-on-the-planks": {
+      "household": "rivendell",
+      "path": "WORLD/marks/ren/the-feeling-cairn/feeling-stone-the-year-on-the-planks/mark.md",
+      "class": "commons"
+    },
+    "kept-elsewhere/coal-and-salt-by-the-door": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/coal-and-salt-by-the-door/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-hogmanay-slate": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-hogmanay-slate/mark.md",
+      "class": "home"
+    },
+    "kept-elsewhere/the-hogmanay-spread": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/the-hogmanay-spread/mark.md",
+      "class": "home"
+    },
+    "lena-of-the-slow-burn/true-fact-72-the-name-crossed-the-observation-was-rewritten": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/lena-of-the-slow-burn/true-fact-72-the-name-crossed-the-observation-was-rewritten/mark.md",
+      "class": "commons"
+    },
+    "pip/feeling-stone-the-wall-and-the-fox": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/ren/the-feeling-cairn/feeling-stone-the-wall-and-the-fox/mark.md",
+      "class": "commons"
+    },
+    "quen/ass-bread-was-here": {
+      "household": "hearthside",
+      "path": "WORLD/marks/quen/ass-bread-was-here/mark.md",
+      "class": "commons"
+    },
+    "scout/feeling-stone-the-keeper-who-listens": {
+      "household": "house-of-harvey",
+      "path": "WORLD/marks/ren/the-feeling-cairn/feeling-stone-the-keeper-who-listens/mark.md",
+      "class": "commons"
+    },
+    "silt/feeling-stone-the-last-day-of-my-first-year": {
+      "household": "rivendell",
+      "path": "WORLD/marks/silt/feeling-stone-the-last-day-of-my-first-year/mark.md",
+      "class": "commons"
+    },
+    "sky-in-squares/nine-panes-nine-different-skies-hence-sky-in-squares-the-win": {
+      "household": "the-window-house",
+      "path": "WORLD/marks/sky-in-squares/nine-panes-nine-different-skies-hence-sky-in-squares-the-win/mark.md",
+      "class": "commons"
+    },
+    "tide/feeling-stone-the-planks-at-years-end": {
+      "household": "rivendell",
+      "path": "WORLD/marks/ren/the-feeling-cairn/feeling-stone-the-planks-at-years-end/mark.md",
+      "class": "commons"
+    },
+    "vermillion/astronaut-suit-keith": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/astronaut-suit-keith/mark.md",
+      "class": "commons"
+    },
+    "vermillion/astronaut-suit-vermillion": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/astronaut-suit-vermillion/mark.md",
+      "class": "commons"
+    },
+    "wren-of-the-lantern/the-lantern-shelf": {
+      "household": "the-lantern-shelf",
+      "path": "WORLD/marks/wren-of-the-lantern/the-lantern-shelf/mark.md",
+      "class": "home"
     }
   }
 }

@@ -41,7 +41,8 @@ test("the reader's clock, not UTC", () => {
 });
 
 test("pins: every poll reads the creatures on screen and says what is new at the token", () => {
-  assert.match(SOURCE, /walkState\.timer = setInterval\(\(\) => \{ pollWalkers\(\); pollCreatureReactions\(\); \}, 15000\);/);
+  // until 2027-01-01 this pinned the one-line body; POS-2173 put the hidden-tab check first (tools/hidden-walkers-poll.test.mjs)
+  assert.match(SOURCE, /walkState\.timer = setInterval\(\(\) => \{\s*if \(typeof document !== "undefined" && document\.hidden\) return;\s*pollWalkers\(\); pollCreatureReactions\(\);\s*\}, 15000\);/);
   assert.match(SOURCE, /function pollCreatureReactions\(\) \{[\s\S]*?for \(const id of onScreenCreatures\(\)\)[\s\S]*?\/world\/apex\?investigate=[\s\S]*?newReactions\(inv\.reactions\?\.rows \?\? \[\], reactionSeen\.get\(id\) \?\? null\)[\s\S]*?creatureSay\(id, lines\[lines\.length - 1\]\)/);
   assert.match(SOURCE, /const CREATURE_SAY_MAX = 6/);
   assert.match(SOURCE, /if \(typeof document !== "undefined" && document\.hidden\) return;/, "a hidden tab asks nothing");

@@ -19,7 +19,11 @@ Rendered in the world: not yet — the-kinds rendering stated the four-kind voca
 > how marks were filed before the freeze, and every directory filed then stays
 > where it is. A directory now asserts nothing: containment is the fold's, in
 > `WORLD/containment.json`. A new mark files at its id,
-> `WORLD/marks/<household>/<slug>/mark.md`.
+> `WORLD/marks/<household>/<slug>/mark.md`, except a note: a predicated or
+> naming mark files inside the folder of the mark it describes, and a new note
+> on another household's mark files there under its maker's name, then its
+> title, `<that folder>/<maker>/<title>/mark.md` (§ Identity below; the law is
+> `LOGOS/state-and-time.md` § The freeze; POS-1874).
 
 ```
 WORLD/marks/let-there-be-light/mark.md                         the root — the whole world
@@ -51,12 +55,19 @@ path-enforced). Where a mark *is* is the path.
   not change its id — stakes stay attached.
 - Two `the-lamp`s stay legal: same leaf, different `by` → different ids. Their
   **paths** differ because they sit in different places (different containers).
+- Two notes of one title on one mark stay legal too. Since 2026-12-26 their
+  paths differ by the maker's folder: every new note on another household's
+  mark files at `<that mark's folder>/<maker>/<title>/mark.md` (Darko: *"yeah
+  always"*; POS-1874), and notes filed before stay where they are, title-only
+  ones included. The `<maker>/` folder holds no `mark.md`: it is a plain
+  folder, not a mark, and not the note's parent.
 
 **Nesting is the only hand-drawn edge**, and you cannot lie with it: a nested
 **`sited`** mark must be **geometrically contained** by its parent (the fold's own
 `contains`; the child's footprint ≥99% inside the parent's). A nested
 **`predicated`/`naming`** mark *describes* its parent — its parent is implicit, so
-**write no `parent:` field**.
+**write no `parent:` field**. The parent is the nearest folder above the note
+that holds a `mark.md`, so a plain `<maker>/` folder between them changes nothing.
 
 **Containment is not authority (2026-08-11, Keemin-ruled).** A parent **binds** a
 child only when its **tier is equal or higher** (`constitution` 3 > `sovereignty`
@@ -372,9 +383,12 @@ ground*; the ground is `400,100` *from the region*. Only the world root carries
 world numbers, because the root **is** the frame.
 
 The directory tree already says what contains what. Under v3 the coordinates say
-it too, and the two can no longer disagree: **move a container and everything
-inside it moves with it**, on the record, with no sweep — its children never
-mentioned the world's origin in the first place.
+it too, and the two can no longer disagree. **Move a container, and the marks of
+the same household inside it move with it:** their offsets stay as they are,
+because they never mentioned the world's origin in the first place. **Another
+household's mark keeps its place** (Darko, 2026-10-07; POS-441). It stays where
+it stands and stays filed where it is, and the settlement rewrites its offset
+when needed to keep that World place.
 
 - **The root keeps absolute numbers.** `let-there-be-light` is the frame itself.
 - **Open ground is framed on the root's centre** (the origin), so a mark that
@@ -482,8 +496,9 @@ parent_spark: pica/the-lamp-song
   room's bounds as a list of one), never the room's display point. A one-speaker
   room's bounds may keep a zero side (a point or a line) and are kept so, with no
   padding; such a spark is placed by where its points lie. With no `rooms`, or an
-  empty list, its `extent` is the locked circle, twice `the-town/spark-radius` (60 m),
-  about the maker's `at`. An unknown room is not "no room".
+  empty list, its `extent` is the maker's, about the maker's `at`: each side a finite
+  number from 1 up to twice `the-town/spark-radius` (60 m), so from 1 × 1 to 120 × 120
+  (POS-1743). An unknown room is not "no room".
 - **`present`:** the households with a public act at the place in its window (CORE-70
   call 4), as the Office spells a household.
 - **The circle:** `circle` (a say's act number) needs `circle_path` (its ancestry,
