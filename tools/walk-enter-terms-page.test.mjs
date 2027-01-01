@@ -94,6 +94,8 @@ async function bootStubOffice(door) {
         const body = JSON.parse(raw || "{}");
         if (body.do !== "walk") return send(READ);
         walks.push(body.args ?? {});
+        // the office's pacing: its own word, its own number, and nothing done (office src/bouncer.mjs)
+        if (door === "rate") { res.writeHead(429, { "content-type": "application/json" }); return res.end(JSON.stringify({ error: "rate", defect: "this key's write budget is 40 calls per minute; try again in 12 seconds", retry_after_s: 12 })); }
         const answer = door === "terms" ? (body.args?.accept ? ANSWERS.queued : ANSWERS.ask) : ANSWERS[door];
         send({ did: "walk", result: answer });
       });
@@ -227,5 +229,19 @@ test("2. a walk whose entry queued nothing says the door's refusal and the offic
   assert.match(said.text, /the gate is barred to strangers after dark/, "the mark's own refusal is on the page: " + JSON.stringify(said));
   assert.match(said.text, /nothing is queued/, "and the office's note that nothing was queued");
   assert.doesNotMatch(said.text, /position derives|cross the threshold when you arrive/, "never a promise of an entry");
+  assert.deepEqual(errors, [], "no page errors");
+});
+
+test("3. a walk the office's pacing turned away (429) is told as one that did not take, with its reason, never as a departure", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const office = await bootStubOffice("rate");
+  const { page, errors } = await openAtTheDoor(office);
+  await page.click(".wv-walk-enter");
+  await page.waitForFunction((mark) => document.querySelector(`.wv-card[data-id="${mark}"] .wv-cross-sheet:not(.is-far)`), MARK, { timeout: 15_000 });
+  const said = await sheetOf(page);
+  await page.close();
+  assert.equal(said.head, "the walk did not take", JSON.stringify(said));
+  assert.match(said.text, /40 calls per minute; try again in 12 seconds/, "and when to try again");
+  assert.equal(office.walks.length, 1, "asked once, never again by itself");
   assert.deepEqual(errors, [], "no page errors");
 });

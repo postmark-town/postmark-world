@@ -20,7 +20,7 @@
 // made, is still SAID in plain words: hiding the machinery never turns a failure into silence or invents an ending.
 //
 // WHAT IT NEVER DOES. It draws the fields the producer served, in the order it served them, and follows the continuations it was
-// handed (`next`, `more_circles`, a stub's `read`). It never works out a reply link, a parent, a name-link's provenance, who came,
+// handed (`next`, `more_circles`, a room's `elsewhere_next`, a stub's `read`). It never works out a reply link, a parent, a name-link's provenance, who came,
 // whether anything was accepted, or which circle is "yours". `depth` is ancestry data, not an instruction to indent: `threadOf` groups
 // lines by the `reply_to` they CARRY and by nothing else. A say whose parent is not in the read is drawn as itself and says so, never
 // re-parented. Reply counts are what was served (a stub's `says`, or the lines in hand), never a completeness the office did not say.
@@ -29,8 +29,10 @@
 // goes in through `createElement` and `textContent`, exactly as spectator/home-column.mjs does. tools/circle-reader.test.mjs runs the
 // whole reader against a document whose `innerHTML` setter throws.
 //
-// I/O IS INJECTED. `source.room(roomId)` and `source.circle(circleId, after?)` each return the office's whole keyless answer
-// (`GET /api/world/conversations?room=` / `?circle=&after=`), and reject (or answer `{ error }`) when it could not be read.
+// I/O IS INJECTED. `source.room(roomId, after?)` and `source.circle(circleId, after?)` each return the office's whole keyless answer
+// (`GET /api/world/conversations?room=[&after=]` / `?circle=&after=`), and reject (or answer `{ error }`) when it could not be read. A room's
+// `after` is only ever the one its own `circles.elsewhere_next` served (postmark#5395); a source that drops it answers the first page again,
+// which the reader tells from a later page by `circles.elsewhere_after` and then shows the circles left as it always did.
 // Nothing here fetches. The reader never invents a cursor: paging follows a served `next` and nothing else.
 
 // ── words ───────────────────────────────────────────────────────────────────
@@ -38,6 +40,10 @@
 // The words a visitor sees. A failure is still said plainly (a read that could not be made is never drawn as nothing said, and a partial
 // read never calls itself whole); only the machinery's vocabulary is gone.
 
+/** postmark#5395: how long the reader's live region stays hushed after a redraw the visitor caused by "More conversations in this room" */
+export const LIVE_HUSH_MS = 1000;
+/** postmark#5395: how long a later page of a room may take to answer before it is said plainly to have failed (Try again), never left "Listing…" */
+export const ROOM_PAGE_LIMIT_MS = 15000;
 export const READER_WORDS = Object.freeze({
   loading: "Reading the room…",
   loadingReplies: "Reading the replies…",
@@ -47,6 +53,11 @@ export const READER_WORDS = Object.freeze({
   folded: "Some older talk in this room isn't shown here.",
   foldedMore: "More conversations in this room:",
   moreOne: "Another conversation",
+  // postmark#5395: a full room's conversations come a page at a time, each NAMED (who began it and its first words), never as bare buttons
+  listedOf: "listed",
+  moreInRoom: "More conversations in this room",
+  listingMore: "Listing more conversations…",
+  roomMoreUnavailable: "More conversations couldn't be listed just now.",
   complete: "",
   partial: "Some older replies couldn't be loaded, so this may not be everything.",
   repliesUnavailable: "These replies couldn't be loaded.",
@@ -169,6 +180,10 @@ export function modelOfRoom(envelope) {
   const lines = arr(circles.lines);
   const timeline = arr(circles.timeline);
   const moreCircles = arr(circles.more_circles).filter(isId);
+  // postmark#5395: the call that serves the next page of this room's circles NAMED (only ever as served), and which page this one is
+  const en = circles.elsewhere_next;
+  const elsewhereNext = en && typeof en === "object" && typeof en.room === "string" && en.room && isId(en.after) ? { room: en.room, after: en.after, remaining: Number.isInteger(en.remaining) && en.remaining > 0 ? en.remaining : null } : null;
+  const elsewhereAfter = isId(circles.elsewhere_after) ? circles.elsewhere_after : null;
   const broken = arr(circles.broken);
   const nothingToShow = !stubs.length && !folded.length && !lines.length && !timeline.length && !moreCircles.length && !broken.length;
   return {
@@ -180,7 +195,7 @@ export function modelOfRoom(envelope) {
     summary: circles.room && typeof circles.room === "object" ? { says: Number(circles.room.says) || 0, people: Number(circles.room.people) || 0, topCircles: Number(circles.room.top_circles) || 0 } : null,
     history, source: s(find.source), note: s(find.note),
     yours: isId(circles.yours) ? circles.yours : null,
-    lines, folded, stubs, moreCircles, broken, timeline,
+    lines, folded, stubs, moreCircles, broken, timeline, elsewhereNext, elsewhereAfter,
     timelineFolded: Number(circles.timeline_folded) || 0,
     ownPath: circles.own_path && typeof circles.own_path === "object" ? circles.own_path : null,
     counts: circles.counts ?? null,
@@ -396,6 +411,8 @@ export const READER_CSS = `
 [data-circle-reader] .cr-thread > .cr-view { display: block; margin: 0; padding: .35em .2em; min-height: 2.1em; border: 0; background: transparent; text-align: left; font-size: .9em; font-weight: 600; opacity: .9; }
 [data-circle-reader] .cr-thread > .cr-view:hover { text-decoration: underline; background: transparent; }
 [data-circle-reader] .cr-thread-note { margin: .3em 0; font-size: .9em; }
+/* postmark issue 5395: a conversation a page of the room just added takes focus; its ring stands clear of the words */
+[data-circle-reader] [data-circle-stub]:focus-visible { outline: 2px solid var(--cr-accent, currentColor); outline-offset: 3px; border-radius: 4px; }
 [data-circle-reader] .cr-context { margin: 0 0 .7em; padding: .4em .6em; border: 1px dashed var(--cr-rule, currentColor); border-radius: 4px; opacity: .92; }
 [data-circle-reader] .cr-context .cr-label { display: block; font-size: .82em; opacity: .85; margin-bottom: .25em; }
 [data-circle-reader] .cr-notice { margin: .5em 0; padding: .4em .6em; border-left: 3px solid var(--cr-accent, currentColor); font-size: .92em; overflow-wrap: anywhere; }
@@ -568,6 +585,9 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
   const nowMs = () => (typeof clock?.now === "function" ? clock.now() : Date.now());
   const timerSet = clock?.setInterval ?? doc.defaultView?.setInterval?.bind(doc.defaultView) ?? globalThis.setInterval;
   const timerClear = clock?.clearInterval ?? doc.defaultView?.clearInterval?.bind(doc.defaultView) ?? globalThis.clearInterval;
+  // postmark#5395: a one-shot timer for giving the live region back after a hushed redraw (a host or a test may hand one in on the same clock)
+  const hushSet = clock?.setTimeout ?? doc.defaultView?.setTimeout?.bind(doc.defaultView) ?? globalThis.setTimeout;
+  const clearHush = clock?.clearTimeout ?? doc.defaultView?.clearTimeout?.bind(doc.defaultView) ?? globalThis.clearTimeout;
   const W = { ...READER_WORDS, ...(labels ?? {}) };
   const uid = ++READER_UID;
   // the host may learn that the visitor can (or can no longer) act while the reader is open: both are read at draw time, never frozen at mount
@@ -592,6 +612,13 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     loading: new Set(),      // circle ids whose replies are being read now
     failed: new Map(),       // circle id -> why its replies could not be read
     shownRoom: new Set(),    // room view: ids of the loaded statements on screen, to tell new ones from old
+    // postmark#5395: the room's later NAMED pages the visitor asked for, each { after, model }, in order; kept through a refresh, Back, and a redraw
+    roomPages: [],
+    roomPaging: null,        // null | "loading" | { failed: why } | "unserved" (an office or host that does not page: the bare ids, as before)
+    roomFocus: null,         // the first stub a page added, to take focus once it is drawn
+    hushTimer: null,         // postmark#5395: the live region, hushed for one redraw the visitor caused, is given back when this fires
+    liveWas: null,           // and what it is given back as
+    refreshSeq: 0,           // postmark#5395: the newest background refresh; an older one that answers later never paints over it
     token: 0,                // a later request supersedes an earlier answer
     pronounsOpen: new Set(), // WLD-219: the bylines whose pronouns the visitor tapped open (by slot), kept through redraws
     held: null,              // WLD-219: { id, node, onLost } — the host's one speaking form, held under the line it replies to
@@ -896,6 +923,8 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     attr(li, "data-say", isId(st.circle) ? st.circle : "");
     attr(li, "data-circle-stub", "");
     attr(li, "data-circle", st.circle);
+    // postmark#5395: a stub is where focus lands when a page of the room adds it (focusable by script only: no new tab stop)
+    if (isId(st.circle)) { attr(li, "data-key", `stub-${st.circle}`); attr(li, "tabindex", "-1"); }
     const head = build(doc, "span", "cr-head-line");
     speakerOf(head, st, `stub:${s(st.circle)}`);
     head.appendChild(statementTime(st.started, ""));   // the opener beside its speaker: a statement, though the field is `started`
@@ -983,7 +1012,12 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
       return;
     }
     if (m.empty) { root.appendChild(notice("none", W.none)); setState("room", { empty: true, ...shownOf(m) }); return; }
-    if (m.history === "folded" || m.timelineFolded) {
+    // postmark#5395: conversations still to be listed are said by the pager below, and once every page is listed nothing is folded for that reason,
+    // so "some older talk isn't shown" stands only for older talk (a folded timeline) or circles this view cannot list (an office that does not page)
+    const tailNow = roomTail(m);
+    const listedByPager = Boolean(tailNow.next) && state.roomPaging !== "unserved";
+    const allListed = !tailNow.next && !tailNow.moreCircles.length && state.roomPages.length > 0;
+    if (m.timelineFolded || (m.history === "folded" && !listedByPager && !allListed)) {
       root.appendChild(notice("folded", m.timelineFolded ? `${W.folded} (${plural(m.timelineFolded, "older line", "older lines")})` : W.folded));
     }
     // a signed-in default: the reader's own path first, exactly as served
@@ -1007,19 +1041,23 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
       }
       root.appendChild(sec);
     }
-    if (m.stubs.length) {
+    // postmark#5395: the first page's stubs and every later page the visitor asked for, one list, in the order the circles started
+    const stubs = roomStubs(m);
+    if (stubs.length) {
       root.appendChild(build(doc, "h4", "cr-title", m.yours !== null ? W.elsewhere : W.topCircles));
       const ul = build(doc, "ul", "cr-stubs cr-list");
       attr(ul, "data-stubs", "");
-      for (const st of m.stubs) ul.appendChild(stubStatement(st));
+      for (const st of stubs) ul.appendChild(stubStatement(st));
       root.appendChild(ul);
     }
-    if (m.moreCircles.length) {
-      const n = notice("folded", W.foldedMore, { "data-more-circles": m.moreCircles.join(",") });
+    const tail = roomTail(m);
+    if (tail.next && state.roomPaging !== "unserved") root.appendChild(roomPager(m, stubs.length, tail));
+    else if (tail.moreCircles.length) {
+      const n = notice("folded", W.foldedMore, { "data-more-circles": tail.moreCircles.join(",") });
       root.appendChild(n);
       const row = build(doc, "div", "cr-actions");
-      m.moreCircles.forEach((id, i) => {
-        const b = button(W.moreOne, `more-${id}`, { "data-circle-more": id, "aria-label": `${W.moreOne} (${i + 1} of ${m.moreCircles.length})` });
+      tail.moreCircles.forEach((id, i) => {
+        const b = button(W.moreOne, `more-${id}`, { "data-circle-more": id, "aria-label": `${W.moreOne} (${i + 1} of ${tail.moreCircles.length})` });
         b.addEventListener("click", () => showCircle(id));
         row.appendChild(b);
       });
@@ -1031,7 +1069,105 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
       root.appendChild(timelineEl(m.timeline));
     }
     state.shownRoom = new Set([...state.loaded.values()].flatMap((h) => h.pages.flatMap((p) => p.lines)).filter((l) => isId(l.id)).map((l) => String(l.id)));
-    setState("room", { stubs: m.stubs.length, ...shownOf(m) });
+    setState("room", { stubs: stubs.length, ...shownOf(m) });
+  }
+  // ── postmark#5395: a full room, NAMED a page at a time ──
+  /** every stub on screen: the first page's, then each later page's, each circle once (a page re-read after a refresh never doubles one) */
+  function roomStubs(m) {
+    const seen = new Set(), out = [];
+    for (const st of [...m.stubs, ...state.roomPages.flatMap((p) => p.model.stubs)]) {
+      const k = String(st.circle);
+      if (seen.has(k)) continue;
+      seen.add(k); out.push(st);
+    }
+    return out;
+  }
+  /** what is left after the last page on screen: the served call for the next named page (or none) and the ids left, as that page named them */
+  function roomTail(m) {
+    const last = state.roomPages.length ? state.roomPages[state.roomPages.length - 1].model : m;
+    const shown = new Set(roomStubs(m).map((st) => String(st.circle)));
+    // the bare ids ride on the first page only (Dom's brief); they are drawn only when no named page is offered (an office that does not page)
+    return { next: last.elsewhereNext, moreCircles: m.moreCircles.filter((id) => !shown.has(String(id))) };
+  }
+  /** "40 of 122 conversations listed", and one plain button for the next page: "More conversations in this room (82 more)" */
+  function roomPager(m, shownCount, tail) {
+    const wrap = build(doc, "div", "cr-pager");
+    attr(wrap, "data-room-pager", "");
+    const total = Number(m.counts?.elsewhere) > 0 ? Number(m.counts.elsewhere) : shownCount + tail.moreCircles.length;
+    const left = tail.next?.remaining ?? Math.max(tail.moreCircles.length, total - shownCount);
+    wrap.appendChild(notice("folded", `${shownCount} of ${plural(total, "conversation", "conversations")} ${W.listedOf}.`, { "data-room-listed": `${shownCount}/${total}` }));
+    const paging = state.roomPaging;
+    if (paging && typeof paging === "object" && paging.failed !== undefined)
+      wrap.appendChild(notice("unavailable", paging.failed ? `${W.roomMoreUnavailable} (${paging.failed})` : W.roomMoreUnavailable, { "data-room-more-failed": "" }));
+    const row = build(doc, "div", "cr-actions");
+    const busy = paging === "loading";
+    const next = button(busy ? W.listingMore : paging && typeof paging === "object" ? W.retry : `${W.moreInRoom} (${left} more)`, "room-next", { "data-room-next": "" });
+    // while a page is being read the button stays put and focusable (focus never drops to the top), and says so; a second press waits for the first
+    if (busy) attr(next, "aria-disabled", "true");
+    next.addEventListener("click", () => roomMore());
+    row.appendChild(next);
+    wrap.appendChild(row);
+    return wrap;
+  }
+  /** read the next named page, by the call the last page served and nothing else */
+  async function roomMore() {
+    if (state.roomPaging === "loading" || state.view !== "room" || !state.roomModel) return;
+    const mine = state.token;
+    let firstNew = null;
+    state.roomPaging = "loading";
+    redraw();
+    read: {
+      const tail = roomTail(state.roomModel);
+      if (!tail.next) break read;
+      let answer;
+      try { answer = await roomPage(tail.next.room, tail.next.after); } catch (e) { answer = { error: String(e?.message ?? e) }; }
+      if (mine !== state.token || state.view !== "room") return;      // a later navigation (a circle, Back, another room, destroy) supersedes this answer
+      if (refused(answer, "room")) { state.roomPaging = { failed: whyOf(answer) }; break read; }
+      const model = modelOfRoom(answer);
+      if (String(model.elsewhereAfter) !== String(tail.next.after)) {
+        // an office or a host that does not page a room answered its first page again: never draw it as more, never loop; the ids, as before
+        state.roomPaging = "unserved"; break read;
+      }
+      if (model.unavailable) { state.roomPaging = { failed: model.note || "" }; break read; }
+      state.roomPages.push({ room: tail.next.room, after: tail.next.after, model });
+      if (model.stubs.length) firstNew = model.stubs[0].circle;
+    }
+    if (state.roomPaging === "loading") state.roomPaging = null;
+    if (firstNew !== null && state.roomFocus === null) state.roomFocus = firstNew;
+    drawPaged();
+  }
+  /** draw what the pages hold, keeping the scroll; when focus is about to move to a conversation a page added, it goes there directly and never back to
+   *  the button first: a stop on the button (now below the new conversations) would start the host's smooth scroll toward it, and that scroll would carry
+   *  the page past the new conversation after focus had moved to it (seen on the built Conversations page, whose html scrolls smoothly) */
+  function drawPaged() {
+    const k = keep();
+    const moving = state.roomFocus !== null;
+    if (moving && k.focus === "room-next") k.focus = null;
+    // the reader redraws the whole room, and its box is a polite live region: unhushed, a screen reader could read every conversation listed
+    // again on each press. When focus is moving to the first new one, THAT is what is said (its name and first words), so the box is hushed
+    // for this one redraw and its live setting given back once the change has been heard; a press that moves no focus (a failure) is still said
+    if (moving) hushFor(LIVE_HUSH_MS);
+    drawRoom(state.roomModel); restore(k); takeRoomFocus();
+  }
+  /** a later page of a room, read within ROOM_PAGE_LIMIT_MS (Facet, Dec 16: every new wait is bounded); past it, an error that says so. The read
+   *  itself cannot be called back (the source takes no signal), so a late answer is simply not used: it costs only the page, never what is listed */
+  function roomPage(room, after) {
+    let timer = null;
+    const late = new Promise((_, no) => { timer = hushSet(() => no(new Error(`no answer in ${Math.round(ROOM_PAGE_LIMIT_MS / 1000)} s`)), ROOM_PAGE_LIMIT_MS); });
+    return Promise.race([Promise.resolve().then(() => source.room(room, after)), late]).finally(() => clearHush(timer));
+  }
+  /** hush the reader's live region for `ms` (one redraw the visitor caused, whose news is where focus lands), then give back what it was */
+  function hushFor(ms) {
+    if (state.hushTimer) clearHush(state.hushTimer); else state.liveWas = root.getAttribute?.("aria-live") ?? "polite";
+    attr(root, "aria-live", "off");
+    state.hushTimer = hushSet(() => { state.hushTimer = null; attr(root, "aria-live", state.liveWas || "polite"); }, ms);
+  }
+  /** focus moves to the first conversation a page added, so a keyboard or a screen reader lands on what is new, never on the page's top */
+  function takeRoomFocus() {
+    if (state.roomFocus === null) return;
+    const li = findByKey(root, `stub-${state.roomFocus}`);
+    state.roomFocus = null;
+    if (li?.focus) li.focus({ preventScroll: false });
   }
   // POS-1623 (Shard House, week 52 H6: "It said '3 statements · 2 speakers …' with four lines listed under it … It still said 3 a minute later"): a host
   // that owns the room's header (`hostOwnsHeader`) is told the counts of the room as DRAWN, under the room it asked for, so its header counts the lines
@@ -1193,8 +1329,36 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     const f = unwrap(answer);
     return !(f.circles && typeof f.circles === "object") && (Array.isArray(f.live) || Array.isArray(f.closed));
   };
+  /**
+   * postmark#5395: the later named pages of the room on screen, read again as a CHAIN from a fresh first page's own next, never by the
+   * calls they were first served under. A room that grew can end its first page one conversation sooner (the ids it lists grew), and a
+   * page read by its old call would then start past that conversation and leave it on no page at all. The chain goes on until every
+   * conversation that was listed is listed again. Both paths that read a room's first page again use it: a refresh, and Back to the same
+   * room (Bevel on world#538: Back kept the old pages behind a shorter first page, and one conversation fell between them).
+   * { pages } on success; { failed } if any read fails or the chain cannot list them all again; { gone } if the visitor moved on.
+   */
+  async function rechain(first, held, oldIds, stillMine) {
+    const pages = [];
+    const covered = new Set(first.stubs.map((x) => String(x.circle)));
+    const all = () => [...oldIds].every((id) => covered.has(id));
+    let ask = first.elsewhereNext;
+    for (let guard = 0; ask && guard < held.length + 50; guard++) {
+      if (all() && pages.length >= held.length) break;
+      let a;
+      try { a = await roomPage(ask.room, ask.after); } catch { return stillMine() ? { failed: true } : { gone: true }; }
+      if (!stillMine()) return { gone: true };
+      const pm = refused(a, "room") ? null : modelOfRoom(a);
+      if (!pm || pm.unavailable || String(pm.elsewhereAfter) !== String(ask.after)) return { failed: true };
+      pages.push({ room: ask.room, after: ask.after, model: pm });
+      pm.stubs.forEach((x) => covered.add(String(x.circle)));
+      ask = pm.elsewhereNext;
+    }
+    return all() ? { pages } : { failed: true };
+  }
   async function showRoom(id) {
+    if (id !== undefined && id !== null && String(id) !== String(state.roomId)) { state.roomPages = []; state.roomPaging = null; }
     if (id !== undefined && id !== null) state.roomId = id;
+    if (state.roomPaging === "loading") state.roomPaging = null;   // a page read in flight is superseded by this navigation
     state.view = "room"; state.pending = null; state.pages = []; state.circleId = null;
     if (onNavigate) onNavigate({ view: "room", roomId: state.roomId });
     const mine = ++state.token;
@@ -1204,7 +1368,17 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     if (mine !== state.token) return;
     if (hostHoldsPlain && plainFeed(answer)) { state.roomModel = null; clearRoot(); setState("unavailable", { reason: "plain" }); settleHeld(); return; }
     if (refused(answer, "room")) { return failed(whyOf(answer)); }
-    state.roomModel = modelOfRoom(answer);
+    let model = modelOfRoom(answer);
+    // Back to the same room keeps the pages the visitor listed, read again as a chain from this fresh first page (as a refresh does);
+    // if that cannot be done, the room stays exactly as it was listed (the last good view), never a fresh first page glued to old pages
+    if (state.roomPages.length && state.roomModel) {
+      const held = state.roomPages.slice();
+      const oldIds = new Set(roomStubs(state.roomModel).map((x) => String(x.circle)));
+      const r = await rechain(model, held, oldIds, () => mine === state.token);
+      if (r.gone) return;
+      if (r.failed) model = state.roomModel; else state.roomPages = r.pages;
+    }
+    state.roomModel = model;
     drawRoom(state.roomModel);
     focusHeading();
   }
@@ -1301,11 +1475,12 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     // or the host destroys the reader is dropped, never drawn over what they chose since
     const mine = state.token;
     if (state.view === "room") {
+      const seq = ++state.refreshSeq;
       let answer;
       try { answer = await source.room(state.roomId); } catch { return; }          // a failed background refresh leaves the last good view standing
-      if (mine !== state.token) return;
+      if (mine !== state.token || seq !== state.refreshSeq) return;
       if (refused(answer, "room")) return;
-      const next = modelOfRoom(answer);
+      let next = modelOfRoom(answer);
       // the replies the visitor opened are read again too (their first page and the pages they have already asked for), so what they see stays current
       const reread = new Map();
       for (const [id, held] of state.loaded) {
@@ -1313,28 +1488,40 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
         const pages = [];
         let a;
         try { a = await source.circle(id); } catch { reread.set(id, held); continue; }
-        if (mine !== state.token) return;
+        if (mine !== state.token || seq !== state.refreshSeq) return;
         if (refused(a, "circle")) { reread.set(id, held); continue; }              // a failed background read leaves what was shown standing
         pages.push(modelOfCircle(a));
         for (let i = 1; i < held.pages.length && pages[i - 1].next; i++) {
           try { a = await source.circle(pages[i - 1].next.circle, pages[i - 1].next.after); } catch { break; }
-          if (mine !== state.token) return;
+          if (mine !== state.token || seq !== state.refreshSeq) return;
           if (refused(a, "circle")) break;
           pages.push(modelOfCircle(a));
         }
         reread.set(id, { pages });
       }
-      const oldIds = new Set((state.roomModel?.stubs ?? []).map((x) => String(x.circle)));
-      const freshStubs = next.stubs.filter((x) => !oldIds.has(String(x.circle)));
+      // postmark#5395: the later named pages the visitor asked for are read again as a CHAIN from the fresh first page's own next, never by
+      // the calls they were first served under: a room that grew can end its first page one conversation sooner (the ids it lists grew), and
+      // a page read by its old call would then start past that conversation and leave it on no page at all. The chain goes on until every
+      // conversation that was listed is listed again; if any read in it fails, the pages stay as they were and so does the first page
+      const heldPages = state.roomPages.slice();
+      const oldIds = new Set((state.roomModel ? roomStubs(state.roomModel) : []).map((x) => String(x.circle)));
+      let pagesAgain = [];
+      if (heldPages.length) {
+        const r = await rechain(next, heldPages, oldIds, () => mine === state.token && seq === state.refreshSeq);
+        if (r.gone) return;
+        if (r.failed) { next = state.roomModel; pagesAgain = heldPages; } else pagesAgain = r.pages;
+      }
+      const freshStubs = [...next.stubs, ...pagesAgain.flatMap((pg) => pg.model.stubs)].filter((x, i, all) => !oldIds.has(String(x.circle)) && all.findIndex((y) => String(y.circle) === String(x.circle)) === i);
       const freshLines = [...reread.values()].flatMap((h) => h.pages.flatMap((p) => p.lines)).filter((l) => isId(l.id) && !state.shownRoom.has(String(l.id)));
       const fresh = freshStubs.length + freshLines.length;
       if (quiet && fresh && state.roomModel) {
-        state.pending = { model: next, count: fresh, loaded: reread };
+        state.pending = { model: next, count: fresh, loaded: reread, roomPages: pagesAgain, heldPages: heldPages.length };
         const k = keep(); drawRoom(state.roomModel); restore(k);                      // counts stay as they were; the button offers what is new
         return;
       }
       state.roomModel = next;
       state.loaded = reread;
+      state.roomPages = [...pagesAgain, ...state.roomPages.slice(heldPages.length)];    // a page the visitor asked for while this read was out stays
       const k = keep(); drawRoom(next); restore(k);
       return;
     }
@@ -1365,7 +1552,7 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
     const p = state.pending; state.pending = null;
     const k = keep();
     if (!p) return;
-    if (state.view === "room") { state.roomModel = p.model; if (p.loaded) state.loaded = p.loaded; drawRoom(p.model); }
+    if (state.view === "room") { state.roomModel = p.model; if (p.loaded) state.loaded = p.loaded; if (p.roomPages) state.roomPages = [...p.roomPages, ...state.roomPages.slice(p.heldPages ?? p.roomPages.length)]; drawRoom(p.model); }
     else { state.pages = p.pages; drawCircle(p.pages); }
     restore(k);
   }
@@ -1388,6 +1575,7 @@ export function createCircleReader({ doc, host, source, roomId = null, canReply 
   function destroy() {
     state.token++;
     stopAges();
+    if (state.hushTimer) { clearHush(state.hushTimer); state.hushTimer = null; }
     clearRoot();
     if (root.parentElement) root.parentElement.removeChild(root);
     settleHeld();

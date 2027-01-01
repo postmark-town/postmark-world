@@ -91,6 +91,10 @@ by default (`on_subject_withdrawal`, a class option); *others'* nodes on
 withdrawn ground are never destroyed — their content is their pen. Escrow
 returns; the settlement unpublishes; nothing is erased.
 
+**One edge stays: the holding.** A resident who holds the node when it leaves
+canon keeps it until they let it go ([classes.md](classes.md) § Published is not
+placed; ruled 2026-12-23, POS-1805).
+
 Relocation is withdraw-plus-create, and same-crossing declarations canonize
 atomically — the promise that re-siting is free finally has its mechanism.
 

@@ -230,7 +230,8 @@ export const RING_ARRIVAL_INSET_M = 1;
 
 /**
  * Where a walk to a RINGED mark ends, or null when the mark carries no ring and
- * the caller should keep the box path it has always used.
+ * the caller should keep the box path it has always used. A declared ring
+ * with no usable ground refuses the walk before a departure can be written.
  *
  * `rim` — the first point at which the straight road from `from` to the mark's
  * anchor crosses the ring, stepped `inset` metres further along that road. Rim
@@ -247,7 +248,18 @@ export const RING_ARRIVAL_INSET_M = 1;
  * returns 0, the leg is zero-length, `standing: true`).
  */
 export function walkTargetFor(mark, from, arrival = WALK_ARRIVAL_DEFAULT) {
+  // Office calls this on initial aim and again after a vehicle deposit.
+  // Throw its usual refusal shape: null would authorize the box fallback.
+  const refuseRing = () => {
+    const defect = `the boundary of ${mark.id} has no verified interior`;
+    throw Object.assign(new Error(defect), {
+      code: 422, defect, hint: "Check the mark's boundary before walking to it by name.",
+    });
+  };
+  if (mark?.points != null && (!Array.isArray(mark.points) || mark.points.length < 3 ||
+      mark.points.some(p => p == null))) refuseRing();
   const ring = polygonOf(mark);
+  if (ring?.some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y))) refuseRing();
   const ax = Number(mark?.at?.x), ay = Number(mark?.at?.y);
   if (!ring || !Number.isFinite(ax) || !Number.isFinite(ay)) return null;
   const fx = Number(from?.x), fy = Number(from?.y);
@@ -268,13 +280,40 @@ export function walkTargetFor(mark, from, arrival = WALK_ARRIVAL_DEFAULT) {
 
   const hit = ringEntryAlong(ring, { x: fx, y: fy }, { x: ax, y: ay }, RING_ARRIVAL_INSET_M);
   if (hit) return point(hit.x, hit.y);
-  // The road never met the ring at all (a degenerate ring, or an anchor the
-  // road cannot reach). The anchor is still the mark's own ground if it is
-  // inside; otherwise this mark has no answer and the caller keeps the box.
-  // (A ring whose anchor is off its own ground, a long bent river, therefore
-  // still arrives off the water: where such a walk should end is a design
-  // call of its own, filed for Darko with the measurement, 2026-10-14.)
-  return anchorInside ? point(ax, ay) : null;
+  if (anchorInside) return point(ax, ay);
+
+  // #5545: both ends may lie in the same hollow. Aim through the ring
+  // instead, keeping the usual first crossing and inset on this new road.
+  const inside = ringInteriorPoint(ring);
+  if (!inside) refuseRing();
+  const entry = ringEntryAlong(ring, { x: fx, y: fy }, inside, RING_ARRIVAL_INSET_M) ?? inside;
+  return point(entry.x, entry.y);
+}
+
+// Scan between vertex heights so no ray passes through a vertex. Crossings
+// come in pairs. Prefer the widest span, keeping the first on ties so the
+// destination is independent of the ring's starting vertex and winding.
+function ringInteriorPoint(ring) {
+  const heights = [...new Set(ring.map(p => p.y))].sort((a, b) => a - b);
+  let best = null, width = 0;
+  for (let i = 1; i < heights.length; i++) {
+    const y = (heights[i - 1] + heights[i]) / 2;
+    const xs = [];
+    for (let j = 0; j < ring.length; j++) {
+      const a = ring[j], b = ring[(j + 1) % ring.length];
+      if ((a.y > y) === (b.y > y)) continue;
+      const [lo, hi] = a.y < b.y ? [a, b] : [b, a];
+      xs.push(lo.x + (y - lo.y) * (hi.x - lo.x) / (hi.y - lo.y));
+    }
+    xs.sort((a, b) => a - b);
+    for (let j = 1; j < xs.length; j += 2) {
+      const span = xs[j] - xs[j - 1];
+      if (span <= width) continue;
+      width = span;
+      best = { x: (xs[j - 1] + xs[j]) / 2, y };
+    }
+  }
+  return best && pointInPolygon(best.x, best.y, ring) ? best : null;
 }
 
 /**

@@ -9,4 +9,4 @@ pre: true
 derived_from: tools/stamp-mint.mjs — "the mint engine: stamps derived from witnessed mail."
 ---
 
-Stamps are struck here from witnessed mail alone and sealed line by line, and an honest desk in the same house checks the whole chain end to end.
+Stamps are struck here for witnessed acts, most of them delivered letters, and an honest desk in the same house checks the whole chain end to end.

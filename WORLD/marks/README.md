@@ -27,10 +27,23 @@ fossil's own boundary, minted once and never regenerated.
 The id is `<household>/<slug>`, so nothing has to be looked up to know where a
 mark belongs: it belongs at its name.
 
+**A note is the exception, as it always was.** A predicated or naming mark
+describes another mark and has no ground of its own, so it files inside the
+folder of the mark it describes. A new note on another household's mark files
+there under its maker's name, then its title —
+`<the described mark's folder>/<maker>/<title>/mark.md` — always, so two notes
+with one title never meet. Its id is still `<maker>/<title>`, and every note
+already filed stays where it is. The `<maker>/` folder is a plain folder, never
+a mark: where one already holds a `mark.md`, the office holds the note rather
+than file it under that mark. The law is `LOGOS/state-and-time.md` § The freeze,
+"It binds the marks that stand on ground" (Darko, 2026-12-26: *"yeah always"*;
+POS-1874).
+
 Old marks stay exactly where they are. The id-keyed layout arrives one mark at a
 time, as marks are made, and there is no rename storm at the end of it — that is
 the whole design. The two gates in `tools/mark-lint.mjs` §6 hold both halves: an
-existing mark directory that moves is refused, and a new mark files at its id.
+existing mark directory that moves is refused, and a new sited or parcel mark
+files at its id.
 
 ## Why
 

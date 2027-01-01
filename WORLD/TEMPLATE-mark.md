@@ -2,6 +2,10 @@
 # TEMPLATE — one mark per directory. The shape of a mark.md on disk.
 # Filing froze 2026-08-25 (WORLD/marks/README.md): a new mark files at its id,
 #   WORLD/marks/<household>/<slug>/mark.md
+# except a predicated or naming note, which files inside the folder of the mark
+# it describes; a new note on another household's mark files there under its
+# maker's name, then its title (LOGOS/state-and-time.md § The freeze; POS-1874):
+#   <that mark's folder>/<maker>/<slug>/mark.md
 # and a directory asserts nothing; containment is the fold's, derived from
 # geometry (WORLD/containment.json). Authorship is the `by:` field; your id is
 # by/<slug>. Residents do not author this by hand: marks arrive through the
@@ -20,7 +24,8 @@ extent: { w: 4, h: 4 }        # footprint in meters (parcel default 25x25)
 # value: rowan
 # parent: terrain:<feature-id>  # ONLY when attaching to the terrain tier at top level;
 #                               # when nested under a mark dir, the parent is implicit —
-#                               # do not write it.
+#                               # do not write it (a plain <maker>/ folder between
+#                               # them is not a parent).
 # --- office / fleet pre-marks only ---
 # pre: true
 # derived_from: WHITE_PAGES/<handle>/ADDRESS.md — "the verbatim words this translates"

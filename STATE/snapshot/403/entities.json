@@ -2,7 +2,7 @@
   "crossing": 403,
   "evaluated_at": "2026-12-30T12:00:00.000Z",
   "grammar": "entities: position derived from the governing departure AT evaluated_at, and that departure travels with it — a snapshot of coordinates alone cannot be moved to another clock",
-  "as_of_world": "8c721400636cc2ea0d51722115e249c7339f2d32",
+  "as_of_world": "112a1bdb66f1b786e8d97e8bb29689da22503a94",
   "omits": [
     "vessels — derived mobility (position = f(timetable, clock)) is not crystallized at Stage 2; the boat is absent here rather than frozen at a stale coordinate"
   ],

@@ -10,10 +10,9 @@
 //     failed, and 12 of 5,600 to marks of 5 m or more.
 //   · all 41 at the Main Channel and the Pando River: a long, bent ring whose
 //     anchor is off its own water, so the road toward the anchor missed the ring
-//     and the walk fell back to the box's rim, which is not the river. Where
-//     such a walk SHOULD end moves arrivals by up to 3 km, so it is a design
-//     call (Wright, 2026-10-14: split out, filed for Darko). It is NOT fixed
-//     here, and the probe below names those marks as the one known exception.
+//     and the walk fell back to the box's rim, which is not the river. The
+//     December 21 ruling (#5545) takes the first edge toward a verified
+//     interior point when both endpoints are outside and their segment misses.
 //   · `center` walks had the first defect too, at the anchor of a mark smaller
 //     than the grid (380 of 14,860).
 // The office's enter measures reach as "within the extent" (pointWithinMark), so
@@ -22,7 +21,7 @@
 //
 // THE RULE NOW (walk.mjs § pointOnGround, § walkTargetFor): an arrival is
 // rounded inward, never out, and an arrival with no box stands exactly on its
-// `toward`. No arrival moves by more than a tenth of a metre per axis.
+// `toward`. Only rounding is bounded to a tenth of a metre per axis.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -30,12 +29,6 @@ import { readFileSync } from "node:fs";
 
 import { positionAt, walkTargetFor, extentForArrival, pointOnGround, targetEntryT } from "./walk.mjs";
 import { pointWithinMark } from "./world-verbs.mjs";
-import { pointInPolygon, polygonOf } from "./geometry.mjs";
-
-// THE KNOWN EXCEPTION, by shape and never by name: a ring whose anchor lies off
-// its own ground (a long bent river). Its walks still arrive off the water, as
-// before this change; where they should end is Darko's call, filed separately.
-const dryAnchored = (m) => { const ring = polygonOf(m); return !!ring && !pointInPolygon(m.at.x, m.at.y, ring); };
 
 const WORLD = JSON.parse(readFileSync(new URL("../WORLD/world-state.json", import.meta.url), "utf8"));
 const SITED = (WORLD.marks ?? []).filter((m) => m.kind === "sited" && m.at && m.extent);
@@ -54,7 +47,7 @@ function arrivalAt(m, from, mode) {
 function probe(marks, mode) {
   let seed = 7;
   const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-  const out = { walks: 0, outside: [], dry: [] };
+  const out = { walks: 0, outside: [] };
   for (const m of marks) {
     for (let k = 0; k < 20; k++) {
       const ang = rnd() * 2 * Math.PI, d = 50 + rnd() * 3000;
@@ -62,17 +55,15 @@ function probe(marks, mode) {
       const { p } = arrivalAt(m, from, mode);
       assert.equal(p.arrived, true);
       out.walks += 1;
-      if (!pointWithinMark({ x: p.x, y: p.y }, m)) (dryAnchored(m) ? out.dry : out.outside).push({ id: m.id, from, at: { x: p.x, y: p.y } });
+      if (!pointWithinMark({ x: p.x, y: p.y }, m)) out.outside.push({ id: m.id, from, at: { x: p.x, y: p.y } });
     }
   }
   return out;
 }
 
-test("THE PROBE · every rim walk to every sited mark in the world arrives ON the mark (but a dry-anchored river's, the known exception)", () => {
+test("THE PROBE · every rim walk to every sited mark in the world arrives ON the mark", () => {
   const r = probe(SITED, "rim");
   assert.ok(r.walks > 10_000, `the world must actually be probed (${r.walks} walks)`);
-  assert.ok(r.dry.every((x) => dryAnchored(SITED.find((m) => m.id === x.id))), "the exception is only ever a dry-anchored ring");
-  assert.ok(r.dry.length > 0, "the dry-anchored rivers still arrive off the water, as before: where their walks end is Darko's call (filed 2026-10-14), and the PR that rules it changes this line");
   assert.deepEqual(r.outside.slice(0, 5), [], `${r.outside.length} of ${r.walks} rim arrivals stand outside their mark`);
 });
 
