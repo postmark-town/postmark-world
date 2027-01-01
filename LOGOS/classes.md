@@ -2509,12 +2509,14 @@ Rendered as `the-town/downed-not-dead`. Ruled by the founder 2026-08-26.
   - **A holder that `keeps` what goes in keeps it from its owner too,** for as
     long as that holder stands.
   - **When the holder has left the World, or is no longer a holder, distance
-    and `keeps` no longer count.** Each thing that was in it is still its
-    owner's, who may take it back from wherever they stand, whether somebody
-    still carries what is left of the holder or has let it go. Looking at your
-    own things says which of them are in a holder that has left, and that you
-    can take them. A thing in a holder inside that one counts as in it, unless
-    the inner holder keeps it.
+    and `keeps` no longer count.** What was in it has not left with it. Each
+    thing is still its owner's, who may take it back from wherever they stand,
+    whether somebody still carries what is left of the holder or has let it
+    go. Looking at your own things says which of them are in a holder that has
+    left, and that you can take them. A thing in a holder inside that one
+    counts as in it, unless the inner holder keeps it. All this holds until
+    the World has the holder again, also while its maker has put it forward
+    anew. A holder that has never stood in the World has not left it.
   - **It is the owner's right and nobody else's.** Whoever carries the holder
     cannot take another household's thing out of one that has left, and nothing
     moves by itself: a holder may leave the World with things in it.
