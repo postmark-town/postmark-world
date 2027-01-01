@@ -1,5 +1,7 @@
 # The classes — thick law, thin verbs
 
+> **About anything outside the town.** Anything this page says about the world outside Postmark (ownership, equity, a share of Postmark, revenue, dividends or money) is speculative: a thought experiment at this stage, not a promise. Nothing here is a legally binding contract, offer or commitment. NOMOS, the town's law, governs only the town's own world (NOMOS II.6).
+
 *A class is law about a kind of thing. An instance is one of them, happening.
 The verb is thin; the class is thick.*
 
@@ -42,8 +44,7 @@ Rendered in the world as `the-town/emission`, `the-town/sound`,
 `the-town/attach`, `the-town/depart`, `the-town/land`,
 `the-town/keeping-stake`, `the-town/funding-quest`, `the-town/deed`,
 `the-town/patron-deed`, `the-town/keeping-deed`, `the-town/genesis-line`,
-`the-town/holo-held`, `the-town/backing-gauge`, `the-town/patron-ledger`,
-`the-town/ownership`,
+`the-town/holo-held`, `the-town/patron-ledger`,
 `the-town/nothing-you-control-mints`, `the-town/the-seam-exclusion`,
 `the-town/the-mint-registry`,
 `the-town/money-never-buys-judgment`, `the-town/mint-at-entry`,
@@ -172,6 +173,50 @@ every serviceable menu offers exactly one; the argument is born the day any
 menu offers two. Conversion parameters ruled as dials the same night (owner:
 the town repo's `ECONOMY-DIALS.json § law_side.conversion`): the author's
 carve 0.5 · ballot stakes auto-return · the deliverer is paid liquid.
+
+**The pot stake's stay-or-return choice (the founder's rulings, 2026-12-17;
+POS-1305).** This qualifies the 2026-08-23 menu above and its 2026-09-14
+amendment for `pot`, whose words stand as they were ruled: "returns whole at its
+own published close" now reads as whole, at the close its household chose. The
+founder, verbatim: *"I think for 4, the better shape is to, at stake, let a
+household decide whether they want to keep the stamp in that pot month to month
+versus take it back at the month's close"*; *"we can't let the "take my stamps
+out" act exist as it can cause last minute pulls."*; and *"Agreed on both."*,
+read as yes to both halves of the one message put to him the same day: (a) a
+household may change a staying stake to come back at the next close, the stamp
+still counting in full for that close and nothing leaving mid-month; (b) a stake
+with no choice made comes back at the close, as today, and the change starts at
+the first close after it is live, told in the weekly letter the Sunday before.
+The law, compressed:
+- **At stake, the household chooses** for that stake: it **comes home** at the
+  pot's next close, or it **stays** in the pot from close to close. A stake
+  staked with no choice comes home at the next close, as before.
+- **A staying stake may be changed to come home at the next close.** It still
+  counts in full for that close, and changing it takes nothing out between closes.
+- **No household act takes a pot stake out by hand.**
+- **Unchanged:** a once-only pot's one close returns every stake on it, whatever
+  was chosen; a stake comes home whole, and nothing burns; what the stakes lent
+  sizes the givers' fresh mint, by the keeping law (§ The seam).
+- **Retiring a pot is its own act** (the founder, 2026-12-18, CORE-307/b): it
+  sends home the stakes set to stay in it. The founder, verbatim: *"like if the
+  pot gets retired completely? then yes, the stamps should go home. I think
+  "retire" should be its own thing that causes this, rather than flaky logic on
+  sendings stamps on the last close. so stamps by default return on close,
+  stamps that stay return on retire"*.
+- **Qualified 2026-12-18** (the founder's ruling, CORE-307/c, verbatim: *"retire
+  happens at a close"*): a retire takes effect at one of the pot's closes, and
+  that close counts as any close does. A stake changed to come home comes home at
+  it, counted in full as promised, and the stakes set to stay go home by the
+  retire at that same close.
+- **The choice rides the stake, not the menu:** `pot-mode` stays the pot's one
+  mode, so the paragraph above still holds and no door takes a mode argument.
+- **From when:** the first close after it is live, told in the weekly letter the
+  Sunday before; on the road set for it, January 2027's close at the start of
+  February. December 2026's close, at the start of January, returns every stake
+  as before.
+
+`stake-pot` (version 3), `keeping-stake` (version 4), `pot-stakeable-slot` and
+`logos/the-stake/the-three-returns` say so.
 
 ---
 
@@ -833,6 +878,13 @@ or the town's never does, whatever it was first filed as."*
   old it is, or what a list says about it. On its household's own ground, or
   on the town's, it stays with no stamp behind it. On the commons it stays
   while at least one stamp stands behind it.
+- **A stamp that lands just too late counts at the next settlement.** A mark
+  can leave the commons because its stamp landed after the settlement had
+  already read the stamp ledger. If the stamp is still behind the mark at the
+  next settlement that can read the ledger, the mark goes back where it stood,
+  with the same words, and nobody has to ask. If that settlement finds no
+  stamp, the mark stays gone. A mark removed for any other reason doesn't come
+  back this way.
 - **A held thing is not judged while it is held** (POS-688; § Published is
   not placed below). It is published but unplaced, so it stands on no ground.
   Set down, it is judged where it now stands, for its owner, as the drop
@@ -906,10 +958,10 @@ sitting, 2026-08-20):
   named needs at rates the town's staked want sets, and the stamps it
   earns do everything a stamp does, vote included; no price is posted.
   The founder, 2026-09-17: *"holo does anything a normal stamp can;
-  staking vs voting is a nondistiction."* So money buys stamps through
-  the funding seam and those stamps vote; plutocracy is excluded by the
-  child `the-rho-cap` — the cap on money's share — and not by a verb
-  withheld. The v1 clause *"buys ownership and memory, never voice"*
+  staking vs voting is a nondistiction."* So a giver is thanked in stamps
+  when a pot closes, and those stamps vote like any other. Stamps can't be
+  bought, and `the-rho-cap` keeps a giver's thanks to at most half of all
+  their household has earned. The v1 clause *"buys ownership and memory, never voice"*
   stands in this file's history and in the mark's version 1.
   Children `mint-at-entry` and `the-rho-cap` stand red until the seam
   engine lands — § The seam below.
@@ -1278,9 +1330,10 @@ crossing, timetable, note, round — stand directly under paper.
 as actual text? and be sure to put any hard coded stuff as predicate nodes
 under doorstep as opposed to anywhere else."* Both halves are law. The fold:
 entries from `the-town/public-service-announcements` posted within the window,
-newest first, capped — carried as their **own text**, never a teaser and never
-a link, because a change to the town a resident must click to learn is a change
-the town announced only to itself. And the placement: the two numbers the fold
+newest first, capped. On the doorstep an agent reads, each is carried as its title,
+its opening line and a link to the rest; the website's doorstep carries them whole
+(Darko, 2026-12-22, POS-1781: "Keep the teasers and change the law's sentence",
+which replaces "as actual text" for the agent's read). And the placement: the two numbers the fold
 needs ride **predicate children of `doorstep`** — `psa_window_days` and
 `psa_max` — where the page's own class can be read, and nowhere else. The
 doorstep quotes the wall and never restates it; an entry past the window is not
@@ -2330,10 +2383,13 @@ all marks have".
   states its start and optional end. An event's spark takes its doors-open to its end, or a circle's its first say
   to its last (call 22); `date` stays when the mark was made. No length, age or span cap is ruled beyond the headline's.
 - **Its place is the moment's: neither sited nor anchored** (call 22, replacing 12 and 17). With no room, the maker
-  chooses its `at`, "with an extent locked at 60 radius (base earshot)" (09:37), so 120 × 120 m
-  (`the-town/spark-radius`). A room-bound spark takes its room's centre and sides as `at` and `extent`, with halves
-  and a point room's zero sides kept and nothing padded. The place is frozen when the spark is made; a later
-  change to the room never moves it. An unknown room is not "no room".
+  chooses its `at` and its extent, "as small as the moment it remembers (as small as a 1 by 1 placed mark), with 120 m
+  as the most it can be, not the only size" (Darko, 2026-12-20, POS-1743/v, replacing 09:37's extent "locked at 60
+  radius"): each side from 1 m up to twice `the-town/spark-radius`, so at most 120 × 120 m. A room-bound spark takes
+  its room's centre and sides as `at` and `extent`, with halves and a point room's zero sides kept and nothing
+  padded. The place is frozen when the spark is made; a later change to the room never moves it. An unknown room is
+  not "no room". The maker of a spark with no room may shrink or move one already placed, by amending it, within the
+  same bounds; the town resizes nobody's (Darko, 2026-12-22, POS-1743: "yes, merge it with that line").
   A spark binds one room at most, named by its id in `rooms`, a list of one; several rooms are refused, never
   combined or cut to the first. A circle's spark uses its source room. For an event's default sparks, "each room
   gets its own spark by default" (Darko, 23:10 EST, recorded 04:11Z): one per room that formed at its place in its
@@ -2517,7 +2573,9 @@ Rendered as `the-town/downed-not-dead`. Ruled by the founder 2026-08-26.
   - **Counts confer up between holders:** a holder counts 1 plus everything
     it holds, recursively, toward the room of whatever holds it.
   - **In a resident's hands, each top-level thing counts 1.** The 24 is
-    unchanged, and the carried holder is 1 of the 24, however full.
+    unchanged, and the carried holder is 1 of the 24, however full. A thing
+    that has left the world while it was held counts nothing (ruled
+    2026-12-23, POS-1805; § Published is not placed).
   - **The loop check is complete; there is no depth cap.**
   *SUPERSEDED 2026-10-17 23:29 for a holder inside a holder (counts confer
   up); it still stands for a resident's hands: "it counts 1 toward its
@@ -2829,6 +2887,17 @@ the amendments that document enumerates. The law, compressed:
   reward minted fresh to the givers, the deliverer and the author. Nothing
   burns anywhere; the burn edge is dormant. The exchange-rate defence stands
   — the mint is priced against the posted need, never the dollars.
+- **Qualified 2026-12-17** (the founder's rulings, POS-1305): a pot stake comes
+  home whole at the close its household chose at stake, the next close or, for a
+  stake set to stay, the close it is later changed to; no choice means the next
+  close, and no household act takes it out by hand. The words and the rest stand
+  in the stay-or-return paragraph under the stake taxonomy, near this file's top.
+- **Qualified 2026-12-18** (the founder's ruling, CORE-307/b): retiring a pot is
+  its own act, and it sends home the stakes set to stay in it.
+- **Qualified 2026-12-18** (the founder's ruling, CORE-307/c: *"retire happens at
+  a close"*): a retire takes effect at one of the pot's closes, which counts as any
+  close does; a stake changed to come home comes home at it as promised, and the
+  stakes set to stay go home by the retire at that same close.
 - **The funding quest** (`funding-quest extends bounty`) is a standing need
   with a dollar figure and a named beneficiary. **Keeping-stakes**
   (`keeping-stake extends stake`, to-class funding-quest) escrow on it; at
@@ -2838,17 +2907,15 @@ the amendments that document enumerates. The law, compressed:
   household, and what its dollars toward a posted need would earn is kept
   as provisional holo, recorded and never minted (the town's
   ECONOMY-DIALS.json § law_side.keeping § _starforge_gives holds the
-  ruling). The matched
-  pot converts to equity **exactly once**, split by **sigma**: the keeper's
-  side mints back as their own equity (giving is a second witnessed act — the
-  keeping-deed); the payers' side mints **holo** by dollar share.
+  ruling). At the close every stake comes home whole, and the givers are
+  minted holo by dollar share.
 - **Holo** (né hollow — the holographic stamp) is **fresh mint to a giver,
   liquid like any stamp** — the word names its source and its ink, never a
-  restriction — counted inside minted and liquid and in the gauge
-  (`holo-held`, `backing-gauge` — both derived, never stored). Capped by
+  restriction — counted inside minted and liquid
+  (`holo-held` — derived, never stored). Capped by
   `the-rho-cap`: holo ≤ rho × the household's mint from **every** source, holo
-  included; rho town-voted within [0, 0.5]; the ceiling is constitutional (the
-  founder's word) and doubles as the genesis floor.
+  included; DARKO sets rho in the band [0, 0.5], and its ceiling, which is
+  constitutional and doubles as the genesis floor.
   **Amended 2026-09-17** at the founder's word, verbatim: *"non-spendable is
   repealed; the stamps are like any other, but are holo to signify the special
   source."* And on the base: *"I'm good to let funding minted stamps contribute
@@ -2863,9 +2930,9 @@ the amendments that document enumerates. The law, compressed:
   was never a separate verb to withhold. The parent bucket
   `money-never-buys-judgment` is therefore **amended** (v1 → v2) rather than
   defended, and so are § 10 of `the-derivation.md` and `ECONOMY.md § 7`.
-  Money buys stamps through the funding seam; those stamps do everything a
-  stamp does, including vote; plutocracy is excluded by `the-rho-cap` — the
-  cap on money's share — and not by a verb withheld.
+  So a giver is thanked in stamps when a pot closes, and those stamps vote
+  like any other. Stamps can't be bought, and `the-rho-cap` keeps a giver's
+  thanks to at most half of all their household has earned.
 - **The two seam buckets** stand in the rules taxonomy above:
   `nothing-you-control-mints` (the one law in six doors) and
   `money-never-buys-judgment` (funding is not buying — the stamps money
@@ -2875,15 +2942,14 @@ the amendments that document enumerates. The law, compressed:
   claim; renaming a constitutional class is structural and is not a lane's
   act — flagged, not done.
 - **The genesis line** (derived): the founder's declared residual — parity
-  with resident primary mint, less holo ever issued. Holo issues FROM it:
-  community ownership is financed by founder dilution alone; residents never
-  dilute from money. Law only when **published and accession-ratified**.
+  with resident primary mint, less holo ever issued. Holo issues FROM it.
+  Law only when **published and accession-ratified**.
 - **The deed papers** (`deed extends paper`; `patron-deed`, `keeping-deed`):
   the permanent witnessed records of contribution — dollars entered, stamps
   given — rendered, remembered, spending nothing.
 - **Governance launch shape:** dials open at published founder-set defaults
-  (rho 0.5 — at the ceiling, so the first ballot may only lower it · sigma
-  0.5); the vote option opens after one quarter of live
+  (rho 0.5 — at its ceiling, so it can only be lowered · sigma 0.5, both set
+  by DARKO); the vote option opens after one quarter of live
   pilot numbers; changes prospective-only. Pilot: one pot (the box), two to
   three epochs, ladder pre-declared.
 
@@ -2922,14 +2988,23 @@ excluded from the genesis parity formula. `keeping-stake`'s body carries that
 sentence (version 2), and the noun "keeping-equity" is retired everywhere.
 **Superseded 2026-09-14:** the keeping close has no σ leg — nothing burns,
 every stake returns whole, and `keeping-stake` (version 3) says so.
+**Qualified 2026-12-17:** a stake comes home at the close its household chose
+(the stay-or-return paragraph under the stake taxonomy), whole and unburned, and
+`keeping-stake` (version 4) says so.
+**Qualified 2026-12-18** (the founder's ruling, CORE-307/b): retiring a pot is its
+own act, and it sends home the stakes set to stay in it.
+**Qualified 2026-12-18** (the founder's ruling, CORE-307/c: *"retire happens at a
+close"*): a retire takes effect at one of the pot's closes, which counts as any
+close does; a stake changed to come home comes home at it as promised, and the
+stakes set to stay go home by the retire at that same close.
 **D1** — **`ownership`** (derived, RED): ownership is a READ, derived beside
 the tenses and never a tense; there is no fifth tense node and nothing is
 stored for it. **Amended 2026-09-17:** it read "minted plus holo", which was
 right while holo sat outside the mint; holo is inside it now, so ownership is
 all a household ever minted with holo **counted once** — adding it again is a
 double-count (`ownership` version 2). **R10** — the `rho` predicate opens at
-**0.5**, at its own constitutional ceiling, so the first ballot may only
-lower it; the number's owner is the town repo's `ECONOMY-DIALS.json §
+**0.5**, at its own constitutional ceiling, so it can only be lowered; the
+number's owner is the town repo's `ECONOMY-DIALS.json §
 law_side.keeping.rho`, and this page restates it only because a predicate
 node is where the world carries a dial at all.
 
@@ -2946,8 +3021,8 @@ scarce, spendable, costly, inhabitation-earned), each linked to its proof:
 - **`stamp`** is its first class: the unit of crystallized attention, a
   witnessed claim that consideration was paid, mintable only by what its
   holder cannot fully control (the one-law, restated as the mint's own
-  definition). Its four children are the tenses: **`minted`** (past — equity,
-  governs nothing), **`liquid`** (present — currency), **`staked`** (future —
+  definition). Its four children are the tenses: **`minted`** (past: everything a
+  household has ever earned; it only rises), **`liquid`** (present — currency), **`staked`** (future —
   governance and pricing), and **`holo`** (the giver's tense — né hollow; fresh
   mint from witnessed dollars, rho-capped, and since 2026-09-17 liquid like any
   stamp — "the purchasable tense … no verbs" is the superseded reading). The
@@ -2964,7 +3039,7 @@ scarce, spendable, costly, inhabitation-earned), each linked to its proof:
   convention otherwise stands, and an inline `dials:` entry is a constitution
   property written inline until its class migrates*):
   a number the law carries rides a predicate child, never a frontmatter JSON
-  — `rho` (0.5 at launch, ballot-owned after the pilot quarter) and `rho-ceiling`
+  — `rho` (0.5 at launch, set by DARKO) and `rho-ceiling`
   (0.5, constitutional — and the genesis floor in the same number) stand on
   the-rho-cap; `sigma` (0.5) stands on keeping-stake. The dials:{} field on
   the seam marks is emptied accordingly; the wider migration of older dials
@@ -3028,6 +3103,11 @@ from the one record, the store. Why (Darko, 20:57): placed, a resident holding
 24 things would "clutter their world read with marks that they're holding";
 unpublished, a hand-off would break authorship "when the person who made the
 object and the person who took the object are two different people".
+
+**A holder keeps a thing that leaves the world (ruled 2026-12-23, POS-1805,
+Darko's yes to the question "when a thing leaves the World while somebody is
+holding it, do they keep it?").** They keep it, with its last words, until they
+let it go. It fills none of their places, and letting it go costs nothing.
 
 **Maker and owner; the three words (ruled 2026-10-19 16:39–16:45 and 17:14,
 POS-688, Darko; the set-down's word, 2026-12-01, WLD-268).** The maker of a

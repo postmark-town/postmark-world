@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 4394,
+  "count": 4392,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -24887,15 +24887,6 @@
       ]
     },
     {
-      "id": "the-town/backing-gauge",
-      "parent": "the-town/postmark-derived",
-      "chain": [
-        "the-town/postmark-derived",
-        "the-town/the-keeping-works",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
       "id": "the-town/balance-engine",
       "parent": "the-town/stamp-balance",
       "chain": [
@@ -28124,15 +28115,6 @@
       "chain": [
         "the-town/mark",
         "the-town/postmark-node",
-        "the-town/the-keeping-works",
-        "the-town/let-there-be-light"
-      ]
-    },
-    {
-      "id": "the-town/ownership",
-      "parent": "the-town/postmark-derived",
-      "chain": [
-        "the-town/postmark-derived",
         "the-town/the-keeping-works",
         "the-town/let-there-be-light"
       ]

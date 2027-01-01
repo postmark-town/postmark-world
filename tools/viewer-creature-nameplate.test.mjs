@@ -252,11 +252,17 @@ test("wiring: the closure is gone, and the one call site passes the looked-up ro
 // masked text plus exactly the cap rule; tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
 // RE-PINNED FOR THE MAP THAT MOVES WITHOUT A DRAG: the move buttons' group and its dimmed rule, the map's own focus ring, and the control row's
 // empty space given back to the map; ten added lines, +1004 (121488 -> 122492); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
+// RE-PINNED FOR THE LATELY RAIL BY KEYBOARD: one selector, `.wv-act-more[aria-disabled="true"]` for `[disabled]`, +12 bytes (122492 -> 122504);
+// tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
 // RE-PINNED FOR A PLACE'S OWN FOCUS RING: `.wv-far-art-hit:focus-visible` and one rule beside it, +444 (122492 -> 122936); tools/viewer-shell-css.test.mjs
 // carries the account. CREATURE_CSS and both of its neighbours are untouched.
 // And two rules more for the same ring over a part-faded picture, +141 (122936 -> 123077); the account is in the same place.
-const PINNED_MASKED_STYLE_SHA256 = "3b3656fcfe5909190c6b3c532bde2e0682f2efc2627e73d1eac62718ff1779b6";
-const PINNED_MASKED_STYLE_BYTES = 123077;
+// WHERE THOSE TWO MEET, in week 54 (main's focus ring joins the train's Lately rail): both changes stand, 122492 + 12 + 585 = 123089 bytes. Nothing else in STYLE moved.
+// RE-PINNED FOR THE LINE UNDER "MORE" (POS-2108), knowingly: two rules, `.wv-act-state` and `.wv-act-state:empty`, +103 bytes (122504 -> 122607),
+// nothing else moved: the same route gives eb1cd9d4…/122504 on train/y1-w31 b6e4be731, and a line diff of the two masked texts is those two lines.
+// WHERE THEY MEET, in the 10 January train (week 54's focus ring joins the line under "more"): every change stands, 122492 + 12 + 585 + 103 = 123192 bytes. Nothing else in STYLE moved.
+const PINNED_MASKED_STYLE_SHA256 = "c7a216dd81ee4a8738a85bb9404a4f9fd8d67a5b5ca617d4d2af62e2a181b850";
+const PINNED_MASKED_STYLE_BYTES = 123192;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

@@ -4,7 +4,7 @@ by: the-town
 tier: constitution
 date: 2026-09-01
 slot: pots
-value: darko-fund, keeping-ec2 — the roster is the town's quest-registry.json
+value: every pot open today. The roster is the town's quest-registry.json; read it at your own door with household read:"fund"
 ---
 
-Two pots stand open today. The registry is the roster that says which; naming them here is a courtesy, never a second roster.
+The registry is the roster that says which pots are open, never a second roster here.

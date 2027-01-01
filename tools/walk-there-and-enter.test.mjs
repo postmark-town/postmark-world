@@ -97,7 +97,7 @@ test("WLD-48 G1: when nothing is queued the walk still stands, and the sheet say
 });
 
 test("[pin] WLD-48: walkThereAndEnter places the sheet the pure rule builds, and stops at an ask", () => {
-  assert.match(SOURCE, /placeCrossingSheet\(liveCard\(\), walkEnterSheetHTML\(answer, markId\), \{ button \}\);/,
+  assert.match(SOURCE, /placeCrossingSheet\(liveCard\(\), walkEnterSheetHTML\(answer, markId, \{ nameOf: knownName \}\), \{ button \}\);/,
     "the walk's sheet is the pure rule's");
   assert.match(SOURCE, /if \(isTermsAsk\(walkEntryOf\(answer\)\)\) return;/, "an ask waits for the walker's word");
   assert.doesNotMatch(SOURCE, /isTermsAsk\(answer\)\) \{ placeCrossingSheet/, "the top-level read is gone");

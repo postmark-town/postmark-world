@@ -14,6 +14,10 @@
 //            is made, or a maker-chosen at with "an extent locked at 60 radius
 //            (base earshot)" (09:37). "It isn't sited, so sited marks in its
 //            extent don't contest it."
+//   POS-1743/v (Darko, 2026-12-20, replacing the lock): "let a spark be as small
+//            as the moment it remembers (as small as a 1 by 1 placed mark), with
+//            120 m as the most it can be, not the only size". So a spark with no
+//            room keeps its maker's at, with sides from 1 m to twice the radius.
 //   11:1x    on the parcel: "Keep the parcel holder's word". The holder's word
 //            and the town's still reach a spark; only the contest with other
 //            sited marks and the market goes away (consent.mjs § IN THE MARKET).
@@ -75,8 +79,15 @@ export const SPARK_REQUIRED = Object.freeze(["recounting", "experienced_at"]);
 /** The maker's own link (Darko 10:46), stored apart from the predicate edge. */
 export const SPARK_LINK = "parent_spark";
 
-/** The property that locks a standalone spark's radius (Darko 09:37: "60 radius (base earshot)"). */
+/**
+ * The property that bounds a standalone spark's place (Darko 09:37: "60 radius (base earshot)"). Since POS-1743/v (Darko,
+ * 2026-12-20: "let a spark be as small as the moment it remembers … with 120 m as the most it can be, not the only size") it is
+ * the most a spark with no room may be, twice the radius on each side, and no longer its only size.
+ */
 export const SPARK_RADIUS_PROPERTY = "place_radius_m";
+
+/** The least side of a spark with no room, in metres (POS-1743/v: "as small as a 1 by 1 placed mark"). */
+export const SPARK_MIN_SIDE_M = 1;
 
 /** A standalone spark's radius as the class declares it, or null when the class cannot be read. */
 export function sparkRadiusM(marksOrIndex) {
@@ -93,8 +104,9 @@ export const listOf = (v) => (Array.isArray(v) ? v : null);
 
 /**
  * What is wrong with one spark record, as sentences, for the lint (`[]` is clean).
- * `radiusM` is the class's locked radius; `isDate` is the record grammar's own
- * date rule (marks-fold.mjs § isValidMarkDate), handed in so there is one.
+ * `radiusM` is the class's radius (a spark with no room is at most twice it on each
+ * side); `isDate` is the record grammar's own date rule (marks-fold.mjs §
+ * isValidMarkDate), handed in so there is one.
  */
 export function sparkProblems(rec, { radiusM = null, isDate } = {}) {
   const out = [];
@@ -113,7 +125,7 @@ export function sparkProblems(rec, { radiusM = null, isDate } = {}) {
   // with a default (x ?? 0, w ?? 1) and does string arithmetic on text, so a place that is not four
   // finite numbers would be published somewhere it never was (review 391 F1).
   const num = (v) => typeof v === "number" && Number.isFinite(v);
-  if (!rec.at || !rec.extent) say(`a spark needs at {x,y} and extent {w,h} — its place: its room's, frozen when made, or its maker's at with the locked circle`);
+  if (!rec.at || !rec.extent) say(`a spark needs at {x,y} and extent {w,h} — its place: its room's, frozen when made, or its maker's at with an extent of its own`);
   else if (!num(rec.at.x) || !num(rec.at.y)) say(`at: {x, y} are two finite numbers, as written (got ${JSON.stringify(rec.at)})`);
   // a one-speaker room's bounds may keep a zero side (a point or a line), and are kept as they are; never a negative one
   else if (!num(rec.extent.w) || !num(rec.extent.h) || rec.extent.w < 0 || rec.extent.h < 0)
@@ -128,7 +140,7 @@ export function sparkProblems(rec, { radiusM = null, isDate } = {}) {
   if (path?.length && isActNumber(rec.circle) && path.at(-1) !== rec.circle) say(`circle_path: ends at ${JSON.stringify(path.at(-1))}, not at circle: ${rec.circle}`);
   if (path?.length && new Set(path).size !== path.length) say(`circle_path: names a circle twice — a spine has no loop`);
   // the room (04:11Z, "each room gets its own spark"): a JSON array holding at most one room id
-  // The unpublished singular `room:` has no alias: refused, never read as no room (which the locked circle would take).
+  // The unpublished singular `room:` has no alias: refused, never read as no room (which the maker's own place would take).
   if (rec.room !== undefined) say(`room: is not a spark field — a spark's room is rooms: [<room id>], one line of JSON (got room: ${JSON.stringify(rec.room)})`);
   const rooms = listOf(rec.rooms);
   if (rec.rooms !== undefined && (!rooms || !rooms.every((r) => typeof r === "string" && r.trim() !== "")))
@@ -151,10 +163,16 @@ export function sparkProblems(rec, { radiusM = null, isDate } = {}) {
     if (!MARK_ID_RE.test(link)) say(`${SPARK_LINK}: names one spark by id, <by>/<slug> (got ${JSON.stringify(rec[SPARK_LINK])})`);
     else if (link === rec.id) say(`${SPARK_LINK}: names this spark itself`);
   }
-  // a standalone spark's place is its maker's at and the locked circle (09:37)
-  // none, or an empty list, is no room: an empty list is not a way out of the locked circle
-  if (!(rooms?.length) && rec.extent && radiusM != null && (rec.extent.w !== 2 * radiusM || rec.extent.h !== 2 * radiusM))
-    say(`a spark with no room stands in the locked circle: extent {w: ${2 * radiusM}, h: ${2 * radiusM}} about its at (a ${radiusM} m radius, the earshot; got ${JSON.stringify(rec.extent)})`);
+  // a standalone spark's place is its maker's at, with an extent as small as the moment it remembers (POS-1743/v, Darko
+  // 2026-12-20, replacing 09:37's "locked at 60 radius"): each side from SPARK_MIN_SIDE_M (a 1 by 1 placed mark) through twice the
+  // class's radius (120 m, the most it can be, not the only size). A room's frame is its own, above, zero sides and all.
+  // none, or an empty list, is no room: an empty list is not a way out of the bounds
+  if (!(rooms?.length) && rec.extent && num(rec.extent.w) && num(rec.extent.h)) {
+    const most = radiusM != null ? 2 * radiusM : null;
+    const outside = (side) => side < SPARK_MIN_SIDE_M || (most != null && side > most);
+    if (outside(rec.extent.w) || outside(rec.extent.h))
+      say(`a spark with no room is from ${SPARK_MIN_SIDE_M} × ${SPARK_MIN_SIDE_M} m${most != null ? ` up to ${most} × ${most} m` : ""} about its at: each side ${SPARK_MIN_SIDE_M} m or more${most != null ? ` and at most ${most} m (twice the ${radiusM} m radius, the earshot)` : ""} (got ${JSON.stringify(rec.extent)})`);
+  }
   return out;
 }
 
@@ -187,7 +205,7 @@ export const sparksBelow = (sparks, circle) => (sparks ?? []).filter((s) => {
  * source, voices.threadOf), never the room's display point: `at` is their midpoint and `extent`
  * their differences. Halves and zero sides are kept as they fall (a one-speaker room is a
  * point), and nothing is padded. Returns null for anything but exactly one room's finite,
- * uninverted bounds: no room is the locked circle's case, an unavailable or guessed bound is no
+ * uninverted bounds: no room is the maker's own place, an unavailable or guessed bound is no
  * place (never "no conversation"), and several rooms are several sparks, never combined or
  * cut to the first.
  */

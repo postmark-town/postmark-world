@@ -68,7 +68,9 @@ import { walkThereSheetHTML } from "../spectator/viewer.mjs";
 test("a wrong pick asks again: the 422 carries the ways, and the door's own sentence says why", () => {
   const bounce = { error: "bounce", code: 422, defect: 'into: "x" is not one of darko/the-starforge-spire\'s ways; pick one of: a, b', choose: answer.choose };
   const html = chooseWaySheetHTML(bounce, SPIRE, { nameOf });
-  assert.match(html, /is not one of darko\/the-starforge-spire&#39;s ways|is not one of darko\/the-starforge-spire's ways/);
+  // until 31 December 2026 this was the office's sentence as served, `into: "x" is not one of darko/the-starforge-spire's ways`; POS-2115 says it to a person
+  assert.match(html, /That isn't one of [^<]*'s ways through\. Nothing was recorded\./);
+  assert.doesNotMatch(html, /into:/);
   assert.doesNotMatch(html, /This leads more than one way/);
   assert.equal((html.match(/class="wv-cross-way"/g) ?? []).length, 2);
 });
@@ -81,7 +83,7 @@ test("from outside the door, the walk there carries the pick", () => {
 
 test("pins: the wrong pick re-asks before any error line; the walk door takes into", () => {
   assert.match(SOURCE, /if \(answer\.error === "bounce" && Array\.isArray\(answer\.choose\) && answer\.choose\.length\) \{[\s\S]*?chooseWaySheetHTML\(answer, markId,[\s\S]*?return;\s*\}\s*if \(answer\.error === "bounce"\) throw/);
-  assert.match(SOURCE, /walkThereSheetHTML\(offer, answer\.defect, \{ into \}\)/);
+  assert.match(SOURCE, /walkThereSheetHTML\(offer, actRefusal\(answer, \{ act: "enter", nameOf: knownName \}\), \{ into \}\)/);
   assert.match(SOURCE, /apexAct\("walk", \{ mark_id: markId, enter_on_arrival: true, \.\.\.\(into \? \{ into \} : \{\}\), \.\.\.\(accept \? \{ accept: true \} : \{\}\) \}\)/);
   assert.match(SOURCE, /walkThereAndEnter\(walkEnterBtn\.dataset\.walkEnter, \{ into: walkEnterBtn\.dataset\.into \|\| null, button: walkEnterBtn \}\)/);
 });

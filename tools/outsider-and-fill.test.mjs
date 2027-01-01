@@ -213,7 +213,7 @@ function townHarness({ outsider = true } = {}) {
     OUTSIDER_LENS, OUTSIDER_RECORD_UNREAD, requests, notes, drawn, asked,
     fetchWorldState: () => new Promise((resolve, reject) => { requests.push({ answer: (json) => resolve({ json }), fail: (e) => reject(e) }); }),
     recordSources: (path) => [{ url: `https://record.invalid${path}` }],
-    buildHomeSet: () => new Set(), drawOverlay: () => drawn.push(1),
+    buildHomeSet: () => new Set(), drawOverlay: () => drawn.push(1), syncActivityNames: () => {},
     walkNote: (el) => notes.push(el.textContent),
     document: { createElement: () => ({ textContent: "", classList: { add() {} } }) },
     console: { warn() {} },
@@ -227,6 +227,7 @@ function townHarness({ outsider = true } = {}) {
     const readCache = new Map();
     let byId = new Map(), homeSet = new Set(), lastRadial = { at: 1 };
     let townHouses = null, townWorld = null, townChain = null, townSeen = null, townHousesPending = null;
+    let townById = null, townDetermined = null; const searchAgain = () => {};   // the search over the whole town (POS-2110)
     const mineSet = { marks: new Map() };
     const allMarks = () => [...byId.values()];
     const layPrinted = () => {};   // POS-1628: relaying your rows lays the read's printed homes too

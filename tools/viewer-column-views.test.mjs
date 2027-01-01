@@ -103,6 +103,13 @@ test("markColumnParts: the facts, the relations and the footprint the closure bu
   assert.equal(markColumnParts(MARKS[2], base).footprint, null, "a zero-width extent has none");
   assert.deepEqual(markColumnParts(MARKS[0], { ...base, holder: "somebody" }).relations[0].items, [holderEntry("somebody")], "a resident holder is the page's own link");
 });
+test("columnHoldingFacts: a counted kind's own words are what its line opens to; a kind with none adds nothing", () => {
+  const lines = { count: 3, capacity: null, open: null, whole: 0, things: [], names: new Map(),
+    kinds: [{ kind: "fig", shows: "2 figs", count: 2 }, { kind: "plain", shows: "1 plain", count: 1 }] };
+  const said = columnHoldingFacts(lines, "carrying", nameOf, (k) => (k === "fig" ? "Fig: a dark caramel." : null)).find((f) => f.label === "by kind");
+  assert.deepEqual(said, { label: "by kind", value: "2 figs, 1 plain", detail: "Fig: a dark caramel." });
+  assert.equal("detail" in columnHoldingFacts(lines, "carrying", nameOf, () => null).find((f) => f.label === "by kind"), false, "no words, the plain line it was");
+});
 test("markColumnParts: a holder's whole things are links when the page opts in (2D), as a resident's are, and leave the kinds' line", () => {
   const holding = { count: 10, shows: "A Bag holding 7 and a-feather", capacity: 60, open: false, kinds: [{ kind: "candy", shows: "1 candy", count: 1 }], things: ["inv/bag", "ann/a-feather"],
     names: new Map([["inv/bag", "A Bag holding 7"]]) };

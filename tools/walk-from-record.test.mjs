@@ -90,7 +90,9 @@ test("a page loaded mid-walk draws your own walker at positionAt(record, now) fr
 });
 
 test("pins: the one hour-floored walks read, asked first and awaited by the first poll; never a millisecond since", () => {
-  assert.match(SOURCE, /const walkWindowSince = \(\) => new Date\(Math\.floor\(\(Date\.now\(\) - walkWindowDays \* 86_400_000\) \/ 3_600_000\) \* 3_600_000\)\.toISOString\(\);/);
+  // the window is an argument since POS-2108 ("more" on the Lately list asks for a wider one); every read is still floored to the hour here
+  assert.match(SOURCE, /const walkWindowSince = \(days\) => new Date\(Math\.floor\(\(Date\.now\(\) - days \* 86_400_000\) \/ 3_600_000\) \* 3_600_000\)\.toISOString\(\);/);
+  assert.match(SOURCE, /async function loadWalkLedger\(days = walkWindowDays\) \{\s*const since = walkWindowSince\(days\);/, "the one read takes its since from there");
   assert.match(SOURCE, /const walkLedgerOnce = \(\) => \(walkLedgerFirst \?\?= loadWalkLedger\(\)\);/);
   assert.match(SOURCE, /\(async \(\) => \{\s*\/\/[^\n]*\n\s*\/\/[^\n]*\n\s*walkLedgerOnce\(\);/, "asked as the page boots");
   assert.match(SOURCE, /Promise\.resolve\(walkLedgerOnce\(\)\)\.catch\(\(\) => \{\}\)\s*\.then\(\(\) => pollWalkers\(\)\)/, "the first poll waits for it");

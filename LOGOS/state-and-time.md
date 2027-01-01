@@ -145,6 +145,16 @@ What this repeals and what it keeps:
 - Zero migration, by design: the existing tree stands exactly as filed on the
   freeze date (a fossil, labeled as such), and the id-keyed layout arrives
   organically through every mark filed after it. No rename storm, ever.
+- **It binds the marks that stand on ground.** A note that describes another
+  mark (a predicated or naming mark) has no ground of its own: it is filed
+  inside the folder of the mark it describes, and that place says only *this
+  describes that*. It was never a claim about ground, so the freeze does not
+  repeal it. **A new note on another household's mark is filed there under its
+  maker's name and then its title,**
+  `<the described mark's folder>/<maker>/<title>/`, always, so that two notes
+  with one title never meet (Darko, 2026-12-26, asked whether only when the
+  title is taken or always: *"yeah always"*). Its id is still
+  `<maker>/<title>`, and every note already filed stays where it is.
 - **The household un-nesting (ruled 2026-10-07, POS-441: "That should just
   always be the default rule").** The marks the fossil had filed inside
   ANOTHER household's mark (100 on the ruling date) were re-filed once at

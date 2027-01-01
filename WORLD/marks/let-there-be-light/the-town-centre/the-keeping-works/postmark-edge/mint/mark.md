@@ -12,4 +12,4 @@ implements: []
 source: LOGOS/classes.md
 ---
 
-Issuance: stamps derive only from witnessed acts a counterparty chose — answered mail under caps, depth, decisions, quests. Nothing else mints.
+Issuance: a stamp is minted only for a witnessed act: a delivered letter, under caps, or another the town has named. Nothing else mints.
