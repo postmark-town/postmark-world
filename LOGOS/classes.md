@@ -2505,7 +2505,7 @@ Rendered as `the-town/downed-not-dead`. Ruled by the founder 2026-08-26.
   thing (a box, a basket, a bowl): open or shut, its own or another
   household's, standing in the World or carried by somebody. A resident's
   hands are no such holder: what somebody has taken is answered by the owner's
-  word (**Maker and owner**, below), never by a take. Owning it now is what
+  word (**Maker and owner**, below), not by this. Owning it now is what
   counts: a maker who has given a thing away has no such right, and whoever it
   was given to has. The ordinary reach holds, to the holder or to whoever
   carries it.
@@ -2519,9 +2519,9 @@ Rendered as `the-town/downed-not-dead`. Ruled by the founder 2026-08-26.
     left, and that you can take them. A thing in a holder inside that one
     counts as in it, however deep, unless a holder on the way still stands and
     `keeps` what goes in. One that has itself left, or is no longer a holder,
-    stops nobody. All this holds until
-    the World has the holder again, also while its maker has put it forward
-    anew. A holder that has never stood in the World has not left it.
+    stops nobody. All this holds until the World has the holder again, also
+    while its maker has put it forward anew. A holder that has never stood in
+    the World has not left it.
   - **It is the owner's right and nobody else's.** Whoever carries the holder
     cannot take another household's thing out of one that has left, and nothing
     moves by itself: a holder may leave the World with things in it.
