@@ -77,8 +77,9 @@ marks never move: they keep their place, and their containment follows
 geometry** (ruled 2026-10-07: "That should just always be the default
 rule"). **A thing is its owner's here, not its maker's** (classes.md, **Maker
 and owner**): one you were given for good moves with your ground, and one you
-made and gave away stays where it stands. The act names what it carried and
-what stayed.
+made and gave away stays where it stands. Its maker's waiting change to its
+words never holds your move up: the thing goes along, and the change is
+settled on it at its new place. The act names what it carried and what stayed.
 Backers keep or withdraw their weight in the open — a visible amendment plus
 revisable responses is the whole guard against bait-and-switch; the law adds
 no lock.
