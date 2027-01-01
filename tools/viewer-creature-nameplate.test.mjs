@@ -255,8 +255,10 @@ test("wiring: the closure is gone, and the one call site passes the looked-up ro
 // RE-PINNED FOR A PLACE'S OWN FOCUS RING: `.wv-far-art-hit:focus-visible` and one rule beside it, +444 (122492 -> 122936); tools/viewer-shell-css.test.mjs
 // carries the account. CREATURE_CSS and both of its neighbours are untouched.
 // And two rules more for the same ring over a part-faded picture, +141 (122936 -> 123077); the account is in the same place.
-const PINNED_MASKED_STYLE_SHA256 = "3b3656fcfe5909190c6b3c532bde2e0682f2efc2627e73d1eac62718ff1779b6";
-const PINNED_MASKED_STYLE_BYTES = 123077;
+// RE-PINNED FOR READABLE REFUSALS (POS-2176): the room plate's refusal fits its card, and the walk's note gets its close; twelve added lines,
+// +1427 (123077 -> 124504); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
+const PINNED_MASKED_STYLE_SHA256 = "9573a1fbbd6b1a8895ceecc24c0400779101fb96c5ce3e41c981f1cf9f05efec";
+const PINNED_MASKED_STYLE_BYTES = 124504;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

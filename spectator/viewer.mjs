@@ -6084,9 +6084,10 @@ export function walkEnterSheetHTML(answer = {}, markId = "", { closable = false 
     ? [refused, answer.arrived_note ?? entry.note]
     : [answer?.note ?? answer?.narration ?? "the office recorded the departure — you cross the threshold when you arrive"];
   const said = words.map((w) => String(w ?? "").trim()).filter(Boolean);
-  // POS-2176: the page keeps this note through its own redraws until the reader closes it or moves on, so it carries its own close (`closable`)
+  // POS-2176: the page keeps this note through its own redraws until the reader closes it or moves on, so it carries its own close (`closable`),
+  // beside the head rather than in it: the head's words stay the head's words
   const close = closable ? `<button type="button" class="wv-cross-close" data-walk-note-close aria-label="close this note">✕</button>` : "";
-  return `<div class="wv-cross-sheet is-terms" data-for="${esc(markId)}"${closable ? " data-walk-note" : ""}><div class="wv-cross-head">on the way${close}</div>`
+  return `<div class="wv-cross-sheet is-terms" data-for="${esc(markId)}"${closable ? " data-walk-note" : ""}>${close}<div class="wv-cross-head">on the way</div>`
     + (said.length ? said : ["the office recorded the departure"]).map((w) => `<p class="wv-cross-body">${esc(w)}</p>`).join("")
     + `</div>`;
 }
