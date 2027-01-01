@@ -1,0 +1,107 @@
+POS-2176 correction receipts. Page test: tools/viewer-refusal-messages.test.mjs (World #653).
+Same invented world and stand-in Office; nothing is held back except claim 5's walk answer, which the stub holds until the test releases it, to land after the reader moved on.
+Falsifier runs check out the older commit's spectator/viewer.mjs into the tree at 73ad568d, run, and restore it from HEAD.
+
+== after: 73ad568d (11 pass; 11 pass again at 4x CPU)
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"mouse.click","at":[438,32],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":1,"size":"1440","text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":true,"insideScreen":true,"wrapped":true,"buttonBesideName":true,"sideways":false,"card":{"left":225,"right":499},"note":{"left":228,"right":498}}
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"mouse.click","at":[438,29],"hits":true,"w":109.328125,"h":21.71875}
+ok 104 - 1. POS-2176 · 1440: a refused step outside says the door's whole sentence inside its card, beside the button, one refusal at a time
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"touchscreen.tap","at":[226,152],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":1,"size":"390","text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":true,"insideScreen":true,"wrapped":true,"buttonBesideName":true,"sideways":false,"card":{"left":13,"right":287},"note":{"left":16,"right":286}}
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"touchscreen.tap","at":[226,149],"hits":true,"w":109.328125,"h":21.71875}
+ok 105 - 1. POS-2176 · 390: a refused step outside says the door's whole sentence inside its card, beside the button, one refusal at a time
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":2,"size":"1440","reread":true,"count":1,"shown":true,"inColumn":true,"text":"✕on the waythe gatehouse is barred to strangers after darknothing is queued: the mark refuses you as its law stands now. Its own words are above. Nothing has been entered","close":true}
+POS2176-PRESS {"sel":".wv-cross-sheet[data-for=\\"rig-keep/the-gatehouse\\"] [data-walk-note-close]","by":"keyboard Tab from the control before it, then Enter","from":"<button class=\\"wv-homecol-copy\\" type=\\"button\\" data-homecol-copy=\\"rig-keep/the-ga","focused":true}
+ok 106 - 2. POS-2176 · 1440: a walk's refused entry says "on the way" and stays through the read after it and a refresh, until its own close is pressed
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"touchscreen.tap","at":[208,89],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"touchscreen.tap","at":[121,821],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":2,"size":"390","reread":true,"count":1,"shown":true,"inColumn":true,"text":"✕on the waythe gatehouse is barred to strangers after darknothing is queued: the mark refuses you as its law stands now. Its own words are above. Nothing has been entered","close":true}
+POS2176-PRESS {"sel":".wv-cross-sheet[data-for=\\"rig-keep/the-gatehouse\\"] [data-walk-note-close]","by":"touchscreen.tap","at":[370,724],"hits":true,"w":32,"h":32}
+ok 107 - 2. POS-2176 · 390: a walk's refused entry says "on the way" and stays through the read after it and a refresh, until its own close is pressed
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+ok 108 - 3. POS-2176 · moving on takes the note away and it does not come back: another mark selected, then a new act at the same door shows only its own answer
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":4,"drawn":[{"text":"on the wayqueued: the gatehouse takes you in when you arrive","close":false}],"after":{"count":0,"shown":false,"inColumn":false,"text":null,"close":false}}
+ok 109 - 4. POS-2176 · a queued entry keeps the lifetime it had: its note is not held, and once the arrival enters, no "on the way" stands
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":5,"case":"another mark selected, then the gatehouse again","note":{"count":0,"shown":false,"inColumn":false,"text":null,"close":false},"newerOfferShown":0}
+ok 110 - 5. POS-2176 · a walk's answer that lands after the reader moved on (another mark selected, then the gatehouse again) installs no note, then or after a refresh
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-RECEIPT {"claim":5,"case":"a newer act at the same door","note":{"count":0,"shown":false,"inColumn":false,"text":null,"close":false},"newerOfferShown":1}
+ok 111 - 5. POS-2176 · a walk's answer that lands after the reader moved on (a newer act at the same door) installs no note, then or after a refresh
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-PRESS {"sel":"[data-act-as=\\"rig-second\\"]","by":"mouse.click","at":[50,236],"hits":true,"w":76,"h":32.578125}
+POS2176-RECEIPT {"claim":5,"case":"another resident acted as","note":{"count":0,"shown":false,"inColumn":false,"text":null,"close":false},"newerOfferShown":0}
+ok 112 - 5. POS-2176 · a walk's answer that lands after the reader moved on (another resident acted as) installs no note, then or after a refresh
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"mouse.click","at":[579,112],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":6,"size":"1440","plain":{"name":73,"nameShortened":true,"buttonBesideName":true,"insideScreen":true,"sideways":false,"card":{"w":416,"h":35},"plate":{"w":291,"h":26},"button":{"left":525,"top":101}},"refused":{"name":73,"nameShortened":true,"buttonBesideName":true,"insideScreen":true,"sideways":false,"card":{"w":416,"h":88},"plate":{"w":291,"h":26},"button":{"left":525,"top":98},"refusal":{"text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":true,"insideScreen":true,"wrapped":true,"buttonBesideName":true,"sideways":false,"card":{"left":225,"right":641},"note":{"left":228,"right":640}}}}
+ok 113 - 6. POS-2176 · 1440: a long room title keeps the plate's one row (the name shortens, the exit stays beside it), and a refusal takes its own line under both
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"touchscreen.tap","at":[315,152],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":6,"size":"390","plain":{"name":73,"nameShortened":true,"buttonBesideName":true,"insideScreen":true,"sideways":false,"card":{"w":364,"h":35},"plate":{"w":239,"h":26},"button":{"left":261,"top":141}},"refused":{"name":73,"nameShortened":true,"buttonBesideName":true,"insideScreen":true,"sideways":false,"card":{"w":364,"h":88},"plate":{"w":239,"h":26},"button":{"left":261,"top":138},"refusal":{"text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":true,"insideScreen":true,"wrapped":true,"buttonBesideName":true,"sideways":false,"card":{"left":13,"right":377},"note":{"left":16,"right":376}}}}
+ok 114 - 6. POS-2176 · 390: a long room title keeps the plate's one row (the name shortens, the exit stays beside it), and a refusal takes its own line under both
+
+== the reviewed viewer 7559d28c under this test (claims 4, 5 x3, 6 x2 fail)
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"mouse.click","at":[438,71],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":1,"size":"1440","text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":true,"insideScreen":true,"wrapped":true,"buttonBesideName":true,"sideways":false,"card":{"left":225,"right":641},"note":{"left":228,"right":640}}
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"mouse.click","at":[438,68],"hits":true,"w":109.328125,"h":21.71875}
+ok 1 - 1. POS-2176 · 1440: a refused step outside says the door's whole sentence inside its card, beside the button, one refusal at a time
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"touchscreen.tap","at":[226,152],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":1,"size":"390","text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":true,"insideScreen":true,"wrapped":true,"buttonBesideName":true,"sideways":false,"card":{"left":13,"right":377},"note":{"left":16,"right":376}}
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"touchscreen.tap","at":[226,149],"hits":true,"w":109.328125,"h":21.71875}
+ok 2 - 1. POS-2176 · 390: a refused step outside says the door's whole sentence inside its card, beside the button, one refusal at a time
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":2,"size":"1440","reread":true,"count":1,"shown":true,"inColumn":true,"text":"✕on the waythe gatehouse is barred to strangers after darknothing is queued: the mark refuses you as its law stands now. Its own words are above. Nothing has been entered","close":true}
+POS2176-PRESS {"sel":".wv-cross-sheet[data-for=\\"rig-keep/the-gatehouse\\"] [data-walk-note-close]","by":"keyboard Tab from the control before it, then Enter","from":"<button class=\\"wv-homecol-copy\\" type=\\"button\\" data-homecol-copy=\\"rig-keep/the-ga","focused":true}
+ok 3 - 2. POS-2176 · 1440: a walk's refused entry says "on the way" and stays through the read after it and a refresh, until its own close is pressed
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"touchscreen.tap","at":[208,89],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"touchscreen.tap","at":[121,821],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":2,"size":"390","reread":true,"count":1,"shown":true,"inColumn":true,"text":"✕on the waythe gatehouse is barred to strangers after darknothing is queued: the mark refuses you as its law stands now. Its own words are above. Nothing has been entered","close":true}
+POS2176-PRESS {"sel":".wv-cross-sheet[data-for=\\"rig-keep/the-gatehouse\\"] [data-walk-note-close]","by":"touchscreen.tap","at":[370,724],"hits":true,"w":32,"h":32}
+ok 4 - 2. POS-2176 · 390: a walk's refused entry says "on the way" and stays through the read after it and a refresh, until its own close is pressed
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+ok 5 - 3. POS-2176 · moving on takes the note away and it does not come back: another mark selected, then a new act at the same door shows only its own answer
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":4,"drawn":[{"text":"✕on the wayqueued: the gatehouse takes you in when you arrive","close":true},{"text":"✕on the wayqueued: the gatehouse takes you in when you arrive","close":true},{"text":"✕on the wayqueued: the gatehouse takes you in when you arrive","close":true},{"text":"✕on the wayqueued: the gatehouse takes you in when you arrive","close":true}],"after":{"count":1,"shown":true,"inColumn":true,"text":"✕on the wayqueued: the gatehouse takes you in when you arrive","close":true}}
+not ok 6 - 4. POS-2176 · a queued entry keeps the lifetime it had: its note is not held, and once the arrival enters, no "on the way" stands
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-RECEIPT {"claim":5,"case":"another mark selected, then the gatehouse again","note":{"count":1,"shown":true,"inColumn":true,"text":"✕on the waythe gatehouse is barred to strangers after darknothing is queued: the mark refuses you as its law stands now. Its own words are above. Nothing has been entered","close":true},"newerOfferShown":0}
+not ok 7 - 5. POS-2176 · a walk's answer that lands after the reader moved on (another mark selected, then the gatehouse again) installs no note, then or after a refresh
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-RECEIPT {"claim":5,"case":"a newer act at the same door","note":{"count":1,"shown":true,"inColumn":true,"text":"✕on the waythe gatehouse is barred to strangers after darknothing is queued: the mark refuses you as its law stands now. Its own words are above. Nothing has been entered","close":true},"newerOfferShown":0}
+not ok 8 - 5. POS-2176 · a walk's answer that lands after the reader moved on (a newer act at the same door) installs no note, then or after a refresh
+POS2176-PRESS {"sel":".wv-homecol [data-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1200,66],"hits":true,"w":50.203125,"h":26.34375}
+POS2176-PRESS {"sel":".wv-homecol [data-walk-enter=\\"rig-keep/the-gatehouse\\"]","by":"mouse.click","at":[1114,877],"hits":true,"w":145.5,"h":26.65625}
+POS2176-PRESS {"sel":"[data-act-as=\\"rig-second\\"]","by":"mouse.click","at":[50,236],"hits":true,"w":76,"h":32.578125}
+POS2176-RECEIPT {"claim":5,"case":"another resident acted as","note":{"count":1,"shown":true,"inColumn":false,"text":"✕on the waythe gatehouse is barred to strangers after darknothing is queued: the mark refuses you as its law stands now. Its own words are above. Nothing has been entered","close":true},"newerOfferShown":0}
+not ok 9 - 5. POS-2176 · a walk's answer that lands after the reader moved on (another resident acted as) installs no note, then or after a refresh
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"mouse.click","at":[285,100],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":6,"size":"1440","plain":{"name":73,"nameShortened":true,"buttonBesideName":false,"insideScreen":true,"sideways":false,"card":{"w":416,"h":65},"plate":{"w":412,"h":26},"button":{"left":230,"top":89}},"refused":{"name":73,"nameShortened":true,"buttonBesideName":false,"insideScreen":true,"sideways":false,"card":{"w":416,"h":118},"plate":{"w":412,"h":26},"button":{"left":230,"top":87},"refusal":{"text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":true,"insideScreen":true,"wrapped":true,"buttonBesideName":false,"sideways":false,"card":{"left":225,"right":641},"note":{"left":228,"right":640}}}}
+not ok 10 - 6. POS-2176 · 1440: a long room title keeps the plate's one row (the name shortens, the exit stays beside it), and a refusal takes its own line under both
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"touchscreen.tap","at":[73,181],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":6,"size":"390","plain":{"name":73,"nameShortened":true,"buttonBesideName":false,"insideScreen":true,"sideways":false,"card":{"w":364,"h":65},"plate":{"w":360,"h":26},"button":{"left":18,"top":170}},"refused":{"name":73,"nameShortened":true,"buttonBesideName":false,"insideScreen":true,"sideways":false,"card":{"w":364,"h":118},"plate":{"w":360,"h":26},"button":{"left":18,"top":168},"refusal":{"text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":true,"insideScreen":true,"wrapped":true,"buttonBesideName":false,"sideways":false,"card":{"left":13,"right":377},"note":{"left":16,"right":376}}}}
+not ok 11 - 6. POS-2176 · 390: a long room title keeps the plate's one row (the name shortens, the exit stays beside it), and a refusal takes its own line under both
+
+== main's viewer 7f972607, claim 6 only (the plain long title keeps one row; with a refusal it overflows)
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"mouse.click","at":[579,71],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":6,"size":"1440","plain":{"name":73,"nameShortened":true,"buttonBesideName":true,"insideScreen":true,"sideways":false,"card":{"w":416,"h":35},"plate":{"w":291,"h":26},"button":{"left":525,"top":60}},"refused":{"name":73,"nameShortened":true,"buttonBesideName":false,"insideScreen":true,"sideways":false,"card":{"w":416,"h":64},"plate":{"w":15,"h":26},"button":{"left":249,"top":60},"refusal":{"text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":false,"insideScreen":true,"wrapped":true,"buttonBesideName":false,"sideways":false,"card":{"left":225,"right":641},"note":{"left":249,"right":773}}}}
+not ok 1 - 6. POS-2176 · 1440: a long room title keeps the plate's one row (the name shortens, the exit stays beside it), and a refusal takes its own line under both
+POS2176-PRESS {"sel":".wv-room-card .wv-int-exit-btn","by":"touchscreen.tap","at":[315,152],"hits":true,"w":109.328125,"h":21.71875}
+POS2176-RECEIPT {"claim":6,"size":"390","plain":{"name":73,"nameShortened":true,"buttonBesideName":true,"insideScreen":true,"sideways":false,"card":{"w":364,"h":35},"plate":{"w":239,"h":26},"button":{"left":261,"top":141}},"refused":{"name":73,"nameShortened":true,"buttonBesideName":false,"insideScreen":true,"sideways":false,"card":{"w":364,"h":64},"plate":{"w":15,"h":26},"button":{"left":37,"top":141},"refusal":{"text":"The door did not take it: Entering and leaving aren't working right now. Nothing was recorded.","notes":1,"insideCard":false,"insideScreen":false,"wrapped":true,"buttonBesideName":false,"sideways":false,"card":{"left":13,"right":377},"note":{"left":37,"right":561}}}}
+not ok 2 - 6. POS-2176 · 390: a long room title keeps the plate's one row (the name shortens, the exit stays beside it), and a refusal takes its own line under both
