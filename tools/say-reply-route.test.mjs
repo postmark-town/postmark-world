@@ -303,13 +303,40 @@ const shot = async (page, name) => { if (SHOTS) { mkdirSync(SHOTS, { recursive: 
 
 /** a real press where the element is on screen: the pointer on a desktop, a tap on a phone (never a dispatched event) */
 async function press(page, selector, { phone = false } = {}) {
-  const el = page.locator(selector).first();
-  await el.scrollIntoViewIfNeeded();
-  const box = await el.boundingBox();
-  assert.ok(box, `${selector} is on the page to press`);
+  const box = await standingStill(page, selector);
   const x = box.x + box.width / 2, y = box.y + box.height / 2;
   if (phone) await page.touchscreen.tap(x, y);
   else { await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.up(); }
+}
+// POS-2235: a press is real input at a point, so the control must stand still between measuring and pressing. The page draws the sheet anew as an
+// answer lands, and a control measured just before that was a node no longer on the page ("Element is not attached to the DOM", World #666: tests 10
+// and 12 failed about one run in eight). As the site's POS-2205 does (conversations-speak-beside.test.mjs § still): the control is brought into view
+// once and then only measured, until the SAME node has stood in one place for a quarter of a second. Drawn anew or moved, it is brought back and the
+// quarter second begins again. No fixed wait, and a control that never stands still is a red that names it.
+const STILL_MS = 250;
+async function standingStill(page, selector, { timeout = 15_000 } = {}) {
+  const bring = () => page.evaluate((sel) => {
+    const el = window.__pmStill = document.querySelector(sel);
+    if (!el) return null;
+    if (typeof el.scrollIntoViewIfNeeded === "function") el.scrollIntoViewIfNeeded(true); else el.scrollIntoView({ block: "center" });
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 ? { x: r.x, y: r.y, width: r.width, height: r.height } : null;
+  }, selector);
+  const look = () => page.evaluate((sel) => {
+    const el = document.querySelector(sel);
+    if (!el || el !== window.__pmStill) return null;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 ? { x: r.x, y: r.y, width: r.width, height: r.height } : null;
+  }, selector);
+  const at = (b) => b && [b.x, b.y, b.width, b.height].map(Math.round).join();
+  let was = await bring(), since = Date.now();
+  for (const t0 = Date.now(); Date.now() - t0 < timeout;) {
+    await new Promise((ok) => setTimeout(ok, 40));
+    const now = await look();
+    if (!now || at(now) !== at(was)) { was = await bring(); since = Date.now(); }
+    else if (Date.now() - since >= STILL_MS) return now;
+  }
+  assert.fail(`${selector} is on the page to press, standing still for ${STILL_MS} ms: ${was ? "it never stood still" : "it is not on the page"}`);
 }
 /** the badge's own disc, pressed: the conversation opens in the column, its reader drawing the room's circles */
 async function openConversation(page, { phone = false } = {}) {
