@@ -261,8 +261,12 @@ test("wiring: the closure is gone, and the one call site passes the looked-up ro
 // RE-PINNED FOR THE LINE UNDER "MORE" (POS-2108), knowingly: two rules, `.wv-act-state` and `.wv-act-state:empty`, +103 bytes (122504 -> 122607),
 // nothing else moved: the same route gives eb1cd9d4…/122504 on train/y1-w31 b6e4be731, and a line diff of the two masked texts is those two lines.
 // WHERE THEY MEET, in the 10 January train (week 54's focus ring joins the line under "more"): every change stands, 122492 + 12 + 585 + 103 = 123192 bytes. Nothing else in STYLE moved.
-const PINNED_MASKED_STYLE_SHA256 = "c7a216dd81ee4a8738a85bb9404a4f9fd8d67a5b5ca617d4d2af62e2a181b850";
-const PINNED_MASKED_STYLE_BYTES = 123192;
+// RE-PINNED FOR READABLE REFUSALS (POS-2176): the room plate's refusal fits its card, and the walk's note gets its close; fourteen added lines,
+// +1773 (123077 -> 124850); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
+// WHERE THESE MEET, in week 54 (main's readable refusals, +1773, join the train's Lately rail, +12): both changes stand, 123089 + 1773 = 124862 bytes. Nothing else in STYLE moved.
+// AND IN THE 10 JANUARY TRAIN (week 54's readable refusals join the line under "more"): every change stands, 123192 + 1773 = 124965 bytes. Nothing else in STYLE moved.
+const PINNED_MASKED_STYLE_SHA256 = "689f17280b5a591d2a43ce255f853962221beaf8a7ea38931fe0394a3950af33";
+const PINNED_MASKED_STYLE_BYTES = 124965;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

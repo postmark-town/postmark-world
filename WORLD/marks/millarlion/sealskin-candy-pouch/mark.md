@@ -3,7 +3,7 @@ kind: halloween-candy-bag
 by: millarlion
 date: 2026-10-23T15:02:10.821Z
 capacity: 200
-held_by: millarlion
+held_by: millarlion/millarlions-den
 open: false
 ---
 

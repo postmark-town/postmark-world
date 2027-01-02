@@ -764,8 +764,9 @@ export function statusAt({ x, y, groundH, eyeH, heightfield, light, fog, fogCeil
 // (Jetto's profile: elevationAt 46%, lineOfSight 11%). Residents who gather stand where the event's walk put them, often the
 // same point, and act again and again from it, so the same rays are traced over the same ground answer after answer.
 //
-// A ray is a pure function of its eight numbers and the ground. So a field `buildHeightfield` made (frozen with its points,
-// above) keeps the rays traced over it: keyed by the EXACT arguments (each number's own 64 bits, § the key, so -0 apart from 0),
+// A ray is a pure function of its eight numbers, whether it stops at its first block (§ THE EARLY STOP), and the ground. So a
+// field `buildHeightfield` made (frozen with its points, above) keeps the rays traced over it: keyed by the EXACT arguments
+// (each number's own 64 bits, § the key, so -0 apart from 0; a stopped ray and a whole one never share a key),
 // with no rounding, no window in time, and the sampling untouched. Every other law
 // fieldOfView applies (fog, the Mists, light, the frame, shelter, at-feet, ranking, the budget) runs as before on every answer;
 // only the ground under a ray is not walked twice. A field built anywhere else, or a ray with an argument that is not a number,
@@ -782,12 +783,13 @@ const SIGHT_REUSE = new WeakMap();
 export const SIGHT_RAY_CAPACITY = 131072;
 const RAY_SLOT = 6;                        // [kind, clearance, dist, occludeAt.x, occludeAt.y, occludeAt.ground]
 const RAY_NEAR = 0, RAY_CLEAR = 1, RAY_BLOCKED = 2;   // kind: closer than a step · clear · occluded (the only kind with occludeAt)
-// THE KEY IS THE EIGHT NUMBERS' OWN BITS: each double written into one Float64Array and read back as 32 UTF-16 code units, a
-// 32-character string no two different rays share (a double and its 64 bits are one-to-one; -0 has its own sign bit), the same
-// size for every ray however its numbers print, so the bound below is a bound in bytes too. Not a number: no key.
-const KEY_F64 = new Float64Array(8), KEY_U16 = new Uint16Array(KEY_F64.buffer);
+// THE KEY IS THE NINE NUMBERS' OWN BITS (the eight arguments, then 1 for a ray that stops at its first block and 0 for one
+// walked whole): each double written into one Float64Array and read back as 36 UTF-16 code units, a 36-character string no
+// two different rays share (a double and its 64 bits are one-to-one; -0 has its own sign bit), the same size for every ray
+// however its numbers print, so the bound below is a bound in bytes too. Not a number: no key.
+const KEY_F64 = new Float64Array(9), KEY_U16 = new Uint16Array(KEY_F64.buffer);
 function rayKey(parts) {
-  for (let i = 0; i < 8; i += 1) {
+  for (let i = 0; i < 9; i += 1) {
     if (typeof parts[i] !== "number") return null;
     KEY_F64[i] = parts[i];
   }
@@ -810,17 +812,40 @@ function rayBack(slots, at) {
 // this is only the guard that keeps the slot's three kinds the whole story
 const rayFits = (r) => !("occludeAt" in r) || (r.visible ? r.occludeAt === null : r.occludeAt !== null);
 
+// A TEST SEAM, not a dial (POS-1530): the early stop changes no answer, and the test that holds it to that
+// (sight-lines-identical.test.mjs) has to look both ways. `firstBlock: false` makes fieldOfView ask for the whole walk for
+// every mark, as it did before the stop. Returns what was set before, to hand back when done. Nothing in the engine, the
+// verbs or the viewer calls it, and it reads no environment: the engine is browser-pure. The reuse above is not switched by
+// it: both ways keep their rays, each under its own key.
+const SIGHT_SEAM = { firstBlock: true };
+export function __sightSeam({ firstBlock = SIGHT_SEAM.firstBlock } = {}) {
+  const was = { ...SIGHT_SEAM };
+  SIGHT_SEAM.firstBlock = firstBlock === true;
+  return was;
+}
+
 /** What the reuse has done on a field, or null for a field that is not reused (built elsewhere). For tests and measurement. */
 export function sightReuseOf(heightfield) {
   const r = SIGHT_REUSE.get(heightfield);
   return r ? { capacity: SIGHT_RAY_CAPACITY, size: r.index.size, hits: r.hits, misses: r.misses, samples: r.samples, evicted: r.evicted } : null;
 }
 
-export function lineOfSight({ from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m }) {
+// ── THE EARLY STOP: `firstBlock` (POS-1530, from the Scale campaign's POS-1523) ──
+//
+// `clearance` and `occludeAt` are the CLOSEST CALL: the sample where the ground comes nearest the line (or rises furthest
+// above it), found by walking the whole ray. A caller that needs only `visible` may ask the walk to stop at the first sample
+// that blocks the line. `visible` is then what the whole walk gives, and the reason it cannot differ is in the loop: the stop
+// fires only on a sample whose clearance is under `clearanceM`, and one such sample puts the whole walk's lowest clearance
+// under it too; when no sample is, the stop never fires and the two are the same walk. So a line that is seen is the same
+// answer in every field. A line that is blocked differs in the two fields the caller did not need: its `clearance` and
+// `occludeAt` are the FIRST block's, not the closest call's. A caller that reports either must not ask (fieldOfView: the
+// explain read, and a signal, whose row is carried with its `occludeAt` when its footing is hidden).
+export function lineOfSight({ from, to, heightfield, eyeH = DIALS.eye_height_m, targetTopM = 0, step = DIALS.los_step_m, clearanceM = DIALS.los_clearance_m, firstBlock = false }) {
+  const stop = firstBlock === true;
   const reuse = SIGHT_REUSE.get(heightfield);
   const key = reuse && reuse.elevationAt === heightfield.elevationAt
-    ? rayKey([from?.x, from?.y, to?.x, to?.y, eyeH, targetTopM, step, clearanceM]) : null;
-  if (key === null) return traceSight(from, to, heightfield, eyeH, targetTopM, step, clearanceM);
+    ? rayKey([from?.x, from?.y, to?.x, to?.y, eyeH, targetTopM, step, clearanceM, stop ? 1 : 0]) : null;
+  if (key === null) return traceSight(from, to, heightfield, eyeH, targetTopM, step, clearanceM, null, stop);
   const at = reuse.index.get(key);
   if (at !== undefined) {
     reuse.hits += 1;
@@ -829,7 +854,7 @@ export function lineOfSight({ from, to, heightfield, eyeH = DIALS.eye_height_m, 
     return rayBack(reuse.slots, at);
   }
   reuse.misses += 1;
-  const traced = traceSight(from, to, heightfield, eyeH, targetTopM, step, clearanceM, reuse);
+  const traced = traceSight(from, to, heightfield, eyeH, targetTopM, step, clearanceM, reuse, stop);
   if (!rayFits(traced)) return traced;
   let slot;
   if (reuse.index.size >= SIGHT_RAY_CAPACITY) {
@@ -851,8 +876,9 @@ export function lineOfSight({ from, to, heightfield, eyeH = DIALS.eye_height_m, 
   return traced;
 }
 
-// The ray itself, as it has always been traced. `count` (a field's reuse record) tallies the ground samples it takes.
-function traceSight(from, to, heightfield, eyeH, targetTopM, step, clearanceM, count = null) {
+// The ray itself, as it has always been traced, or stopped at its first block (`stop`, § THE EARLY STOP). `count` (a field's
+// reuse record) tallies the ground samples it takes.
+function traceSight(from, to, heightfield, eyeH, targetTopM, step, clearanceM, count = null, stop = false) {
   const gx0 = heightfield.elevationAt(from.x, from.y);
   const gx1 = heightfield.elevationAt(to.x, to.y);
   const eye = gx0 + eyeH;
@@ -862,15 +888,18 @@ function traceSight(from, to, heightfield, eyeH, targetTopM, step, clearanceM, c
   if (dist < step) { if (count) count.samples += 2; return { visible: true, clearance: Infinity, dist }; }
   let minClear = Infinity, occludeAt = null;
   const n = Math.ceil(dist / step);
-  if (count) count.samples += n + 1;   // its two ends, and the n − 1 samples between
-  for (let i = 1; i < n; i++) {
+  let i = 1;
+  for (; i < n; i++) {
     const t = i / n;
     const sx = from.x + dx * t, sy = from.y + dy * t;
     const sightLine = eye + (tgt - eye) * t;     // straight line eye→target top
     const ground = heightfield.elevationAt(sx, sy);
     const clear = sightLine - ground;            // +ve: ground is below the line
     if (clear < minClear) { minClear = clear; occludeAt = { x: Math.round(sx), y: Math.round(sy), ground: +ground.toFixed(1) }; }
+    // the first block: every sample before it cleared the line, so it is the lowest so far and `occludeAt` is this sample
+    if (stop && clear < clearanceM) { i += 1; break; }
   }
+  if (count) count.samples += i + 1;   // its two ends, and the i − 1 samples between it walked (n − 1 when it walked the whole ray)
   const visible = minClear >= clearanceM;
   return { visible, clearance: +minClear.toFixed(1), occludeAt: visible ? null : occludeAt, dist };
 }
@@ -1011,7 +1040,15 @@ export function fieldOfView(observer, world, { crossing = 0, budget = DIALS.cont
 
     // terrain occlusion (the FOV over the heightfield) — every lean honored from
     // `dials` so a dev-pane override changes the sightline too, not just the ranking
-    const los = lineOfSight({ from: observer, to: seenAt, heightfield, eyeH: dials.eye_height_m, targetTopM: markTop(mk, dials), step: dials.los_step_m, clearanceM: dials.los_clearance_m });
+    //
+    // THE WALK STOPS AT THE FIRST BLOCK WHERE THE CLOSEST CALL IS NEVER TOLD (POS-1530, § THE EARLY STOP). `occludeAt`
+    // leaves this function in two places only: the explain read's `why` rows, and the row of a signal, which is carried
+    // even where its footing is hidden. For every other mark a blocked line makes a row that is not `visible`, and such a
+    // row is counted below and never returned. So the stop is asked exactly when the explain read is off and the mark is
+    // not a signal. The line is still walked for a mark the fog already hides: the counts tell "behind the ground" apart
+    // from "lost to fog" by it.
+    const los = lineOfSight({ from: observer, to: seenAt, heightfield, eyeH: dials.eye_height_m, targetTopM: markTop(mk, dials), step: dials.los_step_m, clearanceM: dials.los_clearance_m,
+      firstBlock: SIGHT_SEAM.firstBlock && !why && !isSignal });
 
     const score = lodScore({ extentM, distM, weight: mk.weight, dials, dimming: rankDimming });
     bareScore.set(mk.id, lodScore({ extentM, distM, weight: 0, dials, dimming: rankDimming }));

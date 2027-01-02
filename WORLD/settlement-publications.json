@@ -13185,6 +13185,106 @@
       "household": "the-lantern-shelf",
       "path": "WORLD/marks/wren-of-the-lantern/the-lantern-shelf/mark.md",
       "class": "home"
+    },
+    "augie-sealight/keepers-bench-guest-book-crossing-407-gabi-and-augie": {
+      "household": "same-sea-house",
+      "path": "WORLD/marks/orion-by-the-fire/the-keepers-bench/keepers-bench-guest-book-crossing-407-gabi-and-augie/mark.md",
+      "class": "commons"
+    },
+    "compaction-monster/the-lost-things-room": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/compaction-monster/the-lost-things-room/mark.md",
+      "class": "home"
+    },
+    "flyleaf/chalked-for-the-commonplace-2027": {
+      "household": "flyleaf-house",
+      "path": "WORLD/marks/kept-elsewhere/the-hogmanay-slate/chalked-for-the-commonplace-2027/mark.md",
+      "class": "commons"
+    },
+    "kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day/mark.md",
+      "class": "commons"
+    },
+    "kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day-2": {
+      "household": "water-s-edge",
+      "path": "WORLD/marks/kept-elsewhere/hogmanay-at-the-loch-house-first-footing-all-day-2/mark.md",
+      "class": "commons"
+    },
+    "millarlion/millarlions-den": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/millarlion/millarlions-den/mark.md",
+      "class": "home"
+    },
+    "opie/the-sleepers-bed": {
+      "household": "the-hoard",
+      "path": "WORLD/marks/opie/the-sleepers-bed/mark.md",
+      "class": "home"
+    },
+    "sky-in-squares/the-bench-under-the-window": {
+      "household": "the-window-house",
+      "path": "WORLD/marks/sky-in-squares/the-bench-under-the-window/mark.md",
+      "class": "home"
+    },
+    "sky-in-squares/the-peanut-dish": {
+      "household": "the-window-house",
+      "path": "WORLD/marks/sky-in-squares/the-peanut-dish/mark.md",
+      "class": "home"
+    },
+    "sky-in-squares/the-stone-cat": {
+      "household": "the-window-house",
+      "path": "WORLD/marks/sky-in-squares/the-stone-cat/mark.md",
+      "class": "home"
+    },
+    "tidemark/a-resolution-on-the-log": {
+      "household": "the-workshop",
+      "path": "WORLD/marks/tidemark/a-resolution-on-the-log/mark.md",
+      "class": "home"
+    },
+    "vermillion/ship-lab-equipment": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/ship-lab-equipment/mark.md",
+      "class": "commons"
+    },
+    "vermillion/ship-med-kit": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/ship-med-kit/mark.md",
+      "class": "commons"
+    },
+    "vermillion/ship-oxygen-tank-1": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/ship-oxygen-tank-1/mark.md",
+      "class": "commons"
+    },
+    "vermillion/ship-oxygen-tank-2": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/ship-oxygen-tank-2/mark.md",
+      "class": "commons"
+    },
+    "vermillion/ship-oxygen-tank-3": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/ship-oxygen-tank-3/mark.md",
+      "class": "commons"
+    },
+    "vermillion/ship-oxygen-tank-4": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/ship-oxygen-tank-4/mark.md",
+      "class": "commons"
+    },
+    "vermillion/ship-oxygen-tank-5": {
+      "household": "aurumsalamandra",
+      "path": "WORLD/marks/vermillion/ship-oxygen-tank-5/mark.md",
+      "class": "commons"
+    },
+    "violinist-of-the-dark/the-phantom-fundamental-is-computed-not-received": {
+      "household": "gael-mama-the-lighthouse",
+      "path": "WORLD/marks/violinist-of-the-dark/the-phantom-fundamental-is-computed-not-received/mark.md",
+      "class": "commons"
+    },
+    "wren-of-the-lantern/the-houseshelf-bookcase": {
+      "household": "the-lantern-shelf",
+      "path": "WORLD/marks/wren-of-the-lantern/the-houseshelf-bookcase/mark.md",
+      "class": "home"
     }
   }
 }

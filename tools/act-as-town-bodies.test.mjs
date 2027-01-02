@@ -20,6 +20,9 @@
 //      in their own colour at the default zoom; so is a signed-in Spectator's
 //   3. panned away, the housemate is still drawn (never culled) and an edge
 //      chevron points toward them; the town's other bodies ARE culled there
+//   4. a resident chosen from Spectator while the office has not answered yet
+//      (POS-2099): your houses are drawn from the record already in hand, and
+//      the whole town's homes are not worked out again for each of them
 //
 // ── THE CAN-FAIL FLIPS ─────────────────────────────────────────────────────
 //
@@ -27,6 +30,7 @@
 //   `const ringOf = () => null;` and the far tier's face for the actor only        → claim 2 reds
 //   drop `isOwnHandle(w.handle) ||` from drawWalkers' cull                         → claim 3 reds
 //   `return [];` at the top of housemateEdges                                       → claim 3's chevron reds
+//   homesOf on the resident path asks `townWorld ?? allMarks()`                     → claim 4 reds
 //
 // Run receipts in the lane report (docs/2026-10-09/rail/plumb-act-as-walkers/).
 
@@ -346,5 +350,69 @@ test("3. panned away, the housemate stays drawn and an edge chevron points at th
   assert.match(edge.text, /Rig Mate/, "naming them");
   assert.equal(edge.color, "rgb(63, 167, 214)", "in their own colour");
   assert.ok(!r.edge.some((e) => e.handle === TOWNIE || e.handle === NEAR), "and nobody else gets one");
+  assert.deepEqual(errors, [], "no page errors");
+});
+
+// A PAGE THAT STOOD STILL FOR MINUTES (POS-2099). Until the office answers, the
+// page holds the Spectator's whole fold, and each house card asked who lives
+// there with a list made that moment: the town's homes were worked out again for
+// every card of every draw. Counted here, never timed. The town's answer is kept
+// in a WeakMap (tools/where-is.mjs § homesByParcel), so a keeping is a working-out.
+const countHomes = () => {
+  const set = WeakMap.prototype.set;
+  window.__homesWorkedOut = 0;
+  WeakMap.prototype.set = function (key, value) {
+    const first = value instanceof Map ? value.values().next().value : null;
+    if (Array.isArray(first) && first[0] && "via" in first[0] && "declaration" in first[0]) window.__homesWorkedOut += 1;
+    return set.call(this, key, value);
+  };
+};
+
+test("4. a resident chosen before the office answers: the town's homes are not worked out again per house", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  const own = PLACED.filter((m) => m.at.x > -1500 && m.at.x < 4000 && m.at.y > -2800 && m.at.y < 7000).slice(0, 3);
+  assert.equal(own.length, 3, "three houses in the record for this household");
+  const page = await machinePage(browser, { viewport: { width: 1500, height: 950 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message.slice(0, 200)));
+  await page.addInitScript(countHomes);
+  await page.addInitScript((base) => { try {
+    localStorage.setItem("pm.office.base", base);
+    localStorage.setItem("pm_key", "rig-key-not-a-secret");
+    localStorage.setItem("pm.world.act_as", "__spectator__");
+  } catch {} }, "http://127.0.0.1:" + office.port);
+  await page.route(/\/world\/my-marks/, (route) => route.fulfill({
+    status: 200, contentType: "application/json", headers: { "Access-Control-Allow-Origin": "*" },
+    body: JSON.stringify({ drafts: [], docket: [], published: own, backed: [],
+      counts: { drafts: 0, docket: 0, published: own.length, backed: 0 }, complete: true }) }));
+  let asked = 0;   // the resident's read, asked and never answered
+  await page.route(/\/world\/apex/, () => { asked += 1; });
+  await page.goto("http://localhost:" + rig.port + "/", { waitUntil: "domcontentloaded", timeout: 90_000 });
+  const cards = () => page.evaluate((ids) => ids.filter((id) =>
+    [...document.querySelectorAll("#wv-overlay .ov-home[data-id]")].some((c) => c.dataset.id === id)).length, own.map((m) => m.id));
+  await page.waitForFunction((ids) => ids.every((id) =>
+    [...document.querySelectorAll("#wv-overlay .ov-home[data-id]")].some((c) => c.dataset.id === id)), own.map((m) => m.id), { timeout: 90_000 });
+  // The Spectator works the homes out twice while the page starts: for the map's first draw, and for the record the boot then lays in its place, drawn
+  // together with the Telling's pane. So the click waits for that pane, and the count is read in the same instant as the click: what the Spectator
+  // did is never taken for the resident's.
+  await page.waitForSelector(".wv-telling-pane", { state: "attached", timeout: 90_000 });
+  const before = await page.evaluate((h) => {
+    const sofar = window.__homesWorkedOut;
+    document.querySelector("#wv-overlay").firstElementChild.setAttribute("data-before-the-click", "");
+    document.querySelector(`[data-act-as="${h}"]`).click();
+    return sofar;
+  }, ACTOR);
+  assert.ok(before >= 1, "the count sees the Spectator's own working-out: " + before);
+  // the map has been drawn again, as the resident (a zoom makes it draw if the click did not)
+  await page.mouse.move(700, 450);
+  await page.mouse.wheel(0, -240);
+  await page.waitForFunction((h) => document.querySelector("[data-act-as].on")?.dataset.actAs === h
+    && !document.querySelector("#wv-overlay [data-before-the-click]"), ACTOR, { timeout: 90_000 });
+  const again = await page.evaluate(() => window.__homesWorkedOut) - before;
+  const drawn = await cards();
+  await page.close();
+  assert.ok(asked >= 1, "the resident's read was asked, and is still unanswered");
+  assert.ok(drawn >= 1, "the household's houses are drawn as cards meanwhile: " + drawn);
+  assert.equal(again, 0, "the record in hand already knows the town's homes");
   assert.deepEqual(errors, [], "no page errors");
 });

@@ -49,7 +49,7 @@ const CANDLE_EXCLUSION = `CANDLE EXCLUSION (${CANDLE_ENV}=1): the throttled page
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SELF = "tools/page-throttle-sweep.advisory.mjs";
 const RATE = 4;
-// the 42 page tests: the 22 at WLD-71, tools/conversation-pages.test.mjs (POS-779: the mounted conversation badges),
+// the 45 page tests: the 22 at WLD-71, tools/conversation-pages.test.mjs (POS-779: the mounted conversation badges),
 // WLD-74's resident card (tools/candle-boundary.test.mjs counts them too), POS-945's "In town by mail" page test, WLD-205's art-window page test,
 // CORE-119's walk-card hover (tools/viewer-walk-hover.test.mjs), CORE-127's display selection (tools/viewer-display-filter.test.mjs), WLD-220's first-visit tour (tools/tour-first-visit.test.mjs),
 // WLD-62's exit that drops the interior (tools/exit-drops-interior.test.mjs), #5056's Telling cards (tools/telling-card-names-on-the-page.test.mjs)
@@ -62,7 +62,10 @@ const RATE = 4;
 // the column that gives the keyboard back (tools/panel-gives-focus-back.test.mjs)
 // the regions' buttons by keyboard (tools/region-doors-by-keyboard.test.mjs)
 // POS-1812's own crossing drawn from its answer (tools/own-crossing-answer.test.mjs)
-// and "more" on the Lately list, which skips nothing (tools/lately-more-skips-nothing.test.mjs)
+// "more" on the Lately list, which skips nothing (tools/lately-more-skips-nothing.test.mjs)
+// POS-2173's hidden tab that asks nothing (tools/hidden-walkers-poll.test.mjs)
+// POS-2179's room list on the first entry (tools/room-inventory-first-entry.test.mjs)
+// and POS-2176's refusals that fit and stay (tools/viewer-refusal-messages.test.mjs)
 const SWEPT = [
   "tools/act-as-town-bodies.test.mjs", "tools/art-window.test.mjs", "tools/backdrop-without-text.test.mjs", "tools/conversation-pages.test.mjs", "tools/dungeon-page.test.mjs",
   "tools/exit-drops-interior.test.mjs", "tools/first-paint-boot-shape.test.mjs", "tools/in-town-by-mail.test.mjs",
@@ -83,6 +86,8 @@ const SWEPT = [
   "tools/own-crossing-answer.test.mjs",
   "tools/lately-more-skips-nothing.test.mjs",
   "tools/hidden-walkers-poll.test.mjs",
+  "tools/room-inventory-first-entry.test.mjs",
+  "tools/viewer-refusal-messages.test.mjs",
 ];
 // the one deliberate exception, by name: lite-mode's slow machine is the slow clock, SET (WLD-170), with no CPU throttle
 const OWN_RATE = { "tools/lite-mode.test.mjs": { clock: "slow", throttle: 0 } };
