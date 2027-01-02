@@ -444,6 +444,10 @@ export const SAY_REPLY_CSS = `
 /* POS-1612: a native select is as wide as its longest option, so a long resident name ran it out of the sheet; it keeps to its row, and the whole name
    is read in the words beside it ("Speaking beside …", which wrap) */
 .wv-say-sheet .wv-say-roomnote { color:var(--err, currentColor); }
+/* POS-2152: the resident's voice button carries their name ("as …"); an unbroken long name made it wider than the rail, which then scrolled sideways
+   and hid part of the choice. It wraps inside the sheet like the voice line under it; its corners still read as a pill on one line and keep a
+   wrapped name clear of the curve. */
+.wv-say-sheet .wv-say-who-opt { max-width:100%; min-width:0; box-sizing:border-box; overflow-wrap:anywhere; text-align:left; border-radius:14px; }
 `;
 
 // ── the DOM builder ─────────────────────────────────────────────────────────

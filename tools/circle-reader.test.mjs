@@ -1870,7 +1870,8 @@ test("WLD-249 · the shell's path: the viewer module exports the setter, the one
   const cv = SRC.slice(SRC.indexOf("function convoColumnView"), SRC.indexOf("// What a plain click or hover on the map means for a thread"));
   // until 2026-12-10 identityForSpeaker closed the option object; WLD-219 adds pronounsForSpeaker after it
   assert.match(cv, /faceForSpeaker: \(h\) => \{[^\n]*\n\s*identityForSpeaker,/, "the conversation's reader option carries it, beside the page's own face");
-  assert.match(SRC, /const offViewerIdentity = onViewerIdentity\(appEl, \(\) => \{ if \(!stopped\) homeColumn\.refreshIdentities\(\); \}\);/, "a setter call relabels the open column, and only that");
+  // POS-2152: the SAY sheet's voice line names a resident too, so the same relabel redraws it (drawSayLine reads nothing)
+  assert.match(SRC, /const offViewerIdentity = onViewerIdentity\(appEl, \(\) => \{\n\s*if \(stopped\) return;\n\s*homeColumn\.refreshIdentities\(\);\n\s*const sheet = root\.querySelector\("\.wv-say-sheet"\);[^\n]*\n\s*if \(sheet\) drawSayLine\(sheet\);\n\s*\}\);/, "a setter call relabels the open column and the SAY sheet's voice line, and only those");
   const stop = SRC.slice(SRC.indexOf("    stop: () => {"), SRC.indexOf("try { window.__pmViewer = handle; }"));
   assert.match(stop, /offViewerIdentity\(\);/, "a stopped viewer unsubscribes");
   assert.throws(() => viewer.setViewerIdentityForSpeaker(null, () => null), /host element/, "no element, no entry");
@@ -2497,6 +2498,55 @@ test("WLD-219 §3, §7 and §8 · the box's words: 'Speaking beside Kogane, in t
   assert.equal(shoulderInRoom({ read: atOrigin, roomVoices: shown, thread: { voices: shown, voice_count: 80 }, earshotM: 60 }), false, "control: every voice served and all far: false");
   // CONTROL: no thread passed at all keeps the old answer (distance alone)
   assert.equal(shoulderInRoom({ read: atOrigin, roomVoices: shown, earshotM: 60 }), false, "control: no thread given, distance decides");
+});
+
+// POS-2152 (a tester's first visit, blueprints discussion 315): with Act As set to a resident, she took Say to speak as that resident. The Act As row picks
+// the resident; Say's voice is the sheet's own choice, "yourself" by default. The sheet's line now names the voice: "Speaking as yourself, beside …" or
+// "Speaking as …". The rule is the pure voiceWords; the wiring is pinned in the source (the page run in say-reply-route.test.mjs is the behavioural reader).
+// CAN FAIL: a line that names a resident without saying who speaks; a resident voice with no line; a returned or refused read that writes a different
+// voice, or none; a line whose resident isn't the one the envelope sends; the old comment's claim that the Act As row names the speaker.
+test("POS-2152 · the sheet says who will speak before sending: 'Speaking as yourself, beside …' for the human's voice, 'Speaking as …' for the resident's own; the line and the envelope name one voice", async () => {
+  const { voiceWords, shoulderWords, SAY_VOICE } = await import("../spectator/viewer.mjs");
+  assert.equal(voiceWords({ name: "Kogane", place: "the Swallets" }), "Speaking as yourself, beside Kogane, in the Swallets", "yourself is the default voice");
+  assert.equal(voiceWords({ voice: SAY_VOICE.HUMAN, name: "Kogane" }), "Speaking as yourself, beside Kogane", "the place not yet known: no place made up, the voice still said");
+  assert.equal(voiceWords({ voice: SAY_VOICE.RESIDENT, name: "Kogane", place: "the Swallets" }), "Speaking as Kogane", "the resident's own voice");
+  assert.equal(voiceWords({ name: "" }), "");
+  // the shoulder and its place are worded exactly as the ruled shoulder words (which stay as they are for the Site's Conversations box)
+  for (const place of ["the Swallets", "The Snug, the Swallets", "near the Long Run Harbor", "aboard the Mail Boat", "open ground", null]) {
+    for (const atOrigin of [false, true]) {
+      assert.equal(voiceWords({ name: "Kogane", place, atOrigin }), shoulderWords({ name: "Kogane", place, atOrigin }).replace(/^Speaking beside /, "Speaking as yourself, beside "), `${place} ${atOrigin}`);
+    }
+  }
+  assert.equal(shoulderWords({ name: "Kogane", place: "the Swallets" }), "Speaking beside Kogane, in the Swallets", "the shared shoulder words are unchanged");
+  // the words around the resident, so the page can put the resident there in its own form: before + resident + after is voiceWords, every case
+  const { voiceParts } = await import("../spectator/viewer.mjs");
+  assert.deepEqual(voiceParts({ place: "the Swallets" }), { before: "Speaking as yourself, beside ", after: ", in the Swallets" });
+  assert.deepEqual(voiceParts({ voice: SAY_VOICE.RESIDENT, place: "the Swallets" }), { before: "Speaking as ", after: "" }, "the resident's own voice names no shoulder place");
+  for (const voice of [SAY_VOICE.HUMAN, SAY_VOICE.RESIDENT]) for (const place of ["the Swallets", "near the Long Run Harbor", "open ground", null]) for (const atOrigin of [false, true]) {
+    const p = voiceParts({ voice, place, atOrigin });
+    assert.equal(p.before + "Kogane" + p.after, voiceWords({ voice, name: "Kogane", place, atOrigin }), `${voice} ${place} ${atOrigin}`);
+  }
+  // WIRING (SOURCE PINS): the line's resident is the one sayEnvelope sends (the shoulder for yourself, the Act-As resident for their own voice), in either voice
+  const SRC = (await import("node:fs")).readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
+  const line = SRC.slice(SRC.indexOf("function drawSayLine"), SRC.indexOf("function renderSayVoice"));
+  assert.match(line, /const human = sayVoice === SAY_VOICE\.HUMAN, handle = human \? sayBeside : state\.handle;/, "the line's resident is the voice's resident");
+  // CORE-178 through WLD-249: the resident in the page's one form, the host's whole identity (picture, name, page) when it set one, else the World page's face and name
+  assert.match(line, /const identity = speakerIdentity\(identityForSpeaker, handle\);\n\s*if \(identity\) \{\n\s*words\.append\(before, identity, tail\);/, "a host identity stands in the words, made safe by the one shared check");
+  assert.match(line, /words\.textContent = before \+ residentName\(handle\) \+ tail;\n\s*shoulder\.prepend\(face, words\);/, "else one face and the name, as every World label without a host");
+  assert.match(line, /const tail = read\?\.defect \? ` — \$\{read\.defect\}` : after;/, "a refused read claims no place and keeps the voice");
+  assert.equal(/fetch\(|askShoulder|officeUrl/.test(line), false, "drawing the line reads nothing");
+  const render = SRC.slice(SRC.indexOf("function renderSayVoice"), SRC.indexOf("async function askShoulder"));
+  assert.match(render, /sayRead = null;[^\n]*\n[^\n]*\n\s*drawSayLine\(sheet\);/, "a fresh draw carries no place from another shoulder");
+  assert.equal(/shoulder\.hidden = !human;/.test(render), false, "the resident's own voice has its line too");
+  const send = SRC.slice(SRC.indexOf("async function sendSay"), SRC.indexOf("// ───────── records this page could not read"));
+  assert.match(send, /sayEnvelope\(\{ voice: sayVoice, text, replyTo: sayReplyTo \? sayReplyTo\.id : null, beside: sayBeside, actAs: state\.handle \}\)/, "and the envelope is built from the same voice, shoulder and Act-As resident, unchanged");
+  // a returned read is kept for its own shoulder and drawn, and only while the sheet is still on that voice and shoulder
+  const ask = SRC.slice(SRC.indexOf("async function askShoulder"), SRC.indexOf("function openSayBox()"));
+  assert.match(ask, /if \(mine !== shoulderAsk \|\| !sheet\.isConnected \|\| sayVoice !== SAY_VOICE\.HUMAN \|\| sayBeside !== beside\) return;/, "a late read never writes over a voice or shoulder chosen since");
+  assert.match(ask, /sayRead = refused\n\s*\? \{ beside, here: null, at: null, defect: read\?\.defect && plainWords\(read\.defect\) \? String\(read\.defect\) : "the office could not say where" \}[^\n]*\n\s*: \{ beside, here: read\.you\?\.here \?\? null, at: read\.you\?\.at \?\? null, defect: null \};\n\s*drawSayLine\(sheet\);/, "both arms keep the answer for that shoulder, a refusal only in words a person can use (POS-2115), then draw");
+  // a host identity set or changed later relabels the open sheet's line too, reading nothing (WLD-249's relabel)
+  assert.match(SRC, /onViewerIdentity\(appEl, \(\) => \{\n\s*if \(stopped\) return;\n\s*homeColumn\.refreshIdentities\(\);\n\s*const sheet = root\.querySelector\("\.wv-say-sheet"\);[^\n]*\n\s*if \(sheet\) drawSayLine\(sheet\);/, "the relabel reaches the SAY sheet");
+  assert.equal(/is named in the Act As row/.test(SRC), false, "the viewer no longer says the Act As row names the speaker");
 });
 
 // LAW (Jetto's ruling on World #486's review, 2026-12-10): "Opening a box mustn't announce a person in a room." "take the place from the apex's bare read,
