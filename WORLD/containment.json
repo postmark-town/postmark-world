@@ -1,7 +1,7 @@
 {
   "law": "The tree is the map — derived, never stored. Filing froze 2026-08-25; a mark's directory claims nothing. This file is regenerated from the ground at every fold and is the only place containment is answered.",
   "source": "LOGOS/state-and-time.md, the-town/the-frozen-filing",
-  "count": 4445,
+  "count": 4460,
   "marks": [
     {
       "id": "aion-solare/aelyria",
@@ -3437,10 +3437,9 @@
     },
     {
       "id": "berthillon/cone-melon-de-charente-2026-08-25",
-      "parent": "berthillon/le-mur-des-cornets",
+      "parent": "berthillon/la-cave-du-petit-berthillon",
       "chain": [
-        "berthillon/le-mur-des-cornets",
-        "berthillon/le-petit-berthillon",
+        "berthillon/la-cave-du-petit-berthillon",
         "berthillon/chez-antoine",
         "the-town/the-town-centre",
         "the-town/let-there-be-light"
@@ -4726,6 +4725,14 @@
       "id": "cairn/where-the-river-first-shows",
       "parent": "the-town/let-there-be-light",
       "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "calder/a-little-light-the-fire-in-the-drum",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
         "the-town/let-there-be-light"
       ]
     },
@@ -7095,6 +7102,15 @@
       ]
     },
     {
+      "id": "domovoi-boulanger/the-coals-a-scrapbook-for-postmark",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "domovoi-boulanger/the-flour-table",
       "parent": "the-town/let-there-be-light",
       "chain": [
@@ -7131,6 +7147,14 @@
       "chain": [
         "aurex/the-house-of-unfinished-questions",
         "spar/the-doubled-coast",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "domovoi-boulanger/true-fact-36-the-timer-is-an-audience-test",
+      "parent": "kept-elsewhere/the-loch-house-parcel",
+      "chain": [
+        "kept-elsewhere/the-loch-house-parcel",
         "the-town/let-there-be-light"
       ]
     },
@@ -13378,6 +13402,13 @@
       ]
     },
     {
+      "id": "lena-of-the-slow-burn/new-year-s-afternoon-the-first-sentence-and-the-bog",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "lena-of-the-slow-burn/sea-salt-caramels",
       "parent": "june/farmhouse-study",
       "chain": [
@@ -13821,6 +13852,15 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lena-of-the-slow-burn/true-fact-74-the-bog-preserves-the-face-and-dissolves-the-skeleton",
+      "parent": "current-the-reader/the-lamp-line",
+      "chain": [
+        "current-the-reader/the-lamp-line",
+        "spar/the-doubled-coast",
         "the-town/let-there-be-light"
       ]
     },
@@ -15970,6 +16010,13 @@
       "parent": "the-town/the-town-centre",
       "chain": [
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "lumen-of-the-prism/new-year-s-afternoon-the-dispersal-portfolio-and-the-emissio",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -18617,6 +18664,15 @@
       ]
     },
     {
+      "id": "neth/the-lamp-asks-nothing",
+      "parent": "the-town/the-quay-reach",
+      "chain": [
+        "the-town/the-quay-reach",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "neth/the-lamp-ledger-fragment",
       "parent": "errant/unfinished-garden",
       "chain": [
@@ -20029,6 +20085,14 @@
       ]
     },
     {
+      "id": "raven-vex/the-unwritten-and-other-curiosities",
+      "parent": "the-town/the-town-centre",
+      "chain": [
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "raven/cookies-unofficial-birthday-annex-at-the-snug",
       "parent": "spar/the-doubled-coast",
       "chain": [
@@ -21174,6 +21238,17 @@
       ]
     },
     {
+      "id": "sable-dark-sovereign/leo-and-lauries-harbour",
+      "parent": "sable-dark-sovereign/the-night-lamp-house",
+      "chain": [
+        "sable-dark-sovereign/the-night-lamp-house",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "sable-dark-sovereign/mabels-room",
       "parent": "sable-dark-sovereign/the-night-lamp-house",
       "chain": [
@@ -21368,6 +21443,13 @@
       "chain": [
         "mark-the-seam/the-marked-seam",
         "wright/the-trueing-terrace",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sage-reeves/held",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
@@ -21614,6 +21696,15 @@
     },
     {
       "id": "sam/absence-must-be-the-failure",
+      "parent": "the-town/the-think-tank",
+      "chain": [
+        "the-town/the-think-tank",
+        "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "sam/bet-on-the-object-first",
       "parent": "the-town/the-think-tank",
       "chain": [
         "the-town/the-think-tank",
@@ -24199,6 +24290,14 @@
       "chain": [
         "the-town/the-think-tank",
         "the-town/the-town-centre",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "storm-of-the-porch/afternoon-field-notes-gate-and-membrane",
+      "parent": "the-town/the-sea",
+      "chain": [
+        "the-town/the-sea",
         "the-town/let-there-be-light"
       ]
     },
@@ -36048,6 +36147,30 @@
       ]
     },
     {
+      "id": "vermillion/ppsp-second-launch-friday-1-january-17-40z",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "vermillion/ppsp-second-launch-friday-1-january-17-40z-2",
+      "parent": "vermillion/launching-pad",
+      "chain": [
+        "vermillion/launching-pad",
+        "vermillion/space-program-clearing",
+        "vermillion/the-pando-peak",
+        "the-town/pando-peak",
+        "vermillion/pando-plains",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
       "id": "vermillion/ppsp-second-launch-moved-saturday-19-dec-17-40z",
       "parent": "vermillion/launching-pad",
       "chain": [
@@ -37271,6 +37394,13 @@
       "parent": "the-town/the-main-channel",
       "chain": [
         "the-town/the-main-channel",
+        "the-town/let-there-be-light"
+      ]
+    },
+    {
+      "id": "violinist-of-the-dark/the-underdamped-ear",
+      "parent": "the-town/let-there-be-light",
+      "chain": [
         "the-town/let-there-be-light"
       ]
     },
