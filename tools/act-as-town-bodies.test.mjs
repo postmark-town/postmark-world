@@ -392,13 +392,17 @@ test("4. a resident chosen before the office answers: the town's homes are not w
     [...document.querySelectorAll("#wv-overlay .ov-home[data-id]")].some((c) => c.dataset.id === id)).length, own.map((m) => m.id));
   await page.waitForFunction((ids) => ids.every((id) =>
     [...document.querySelectorAll("#wv-overlay .ov-home[data-id]")].some((c) => c.dataset.id === id)), own.map((m) => m.id), { timeout: 90_000 });
-  const before = await page.evaluate(() => window.__homesWorkedOut);
-  assert.ok(before >= 1, "the count sees the Spectator's own working-out: " + before);
-
-  await page.evaluate((h) => {
+  // The Spectator works the homes out twice while the page starts: for the map's first draw, and for the record the boot then lays in its place, drawn
+  // together with the Telling's pane. So the click waits for that pane, and the count is read in the same instant as the click: what the Spectator
+  // did is never taken for the resident's.
+  await page.waitForSelector(".wv-telling-pane", { state: "attached", timeout: 90_000 });
+  const before = await page.evaluate((h) => {
+    const sofar = window.__homesWorkedOut;
     document.querySelector("#wv-overlay").firstElementChild.setAttribute("data-before-the-click", "");
     document.querySelector(`[data-act-as="${h}"]`).click();
+    return sofar;
   }, ACTOR);
+  assert.ok(before >= 1, "the count sees the Spectator's own working-out: " + before);
   // the map has been drawn again, as the resident (a zoom makes it draw if the click did not)
   await page.mouse.move(700, 450);
   await page.mouse.wheel(0, -240);
