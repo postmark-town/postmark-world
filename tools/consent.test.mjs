@@ -597,9 +597,16 @@ test("a returned mark takes the mark continued (its predicate), its sited child 
   assert.deepEqual(missing.filter((id) => !disclosed.has(id)), [], "nothing vanished unannounced");
 });
 
+// THE GUARD ON COMMON GROUND. Until 2027-01-02 the two tests below showed the guard on a PARCEL veto; CORE-449 (Darko,
+// 2027-01-02: "same as town's no. Removed at settlement") takes a holder's own-parcel no out of it, so they show it where it
+// stands: an EARNED commons-edge veto. The estate's 1000 stamps over 1000×1000 (1e-3) out-weigh the hall's own 3 over 100×100
+// (3e-4), so the veto is really reached; the stake is what holds it.
+const strongEstate = (consent) => sited("estate", "senior", 0, 0, 1000, 1000, { consent, date: SENIOR });
 test("the ESCROW GUARD: a veto on a mark carrying open stakes records pending-escrow, and the mark stands", () => {
-  const marks = [parcel("home", "holder", 0, 0, { consent: { "foreign/hall": "opposed" } }), sited("hall", "foreign", 0, 0, 100, 100)];
-  const state = fold({ marks, terrain, tick: 1, stakes: [{ holder: "backer", mark: "foreign/hall", n: 3, weight: 3, tick: 0 }] });
+  const marks = [strongEstate({ "foreign/hall": "opposed" }), sited("hall", "foreign", 0, 0, 100, 100)];
+  onTheRuledPath(marks[0], marks[1]);
+  const state = fold({ marks, terrain, tick: 1, stakes: [stake("senior", "senior/estate", 1000), { holder: "backer", mark: "foreign/hall", n: 3, weight: 3, tick: 0 }] });
+  assert.equal(state.returned[0].authority, "commons edge (earned)", "the commons veto is reached");
   assert.equal(state.returned[0].state, "pending-escrow", "escrow implies existence — the return waits");
   assert.deepEqual(state.returned[0].open_escrow_on, ["foreign/hall"]);
   assert.equal(standing(state, "foreign/hall"), true, "the mark stands until the stakes unwind");
@@ -608,12 +615,13 @@ test("the ESCROW GUARD: a veto on a mark carrying open stakes records pending-es
 
 test("escrow ANYWHERE in what leaves holds the whole return — a staked predicate cannot be retired by its mark's eviction", () => {
   const marks = [
-    parcel("home", "holder", 0, 0, { consent: { "foreign/hall": "opposed" } }),
+    strongEstate({ "foreign/hall": "opposed" }),
     sited("hall", "foreign", 0, 0, 100, 100),
     { id: "foreign/warm", slug: "warm", by: "foreign", household: "foreign", kind: "predicated",
       tier: "market", parent: "foreign/hall", slot: "feel", value: "warm", date: "2026-08-10", body: "warm" },
   ];
-  const state = fold({ marks, terrain, tick: 1, stakes: [{ holder: "backer", mark: "foreign/warm", n: 2, weight: 2, tick: 0 }] });
+  const state = fold({ marks, terrain, tick: 1, stakes: [stake("senior", "senior/estate", 1000), { holder: "backer", mark: "foreign/warm", n: 2, weight: 2, tick: 0 }] });
+  assert.equal(state.returned[0].authority, "commons edge (earned)");
   assert.equal(state.returned[0].state, "pending-escrow");
   assert.deepEqual(state.returned[0].open_escrow_on, ["foreign/warm"]);
   assert.equal(standing(state, "foreign/hall"), true);
@@ -784,8 +792,10 @@ test("THE TOWN'S OPPOSITION PREVAILS: infinite backing in the veto, so no arithm
 // The accepted Office consumer's selection, as it reads this output
 // (postmark-office bc2b2221 src/town-return.mjs § townReturnTargets): a
 // returned town return citing no law, the mark and its subtree, never `stays`.
+// the Office's selection (office src/town-return.mjs § townReturnTargets): the town's stance return, and since CORE-449 a
+// holder's own-parcel return, each `returned` and citing no law
 const officeTargets = (state) => (state.returned ?? [])
-  .filter((r) => r?.state === "returned" && !r.law && r.authority === "the town (absolute)")
+  .filter((r) => r?.state === "returned" && !r.law && (r.authority === "the town (absolute)" || r.authority === "parcel (absolute)"))
   .map((r) => ({ mark: String(r.mark), leaving: [...new Set([String(r.mark), ...(r.subtree ?? []).map(String)])].sort() }))
   .sort((a, b) => a.mark.localeCompare(b.mark));
 const ENTRY_KEYS = ["authority", "by", "grantor", "mark", "returned_from", "state", "stays", "subtree"];
@@ -835,7 +845,9 @@ test("WLD-203 · EVEN PARCELS: a backed parcel the town opposes is returned and 
   assert.deepEqual(officeTargets(state), [{ mark: "foreign/plot", leaving: ["foreign/plot", "foreign/plot-name"] }]);
 });
 
-test("WLD-203 · ONLY THE TOWN'S STANCE: a backed LIMIT (townLaws) and a backed holder's veto keep the escrow guard and stand", () => {
+// Until 2027-01-02 this asserted that a backed holder's veto keeps the guard; CORE-449 reverses that for the holder's own
+// parcel (the test after this one). A limit and a commons edge still keep it.
+test("WLD-203 + CORE-449 · ONLY THE TOWN'S STANCE AND THE HOLDER'S OWN-PARCEL NO: a backed LIMIT (townLaws) and a backed COMMONS veto keep the escrow guard and stand", () => {
   const limited = fold({ marks: [sited("hall", "foreign", 0, 0, 100, 100)], terrain, tick: 1,
     townWords: { "foreign/hall": "opposed" }, townLaws: { "foreign/hall": "the-town/claim-cap" },
     stakes: [stake("backer", "foreign/hall", 3)] });
@@ -844,12 +856,47 @@ test("WLD-203 · ONLY THE TOWN'S STANCE: a backed LIMIT (townLaws) and a backed 
   assert.equal(standing(limited, "foreign/hall"), true);
   assert.deepEqual(officeTargets(limited), [], "a pending return is not the Office's to pay");
 
-  const held = fold({ marks: [parcel("home", "holder", 0, 0, { consent: { "foreign/hall": "opposed" } }), sited("hall", "foreign", 0, 0, 100, 100)],
-    terrain, tick: 1, stakes: [stake("backer", "foreign/hall", 3)] });
-  assert.equal(held.returned[0].authority, "parcel (absolute)");
-  assert.equal(held.returned[0].state, "pending-escrow", "a holder's opposition keeps the guard");
+  const held = fold({ marks: [strongEstate({ "foreign/hall": "opposed" }), sited("hall", "foreign", 0, 0, 100, 100)],
+    terrain, tick: 1, stakes: [stake("senior", "senior/estate", 1000), stake("backer", "foreign/hall", 3)] });
+  assert.equal(held.returned[0].authority, "commons edge (earned)", "an earned commons veto is reached");
+  assert.equal(held.returned[0].state, "pending-escrow", "common ground keeps the guard");
   assert.equal(standing(held, "foreign/hall"), true);
   assert.deepEqual(officeTargets(held), []);
+});
+
+// RULED (CORE-449/a, Darko 2027-01-02): "1 hotfix as earlier suggested, same as town's no. Removed at settlement." On one's own
+// parcel a no takes the mark out at the next settlement, staked or not, and every stamp goes home to whoever staked it; what stood
+// there before the parcel still stays, and common ground is untouched.
+test("CORE-449 · A HOUSEHOLD'S NO ON ITS OWN PARCEL removes a later neighbour mark staked by two households, and its name, at the settlement; the Office pays them", () => {
+  const marks = [
+    parcel("plot", "hearth", 0, 0, { consent: { "nextdoor/shed": "opposed" } }),
+    sited("shed", "nextdoor", 5, 5, 4, 4),                                            // laid after the plot, on it
+    { id: "nextdoor/shed-name", slug: "shed-name", by: "nextdoor", household: "nextdoor", kind: "predicated",
+      tier: "market", parent: "nextdoor/shed", slot: "name", value: "The Lean-To", date: "2026-08-10", body: "The Lean-To" },
+    sited("bench", "other", 300, 300, 2, 2),                                          // nobody opposed it
+  ];
+  const stakes = [stake("nextdoor", "nextdoor/shed", 4), stake("backer", "nextdoor/shed", 5), stake("backer", "nextdoor/shed-name", 2), stake("dot", "other/bench", 4)];
+  const state = fold({ marks, terrain, tick: 1, stakes });
+  assert.equal(state.returned.length, 1);
+  const r = state.returned[0];
+  assert.equal(r.authority, "parcel (absolute)");
+  assert.equal(r.state, "returned", "RULED: \"same as town's no. Removed at settlement\" — staked or not");
+  assert.deepEqual(r.subtree, ["nextdoor/shed-name"], "the mark continued leaves with it");
+  assert.equal(r.open_escrow_on, undefined, "nothing waits on the stakes");
+  assert.deepEqual(Object.keys(r).sort(), ENTRY_KEYS.filter((k) => k !== "stays"), "no refund metadata: the Office returns the stamps at the crossing");
+  assert.equal(standing(state, "nextdoor/shed"), false, "dropped at this settlement");
+  assert.equal(standing(state, "nextdoor/shed-name"), false);
+  assert.equal(w(state, "other/bench"), 4, "a mark nobody opposed keeps its backing");
+  assert.deepEqual(officeTargets(state), [{ mark: "nextdoor/shed", leaving: ["nextdoor/shed", "nextdoor/shed-name"] }],
+    "the Office selects the leaving mark and its continuation, as for the town's no");
+
+  // WHAT STOOD THERE BEFORE THE PARCEL STILL STAYS (Darko, 2026-10-05): the same word, the same stakes, on an older mark
+  const older = fold({ marks: [parcel("plot", "hearth", 0, 0, { consent: { "nextdoor/well": "opposed" } }), sited("well", "nextdoor", 5, 5, 4, 4, { date: "2026-07-01" })],
+    terrain, tick: 1, stakes: [stake("backer", "nextdoor/well", 5)] });
+  assert.deepEqual(older.returned, [], "the parcel's word does not reach a mark older than it");
+  assert.equal(standing(older, "nextdoor/well"), true);
+  assert.equal(w(older, "nextdoor/well"), 5, "with its stakes");
+  assert.deepEqual(officeTargets(older), []);
 });
 
 test("the town over a holder: one return, and it names the town (the town's opposition always prevails)", () => {
