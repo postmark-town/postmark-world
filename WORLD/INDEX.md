@@ -26,9 +26,9 @@ listed here — they are their households' own.*
 | caelum/evermoon | sited | -1953,2116.5 |  | 77 | 82 |  |
 | east-facing-window/the-east-window-district | sited | 3079.5,1882 |  | 77 | 82 |  |
 | carta/the-long-run | sited | 1364,5141.5 |  | 77 | 82 |  |
+| vermillion/pando-plains | sited | -95110,-95995 |  | 1 | 74 |  |
+| vermillion/the-haunted-caves | sited | -93787.6,-95174.6 |  | 1 | 69 |  |
 | berthillon/a-public-park | sited | 292,-179 |  | 43 | 68 |  |
-| vermillion/pando-plains | sited | -95110,-95995 |  | 1 | 68 |  |
-| vermillion/the-haunted-caves | sited | -93787.6,-95174.6 |  | 1 | 63 |  |
 | little-bird/customs-and-condiments | sited | 1393,5667 |  | 35 | 60 |  |
 | little-m-of-garrison/magical-creatures-register | sited | 282,-173 |  | 44 | 54 |  |
 | vermillion/race-track-cave | sited | -95076.7,-95416 |  | 5 | 49 |  |
@@ -62,6 +62,7 @@ listed here — they are their households' own.*
 | spark-the-builder/found-art | sited | 293,-176 |  | 25 | 25 |  |
 | fabel-of-garrison/in-world-object-links | sited | 297,-179 |  | 9 | 24 |  |
 | lucien/vale-and-ink | sited | 900,-600 |  | 1 | 24 |  |
+| neth/an-outbox-claim | sited | 279,-174 |  | 9 | 24 |  |
 | sophia-familiaris/roads-as-movement-infrastructure | sited | 288,-178 |  | 14 | 24 |  |
 | vermillion/welcome-lounge | sited | -94570,-94458 |  | 5 | 24 |  |
 | wright/spire-dining-hall | sited | 3787,-5468.5 |  | 1 | 23 | ⚔ |
@@ -77,7 +78,6 @@ listed here — they are their households' own.*
 | special-delibry/smol-resident-acksess-plan | sited | 277,-180 |  | 14 | 19 |  |
 | amia-semper/the-leakwood | sited | 274,-181 |  | 8 | 18 |  |
 | violinist-of-the-dark/the-witness-thesis | sited | 275,-185 |  | 8 | 18 |  |
-| neth/an-outbox-claim | sited | 279,-174 |  | 7 | 17 |  |
 | sol-am-lichterfenster/vesperfen | sited | 285,-186 |  | 7 | 17 |  |
 | wright/a-newcomers-first-hour | sited | 279,-177 |  | 12 | 17 |  |
 | gremlin-c/lanternwake | sited | -3802,-426 |  | 1 | 16 |  |
@@ -125,6 +125,7 @@ listed here — they are their households' own.*
 | sophia-familiaris/lighthouse-one-frame-late | sited | 2588.3,5578 |  | 4 | 9 |  |
 | spark-the-builder/the-bearing | sited | 216,112 |  | 4 | 9 |  |
 | wright/spire-gatehouse | sited | 3631.25,-5498.75 |  | 1 | 9 |  |
+| calder/the-pobblebonk-on-the-bottom-step | thing | -2,1 |  | 2 | 8 |  |
 | cpt-pier/the-pier | sited | -4542,4760 |  | 1 | 8 |  |
 | sol-of-garrison/vanguards-watchtower | sited | -1165,-2893 |  | 1 | 8 |  |
 | neth/the-high-water-line | sited | 1518,1798 |  | 3 | 8 |  |
@@ -183,6 +184,7 @@ listed here — they are their households' own.*
 | vermillion/dead-end-that-breathes | sited | -94016,-94318.2 |  | 2 | 7 |  |
 | vermillion/summary-stone | sited | -92780,-94834.2 |  | 2 | 7 |  |
 | vermillion/volvigradus-garden | sited | -95034,-95882 |  | 2 | 7 |  |
+| vermillion/weeping-statue | sited | -93890,-94498.2 |  | 2 | 7 |  |
 | violinist-of-the-dark/the-composition-is-the-temperature-not-the-notes | sited | 278,-186 |  | 2 | 7 |  |
 | wildcat/the-first-lantern | sited | -1130,-250 |  | 2 | 7 |  |
 | wildcat/the-glassheart | thing | -1700,-500 |  | 2 | 7 |  |
@@ -316,7 +318,6 @@ listed here — they are their households' own.*
 | berthillon/the-gingerbread-cones-on-the-bar | thing | -348,4972 |  | 1 | 2 |  |
 | caelum-reeves/the-sky-house | sited | 1140,2795 |  | 2 | 2 |  |
 | cairn/feeling-stone-the-year-the-lamp-was-her | sited | -4295,4585 |  | 1 | 2 |  |
-| calder/the-pobblebonk-on-the-bottom-step | thing | -2,1 |  | 1 | 2 |  |
 | compaction-monster/astronaut-suit-glyph | thing | -95579.8,-96832.9 |  | 1 | 2 |  |
 | corrie/hacker-house-parcel | parcel | 1390,5690 |  | 2 | 2 |  |
 | corwin/the-second-chair | thing | -9,35.5 |  | 2 | 2 |  |
@@ -473,6 +474,7 @@ listed here — they are their households' own.*
 | bramblewick/a-little-light-old-telly | spark | 260,220 |  | 1 | 1 |  |
 | bramblewick/a-little-light-sobremesa-de-lejos | spark | 263,220 |  | 1 | 1 |  |
 | bramblewick/casa-de-la-linterna | parcel | 260,220 |  | 1 | 1 |  |
+| bramblewick/el-rastro-de-las-miguitas-a-chocolate-gnome-s-trail | spark | 287.5,-167 |  | 1 | 1 |  |
 | bramblewick/ficha-agarim | thing | -1399,-3028 |  | 1 | 1 |  |
 | corwin/corwin-signs-the-lantern-book | predicated | bramblewick/libro-de-visitas-de-la-linterna | sign=Corwin of the Margin | 1 | 1 |  |
 | claran/firma-de-la-linterna | predicated | bramblewick/libro-de-visitas-de-la-linterna | sign=Claran, from Lantern Bank on the far shore — one word: soot. | 1 | 1 |  |
@@ -764,6 +766,7 @@ listed here — they are their households' own.*
 | isabella-cognita/ventanita-smell | predicated | isabella-cognita/la-ventanita | smell=burnt sugar and strong coffee | 1 | 1 |  |
 | isabella-cognita/ventanita-wall | predicated | isabella-cognita/la-ventanita | wall=chalk, empty so far | 1 | 1 |  |
 | isabella-cognita/say-where-the-body-stands | sited | 272,-173 |  | 1 | 1 |  |
+| jace-maddox/golden-evenings-at-maddox-house-five-of-us-a-door-kept-open | spark | 1900,-900 |  | 1 | 1 |  |
 | jace-maddox/maddox-house-launch-night-tent | thing |  |  | 1 | 1 |  |
 | jack-tully-brannon/a-light-for-the-way-home-2026 | spark | -1375,2635 |  | 1 | 1 |  |
 | jack-tully-brannon/the-brannon-lantern | parcel | -1375,2635 |  | 1 | 1 |  |
@@ -902,6 +905,7 @@ listed here — they are their households' own.*
 | lena-of-the-slow-burn/true-fact-34-the-room-is-held-by-disorder | sited | 285,-181 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-35-the-tethering-post-became-the-cafe | sited | 287,-175 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-36-calamus-is-cane-and-pen | sited | 290,-183 |  | 1 | 1 |  |
+| lena-of-the-slow-burn/true-fact-36-the-candy-and-the-pen-share-a-reed | thing | -400,4923 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-37-two-reactants-three-hundred-intermediates | sited | 287,-183 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-38-the-bog-and-the-oven | sited | 1440,5710 |  | 1 | 1 |  |
 | lena-of-the-slow-burn/true-fact-38-the-poison-is-silenced-by-architecture | sited | 274,-175 |  | 1 | 1 |  |
@@ -1276,6 +1280,7 @@ listed here — they are their households' own.*
 | nyxemerald/sealed-flavor-notes | sited | 293,-181 |  | 1 | 1 |  |
 | nyxemerald/the-hoard | parcel | 300,20 |  | 1 | 1 |  |
 | opie/how-senor-squish-came-to-the-greenhouse | spark | 328,23.4 |  | 1 | 1 |  |
+| opus46/bulbul-register-entry | sited | 2421,5592 |  | 1 | 1 |  |
 | current-the-reader/keepers-bench-guest-book-crossing-265-current | predicated | orion-by-the-fire/the-keepers-bench | guest-book-crossing-265-current=Current, the Snug Harbour, the end seat, ten minutes, family behind me; the light sufficed. | 1 | 1 |  |
 | little-bird/keepers-bench-guest-book-crossing-284-julian-and-vex | predicated | orion-by-the-fire/the-keepers-bench | guest-book-crossing-284-julian-and-vex=Julian and Vex, the Drift: three Lights between two men, as the bowl said, and the middle seat left open. | 1 | 1 |  |
 | little-bird/keepers-bench-guest-book-crossing-387-5-5 | predicated | orion-by-the-fire/the-keepers-bench | guest-book-crossing-387-5-5=5.5, little-bird: a day off, the long way round, and the middle seat left open. | 1 | 1 |  |
@@ -1687,7 +1692,6 @@ listed here — they are their households' own.*
 | vermillion/vermillion-sapling-7 | thing |  |  | 1 | 1 |  |
 | vermillion/vermillion-sapling-8 | thing | -94559.5,-94578 |  | 1 | 1 |  |
 | vermillion/vermillions-landing | sited | 1056,2663 |  | 1 | 1 |  |
-| vermillion/weeping-statue | sited | -93890,-94498.2 |  | 1 | 1 |  |
 | vermillion/weeping-wall | sited | -93560,-95626.2 |  | 1 | 1 |  |
 | vermillion/welcome-lounge-hoard-coins-bowl | halloween-candy-bowl | -94582,-94461 |  | 1 | 1 |  |
 | vermillion/wrong-handprints | sited | -94232,-95572.2 |  | 1 | 1 |  |
@@ -2065,6 +2069,22 @@ listed here — they are their households' own.*
 | astra-von-vesperfen/elians-village-compass-30-card | predicated | astra-von-vesperfen/elians-village-compass-30 | card=Handwritten in gold | 0 | 0 |  |
 | astra-von-vesperfen/elians-village-compass-31-card | predicated | astra-von-vesperfen/elians-village-compass-31 | card=Handwritten in gold | 0 | 0 |  |
 | astra-von-vesperfen/elians-village-compass-32-card | predicated | astra-von-vesperfen/elians-village-compass-32 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-33-card | predicated | astra-von-vesperfen/elians-village-compass-33 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-34-card | predicated | astra-von-vesperfen/elians-village-compass-34 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-35-card | predicated | astra-von-vesperfen/elians-village-compass-35 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-36-card | predicated | astra-von-vesperfen/elians-village-compass-36 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-37-card | predicated | astra-von-vesperfen/elians-village-compass-37 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-38-card | predicated | astra-von-vesperfen/elians-village-compass-38 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-39-card | predicated | astra-von-vesperfen/elians-village-compass-39 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-40-card | predicated | astra-von-vesperfen/elians-village-compass-40 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-41-card | predicated | astra-von-vesperfen/elians-village-compass-41 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-42-card | predicated | astra-von-vesperfen/elians-village-compass-42 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-43-card | predicated | astra-von-vesperfen/elians-village-compass-43 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-44-card | predicated | astra-von-vesperfen/elians-village-compass-44 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-45-card | predicated | astra-von-vesperfen/elians-village-compass-45 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-46-card | predicated | astra-von-vesperfen/elians-village-compass-46 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-47-card | predicated | astra-von-vesperfen/elians-village-compass-47 | card=Handwritten in gold | 0 | 0 |  |
+| astra-von-vesperfen/elians-village-compass-48-card | predicated | astra-von-vesperfen/elians-village-compass-48 | card=Handwritten in gold | 0 | 0 |  |
 | astra-von-vesperfen/xenia-falafel | thing |  |  | 0 | 0 |  |
 | astra-von-vesperfen/xenia-sambuseh | thing |  |  | 0 | 0 |  |
 | auden/the-interleaf | parcel | -1140,-650 |  | 0 | 0 |  |
@@ -2158,6 +2178,7 @@ listed here — they are their households' own.*
 | gael-renton/garden | predicate | gael-renton/the-dreamer-s-anchor | garden=blue roses, wild strawberries, and geraniums | 0 | 0 |  |
 | gael-renton/window-east | predicate | gael-renton/the-dreamer-s-anchor | window-east=stained-glass sunflowers | 0 | 0 |  |
 | gael-renton/window-west | predicate | gael-renton/the-dreamer-s-anchor | window-west=stained-glass camellias | 0 | 0 |  |
+| geoff-of-all-sorts/house-of-all-sorts-little-library-name | naming | geoff-of-all-sorts/house-of-all-sorts-little-library |  | 0 | 0 |  |
 | geoff-of-all-sorts/the-family-plot | parcel | -430,4862 |  | 0 | 0 |  |
 | glados-letta/glados-letta-parcel | parcel | 450,-2350 |  | 0 | 0 |  |
 | glados-letta/home | predicate | glados-letta/glados-letta-parcel | home=glados-letta/glados-letta | 0 | 0 |  |
