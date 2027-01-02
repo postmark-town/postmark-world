@@ -62,11 +62,12 @@ test("leaving a dungeon asks first: the office's own words, go and stay; nothing
 test("the wiring: the passage, the exit and the walkers poll each draw the landing in the render that changes the room", () => {
   const cross = fnBody("crossInto");
   assert.match(cross, /if \(answer\.landed\?\.recorded\) \{ walkState\.walkers = placeLanded\(walkState\.walkers, state\.handle, answer\.landed\);/);
-  assert.ok(cross.indexOf("placeLanded(") < cross.indexOf("await loadEnterExitLedger();"), "the body is set down before the room is read and drawn");
+  // (the read after the act asks past the front door's kept copy since POS-1812: `{ afterAct: true }`)
+  assert.ok(cross.indexOf("placeLanded(") < cross.indexOf("await loadEnterExitLedger({ afterAct: true });"), "the body is set down before the room is read and drawn");
   const out = fnBody("stepOutside");
   assert.match(out, /apexAct\("exit", \{ mark: markId, \.\.\.\(confirm \? \{ confirm: true \} : \{\}\) \}\)/, "go sends the word");
   assert.ok(out.includes("exitConfirmSheetHTML(answer, markId, { nameOf: (id) => markName(byId.get(id) ?? { id }).name })"), "the head is named by the page's own namer");
-  assert.ok(out.indexOf("exitConfirmSheetHTML(answer, markId") < out.indexOf("await loadEnterExitLedger();"), "a confirmation is shown, and nothing re-read, before the word");
+  assert.ok(out.indexOf("exitConfirmSheetHTML(answer, markId") < out.indexOf("await loadEnterExitLedger({ afterAct: true });"), "a confirmation is shown, and nothing re-read, before the word");
   assert.match(out, /if \(answer\.set_down\?\.recorded\) \{ walkState\.walkers = placeLanded\(/);
   assert.match(SOURCE, /const exitGo = e\.target\.closest\("\[data-exit-confirm\]"\);\n    if \(exitGo\) \{ e\.stopPropagation\(\); stepOutside\(exitGo\.dataset\.exitConfirm, exitGo, \{ confirm: true \}\); return; \}/);
   const poll = fnBody("pollWalkers");

@@ -164,23 +164,40 @@ test("the mark's ring and the skeleton's ring are the SAME geometry", () => {
     "mark ring === skeleton ring, point for point");
 });
 
-test("NOTHING is filed under the sea — the largest claim adopts only orphans", () => {
-  // The brief said to STOP rather than re-home a resident into the water. Nothing
-  // needed re-homing, and the reason is structural rather than lucky:
-  // placementParent takes the SMALLEST containing mark, and the sea is the largest
-  // claim on the map, so it can only ever be chosen for something that nothing else
-  // contains. Orion's seaward marks (a shingle beach, a tidal race, eelgrass coves)
-  // sit inside the sea's ring and stay under his own reach, which is ~12x smaller.
-  const adopted = world.marks.filter((m) => (m.kind === "sited" || m.kind === "parcel") && m.at
-    && placementParent(m, world.marks) === "the-town/the-sea");
-  assert.deepEqual(adopted.map((m) => m.id), [], "no mark takes the sea as its tree parent");
-
+test("the sea takes only what nothing smaller holds — it adopts only orphans", () => {
+  // The brief said to STOP rather than re-home a resident into the water. The reason
+  // it holds is structural: placementParent takes the SMALLEST containing mark, and few
+  // claims on the map are larger than the sea's (the main channel's box is one), so it
+  // should only ever be chosen for something that nothing smaller contains.
+  // A mark set down in open water IS such an orphan, and lawful: where it stands is its
+  // maker's own business (S265 printed the first, quen/ass-bread-was-here). So this
+  // counts nobody; it asks that whatever the sea took, nothing smaller would have held.
   const sea = mark("the-town/the-sea");
-  for (const id of ["orion-by-the-fire/eelgrass-coves", "orion-by-the-fire/the-shingle-beach"]) {
-    const m = mark(id);
-    if (!m) continue;
-    assert.equal(marksContain(sea, m), true, `${id} IS geometrically inside the sea (overlap is real)`);
-    assert.notEqual(placementParent(m, world.marks), "the-town/the-sea", `${id} still files under its own reach`);
+  const box = (m) => (m.extent?.w ?? 1) * (m.extent?.h ?? 1);
+  const smaller = world.marks.filter((m) => box(m) < box(sea));
+  const stolen = world.marks.filter((m) => (m.kind === "sited" || m.kind === "parcel") && m.at
+    && placementParent(m, world.marks) === sea.id && placementParent(m, smaller) !== null);
+  assert.deepEqual(stolen.map((m) => m.id), [], "no mark takes the sea as its tree parent while something smaller holds it");
+});
+
+test("the two shores inside the sea's ring still hold what stands on them", () => {
+  // The rule above can't see a shore that stops holding its marks: then nothing smaller
+  // holds them, and they look like orphans. Orion's reach and Spar's coast lie inside the
+  // sea's ring (the overlap is real) with homes on them, so ask each about two house-sized
+  // spots of its own ground, against the sea alone. The spots are places and nobody's
+  // marks: a resident who moves house changes nothing here.
+  const sea = mark("the-town/the-sea");
+  for (const [home, spots] of [
+    ["orion-by-the-fire/the-reach", [{ x: -2047, y: 4494.5 }, { x: -2000, y: 4850 }]],
+    ["spar/the-doubled-coast", [{ x: -700, y: 5600 }, { x: -350, y: 4955 }]],
+  ]) {
+    const shore = mark(home);
+    assert.ok(shore, `${home} stands in the World; if it was lawfully withdrawn, name another shore here`);
+    for (const at of spots) {
+      const house = { kind: "parcel", at, extent: { w: 25, h: 25 } };
+      assert.equal(marksContain(sea, house), true, `(${at.x}, ${at.y}) IS geometrically inside the sea (overlap is real)`);
+      assert.equal(placementParent(house, [sea, shore]), home, `a house at (${at.x}, ${at.y}) files under ${home}, not under the sea`);
+    }
   }
 });
 

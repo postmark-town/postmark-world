@@ -1,6 +1,7 @@
 ---
 kind: thing
 by: the-town
+tier: constitution
 date: 2026-12-24
 at: { x: -97865, y: -98085 }
 extent: { w: 0.3, h: 0.3 }

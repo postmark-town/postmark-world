@@ -1,13 +1,13 @@
 {
   "crossing": 403,
   "covers_from": "2026-12-30T12:00:00.000Z",
-  "covers_to": "2026-12-30T12:30:09.066Z",
-  "complete": false,
-  "as_of_world": "8c721400636cc2ea0d51722115e249c7339f2d32",
-  "event_count": 14,
+  "covers_to": "2026-12-31T00:00:00.000Z",
+  "complete": true,
+  "as_of_world": "112a1bdb66f1b786e8d97e8bb29689da22503a94",
+  "event_count": 678,
   "counts": {
-    "departure": 8,
-    "attachment": 0,
-    "emission": 6
+    "departure": 147,
+    "attachment": 12,
+    "emission": 519
   }
 }
