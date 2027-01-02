@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { walkThereOffer, walkThereSheetHTML, walkEnterSheetHTML, walkEntryOf } from "../spectator/viewer.mjs";
+import { walkThereOffer, walkThereSheetHTML, walkEnterSheetHTML, walkEntryOf, walkEntryRefused } from "../spectator/viewer.mjs";
 
 const SOURCE = readFileSync(new URL("../spectator/viewer.mjs", import.meta.url), "utf8");
 
@@ -96,9 +96,20 @@ test("WLD-48 G1: when nothing is queued the walk still stands, and the sheet say
   // ⚑ THE FLIP: drop `refused` from the words → the second assert reds.
 });
 
+test("POS-2176: the note the page holds is the refused entry's alone, not a queued entry's, a terms ask's or a bare walk's", () => {
+  assert.equal(walkEntryRefused(WLD5_REFUSED), true, "the door refused the entry: held until it is read");
+  assert.equal(walkEntryRefused(QUEUED), false, "queued for the arrival: the arrival enters, so its note keeps the lifetime it had");
+  assert.equal(walkEntryRefused(TRAIN_TERMS), false, "a terms ask (queued) waits for the walker's word");
+  assert.equal(walkEntryRefused(WLD5_TERMS), false, "a terms ask (not queued) waits for the walker's word");
+  assert.equal(walkEntryRefused(WALK), false, "a bare answer with no entry says nothing of a door");
+  // ⚑ THE FLIP: hold every non-terms answer (drop the queued_for_arrival test) → the QUEUED assert reds.
+});
+
 test("[pin] WLD-48: walkThereAndEnter places the sheet the pure rule builds, and stops at an ask", () => {
-  assert.match(SOURCE, /placeCrossingSheet\(liveCard\(\), walkEnterSheetHTML\(answer, markId, \{ nameOf: knownName \}\), \{ button \}\);/,
+  // POS-2176: the sheet is closable (held through the page's redraws) only for a refused entry, and placed only while the walk is still the
+  // reader's latest move, so the ask is read once, before the sheet is built
+  assert.match(SOURCE, /const html = walkEnterSheetHTML\(answer, markId, \{ nameOf: knownName, closable: held \}\);\s*if \(current\) placeCrossingSheet\(liveCard\(\), html, \{ button \}\);/,
     "the walk's sheet is the pure rule's");
-  assert.match(SOURCE, /if \(isTermsAsk\(walkEntryOf\(answer\)\)\) return;/, "an ask waits for the walker's word");
+  assert.match(SOURCE, /const terms = isTermsAsk\(walkEntryOf\(answer\)\), held = walkEntryRefused\(answer\);[\s\S]{0,600}?if \(terms \|\| !current\) return;/, "an ask waits for the walker's word");
   assert.doesNotMatch(SOURCE, /isTermsAsk\(answer\)\) \{ placeCrossingSheet/, "the top-level read is gone");
 });

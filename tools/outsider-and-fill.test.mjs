@@ -157,6 +157,7 @@ function readHarness() {
     const state = { handle: "rig-actor", crossing: 500, outsider: false };
     const walkState = { walkers: [{ handle: "rig-actor" }] };
     const readCache = new Map(), readPending = new Map();
+    let readGeneration = 0; const readAddress = (url) => url;   // POS-2179's read generation; its address is held in room-inventory-first-entry
     let readError = null, byId, homeSet;
     const mineSet = { marks: new Map() };
     ${bodyOf("residentStandpointKey")}
@@ -225,6 +226,7 @@ function townHarness({ outsider = true } = {}) {
     const onResidentPath = () => true;
     const sightOf = (w) => standpointSight(w, { occupancy: new Map(), handle: state.handle });
     const readCache = new Map();
+    let readGeneration = 0;   // POS-2179's read generation, which the read key carries
     let byId = new Map(), homeSet = new Set(), lastRadial = { at: 1 };
     let townHouses = null, townWorld = null, townChain = null, townSeen = null, townHousesPending = null;
     let townById = null, townDetermined = null; const searchAgain = () => {};   // the search over the whole town (POS-2110)
@@ -301,6 +303,7 @@ test("4479 driven: turning the lens on before the record is in hand asks for it"
     const walkState = { walkers: [{ handle: "mason" }] };
     const officeBase = () => "https://office-a.invalid";
     const readCache = new Map();
+    let readGeneration = 0;   // POS-2179's read generation, which the read key carries
     let byId = new Map(), homeSet = new Set(), townSeen = null;
     const mineSet = { marks: new Map() };
     const onResidentPath = () => true, paintOutsiderButton = () => {}, loadHands = () => {}, applyWorldLayer = () => {};
