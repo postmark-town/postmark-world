@@ -10852,9 +10852,10 @@ export function mountViewer(appEl) {
       children.push(held ? { ...held, ...(held.at ? {} : { at: c.at }) } : { ...c });
     }
     const { things, bodies } = interiorFurniture({ room, children });
-    // THE ROOM'S ANSWER HAS A BUDGET (the engine's context_budget) and says what it cut (`more.children`). When it holds
-    // more than the list shows, the list is not the whole room, and it says so in the words a close look already uses;
-    // the door takes no budget or offset, so the rest cannot be asked for here.
+    // THE ROOM'S ANSWER HAS A BUDGET and says what it cut (`more.children`). It is asked for the page's INTERIOR_BUDGET (POS-2191;
+    // an office without the word answers at the engine's context_budget, 12). When it holds more than the list shows, the list is
+    // not the whole room, and it says so in the words a close look already uses; the door takes no offset, so the rest cannot be
+    // asked for here.
     const answered = own && !own.error ? (own.children ?? []).length + Math.max(0, Number(own.more?.children ?? 0)) : 0;
     const heldBack = Number(own?.more?.children ?? 0) > 0 && things.length < answered;
     const nameOf = (id) => markName(byId.get(id) ?? { id }).name;
@@ -19868,7 +19869,9 @@ export function mountViewer(appEl) {
     const got = roomAnswers.get(k);
     if (got && !(got instanceof Promise)) return got;
     if (got) return null;
-    const p = fetch(readAddress(officeUrl(`/world/investigate?mark=${encodeURIComponent(roomId)}&handle=${encodeURIComponent(handle)}`)),
+    // the room's own cut, the page's INTERIOR_BUDGET (POS-2191): an office that knows the word names up to forty; one that does
+    // not yet ignores it and names its own twelve, and the list says the rest is held back (composeInterior)
+    const p = fetch(readAddress(officeUrl(`/world/investigate?mark=${encodeURIComponent(roomId)}&handle=${encodeURIComponent(handle)}&budget=${INTERIOR_BUDGET}`)),
       { headers: authHeaders(), credentials: "same-origin" })
       .then(async (r) => { const a = r.ok ? await r.json() : null; return a && !a.error ? a : { error: a?.defect ?? a?.error ?? `the office answered ${r.status}` }; })
       .catch((e) => ({ error: String(e?.message ?? e).slice(0, 120) }))
