@@ -8511,7 +8511,7 @@ ${PIP_BADGE_CSS}
 // What the Telling's switch says, open and folded (the words are Facet's, POS-2180).
 const TELLING_SWITCH = {
   open: { word: "Close panel", title: "Close this panel to give the map more room." },
-  folded: { word: "Show panel", title: "Show the panel beside the map." },
+  folded: { word: "Show panel", title: "Show the panel with the map." },
 };
 
 const MARKUP = `

@@ -173,7 +173,7 @@ test("SEPARATE CONTROLS: Enter on a card's ✦ backing opens the backing sheet",
 // Its own pages, so the cards' page above keeps its state.
 const SWITCH = ".wv-telling-toggle";
 const OPEN = { shown: "× Close panel", name: "Close panel", hover: "Close this panel to give the map more room.", expanded: "true" };
-const FOLDED = { shown: "Show panel", name: "Show panel", hover: "Show the panel beside the map.", expanded: "false" };
+const FOLDED = { shown: "Show panel", name: "Show panel", hover: "Show the panel with the map.", expanded: "false" };
 async function switchPage({ remembered = null, ...options } = {}) {
   const p = await machinePage(browser, { viewport: { width: 1440, height: 900 }, ...options });
   p.on("pageerror", (e) => errors.push(String(e.message).slice(0, 160)));
