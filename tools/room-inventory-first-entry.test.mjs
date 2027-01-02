@@ -52,9 +52,17 @@ const WINDOW = { id: `${HANDLE}/the-kitchen-window`, kind: "thing", tier: "home"
 const MARKS = [FRAME, REGION, HOUSE, KITCHEN, SHELF, WINDOW];
 // eleven jars on the floor, for the budget case: with the shelf and the window, thirteen things, one past the room
 // answer's budget (the engine's context_budget, 12)
-const JARS = Array.from({ length: 11 }, (_, i) => ({ id: `${HANDLE}/the-jar-${String(i + 1).padStart(2, "0")}`, kind: "thing", tier: "home", by: HANDLE, household: HANDLE,
-  at: { x: 198.6 + (i % 4) * 0.9, y: 101 + Math.floor(i / 4) * 0.5 }, extent: { w: 0.4, h: 0.4 }, body: `Jar ${i + 1}.` }));
-const ROOM_ANSWER_BUDGET = 12;
+const jar = (i, at) => ({ id: `${HANDLE}/the-jar-${String(i + 1).padStart(2, "0")}`, kind: "thing", tier: "home", by: HANDLE, household: HANDLE,
+  at, extent: { w: 0.4, h: 0.4 }, body: `Jar ${i + 1}.` });
+const JARS = Array.from({ length: 11 }, (_, i) => jar(i, { x: 198.6 + (i % 4) * 0.9, y: 101 + Math.floor(i / 4) * 0.5 }));
+// POS-2191: seven jars more, in the kitchen's lower rows, for the page's own forty: with the shelf and the window, twenty
+// things, eight past the engine's twelve and all within forty
+const MORE_JARS = Array.from({ length: 7 }, (_, k) => jar(11 + k, { x: 198.6 + (k % 4) * 0.9, y: 98.2 + Math.floor(k / 4) * 0.5 }));
+const jarsOf = (jars, many) => (jars ? (many ? [...JARS, ...MORE_JARS] : JARS) : []);
+/** the room answer's order (world-verbs investigate): nearest the room's centre first, then by id */
+const nearestFirst = (things) => [...things].sort((a, b) => Math.hypot(a.at.x - SPOT.x, a.at.y - SPOT.y) - Math.hypot(b.at.x - SPOT.x, b.at.y - SPOT.y) || a.id.localeCompare(b.id));
+const ROOM_ANSWER_BUDGET = 12;   // the engine's context_budget: what an office answers without the page's word
+const PAGE_BUDGET = 40;          // the page's INTERIOR_BUDGET, the most an office that knows the word names (office #1864)
 const FOLD = { tick: 0, dials: {}, marks: MARKS, parcels: [{ id: HOUSE.id, household: HANDLE, at: HOUSE.at, extent: HOUSE.extent }], determined: {}, vague: [], rivalries: [], portfolios: {}, terrain_weight: {}, errors: [] };
 const SKELETON = { _grid: { cell_m: 1, scale: "5 m per atlas px", origin: "synthetic" }, elevation: { fog_ceiling_m: 22, quay_m: 5 },
   light: { dawn_pole_m: { x: 5075, y: 450 }, dark_pole_m: { x: -1900, y: 2150 } }, features: [], far_features: [], physics_registry: {} };
@@ -77,7 +85,7 @@ const READ = readFor(false);
 // The household's own rows (/world/my-marks). With `thinWindow` the window's row is placed but carries no extent:
 // the field the town's record fills (TOWN_FILL_FIELDS), so until that record lands the window is not furniture.
 const mineRow = (m) => ({ id: m.id, kind: m.kind, body: m.body, at: m.at, extent: m.extent, stamps: 0, weight: 0 });
-const ownRows = (thinWindow, jars = null) => [HOUSE, KITCHEN, SHELF, WINDOW, ...(jars ? JARS : [])].map((m) => {
+const ownRows = (thinWindow, jars = null, manyJars = false) => [HOUSE, KITCHEN, SHELF, WINDOW, ...jarsOf(jars, manyJars)].map((m) => {
   const row = mineRow(m);
   if (thinWindow && m.id === WINDOW.id) delete row.extent;
   if (jars === "thin" && m.id.includes("/the-jar-")) delete row.extent;
@@ -104,7 +112,10 @@ const freePort = () => new Promise((resolve, reject) => {
  *  before (one without a fresh `after=`, the same at every load) already holds an older answer, the sparse one.
  *  `liveWindow`: when the office's live answer names the window: "always", "never", or "afterEnter" (from the first
  *  accepted enter on). */
-async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false, frontDoor = false, seedOld = false, liveWindow = "never", jars = null, readWindowThin = false }) {
+/** `manyJars`: the seven jars more (twenty things). `officeBudget`: the office knows the page's `budget` word (office #1864:
+ *  a whole number from 1, at most forty); without it the word is ignored and the engine's twelve answer, as an office
+ *  before #1864 does. */
+async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false, frontDoor = false, seedOld = false, liveWindow = "never", jars = null, readWindowThin = false, manyJars = false, officeBudget = false }) {
   const dir = mkdtempSync(join(tmpdir(), "pos2179-kitchen-"));
   CLEANUP.push(() => rmSync(dir, { recursive: true, force: true }));
   writeFileSync(join(dir, "world-state.json"), JSON.stringify(townHasWindow ? FOLD : { ...FOLD, marks: MARKS.filter((m) => m.id !== WINDOW.id) }));
@@ -130,7 +141,7 @@ async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false, f
     const send = (b, status = 200) => { res.writeHead(status, { "content-type": "application/json" }); res.end(JSON.stringify(b)); };
     if (url.pathname === "/ops/whoami") return send({ principal: "rig", handles: [HANDLE] });
     if (url.pathname === "/world/my-marks") {
-      const published = ownRows(thinWindow, jars);
+      const published = ownRows(thinWindow, jars, manyJars);
       return send({ drafts: [], docket: [], published, backed: [], counts: { drafts: 0, docket: 0, published: published.length, backed: 0 }, complete: true });
     }
     if (url.pathname === "/world/apex" && req.method === "GET") {
@@ -143,13 +154,15 @@ async function bootRig({ thinWindow, townHasWindow = true, roomAnswer = false, f
       return send(answer);
     }
     if (url.pathname === "/world/investigate") {
-      door.investigated.push([url.searchParams.get("mark"), url.searchParams.get("handle")]);
+      door.investigated.push([url.searchParams.get("mark"), url.searchParams.get("handle"), url.searchParams.get("budget")]);
       if (!roomAnswer || url.searchParams.get("mark") !== KITCHEN.id) return send({ error: "bounce", defect: "the rig's office opens only the kitchen, and only when asked to" }, 422);
       const childRow = (m) => ({ id: m.id, kind: m.kind, at: m.at, weight: 0, stamps: 0, body: m.body });
       // nearest first, cut at the budget, and the cut said in `more` (world-verbs investigate)
-      const all = [SHELF, WINDOW, ...(jars ? JARS : [])]
-        .sort((a, b) => Math.hypot(a.at.x - KITCHEN.at.x, a.at.y - KITCHEN.at.y) - Math.hypot(b.at.x - KITCHEN.at.x, b.at.y - KITCHEN.at.y) || a.id.localeCompare(b.id));
-      const shown = all.slice(0, ROOM_ANSWER_BUDGET);
+      const all = nearestFirst([SHELF, WINDOW, ...jarsOf(jars, manyJars)]);
+      // the office's word (office #1864 § investigateBudget): a whole number from 1, at most forty; anything else is no word
+      const word = Number(url.searchParams.get("budget"));
+      const budget = officeBudget && Number.isInteger(word) && word >= 1 ? Math.min(word, PAGE_BUDGET) : ROOM_ANSWER_BUDGET;
+      const shown = all.slice(0, budget);
       return send({ id: KITCHEN.id, kind: KITCHEN.kind, household: HANDLE, at: KITCHEN.at, extent: KITCHEN.extent, body: KITCHEN.body,
         predicates: [], children: shown.map(childRow), parents: [{ id: HOUSE.id, kind: HOUSE.kind }], alongside: [],
         more: { predicates: 0, children: all.length - shown.length } });
@@ -359,10 +372,14 @@ test("AFTER YOUR OWN ACT THE READ ASKS A NEW ADDRESS: the front door's copy from
 });
 
 // THE ROOM ANSWER'S BUDGET. The engine's investigate names at most context_budget (12) children, nearest first, and
-// says what it cut in `more.children`; the door takes no budget or offset. A thirteenth thing the index does not place
-// cannot come from that answer, so the list must not read as the whole room: it says so in the close look's own words.
+// says what it cut in `more.children`. The page asks its room answer for its own INTERIOR_BUDGET, forty (POS-2191), and
+// an office that knows the word (office #1864) names up to forty; the door takes no offset. An office that does not know
+// the word yet ignores it and answers its twelve (Alance, 1 January: "should the page ever ask an Office that doesn't know
+// the number yet, it gets today's twelve, no error"). A thing past the answer's cut that the index does not place cannot
+// come from that answer, so the list must not read as the whole room: it says so in the close look's own words.
 const heldBackLine = (page) => page.evaluate(() => document.querySelector(".wv-telling-pane .wv-int-held-back")?.textContent ?? null);
-test("THE ROOM ANSWER IS CUT AT ITS BUDGET AND THE INDEX LACKS THE REST: the list shows what it has and says more is held back", async (t) => {
+const askedBudgets = (rig) => rig.door.investigated.filter(([mark, handle]) => mark === KITCHEN.id && handle === HANDLE).map(([, , budget]) => budget);
+test("AN OFFICE THAT DOES NOT KNOW THE WORD: the page asks for forty, is answered twelve with no error, and says more is held back", async (t) => {
   if (!browser) return t.skip(SKIP);
   // thirteen things; only the room's answer can place any but the shelf, and it names twelve, with `more.children: 1`
   const rig = await bootRig({ thinWindow: true, townHasWindow: false, roomAnswer: true, jars: "thin" });
@@ -373,10 +390,34 @@ test("THE ROOM ANSWER IS CUT AT ITS BUDGET AND THE INDEX LACKS THE REST: the lis
     await waitForListed(page, ROOM_ANSWER_BUDGET);
     await readsSettled(page);
     const r = await room(page);
-    assert.equal(r.listed.length, ROOM_ANSWER_BUDGET, "what the answer named");
+    assert.ok(askedBudgets(rig).length && askedBudgets(rig).every((b) => b === String(PAGE_BUDGET)), `the room's answer was asked for the page's forty: ${JSON.stringify(rig.door.investigated)}`);
+    assert.equal(r.listed.length, ROOM_ANSWER_BUDGET, "what the answer named: the older office's twelve");
     assert.equal(r.label, `what is in here — ${ROOM_ANSWER_BUDGET}`);
     // ⚑ THE FLIP: drop `heldBack` from composeInterior → twelve of thirteen read as the whole room, and this reds
     assert.equal(await heldBackLine(page), "…and more the eye holds back — investigate deeper.", "the list does not claim to be the whole room");
+    assert.deepEqual(errors, [], "no page error");
+  } finally { await page.close().catch(() => {}); }
+});
+
+test("AN OFFICE THAT KNOWS THE WORD (POS-2191): a room of twenty the index cannot place is listed whole from its own answer, the 13th and the 20th among them", async (t) => {
+  if (!browser) return t.skip(SKIP);
+  // twenty things; only the room's answer can place any but the shelf; asked for forty, it names all twenty, `more.children: 0`
+  const rig = await bootRig({ thinWindow: true, townHasWindow: false, roomAnswer: true, jars: "thin", manyJars: true, officeBudget: true });
+  const { page, errors } = await openPage(rig);
+  const all = nearestFirst([SHELF, WINDOW, ...JARS, ...MORE_JARS]);
+  assert.equal(all.length, 20);
+  try {
+    await readsSettled(page);
+    await enter(page);
+    // ⚑ THE FLIP: drop `&budget=${INTERIOR_BUDGET}` from roomAnswer's request → the office answers twelve, and this reds
+    await waitForListed(page, all.length);
+    await readsSettled(page);
+    const r = await room(page);
+    assert.deepEqual(askedBudgets(rig).filter((b) => b !== String(PAGE_BUDGET)), [], `every ask of the room's answer carried the page's forty: ${JSON.stringify(rig.door.investigated)}`);
+    assert.equal(r.label, `what is in here — ${all.length}`);
+    assert.deepEqual(r.listed, all.map((m) => m.id).sort(), "the whole room, from its own answer");
+    assert.ok(r.listed.includes(all[12].id) && r.listed.includes(all[19].id), "the 13th and the 20th (the last), past the engine's twelve");
+    assert.equal(await heldBackLine(page), null, "a whole list is not told it is held back");
     assert.deepEqual(errors, [], "no page error");
   } finally { await page.close().catch(() => {}); }
 });
@@ -424,7 +465,7 @@ test("[pin] the two seams: the read's record load composes an open room again, a
   assert.match(settled, /if \(onResidentPath\(\) && townHousesPending\) \{ try \{ await townHousesPending; \} catch \{/);
   assert.ok(settled.indexOf("await townHousesPending") < settled.indexOf('#wv-crossing-working")?.remove()'), "the wait comes before the line is removed");
   // the room's own answer: asked by the reader's handle, added to the index's children, never under the lens
-  assert.match(SOURCE, /fetch\(readAddress\(officeUrl\(`\/world\/investigate\?mark=\$\{encodeURIComponent\(roomId\)\}&handle=\$\{encodeURIComponent\(handle\)\}`\)\)/);
+  assert.match(SOURCE, /fetch\(readAddress\(officeUrl\(`\/world\/investigate\?mark=\$\{encodeURIComponent\(roomId\)\}&handle=\$\{encodeURIComponent\(handle\)\}&budget=\$\{INTERIOR_BUDGET\}`\)\)/);
   // the reads' generation: this load's nonce and the act count make the address; the read key carries it; an older
   // generation never lays the index; every answered act moves it on
   assert.match(SOURCE, /const readAddress = \(url\) => perActAddress\(url, `\$\{perActNonce\}\.g\$\{readGeneration\}`\);/);
