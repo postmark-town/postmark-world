@@ -6033,7 +6033,7 @@ export function liveMarkCard(root, markId, card = null) {
  *  on roster cards"). The button is a home when nothing else is. (Built
  *  2026-08-27 on the party lineage, lost in the 08-29 rollback, ported
  *  2026-09-16 — POS-91 / postmark#2847.) */
-export function placeCrossingSheet(host, sheet, { button = null } = {}) {
+export function placeCrossingSheet(host, sheet, { button = null, scroll = true } = {}) {
   if (!sheet) return null;
   const pressedRow = button?.isConnected ? button.closest(".wv-cell-byline-row") : null;
   const anchor = pressedRow
@@ -6046,8 +6046,9 @@ export function placeCrossingSheet(host, sheet, { button = null } = {}) {
   const node = anchor ? anchor.nextElementSibling : at.lastElementChild;
   // `nearest` — bring it into view without yanking a reader who can already
   // see it. Guarded: this runs in every browser the town has, and in none of
-  // the test harnesses, which have no layout to scroll.
-  node?.scrollIntoView?.({ block: "nearest" });
+  // the test harnesses, which have no layout to scroll. A sheet put back after
+  // the page's own redraw (`scroll: false`, POS-2176) moves nobody's view.
+  if (scroll) node?.scrollIntoView?.({ block: "nearest" });
   return node ?? null;
 }
 
@@ -6146,6 +6147,14 @@ export function enterSheetHTML(answer = {}, markId = "", { nameOf, into = null }
 export const walkEntryOf = (answer = {}) =>
   answer?.entry && typeof answer.entry === "object" ? answer.entry : (answer ?? {});
 
+/** Whether a walk's answer is an entry the door refused: the one "on the way" the page holds until it is read (POS-2176). Pure.
+ *  Not a terms ask (it waits for the walker's word), not an entry queued for the arrival (the arrival enters, and the note's news is over),
+ *  and not a bare answer with no entry block. */
+export function walkEntryRefused(answer = {}) {
+  const entry = answer?.entry && typeof answer.entry === "object" ? answer.entry : null;
+  return !!entry && !isTermsAsk(entry) && entry.queued_for_arrival !== true;
+}
+
 /** The sheet a walk-there-and-enter answer gets. Pure.
  *
  *  A TERMS door asks with the same sheet the enter button gets, and its accept
@@ -6156,7 +6165,7 @@ export const walkEntryOf = (answer = {}) =>
  *  to pass if not (Darko's WLD-5 G2, 2026-10-14: "the answer gives the door's
  *  words plus what to pass"; the viewer's half closed under it on WLD-48 G1).
  *  NO SILENT CLICK: a refusal never reads as an entry on its way. */
-export function walkEnterSheetHTML(answer = {}, markId = "") {
+export function walkEnterSheetHTML(answer = {}, markId = "", { closable = false } = {}) {
   const entry = walkEntryOf(answer);
   if (isTermsAsk(entry)) return enterSheetHTML(entry, markId).replace("data-enter-accept=", "data-walk-enter-accept=");
   const refused = typeof entry.refused === "string" ? entry.refused
@@ -6165,7 +6174,10 @@ export function walkEnterSheetHTML(answer = {}, markId = "") {
     ? [refused, answer.arrived_note ?? entry.note]
     : [answer?.note ?? answer?.narration ?? "the office recorded the departure — you cross the threshold when you arrive"];
   const said = words.map((w) => String(w ?? "").trim()).filter(Boolean);
-  return `<div class="wv-cross-sheet is-terms" data-for="${esc(markId)}"><div class="wv-cross-head">on the way</div>`
+  // POS-2176: the page keeps this note through its own redraws until the reader closes it or moves on, so it carries its own close (`closable`),
+  // beside the head rather than in it: the head's words stay the head's words
+  const close = closable ? `<button type="button" class="wv-cross-close" data-walk-note-close aria-label="close this note">✕</button>` : "";
+  return `<div class="wv-cross-sheet is-terms" data-for="${esc(markId)}"${closable ? " data-walk-note" : ""}>${close}<div class="wv-cross-head">on the way</div>`
     + (said.length ? said : ["the office recorded the departure"]).map((w) => `<p class="wv-cross-body">${esc(w)}</p>`).join("")
     + `</div>`;
 }
@@ -7520,6 +7532,20 @@ ${WV_ENTER_CSS}
   border-top:0; background:transparent; flex:none; }
 .wv-int-exit.wv-room-card-exit .ctl:hover { color:#0d1426; background:#d4a862; border-color:#d4a862; }
 .wv-int-exit.wv-room-card-exit .ctl[disabled] { background:#e8c48b; border-color:#e8c48b; }
+/* A REFUSAL ON THE PLATE FITS ITS CARD (POS-2176). The exit row is flex:none, so the door's sentence set its width and ran past the card, off a
+   phone and over the map. Only while a refusal (or the dungeon's ask) is in it, the plate is two columns and a line under them, and the row lends
+   its children to the plate: the name in a column that shortens as it always did, the button beside it, and the words on a line of their own
+   under both, inside the card, wrapped whole. Without one, the plate is the single row it was. */
+.wv-bubble.wv-room-card.is-plate:has(> .wv-room-card-exit > .wv-int-refused, > .wv-room-card-exit > .wv-exit-confirm-sheet) {
+  display:grid; grid-template-columns:minmax(0, max-content) max-content; justify-content:start; align-items:center; column-gap:4px; }
+.wv-room-card.is-plate .wv-int-exit.wv-room-card-exit:has(> .wv-int-refused, > .wv-exit-confirm-sheet) { display:contents; }
+.wv-room-card.is-plate .wv-room-card-exit:has(> .wv-int-refused, > .wv-exit-confirm-sheet) > .wv-int-exit-btn { margin:4px 6px 4px 2px; }
+.wv-room-card.is-plate .wv-room-card-exit > .wv-int-refused,
+.wv-room-card.is-plate .wv-room-card-exit > .wv-exit-confirm-sheet { grid-column:1 / -1; width:0; min-width:100%; box-sizing:border-box; margin:2px 0 0; padding:0 9px 8px; white-space:normal; overflow-wrap:anywhere; }
+/* the walk's "on the way" note carries its own close (POS-2176): a real target on a phone */
+.wv-cross-sheet .wv-cross-close { float:right; min-width:32px; min-height:32px; margin:-8px -8px 0 6px; padding:0; border:0; background:transparent;
+  color:inherit; font:inherit; font-size:.9rem; line-height:1; cursor:pointer; opacity:.75; }
+.wv-cross-sheet .wv-cross-close:hover, .wv-cross-sheet .wv-cross-close:focus-visible { opacity:1; }
 /* the paper floor — the placeholder ground is the drafting sheet (founder's
    word): warm and low-contrast, because it is the GROUND, and ground that
    competes with the furniture standing on it is a rug, not a floor */
@@ -9761,7 +9787,11 @@ export function mountViewer(appEl) {
   // holds the fold, so the resolver reads it. The resident path holds a read —
   // thin nearby entries that carry no predicates — and the one full copy of the
   // record it has is the world-state it loaded for the town's houses, so it asks
-  // that. No read is widened for it. Until it lands, it asks what the page holds.
+  // that. No read is widened for it. Until it lands, it asks the fold
+  // a Spectator left in hand, and only without one the list the page holds
+  // (POS-2099): the town's homes are worked out once per record, and
+  // `allMarks()` is a new array every time, so over a whole fold each house
+  // card worked out the whole town again, and the page stood still for minutes.
   // the sources householdHomeAt reads: the fold where one is in hand (its
   // parcels in claim order, its registry), else the record the resident path
   // loaded for the town's houses, else the marks the page holds
@@ -9771,8 +9801,7 @@ export function mountViewer(appEl) {
     return { marks: allMarks() };
   }
   function homesOf(parcelId) {
-    if (onResidentPath()) return homesOfParcel(parcelId, townWorld ?? allMarks());
-    return homesOfParcel(parcelId, data?.worldState ?? allMarks());
+    return homesOfParcel(parcelId, (onResidentPath() ? townWorld : null) ?? data?.worldState ?? allMarks());
   }
   // THE CARD'S PICTURE: the first resident's, holder first, from the household's
   // record (POS-219), else the house they declared; with nobody at home, the
@@ -9850,6 +9879,14 @@ export function mountViewer(appEl) {
   // the reads after acts each ask an address no earlier read of this page has asked (§ perActAddress)
   const perActNonce = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
   let perActReads = 0;
+  // THE READS' GENERATION (POS-2179). The front door keeps the hot World reads per address and, past a short while, hands
+  // the first asker the OLD answer while it fetches the new one, so a page that asks rarely can get an answer from before
+  // its own last act or its own load (Leo's outside list, the room drawn from it, the porch after a reload). The resident
+  // read and the room's own answer therefore ask an address of this page's load and its acts: `perActNonce` (new at every
+  // load) and this number (up by one at each answered act, § actAnswered). Between those boundaries the address is stable,
+  // so the ordinary re-reads still share the front door's copy; the offices read no `after` (an undeclared key is ignored).
+  let readGeneration = 0;
+  const readAddress = (url) => perActAddress(url, `${perActNonce}.g${readGeneration}`);
   // HOW OFTEN THE WALK LAYER'S WORK IS DONE (#2912). Counters, not behaviour:
   // the page tests read them through the dev handle to prove a wheel tick with
   // no data change does none of this work, and a walkers answer does it once.
@@ -9875,6 +9912,8 @@ export function mountViewer(appEl) {
     ? state.crossing
     : occupancyHorizon(enterExitLedger.acts, fractionalCrossing()));
   const markInteraction = createMarkInteractionStore();
+  let walkNoteHeld = null;   // POS-2176: the walk's "on the way" note the page keeps until it is read: { markId, html, handle, actAs } (see reseatWalkNote)
+  let walkNoteAct = 0;       // POS-2176: counts the reader's moves on (an act at a door, a walk, a step outside, another mark, another actor); a walk's answer lands only on its own
 
   // ───────── data + world (feature-detected source) ─────────
   async function fetchJson(paths) {
@@ -10762,7 +10801,22 @@ export function mountViewer(appEl) {
     // back to the folded mark it names; the shaped entry stands in only when the
     // fold has nothing under that id.
     const children = (found.children ?? []).map((c) => (isEntity(c) ? c : { ...(byId.get(c.id) ?? c) }));
+    // and what the room's own answer names that the index did not place (POS-2179, § roomAnswer): the reader's own
+    // sight of this room, added and never substituted; asked for here when it is not in hand, composed again when it lands
+    const own = onResidentPath() && !state.outsider ? roomAnswer(roomId) : null;
+    for (const c of own?.children ?? []) {
+      if (!isMark(c) || !c.at || children.some((k) => k.id === c.id)) continue;
+      // the fuller record when the page holds one, but never one that has lost the answer's place: a row the index
+      // holds without `at` (a thin record) keeps the room answer's own `at`, or it is dropped as unplaced
+      const held = byId.get(c.id);
+      children.push(held ? { ...held, ...(held.at ? {} : { at: c.at }) } : { ...c });
+    }
     const { things, bodies } = interiorFurniture({ room, children });
+    // THE ROOM'S ANSWER HAS A BUDGET (the engine's context_budget) and says what it cut (`more.children`). When it holds
+    // more than the list shows, the list is not the whole room, and it says so in the words a close look already uses;
+    // the door takes no budget or offset, so the rest cannot be asked for here.
+    const answered = own && !own.error ? (own.children ?? []).length + Math.max(0, Number(own.more?.children ?? 0)) : 0;
+    const heldBack = Number(own?.more?.children ?? 0) > 0 && things.length < answered;
     const nameOf = (id) => markName(byId.get(id) ?? { id }).name;
     // NO EXIT HERE, AND NO NAME (POS-206): the room card on the painting carries
     // the room's head and the one way out, in every view mode — see syncRoomCard.
@@ -10771,6 +10825,7 @@ export function mountViewer(appEl) {
       + (things.length
         ? `<div class="wv-section-lbl">what is in here — ${things.length}</div>`
           + `<div class="wv-cards">${things.map((t) => markCell(byId.get(t.id) ?? t, { role: "fov" })).join("")}</div>`
+          + (heldBack ? `<div class="wv-quiet wv-int-held-back">…and more the eye holds back — investigate deeper.</div>` : "")
         : `<div class="wv-int-empty">Nothing of the record stands in here yet.</div>`);
     foldRenderedPredicates(box);
     mountMarkImages(box);
@@ -11063,6 +11118,7 @@ export function mountViewer(appEl) {
     // the fold, which is the other half of this fix.
     const liveCard = () => liveMarkCard(root, markId, clicked);
     const label = button?.textContent;
+    movedOn();   // POS-2176: a new act at a door; the walk's older note, or its late answer, does not stand beside it
     if (button) { button.disabled = true; button.textContent = accept ? "crossing…" : "at the door…"; }
     const clearSheet = () => liveCard()?.querySelector(".wv-cross-sheet")?.remove();
     try {
@@ -11133,24 +11189,64 @@ export function mountViewer(appEl) {
   // the walkers poll already does. A terms door answers the walk with its
   // terms; the same sheet renders them, and accept resends the walk with the
   // walker's word.
+  // THE NOTE THAT STAYS TO BE READ (POS-2176). When the walk stands and the entry at its end is refused, "on the way" carries the door's words,
+  // and the page redraws the card it sits in as soon as it reads the crossings again, which took the note with it, at once when the office
+  // answers quickly. So that note is held here and put back, without moving anyone's view, after every redraw of its mark's card, until the
+  // reader closes it, or moves on: another act at a door or a walk there, another mark selected, another resident acted as. Only the refused
+  // entry is held (walkEntryRefused): a queued entry's news ends when the arrival enters, and a terms ask waits for the walker's word, so both
+  // keep the lifetime they had. A walk's answer that lands after the reader has moved on installs nothing (walkNoteAct, counted from the
+  // press): it would be an old answer over a newer one. (The state is declared beside markInteraction, before any render can run.)
+  function dropWalkNote() {
+    walkNoteHeld = null;
+    root.querySelectorAll(".wv-cross-sheet[data-walk-note]").forEach((n) => n.remove());
+  }
+  function movedOn() {
+    walkNoteAct += 1;
+    dropWalkNote();
+  }
+  function reseatWalkNote() {
+    const held = walkNoteHeld;
+    if (!held) return;
+    if (held.handle !== state.handle || held.actAs !== state.actAs) { dropWalkNote(); return; }
+    // where the reader sees the mark: its column (which holds the selected mark, and its door), else a card of it that is drawn, not a folded copy
+    const seen = (el) => !!el && el.getClientRects().length > 0;
+    const column = markInteraction.getState().selectedId === held.markId ? [...root.querySelectorAll(".wv-homecol")].find(seen) : null;
+    const cards = [...root.querySelectorAll(".wv-card[data-id]")].filter((el) => el.dataset.id === held.markId);
+    const card = column ?? cards.find(seen) ?? cards[0] ?? null;
+    if (!card || card.querySelector(".wv-cross-sheet[data-walk-note]")) return;
+    root.querySelectorAll(".wv-cross-sheet[data-walk-note]").forEach((n) => n.remove());   // one note, where it is seen
+    placeCrossingSheet(card, held.html, { scroll: false });
+  }
+  let walkNoteSelected = markInteraction.getState().selectedId;
+  markInteraction.subscribe((v) => { if (v.selectedId !== walkNoteSelected) { walkNoteSelected = v.selectedId; movedOn(); } });
   async function walkThereAndEnter(markId, { accept = false, into = null, button = null } = {}) {
     if (markId === WORLD_ROOT_ID) return;   // the town: nothing to walk to and enter (see crossInto)
     const sheet = button?.closest?.(".wv-cross-sheet");
     const clicked = button?.closest?.(".wv-card, .wv-homecol") ?? null;
     const liveCard = () => liveMarkCard(root, markId, clicked);   // see crossInto
+    movedOn();   // a new act: an older answer never stands beside it
+    const sent = { act: walkNoteAct, handle: state.handle, actAs: state.actAs };
     if (button) { button.disabled = true; button.textContent = "setting out…"; }
     try {
       const response = await apexAct("walk", { mark_id: markId, enter_on_arrival: true, ...(into ? { into } : {}), ...(accept ? { accept: true } : {}) });
       const answer = response?.body ?? {};
       if (answer.error === "bounce") throw new Error([answer.defect, answer.hint].filter(Boolean).join(" — "));
+      // still this walk's moment: nothing moved on while the office answered (no other act, mark or actor since the press)
+      const current = sent.act === walkNoteAct && sent.handle === state.handle && sent.actAs === state.actAs;
       ownWalkDeclared(state.handle, answer);   // drawn from what it declared (row 69)
       sheet?.remove();
       // the door's answer is the walk's `entry` (WLD-48), so the sheet reads it there
-      placeCrossingSheet(liveCard(), walkEnterSheetHTML(answer, markId), { button });
+      const terms = isTermsAsk(walkEntryOf(answer)), held = walkEntryRefused(answer);
+      const html = walkEnterSheetHTML(answer, markId, { closable: held });
+      if (current) placeCrossingSheet(liveCard(), html, { button });
       positionBubbles();
-      if (isTermsAsk(walkEntryOf(answer))) return;
+      // an answer the reader has moved on from declares its walk (drawn above, with any arrival it follows) and stops: no read and redraw that
+      // would sweep the newer act's own answer away
+      if (terms || !current) return;
+      if (held) walkNoteHeld = { markId, html, handle: state.handle, actAs: state.actAs };
       await loadEnterExitLedger();
       renderCurrent();
+      reseatWalkNote();
     } catch (err) {
       if (button) { button.disabled = false; button.textContent = "walk there and enter"; }
       placeCrossingSheet(liveCard(),
@@ -11164,6 +11260,7 @@ export function mountViewer(appEl) {
     const room = markId && byId.get(markId);
     if (!room) return;
     const label = button?.textContent;
+    movedOn();   // POS-2176: moving on
     if (button) { button.disabled = true; button.textContent = "stepping outside…"; }
     try {
       const response = await apexAct("exit", { mark: markId, ...(confirm ? { confirm: true } : {}) });
@@ -11233,8 +11330,10 @@ export function mountViewer(appEl) {
       // POS-206, which is on the painting in every view mode, so the refusal is
       // where the reader is looking rather than in a telling that may be folded
       const row = button?.closest(".wv-int-exit");
+      // POS-2176: one refusal at a time, the latest, rather than a stack of the same words; it fits its card (the room card's CSS, is-refused)
+      row?.querySelectorAll(":scope > .wv-int-refused").forEach((p) => p.remove());
       if (row) row.insertAdjacentHTML("beforeend",
-        `<p class="wv-int-company">The door did not take it: ${esc(err?.message ?? err)}</p>`);
+        `<p class="wv-int-company wv-int-refused">The door did not take it: ${esc(err?.message ?? err)}</p>`);
     }
   }
   // The telling read from ONE standpoint, written into ONE pane, returning that
@@ -15990,7 +16089,8 @@ export function mountViewer(appEl) {
       for (const r of raw.result?.creatures ?? raw.creatures ?? []) creatureReads.delete(r?.id);
     }
     // an act may have moved what someone holds: the close looks and your hands are asked again
-    if (raw.error !== "bounce") { forgetCloseLooks(); loadHands({ fresh: true }); }
+    // and the reads after it ask a new address (§ readGeneration): the front door's copy of the last one predates this act
+    if (raw.error !== "bounce") { readGeneration += 1; forgetCloseLooks(); loadHands({ fresh: true }); }
   }
 
   async function loadActorHome() {
@@ -18133,6 +18233,7 @@ export function mountViewer(appEl) {
     mountMarkImages(el);
     const card = $(el, `.wv-card[data-id="${CSS.escape(mark.id)}"]`);
     if (card) { card._stack = [mark.id]; renderExpansion(card); }
+    reseatWalkNote();   // POS-2176: a rebuilt card gets the walk's note back
   }
   // NOT re-entrant, and the guard is load-bearing rather than defensive: building
   // the pinned bubble runs renderExpansion, whose last act is to sync the
@@ -18164,6 +18265,7 @@ export function mountViewer(appEl) {
     const column = chooserColumnView(selected) ?? convoColumnView(selected) ?? parcelColumnView(selected) ?? regionColumnView(selected) ?? creatureColumnView(selected) ?? residentColumnView(selected) ?? markColumnView(selected);
     const was = homeColumn.shownKey();
     if (column) homeColumn.open(column); else homeColumn.close();
+    reseatWalkNote();   // POS-2176: a rebuilt column gets the walk's note back
     if (homeColumn.shownKey() !== was) settleColumn(null);   // another subject, or none: nothing stands aside for the last one
     renderConvoWash(); // the selected thread keeps its wash drawn, and clearing the selection takes it away
     // ── AND THE MAP HAS TO HEAR ABOUT IT (2026-09-12) ─────────────────────
@@ -18907,6 +19009,7 @@ export function mountViewer(appEl) {
     syncScene(standpointKey());
     if (!mapCtx) loadMinimap();
     syncActivityNames();
+    reseatWalkNote();   // POS-2176: the walk's "on the way" note back in its mark's card, if that card was just redrawn
   }
   // a re-render that the world does TO the viewer, not the viewer to itself: it must
   // preserve where you stand, your step, mode, dials, and scroll (Wright's hard UX
@@ -19211,6 +19314,8 @@ export function mountViewer(appEl) {
     // which way (row 8): the pick is the enter again, with into
     const wayBtn = e.target.closest("[data-enter-way]");
     if (wayBtn) { e.stopPropagation(); crossInto(wayBtn.dataset.enterWay, { into: wayBtn.dataset.into, button: wayBtn }); return; }
+    // POS-2176: the walk's "on the way" note stays until its own close is pressed (or the reader moves on)
+    if (e.target.closest("[data-walk-note-close]")) { e.stopPropagation(); dropWalkNote(); return; }
     const cancelBtn = e.target.closest(".wv-cross-cancel");
     if (cancelBtn) { e.stopPropagation(); cancelBtn.closest(".wv-cross-sheet")?.remove(); return; }
     const exitBtn = e.target.closest(".wv-int-exit-btn");
@@ -19520,7 +19625,8 @@ export function mountViewer(appEl) {
     // THE OFFICE IS PART OF WHOSE READ IT IS (WLD-29 first review, R2): a read
     // and its digests are one office's answer, never another's — switching the
     // office base asks again rather than serving the last office's law.
-    return `${officeBase()}#${residentReadKey({ handle, crossing: state.crossing })}${state.outsider ? "#" + OUTSIDER_LENS : ""}`;   // a lens read is its own answer (WLD-26)
+    // and the generation (§ readGeneration): a read asked before your last act is not the one after it, in hand or in flight
+    return `${officeBase()}#${residentReadKey({ handle, crossing: state.crossing })}${state.outsider ? "#" + OUTSIDER_LENS : ""}#g${readGeneration}`;   // a lens read is its own answer (WLD-26)
   }
 
   /**
@@ -19534,13 +19640,15 @@ export function mountViewer(appEl) {
     // crossing this answer will belong to — never read again after the await
     const askedOffice = officeBase();
     const askedLens = !!state.outsider;   // and the lens it was asked under (WLD-110 F1)
+    const askedGeneration = readGeneration;   // and the generation (§ readGeneration): an older one never lays the index
     if (readCache.has(key)) return Promise.resolve(readCache.get(key));
     if (readPending.has(key)) return readPending.get(key);
     // NO x/y. The office stands the resident where their BODY is and refuses
     // to do otherwise; asking for both is a 422, which is how I found out.
     const url = officeUrl(`/world/apex?handle=${encodeURIComponent(handle)}`
       + `&crossing=${state.crossing}&telling=true${lensQuery(askedLens)}`);
-    const p = fetch(url, { headers: authHeaders(), credentials: "same-origin" })
+    // asked at this load's and this act's own address, so the front door has no older answer kept for it (§ readGeneration)
+    const p = fetch(readAddress(url), { headers: authHeaders(), credentials: "same-origin" })
       .then(async (r) => {
         if (!r.ok) throw new Error(`the office answered ${r.status}`);
         const read = await r.json();
@@ -19555,10 +19663,13 @@ export function mountViewer(appEl) {
         // "what is this id", and on this path this is the only thing that fills
         // it — the records the read carries, plus the resident's own rows.
         // `homeSet` follows from the same set, so green still means home.
-        if (readStillWanted({ handle, office: askedOffice, lens: askedLens }, { handle: state.handle, office: officeBase(), lens: !!state.outsider })) {
+        if (askedGeneration === readGeneration && readStillWanted({ handle, office: askedOffice, lens: askedLens }, { handle: state.handle, office: officeBase(), lens: !!state.outsider })) {
           byId = residentById(read, mineForSight(askedLens, mineSet.marks, townSeen));
           layPrinted({ read });  // the read's own records carry the fold's tier (POS-1628); the portfolio's raw rows never do
-          loadTownHouses();      // once; fills + repaints when it lands
+          // once; fills + repaints when it lands. A ROOM OPEN WHEN IT LANDS IS COMPOSED AGAIN (POS-2179): the fill can give your
+          // own rows the extent or placement that makes them furniture, and a room's list and floor are composed from the index,
+          // not repainted from it, so the repaint alone kept "what is in here — 1" under a window the index now placed in the room.
+          loadTownHouses()?.then(() => { if (interiorByKey.has(standpointKey())) renderCurrent(); });
           loadHands();           // your hands and the ground in reach (LOGOS v2 part 2)
           withTownHouses();      // and at once, when it already has
           homeSet = buildHomeSet(allMarks());
@@ -19664,6 +19775,37 @@ export function mountViewer(appEl) {
       .finally(() => investigatePending.delete(id));
     investigatePending.set(id, p);
     return p;
+  }
+  // THE ROOM'S OWN ANSWER (POS-2179). On the resident path a room was composed from the index alone (the read's records
+  // plus your own rows), and the read names only what its field of view carries, so a thing the room holds could be
+  // missing from the list while the room's own answer (this same door, the close look at the room) named it. This is
+  // that answer, for the reader who is in the room: asked by their handle, per crossing, once per room. It adds to the
+  // index's children in composeInterior and never replaces them; the door takes no lens, so under the lens it is not used.
+  const roomAnswers = new Map();   // `${office}|${handle}|${crossing}|g${generation}|${roomId}` → the answer, or { error }, or the pending promise
+  let roomAnswerPending = null;
+  function roomAnswer(roomId) {
+    const handle = state.handle;
+    if (!handle || !roomId) return null;
+    // whose answer it is: this office, this reader, this crossing, this generation (asked again after your act, §
+    // readGeneration), this room; never under the lens, where composeInterior does not ask
+    const k = `${officeBase()}|${handle}|${state.crossing}|g${readGeneration}|${roomId}`;
+    const got = roomAnswers.get(k);
+    if (got && !(got instanceof Promise)) return got;
+    if (got) return null;
+    const p = fetch(readAddress(officeUrl(`/world/investigate?mark=${encodeURIComponent(roomId)}&handle=${encodeURIComponent(handle)}`)),
+      { headers: authHeaders(), credentials: "same-origin" })
+      .then(async (r) => { const a = r.ok ? await r.json() : null; return a && !a.error ? a : { error: a?.defect ?? a?.error ?? `the office answered ${r.status}` }; })
+      .catch((e) => ({ error: String(e?.message ?? e).slice(0, 120) }))
+      .then((a) => {
+        roomAnswers.set(k, a);
+        if (roomAnswerPending === p) roomAnswerPending = null;
+        // the room still open for this reader is composed again with what its own answer names
+        if (state.handle === handle && interiorByKey.get(standpointKey())?.room?.id === roomId) renderCurrent();
+        return a;
+      });
+    roomAnswers.set(k, p);
+    roomAnswerPending = p;
+    return null;
   }
 
   // The acting resident, as a body on the map. `stance: "embodied"` is the
@@ -19824,6 +19966,7 @@ export function mountViewer(appEl) {
     // gesture: selecting the selected thing is not a request for anything. The
     // recentre on a REAL switch is left exactly as it was.
     if (actor === state.actAs) return;
+    movedOn();   // POS-2176: another actor; the walk's note, or its late answer, was the last one's
     if (actor === SPECTATOR_ACTOR) {
       state.actAs = SPECTATOR_ACTOR;
       walkState.actorBound = false;
@@ -20748,6 +20891,11 @@ export function mountViewer(appEl) {
       pending = readPending.get(key);
     }
     if (pending) { try { await pending; } catch { /* the pane says what failed */ } }
+    // and the town's record, while it is still landing (POS-2179): a room draws from what the page holds, and that record can
+    // still place your own things in it; until it lands the room may not be whole, so the line still says the room is loading
+    if (onResidentPath() && townHousesPending) { try { await townHousesPending; } catch { /* the map says what failed */ } }
+    // and the room's own answer, when the room asked for it (§ roomAnswer): until it lands the list may not be whole
+    if (onResidentPath() && roomAnswerPending) { try { await roomAnswerPending; } catch { /* the room keeps the index's list */ } }
     if (press !== workingPress) return;                       // a later press took the line over while this one's reads landed
     root.querySelector("#wv-crossing-working")?.remove();   // gone, not hidden: a `hidden` the page's own styles can outrank
   }
