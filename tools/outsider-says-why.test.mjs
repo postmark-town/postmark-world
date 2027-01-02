@@ -99,6 +99,7 @@ function pageHarness() {
     // and what applyPaintingOnly and the resize handler call
     renderBubbles: () => {}, positionBubbles: () => resized.push("bubbles"), placeTour: () => {}, drawOverlay: () => {}, syncActivityNames: () => {},
     sizeSearchField: () => {}, seatRoomCard: () => {},
+    reseatWalkNote: () => {},   // POS-2176: the walk's held note, put back after the spine redraws (no note is held here)
     setTimeout: () => 0, clearTimeout: () => {}, requestAnimationFrame: () => 0,
   });
   vm.runInContext(`
@@ -108,6 +109,7 @@ function pageHarness() {
     const state = { handle: "rig-actor", crossing: 500, outsider: false, view: "telling", paintingOnly: false };
     const walkState = { walkers: [{ handle: "rig-actor" }] };
     const readCache = new Map(), readPending = new Map();
+    let readGeneration = 0; const readAddress = (url) => url;   // POS-2179's read generation; its address is held in room-inventory-first-entry
     let readError = null, byId, homeSet, mapCtx = {}, lastRadial = null, settleTimer = null;
     const mineSet = { marks: new Map() };
     let townSeen = null;   // the record's ids the lens keeps your rows by (postmark#4479); not in hand here
