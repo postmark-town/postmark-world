@@ -180,8 +180,13 @@ own marks (Darko, 2026-10-05); the lint names a word it ignores. A
 marks under it (another household's, and the town's, stay), into
 `world-state.json`'s `returned[]`, which names every member. On parcel ground the
 word is absolute; on a commons edge it must out-weigh the child to move it. A
-mark carrying open escrow is never returned while the stakes stand (it records as
-`pending-escrow`). Household grain throughout is the town's **declared household**
+mark carrying open escrow is not returned while the stakes stand (it records as
+`pending-escrow`), except by two words: the town's declared `opposed`, and a
+standing **parcel's own** `opposed`, which reaches every mark laid after the
+parcel that its ground touches, whatever that mark is filed under. Those return
+the mark at the next settlement, staked or not, and every stamp goes home to
+whoever staked it. A no spoken by any other mark only weighs, and the guard holds
+against it. It holds against a limit too. Household grain throughout is the town's **declared household**
 (`1 human = 1 household = N residents = up to N accounts`), so two residents of
 one house never consent to each other — including when they sign with different
 GitHub accounts, as cadaeic.space's two do. Law: `tools/consent.mjs`; gate:

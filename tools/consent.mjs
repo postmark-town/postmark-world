@@ -164,8 +164,15 @@
 // returns each staker's open principal on the marks that leave, as the town's
 // act in the ledger, and takes no such mark away before that return is home
 // (office src/town-return.mjs). A limit is the town's opposition too, but it
-// arrives in `townLaws` and keeps this guard, as a holder's and the commons'
-// return do.
+// arrives in `townLaws` and keeps this guard, as the commons' return does.
+//
+// AND A HOUSEHOLD'S NO ON ITS OWN PARCEL (CORE-449; Darko 2027-01-02: "1 hotfix
+// as earlier suggested, same as town's no. Removed at settlement."). A parcel
+// veto is `state: "returned"` staked or not, as the town's stance is, and the
+// Office returns its stakers' stamps the same way. A parcel veto is already only
+// a later mark of another household on that parcel's own ground (§ the parcel
+// domain): what stood there before the parcel is never vetoed by it, and common
+// ground and limits keep this guard.
 //
 // ── THE TOWN'S WORD (POS-361; Darko's rulings R7, R10, R15, 2026-10-04) ──────
 //
@@ -573,10 +580,12 @@ export function resolveConsent({ byId, credOf, parcels, ownStamps, parentOf, pla
     const whole = lawReturn.has(v.id);
     const { subtree, stays } = subtreeOf(v.id, { whole });
     const staked = [v.id, ...subtree].filter((id) => own(id) > 0);
-    // THE TOWN'S STANCE REMOVES, STAKED OR NOT (WLD-203; § THE ESCROW GUARD).
-    // Its declared word only: a limit (a `townLaws` return, `whole`) keeps the
-    // guard, as a holder's and the commons' return do.
-    const pending = staked.length > 0 && !(v.kind === "town" && !whole);
+    // THE TOWN'S STANCE, AND A HOUSEHOLD'S NO ON ITS OWN PARCEL, REMOVE STAKED OR
+    // NOT (WLD-203, CORE-449; § THE ESCROW GUARD). The town's declared word, and a
+    // parcel veto (already only a later mark of another household on the parcel's
+    // own ground, above): a limit (a `townLaws` return, `whole`) keeps the guard,
+    // as the commons' return does.
+    const pending = staked.length > 0 && !((v.kind === "town" || v.kind === "parcel") && !whole);
     const entry = {
       mark: v.id,
       by: byId.get(v.id)?.household ?? null,
