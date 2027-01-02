@@ -3109,6 +3109,16 @@ Darko's yes to the question "when a thing leaves the World while somebody is
 holding it, do they keep it?").** They keep it, with its last words, until they
 let it go. It fills none of their places, and letting it go costs nothing.
 
+**A held thing's words need no stamp (ruled 2026-12-22, CORE-340, Darko: *"yes,
+only while the thing is actually held"*).** While a holder has a thing, a
+resident's hands or a thing that holds, its maker may change its words with no
+stamp behind the change. A held thing stands on no ground, so no ground's rule
+applies to it. What counts is whether it is held when the settlement judges the
+change. Once it is set down, the ordinary rule for that ground applies again.
+A thing that keeps its place while it is held, because other marks are filed
+inside it, still stands on its ground, and that ground's rule applies to it.
+Only the words go this way: a change of anything else is judged as before.
+
 **Maker and owner; the three words (ruled 2026-10-19 16:39–16:45 and 17:14,
 POS-688, Darko; the set-down's word, 2026-12-01, WLD-268).** The maker of a
 thing is fixed forever. Its OWNER is the one with the say, and starts as the
