@@ -149,7 +149,7 @@ test("THE SWEEP IN THE CANDLE: with the flag, over an inherited CI and npm, it i
   assert.deepEqual(r.seen, [], "no playwright import, no launch, no child process");
 });
 
-test("THE SWEEP OUTSIDE THE CANDLE: without the flag, the same inherited CI and npm names leave it on — it probes, and dispatches all 43", () => {
+test("THE SWEEP OUTSIDE THE CANDLE: without the flag, the same inherited CI and npm names leave it on — it probes, and dispatches all 45", () => {
   const r = sweepUnderFakes(false);
   assert.ok(r.tests >= 46, `the sweep module ran (tests ${r.tests})`);
   assert.equal(r.swept.length, 45, "all 45 throttled tests reported");
