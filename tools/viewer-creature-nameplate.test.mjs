@@ -263,8 +263,13 @@ test("wiring: the closure is gone, and the one call site passes the looked-up ro
 // WHERE THEY MEET, in the 10 January train (week 54's focus ring joins the line under "more"): every change stands, 122492 + 12 + 585 + 103 = 123192 bytes. Nothing else in STYLE moved.
 // RE-PINNED FOR THE TELLING'S SWITCH IN WORDS (POS-2180), knowingly: the `.wv-nav .wv-telling-toggle` rule, its comment and two rules beside it, +343 bytes (123192 -> 123535);
 // tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
-const PINNED_MASKED_STYLE_SHA256 = "2f7c3827145c4e30a73ee1ae03e61254125e31202249c1f380c76155859b41e9";
-const PINNED_MASKED_STYLE_BYTES = 123535;
+// RE-PINNED FOR READABLE REFUSALS (POS-2176): the room plate's refusal fits its card, and the walk's note gets its close; fourteen added lines,
+// +1773 (123077 -> 124850); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
+// WHERE THESE MEET, in week 54 (main's readable refusals, +1773, join the train's Lately rail, +12): both changes stand, 123089 + 1773 = 124862 bytes. Nothing else in STYLE moved.
+// AND IN THE 10 JANUARY TRAIN (week 54's readable refusals join the line under "more"): every change stands, 123192 + 1773 = 124965 bytes. Nothing else in STYLE moved.
+// AND IN THE 17 JANUARY TRAIN (the 10 January train's readable refusals join the Telling's switch in words): every change stands, 123535 + 1773 = 125308 bytes. Nothing else in STYLE moved.
+const PINNED_MASKED_STYLE_SHA256 = "591a2036f1e53be02859a8f4bd965cb31d02d9d4a092393e32bd493220d0a1fd";
+const PINNED_MASKED_STYLE_BYTES = 125308;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

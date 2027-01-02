@@ -195,8 +195,17 @@ import { MARK_ICON_CSS } from "../spectator/mark-icons.mjs";
 // over train/y1-w32's 123192 (c7a216dd…): `.wv-nav .wv-telling-toggle` is as wide as the longer of its two wordings instead of a 2.1rem square, its comment gains two sentences,
 // and two rules beside it lay both wordings in one cell and show the true one.
 // +343 bytes (123192 -> 123535). Measured by this test's own masked emission; nothing else in STYLE moved.
-const PINNED_MASKED_STYLE_SHA256 = "2f7c3827145c4e30a73ee1ae03e61254125e31202249c1f380c76155859b41e9";
-const PINNED_MASKED_STYLE_BYTES = 123535;
+// RE-PINNED FOR READABLE REFUSALS (POS-2176, tools/viewer-refusal-messages.test.mjs), knowingly, an INTENDED change to STYLE over main's 123077
+// (3b3656fc…): only while the room plate's exit row holds a refusal or the dungeon's ask, the plate is two columns and a line under them and the row
+// lends its children to it (four rules over six lines, and a four-line comment); and the walk's note gets its close (two rules over three lines, and a one-line comment). Fourteen
+// added lines, none removed, +1773 bytes (123077 -> 124850). Measured as this test measures: each tree's own mountViewer emission under a stub DOM,
+// HOME_COLUMN_CSS and MARK_ICON_CSS masked, sha256 of the result. On main at 7f972607 that gives 3b3656fc…/123077 (the pin it replaces), and a line
+// diff of main's masked text against this change's is exactly those fourteen added lines.
+// WHERE THESE MEET, in week 54 (main's readable refusals, +1773, join the train's Lately rail, +12): both changes stand, 123089 + 1773 = 124862 bytes. Nothing else in STYLE moved.
+// AND IN THE 10 JANUARY TRAIN (week 54's readable refusals join the line under "more"): every change stands, 123192 + 1773 = 124965 bytes. Nothing else in STYLE moved.
+// AND IN THE 17 JANUARY TRAIN (the 10 January train's readable refusals join the Telling's switch in words): every change stands, 123535 + 1773 = 125308 bytes. Nothing else in STYLE moved.
+const PINNED_MASKED_STYLE_SHA256 = "591a2036f1e53be02859a8f4bd965cb31d02d9d4a092393e32bd493220d0a1fd";
+const PINNED_MASKED_STYLE_BYTES = 125308;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";
