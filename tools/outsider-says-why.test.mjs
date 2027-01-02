@@ -97,7 +97,7 @@ function pageHarness() {
     renderModeControls: () => {}, renderSpectatorCoordinate: () => {}, renderEnterExitPanel: () => {}, syncScene: () => {},
     standpointKey: () => "k", loadMinimap: () => {},
     // and what applyPaintingOnly and the resize handler call
-    renderBubbles: () => {}, positionBubbles: () => resized.push("bubbles"), placeTour: () => {}, drawOverlay: () => {},
+    renderBubbles: () => {}, positionBubbles: () => resized.push("bubbles"), placeTour: () => {}, drawOverlay: () => {}, syncActivityNames: () => {},
     sizeSearchField: () => {}, seatRoomCard: () => {},
     reseatWalkNote: () => {},   // POS-2176: the walk's held note, put back after the spine redraws (no note is held here)
     setTimeout: () => 0, clearTimeout: () => {}, requestAnimationFrame: () => 0,

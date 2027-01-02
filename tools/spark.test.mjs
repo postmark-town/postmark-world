@@ -28,7 +28,7 @@ import { fold, loadMarks, placementParent } from "./marks-fold.mjs";
 import { classIndex, classChain, propertyAt, propertyNames, propertyOf } from "./class-properties.mjs";
 import { isSited, isGround, isSitedIn, isGroundIn, standingOf, kindIndexOf } from "./mark-kind.mjs";
 import { contains, rect } from "./geometry.mjs";
-import { SPARK_CLASS, SPARK_FIELDS, SPARK_REQUIRED, isSparkIn, sparkRadiusM, sparksOn, sparksBelow, sparkChildren, ownLinkOf, roomsPlace, roomsOf } from "./spark.mjs";
+import { SPARK_CLASS, SPARK_FIELDS, SPARK_REQUIRED, SPARK_MIN_SIDE_M, isSparkIn, sparkRadiusM, sparkProblems, sparksOn, sparksBelow, sparkChildren, ownLinkOf, roomsPlace, roomsOf } from "./spark.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_SRC = join(HERE, "..");
@@ -87,8 +87,44 @@ test("WLD-173 · the class: spark extends mark in the Keeping Works, declares ev
   assert.deepEqual([...SPARK_REQUIRED], ["recounting", "experienced_at"], `call 5: "a time and a place and a recounting" (the place is at/extent)`);
   assert.equal(propertyOf(idx, SPARK_CLASS, "makers")?.value, true, "a resident may make a spark");
   assert.equal(propertyAt(idx, SPARK_CLASS, ["body", "character-cap"])?.value, "150 characters", `call 9: "keep the 150 as being like a fundamental part of marks", inherited`);
-  assert.equal(sparkRadiusM(idx), 60, `09:37: "an extent locked at 60 radius (base earshot)"`);
-  assert.equal(propertyOf(idx, SPARK_CLASS, "place_radius_m")?.tier, "constitution", "a locked value is the town's default, not the maker's");
+  assert.equal(sparkRadiusM(idx), 60, `09:37: "60 radius (base earshot)"; since POS-1743/v the most a spark with no room may be`);
+  assert.equal(propertyOf(idx, SPARK_CLASS, "place_radius_m")?.tier, "constitution", "the town's value, not the maker's");
+});
+
+// ── POS-1743/v: as small as the moment it remembers, 120 m the most (sparkProblems, in process) ─────────────────────────────
+
+test("POS-1743 · a spark with no room takes each side from 1 m to twice the class's radius; a room's frame is its own", () => {
+  const radiusM = sparkRadiusM(classIndex(treeMarks()));
+  assert.equal(radiusM, 60, "the class's radius, read from the tree");
+  const isDate = (s) => Number.isFinite(Date.parse(String(s)));
+  const rec = (extent, extra = {}) => ({ kind: "spark", id: "sbx-ana/x", at: { x: 6000, y: 6000 }, extent, recounting: "It rained.", experienced_at: "2026-11-14T18:00:00Z", ...extra });
+  const problems = (extent, extra, r = radiusM) => sparkProblems(rec(extent, extra), { radiusM: r, isDate });
+  const SIZE = /a spark with no room is from 1 × 1 m up to 120 × 120 m about its at/;
+  // lawful: 1 × 1, an unequal pair, 120 × 120 (the default and the most), and each side at its own bound with the other free
+  for (const extent of [{ w: 1, h: 1 }, { w: 7.5, h: 40 }, { w: 120, h: 120 }, { w: 1, h: 120 }, { w: 120, h: 1 }, { w: 1.0001, h: 119.9999 }])
+    assert.deepEqual(problems(extent), [], `${JSON.stringify(extent)} is lawful`);
+  // just past either bound, on either side, is refused by name
+  for (const extent of [{ w: 0.9999, h: 60 }, { w: 60, h: 0.9999 }, { w: 120.0001, h: 60 }, { w: 60, h: 120.0001 }, { w: 0, h: 0 }, { w: 240, h: 240 }]) {
+    const p = problems(extent);
+    assert.equal(p.length, 1, `${JSON.stringify(extent)}: one problem (${p.join(" | ")})`);
+    assert.match(p[0], SIZE);
+  }
+  // not a size at all: refused as a shape, never read as one
+  for (const extent of [{ w: -1, h: 5 }, { w: null, h: 5 }, { w: "10", h: 10 }, { w: Number.NaN, h: 5 }, { w: Infinity, h: 5 }, { w: 5 }])
+    assert.ok(problems(extent).some((s) => /extent: \{w, h\} are two finite numbers/.test(s)), `${JSON.stringify(extent)} is no extent`);
+  // an empty room list is no room: the same bounds
+  assert.match(problems({ w: 130, h: 130 }, { rooms: [] })[0], SIZE);
+  assert.deepEqual(problems({ w: 10, h: 10 }, { rooms: [] }), []);
+  // a room's frame is its own: a point, a line and a frame wider than 120 m all stand, untouched by the bounds
+  for (const extent of [{ w: 0, h: 0 }, { w: 12.5, h: 0 }, { w: 300, h: 40 }, { w: 120, h: 120 }])
+    assert.deepEqual(problems(extent, { rooms: ["r1"] }), [], `a room's ${JSON.stringify(extent)} stands`);
+  // THE MOST FOLLOWS THE CLASS'S RADIUS, never a second number: at a 30 m radius, 60 is the most
+  assert.deepEqual(problems({ w: 60, h: 60 }, {}, 30), []);
+  assert.match(problems({ w: 61, h: 60 }, {}, 30)[0], /up to 60 × 60 m/);
+  // with the class unreadable, the least still holds and no most is invented
+  assert.deepEqual(problems({ w: 500, h: 500 }, {}, null), []);
+  assert.match(problems({ w: 0.5, h: 1 }, {}, null)[0], /a spark with no room is from 1 × 1 m about its at/);
+  assert.equal(SPARK_MIN_SIDE_M, 1);
 });
 
 test("WLD-173 · a place does not make a spark sited or ground: not by the place proxy, and not by its class chain", () => {
@@ -115,7 +151,7 @@ test("WLD-173 · a whole spark lints clean and round-trips through the fold, eve
   }, "The ferry went by the bench.");
   const out = lint(repo);
   assert.deepEqual(errorsFor(out, "sbx-pica", "the-lamp-song"), [], `the whole spark lints clean:\n${out.slice(-1200)}`);
-  assert.deepEqual(errorsFor(out, "sbx-pica", "a-quiet-bench"), [], "a standalone spark in the locked circle lints clean");
+  assert.deepEqual(errorsFor(out, "sbx-pica", "a-quiet-bench"), [], "a standalone spark at 120 × 120 (the most, and the writer's default) lints clean");
   assert.match(out, /CLEAN/, "and the tree stays clean");
 
   const after = foldCli(repo);
@@ -165,18 +201,23 @@ test("WLD-173 · the lint refuses a spark missing a required part, over the head
     ["no-place", Object.fromEntries(Object.entries(base).filter(([k]) => k !== "at" && k !== "extent")), "x", /needs at \{x,y\} and extent/],
     ["long-headline", base, "x".repeat(151), /body is 151 chars; the cap is 150/],
     ["anchored", { ...base, parent: "terrain:the-inlet" }, "x", /a spark is never anchored/],
-    ["wrong-circle", { ...base, extent: "{w: 60, h: 60}" }, "x", /stands in the locked circle: extent \{w: 120, h: 120\}/],
+    // POS-1743/v: a spark with no room is from 1 × 1 to 120 × 120 m; past either end it is refused by name
+    ["too-wide", { ...base, extent: "{w: 121, h: 120}" }, "x", /a spark with no room is from 1 × 1 m up to 120 × 120 m about its at/],
+    ["too-small", { ...base, extent: "{w: 60, h: 0.5}" }, "x", /a spark with no room is from 1 × 1 m up to 120 × 120 m about its at/],
+    ["zero-side-no-room", { ...base, extent: "{w: 0, h: 10}" }, "x", /a spark with no room is from 1 × 1 m up to 120 × 120 m about its at/],
+    ["negative-no-room", { ...base, extent: "{w: -5, h: 5}" }, "x", /extent: \{w, h\} are two finite numbers, 0 or more/],
+    ["quoted-side-no-room", { ...base, extent: { w: "10", h: 10 } }, "x", /extent: \{w, h\} are two finite numbers/],
     ["circle-no-path", { ...base, rooms: ["r1"], circle: 7 }, "x", /circle: 7 needs circle_path/],
     ["path-wrong-end", { ...base, rooms: ["r1"], circle: 7, circle_path: [3, 5] }, "x", /circle_path: ends at 5, not at circle: 7/],
     ["circle-no-room", { ...base, circle: 7, circle_path: [7] }, "x", /circle: 7 needs rooms: \[<its one source room>\]/],
-    // one room per spark (04:11Z: "each room gets its own spark"): a list of several, here in the locked circle where it
+    // one room per spark (04:11Z: "each room gets its own spark"): a list of several, here at 120 × 120 where it
     // would otherwise lint as a standalone spark, is refused by name, never combined or cut to its first
     ["two-rooms", { ...base, rooms: ["r1", "r2"] }, "x", /rooms: names 2 rooms; a spark binds one room at most — each room gets its own spark/],
     ["circle-two-rooms", { ...base, rooms: ["r1", "r2"], circle: 7, circle_path: [7] }, "x", /circle: 7 needs rooms: \[<its one source room>\]/],
     ["rooms-text", { ...base, rooms: "r1" }, "x", /rooms: is a JSON array of room ids/],
     ["rooms-number", { ...base, rooms: [1033] }, "x", /rooms: is a JSON array of room ids/],
-    ["empty-rooms-small", { ...base, rooms: [], extent: "{w: 60, h: 60}" }, "x", /stands in the locked circle: extent \{w: 120, h: 120\}/],
-    // the unpublished singular field has no alias: refused by name, not read as no room in the locked circle
+    ["empty-rooms-big", { ...base, rooms: [], extent: "{w: 130, h: 130}" }, "x", /a spark with no room is from 1 × 1 m up to 120 × 120 m about its at/],
+    // the unpublished singular field has no alias: refused by name, not read as no room
     ["old-room", { ...base, room: "r1" }, "x", /room: is not a spark field — a spark's room is rooms: \[<room id>\]/],
     ["until-before", { ...base, experienced_until: "2026-11-14T17:00:00Z" }, "x", /is before experienced_at/],
     ["bad-link", { ...base, parent_spark: "not an id" }, "x", /parent_spark: names one spark by id/],
@@ -194,14 +235,21 @@ test("WLD-173 · the lint refuses a spark missing a required part, over the head
   file(repo, "sbx-ana", "point-room", { ...base, rooms: ["r1"], extent: "{w: 0, h: 0}" }, "We spoke at the post.");
   // the one-room controls: an event's spark keeps its one room with the place it was written with (the lint holds
   // no room's bounds, so it judges none; that is roomsPlace's, below), a line room keeps its half and zero side,
-  // and an empty list is no room, in the locked circle
+  // and an empty list is no room, at 120 × 120
   file(repo, "sbx-ana", "event-room", { ...base, rooms: ["r1"], event: "ev-1", extent: "{w: 41, h: 21}" }, "The whole opening.");
   file(repo, "sbx-ana", "line-room", { ...base, rooms: ["r1"], extent: "{w: 12.5, h: 0}" }, "We spoke along the wall.");
   file(repo, "sbx-ana", "empty-rooms", { ...base, rooms: [] }, "It rained on the quay, alone.");
+  // POS-1743/v: the sizes between, and a room wider than any spark with no room may be (a room's frame is its own)
+  file(repo, "sbx-ana", "one-by-one", { ...base, extent: "{w: 1, h: 1}" }, "A coin on the step.");
+  file(repo, "sbx-ana", "unequal", { ...base, extent: "{w: 7.5, h: 40}" }, "Along the jetty.");
+  file(repo, "sbx-ana", "half-size", { ...base, extent: "{w: 60, h: 60}" }, "The mantel.");
+  file(repo, "sbx-ana", "wide-room", { ...base, rooms: ["r1"], extent: "{w: 300, h: 40}" }, "The whole long hall.");
   const out = lint(repo);
   assert.deepEqual(errorsFor(out, "sbx-ana", "control"), [], "control: the same spark, whole, is clean");
+  for (const slug of ["one-by-one", "unequal", "half-size"]) assert.deepEqual(errorsFor(out, "sbx-ana", slug), [], `POS-1743/v: ${slug} with no room is clean`);
+  assert.deepEqual(errorsFor(out, "sbx-ana", "wide-room"), [], "control: a room's frame is its own, wider than 120 m and all");
   assert.deepEqual(errorsFor(out, "sbx-ana", "point-room"), [], "control: a point room (0 × 0) is clean");
-  assert.deepEqual(errorsFor(out, "sbx-ana", "empty-rooms"), [], "control: an empty room list in the locked circle is clean");
+  assert.deepEqual(errorsFor(out, "sbx-ana", "empty-rooms"), [], "control: an empty room list at 120 × 120 is clean");
   assert.deepEqual(errorsFor(out, "sbx-ana", "event-room"), [], "control: an event's spark keeps its one room");
   assert.deepEqual(errorsFor(out, "sbx-ana", "line-room"), [], "control: a line room keeps its half and its zero side");
   for (const [slug, , , words] of cases) {
@@ -331,7 +379,7 @@ test("WLD-173 · roomsPlace: one room's bounds give the centre and sides, halves
   assert.deepEqual(roomsPlace([{ x0: 0, y0: 0, x1: 3, y1: 1 }]), { at: { x: 1.5, y: 0.5 }, extent: { w: 3, h: 1 } }, "its midpoint and differences, halves kept");
   assert.deepEqual(roomsPlace([{ x0: 5, y0: 7, x1: 5, y1: 7 }]), { at: { x: 5, y: 7 }, extent: { w: 0, h: 0 } }, "a one-speaker room is a point: zero sides, no padding");
   assert.deepEqual(roomsPlace([{ x0: -2, y0: 4, x1: 3, y1: 4 }]), { at: { x: 0.5, y: 4 }, extent: { w: 5, h: 0 } }, "a line keeps its zero side");
-  assert.equal(roomsPlace([]), null, "no room is the locked circle's case, not a place");
+  assert.equal(roomsPlace([]), null, "no room is the maker's own place, not a room's");
   for (const none of [undefined, null, [null], [{}]]) assert.equal(roomsPlace(none), null, `an unavailable room (${JSON.stringify(none)}) is no place`);
   assert.equal(roomsPlace([{ x0: 0, y0: 0, x1: 1 }]), null, "a missing bound is no place");
   assert.equal(roomsPlace([{ x0: "0", y0: 0, x1: 1, y1: 1 }]), null, "a quoted bound is no place");

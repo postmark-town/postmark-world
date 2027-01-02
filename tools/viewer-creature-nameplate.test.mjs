@@ -252,13 +252,17 @@ test("wiring: the closure is gone, and the one call site passes the looked-up ro
 // masked text plus exactly the cap rule; tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
 // RE-PINNED FOR THE MAP THAT MOVES WITHOUT A DRAG: the move buttons' group and its dimmed rule, the map's own focus ring, and the control row's
 // empty space given back to the map; ten added lines, +1004 (121488 -> 122492); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
+// RE-PINNED FOR THE LATELY RAIL BY KEYBOARD: one selector, `.wv-act-more[aria-disabled="true"]` for `[disabled]`, +12 bytes (122492 -> 122504);
+// tools/viewer-shell-css.test.mjs carries the account. CREATURE_CSS and both of its neighbours are untouched.
 // RE-PINNED FOR A PLACE'S OWN FOCUS RING: `.wv-far-art-hit:focus-visible` and one rule beside it, +444 (122492 -> 122936); tools/viewer-shell-css.test.mjs
 // carries the account. CREATURE_CSS and both of its neighbours are untouched.
 // And two rules more for the same ring over a part-faded picture, +141 (122936 -> 123077); the account is in the same place.
+// WHERE THOSE TWO MEET, in week 54 (main's focus ring joins the train's Lately rail): both changes stand, 122492 + 12 + 585 = 123089 bytes. Nothing else in STYLE moved.
 // RE-PINNED FOR READABLE REFUSALS (POS-2176): the room plate's refusal fits its card, and the walk's note gets its close; fourteen added lines,
 // +1773 (123077 -> 124850); tools/viewer-shell-css.test.mjs carries the exact account. CREATURE_CSS and both of its neighbours are untouched.
-const PINNED_MASKED_STYLE_SHA256 = "8baef39e38c91b199c8724044e3d72d3de80e0dd05f59c17958554c2da54d38e";
-const PINNED_MASKED_STYLE_BYTES = 124850;
+// WHERE THESE MEET, in week 54 (main's readable refusals, +1773, join the train's Lately rail, +12): both changes stand, 123089 + 1773 = 124862 bytes. Nothing else in STYLE moved.
+const PINNED_MASKED_STYLE_SHA256 = "a48fc8e44f21f1dd4fe2bf6b0d1451a1184fcf2dd80755f20a596c03792d10d9";
+const PINNED_MASKED_STYLE_BYTES = 124862;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

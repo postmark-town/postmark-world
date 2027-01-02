@@ -179,19 +179,24 @@ import { MARK_ICON_CSS } from "../spectator/mark-icons.mjs";
 // (121488 -> 122492). Measured by a separate one-off route (/var/tmp/map-move/measure-style.mjs: each tree's own mountViewer under a stub DOM, the
 // two foreign interpolations masked, hashed), which reproduced 977ac38d…/121488 on the train at fb9977d0 itself; a line diff of the two masked
 // texts is exactly those ten lines.
+// RE-PINNED FOR THE LATELY RAIL BY KEYBOARD (lovelyloro, tools/lately-more-on-the-page.test.mjs), knowingly, an INTENDED change to STYLE over
+// train/2026-w54 28a1dd0be's 122492 (982aa08e…): one selector, `.wv-act-more[disabled]` is `.wv-act-more[aria-disabled="true"]`, +12 bytes
+// (122492 -> 122504), because a disabled button lets go of the keyboard. The names wear the cards' own `.wv-pick`, so they add no CSS. Nothing else moved.
 // RE-PINNED FOR A PLACE'S OWN FOCUS RING (lovelyloro, tools/region-doors-by-keyboard.test.mjs), knowingly, an INTENDED change to STYLE over main's 122492
 // (982aa08e…): `.wv-far-art-hit:focus-visible`'s one-line outline becomes a stroke in the place's own shape, with one rule that darkens the line under it
 // and a two-line comment. +444 bytes (122492 -> 122936). Measured by this test's own masked emission; nothing else in STYLE moved.
 // AND FOR THAT RING OVER A PART-FADED PICTURE (the same change, Truey's review): two rules on `.wv-art-fade` that leave the ring whole and the picture at its
 // share, +141 bytes (122936 -> 123077). Measured the same way; nothing else in STYLE moved.
+// WHERE THOSE TWO MEET, in week 54 (main's focus ring joins the train's Lately rail): both changes stand, 122492 + 12 + 585 = 123089 bytes. Nothing else in STYLE moved.
 // RE-PINNED FOR READABLE REFUSALS (POS-2176, tools/viewer-refusal-messages.test.mjs), knowingly, an INTENDED change to STYLE over main's 123077
 // (3b3656fc…): only while the room plate's exit row holds a refusal or the dungeon's ask, the plate is two columns and a line under them and the row
 // lends its children to it (four rules over six lines, and a four-line comment); and the walk's note gets its close (two rules over three lines, and a one-line comment). Fourteen
 // added lines, none removed, +1773 bytes (123077 -> 124850). Measured as this test measures: each tree's own mountViewer emission under a stub DOM,
 // HOME_COLUMN_CSS and MARK_ICON_CSS masked, sha256 of the result. On main at 7f972607 that gives 3b3656fc…/123077 (the pin it replaces), and a line
 // diff of main's masked text against this change's is exactly those fourteen added lines.
-const PINNED_MASKED_STYLE_SHA256 = "8baef39e38c91b199c8724044e3d72d3de80e0dd05f59c17958554c2da54d38e";
-const PINNED_MASKED_STYLE_BYTES = 124850;
+// WHERE THESE MEET, in week 54 (main's readable refusals, +1773, join the train's Lately rail, +12): both changes stand, 123089 + 1773 = 124862 bytes. Nothing else in STYLE moved.
+const PINNED_MASKED_STYLE_SHA256 = "a48fc8e44f21f1dd4fe2bf6b0d1451a1184fcf2dd80755f20a596c03792d10d9";
+const PINNED_MASKED_STYLE_BYTES = 124862;
 
 const HOME_TOKEN = "\u0000HOME_COLUMN_CSS\u0000";
 const ICON_TOKEN = "\u0000MARK_ICON_CSS\u0000";

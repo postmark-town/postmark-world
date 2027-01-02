@@ -30,7 +30,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { townRegionMarks } from "../spectator/viewer.mjs";
 import { machineContext, NO_PLAYWRIGHT } from "./page-machine.mjs";
-import { TABLE, roomFind, circle50101 } from "./circle-reader-fixtures.mjs";
+import { TABLE, roomFind, circle50101, fullRoomPage } from "./circle-reader-fixtures.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SHOTS = process.env.POS1602_SHOTS ?? null;   // a folder for the local pictures, never a prod page
@@ -140,7 +140,14 @@ const answerSay = (door, body, authorized) => {
   return [200, sayResult({ text: body.text, replyTo: body.reply_to, last: HUMAN_LINE(body.with) })];
 };
 
-const OFFICE = { says: [], takes: 0 };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
+const OFFICE = { says: [], takes: 0, full: false, roomReads: [] };   // takes: the held-read refresh an answered act asks for (loadHands, fresh), counted
+// postmark#5395: with `full`, the room is a FULL one the office pages: 40 conversations, 10 named a page, the rest named by `elsewhere_next`
+const fullRoomBody = (after) => {
+  const r = fullRoomPage({ total: 40, size: 10, after });
+  r.find.room = { ...ROOM };
+  if (r.find.circles.elsewhere_next) r.find.circles.elsewhere_next.room = ROOM.id;
+  return r;
+};
 async function bootStubOffice() {
   const port = await freePort();
   const srv = createHttp((req, res) => {
@@ -169,7 +176,11 @@ async function bootStubOffice() {
     if (url.pathname === "/world/present") return send({ at: 187.5, residents: [] });
     if (url.pathname === "/world/walkers") return send({ at: 187.5, walkers: [], standing: [{ handle: ACTOR, x: STAND.x, y: STAND.y, standing: true }] });
     if (url.pathname === "/world/conversations") {
-      if (url.searchParams.get("room") === ROOM.id) return send(roomBody());
+      if (url.searchParams.get("room") === ROOM.id) {
+        OFFICE.roomReads.push(url.searchParams.get("after"));
+        if (OFFICE.full) return send(fullRoomBody(url.searchParams.get("after")));
+        return send(roomBody());
+      }
       if (url.searchParams.get("circle") === "50101") return send(circle50101());
       if (url.searchParams.get("circle") === "50107") return send(circle50107());
       if (url.searchParams.has("room") || url.searchParams.has("circle")) return send({ error: "bounce", defect: "no such conversation in the rig" }, 422);
@@ -612,3 +623,64 @@ for (const [label, device, kind, fonts] of [["desktop 1500", DESKTOP, "spaced", 
     await page.close();
   });
 }
+
+// ── postmark#5395: a FULL room in the column, named a page at a time, through the World page's own reader source ──
+// Current's room drew 18 named conversations and 104 buttons all called "Another conversation". With the office naming the rest a page at a time,
+// the column lists them, the page's own source asks each next page by the cursor the office served, and focus lands on the first conversation a
+// page added: by the keyboard, by a pointer, and by a finger on a phone, where no text field is ever focused (so no phone keyboard rises).
+const listed = (page) => page.evaluate(() => [...document.querySelectorAll(".wv-homecol [data-circle-reader] [data-circle-stub]")].map((n) => n.getAttribute("data-circle")));
+const focusedNow = (page) => page.evaluate(() => { const a = document.activeElement; return { tag: a?.tagName ?? null, key: a?.getAttribute?.("data-key") ?? null, field: !!a?.matches?.("input, textarea, [contenteditable='true'], select") }; });
+
+test("8. #5395 desktop: a full room is listed NAMED, never as 'Another conversation'; 'More conversations in this room' by the keyboard and by the pointer follows the served cursor, and focus lands on what is new", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  OFFICE.full = true; OFFICE.roomReads = [];
+  t.after(() => { OFFICE.full = false; });
+  const page = await openViewer({ actAs: null });
+  await openConversation(page);
+  assert.deepEqual((await listed(page)).length, 10, "the first page's ten");
+  assert.equal(await page.locator(".wv-homecol [data-circle-reader] [data-circle-more]").count(), 0, "not one bare 'Another conversation' button");
+  assert.equal((await page.locator(".wv-homecol [data-room-listed]").innerText()).trim(), "10 of 40 conversations listed.");
+  assert.equal((await page.locator('.wv-homecol [data-key="room-next"]').innerText()).trim(), "More conversations in this room (30 more)");
+  // the keyboard: focus the button, Enter
+  await page.locator('.wv-homecol [data-key="room-next"]').focus();
+  await page.keyboard.press("Enter");
+  await waitOr(page, () => document.querySelectorAll(".wv-homecol [data-circle-stub]").length === 20, null, 10_000);
+  const f1 = await focusedNow(page);
+  assert.equal(f1.key, "stub-70011", `focus on the first conversation the page added: ${JSON.stringify(f1)}`);
+  assert.ok(OFFICE.roomReads.includes("70010"), `the World page asked the next page by the served cursor: ${JSON.stringify(OFFICE.roomReads)}`);
+  await shot(page, "8-desktop-after-show-more");
+  // the pointer: the same control, pressed until the room is all listed
+  await press(page, '.wv-homecol [data-key="room-next"]');
+  await waitOr(page, () => document.querySelectorAll(".wv-homecol [data-circle-stub]").length === 30, null, 10_000);
+  await press(page, '.wv-homecol [data-key="room-next"]');
+  await waitOr(page, () => document.querySelectorAll(".wv-homecol [data-circle-stub]").length === 40 && !document.querySelector(".wv-homecol [data-room-pager]"), null, 15_000);
+  const ids = await listed(page);
+  assert.deepEqual(ids, Array.from({ length: 40 }, (_, n) => String(70001 + n)), "all forty, in the order they started, none twice");
+  const f2 = await focusedNow(page);
+  assert.equal(f2.key, "stub-70031", `focus on the first conversation the last page added: ${JSON.stringify(f2)}`);
+  assert.deepEqual(OFFICE.roomReads.filter((a) => a !== null), ["70010", "70020", "70030"], "every later page by its served cursor, once");
+  assert.deepEqual(page.__errors, [], "no page error");
+  await page.close();
+});
+
+test("9. #5395 phone (390 px, touch): 'More conversations in this room', tapped, adds the next page named and puts focus on its first conversation, never a text field", async (t) => {
+  if (!chromium) return t.skip(skipReason);
+  OFFICE.full = true; OFFICE.roomReads = [];
+  t.after(() => { OFFICE.full = false; });
+  const page = await openViewer({ device: PHONE, actAs: null });
+  await openConversation(page, { phone: true });
+  await press(page, '.wv-homecol [data-key="room-next"]', { phone: true });
+  await waitOr(page, () => document.querySelectorAll(".wv-homecol [data-circle-stub]").length === 20, null, 10_000);
+  const f = await focusedNow(page);
+  assert.equal(f.key, "stub-70011", `focus on the first new conversation: ${JSON.stringify(f)}`);
+  assert.equal(f.field, false, "never a text field, so a phone's keyboard does not rise over the column");
+  const box = await page.locator('.wv-homecol [data-key="stub-70011"]').boundingBox();
+  assert.ok(box && box.y < 844 && box.y + box.height > 0, `and it is on screen: ${JSON.stringify(box)}`);
+  for (const key of ["room-next"]) {
+    const b = await page.locator(`.wv-homecol [data-key="${key}"]`).boundingBox();
+    assert.ok(b && b.height >= 24 && b.width >= 24 && b.x >= 0 && b.x + b.width <= 390.5, `${key} is a whole, ≥ 24 px target at 390 px: ${JSON.stringify(b)}`);
+  }
+  await shot(page, "9-phone-after-show-more");
+  assert.deepEqual(page.__errors, [], "no page error");
+  await page.close();
+});

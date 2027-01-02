@@ -482,8 +482,9 @@ parent_spark: pica/the-lamp-song
   room's bounds as a list of one), never the room's display point. A one-speaker
   room's bounds may keep a zero side (a point or a line) and are kept so, with no
   padding; such a spark is placed by where its points lie. With no `rooms`, or an
-  empty list, its `extent` is the locked circle, twice `the-town/spark-radius` (60 m),
-  about the maker's `at`. An unknown room is not "no room".
+  empty list, its `extent` is the maker's, about the maker's `at`: each side a finite
+  number from 1 up to twice `the-town/spark-radius` (60 m), so from 1 × 1 to 120 × 120
+  (POS-1743). An unknown room is not "no room".
 - **`present`:** the households with a public act at the place in its window (CORE-70
   call 4), as the Office spells a household.
 - **The circle:** `circle` (a say's act number) needs `circle_path` (its ancestry,

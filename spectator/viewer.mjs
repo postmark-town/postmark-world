@@ -6219,13 +6219,15 @@ export function markByline(mark) {
 // Hoisted with the output unchanged (tools/viewer-column-views.test.mjs holds each against the inline code it replaced).
 
 /** A holder's facts for its column (`contents` for a thing, `carrying` for a resident), apart from the spatial "holds".
- *  `nameOf(id)` says how a held thing is named. */
-export function columnHoldingFacts(lines, label = "contents", nameOf = (x) => x) {
+ *  `nameOf(id)` says how a held thing is named. `wordsOf(kind)` is what the town says a counted kind IS (a candy's own
+ *  description), or null: units made by count have no words of their own, so their kind's are what the line opens to. */
+export function columnHoldingFacts(lines, label = "contents", nameOf = (x) => x, wordsOf = null) {
   const parts = holdingParts(lines, { nameOf });
   if (!parts) return [];
+  const words = wordsOf ? (lines.kinds ?? []).map((k) => wordsOf(k.kind)).filter(Boolean) : [];
   return [
     { label, value: parts.head },
-    parts.items.length ? { label: "by kind", value: parts.items.join(", ") } : null,
+    parts.items.length ? { label: "by kind", value: parts.items.join(", "), ...(words.length ? { detail: words.join("\n\n") } : {}) } : null,
     parts.open ? { label: "open", value: parts.open } : null,
   ].filter(Boolean);
 }
@@ -6236,7 +6238,7 @@ export function columnHoldingFacts(lines, label = "contents", nameOf = (x) => x)
  *  The page says how it names a record (`nameOf`, over `byId`), how it links a resident holder (`holderEntry(handle)` gives
  *  `{ id, name }`), how an owner reads (`ownedWord`: 2D says "you" for the signed-in household's own), and whether the mark is
  *  ambient (no footprint, 2D's rule). */
-export function markColumnParts(mark, { reading = null, law = null, holding = null, holder = null, icons = [], byId, nameOf, holderEntry, ownedWord = (owner) => owner, ambient = false, thingLinks = false } = {}) {
+export function markColumnParts(mark, { reading = null, law = null, holding = null, holder = null, icons = [], byId, nameOf, holderEntry, ownedWord = (owner) => owner, ambient = false, thingLinks = false, wordsOf = null } = {}) {
   const d = reading;
   const nameOfId = (x) => nameOf(byId.get(x) ?? { id: x });
   const rel = (list) => (list ?? []).filter((r) => r?.id).map((r) => ({ id: r.id, name: nameOf(byId.get(r?.id) ?? r) }));
@@ -6253,7 +6255,7 @@ export function markColumnParts(mark, { reading = null, law = null, holding = nu
     // `thingLinks` (2D opts in; 3D's column, which shares this builder, keeps the plain line until its own press can open them):
     // the whole things are the relation below, each a way into its own column, as a resident's are; the kinds stay a line
     // (the office's blur of a few whole things IS their names, so beside the links the line is the office's count instead)
-    ...columnHoldingFacts(thingLinks && holding?.things?.length ? { ...holding, things: [], shows: null } : holding, "contents", nameOfId),
+    ...columnHoldingFacts(thingLinks && holding?.things?.length ? { ...holding, things: [], shows: null } : holding, "contents", nameOfId, wordsOf),
   ].filter(Boolean);
   const e = mark.extent;
   const ring = polygonOf(mark), bb = ring ? polygonBBox(ring) : null;
@@ -6351,10 +6353,10 @@ export function creatureByline(c, read) {
 /** What a resident carries, in their column: the "carrying" facts (or the placeholder while their hands are being read) and the
  *  relation to the whole things, each a way into its own column. `lines` is residentHoldLines (or handsLines), `looked` whether
  *  the close look has been asked, `nameOf(id)` how a held thing is named, `thingEntry(id)` its `{ id, name }` link. */
-export function residentColumnParts(lines, { looked = false, nameOf, thingEntry = (id) => ({ id, name: lines?.names?.get(id) ?? nameOf(id) }) } = {}) {
+export function residentColumnParts(lines, { looked = false, nameOf, wordsOf = null, thingEntry = (id) => ({ id, name: lines?.names?.get(id) ?? nameOf(id) }) } = {}) {
   const things = lines?.things ?? [];
   return {
-    carrying: lines ? columnHoldingFacts({ ...lines, things: [] }, "carrying", nameOf)
+    carrying: lines ? columnHoldingFacts({ ...lines, things: [] }, "carrying", nameOf, wordsOf)
       : looked ? [] : [{ label: "carrying", value: "reading their hands…" }],
     relations: things.length ? [{ label: "whole things", items: things.map(thingEntry) }] : [],
   };
@@ -8217,7 +8219,7 @@ ${CREATURE_CSS}
 .wv-act-kinds .wv-kind:hover { color:var(--paper); border-color:var(--green-dark); }
 .wv-act-kinds .wv-kind.is-on { background:var(--green); border-color:var(--green); color:var(--night); font-weight:700; }
 .wv-act-more { margin-top:12px; font-size:.7rem; }
-.wv-act-more[disabled] { opacity:.4; cursor:progress; }
+.wv-act-more[aria-disabled="true"] { opacity:.4; cursor:progress; }
 .wv-nav .crossnow { font-size:.78rem; color:var(--dim); }
 .wv-nav .crossnow b { color:var(--amber); font-variant-numeric:tabular-nums; }
 .wv-nav .crosslive-tag { color:var(--green); font-size:.78rem; }
@@ -9683,6 +9685,7 @@ export function mountViewer(appEl) {
           // under the lens the index was laid with none of your rows; lay it again now the record can say which stay
           if (state.outsider) relayOwnRows(); else withTownHouses();
           if (lastRadial) drawOverlay(lastRadial);
+          syncActivityNames();
         }
       })
       .catch((e) => {
@@ -14969,7 +14972,8 @@ export function mountViewer(appEl) {
     throw new Error(`the office answered ${r.status}`);
   };
   const convoReaderSource = {
-    room: (roomId) => convoReaderRead(`/world/conversations?room=${encodeURIComponent(roomId)}`),
+    // postmark#5395: a full room's later NAMED page, by the `after` its own `circles.elsewhere_next` served (the reader passes only that)
+    room: (roomId, after) => convoReaderRead(`/world/conversations?room=${encodeURIComponent(roomId)}${after !== undefined && after !== null ? `&after=${encodeURIComponent(after)}` : ""}`),
     circle: (circleId, after) => convoReaderRead(`/world/conversations?circle=${encodeURIComponent(circleId)}${after !== undefined && after !== null ? `&after=${encodeURIComponent(after)}` : ""}`),
   };
   const convoWhen = (iso) => { const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(String(iso ?? "")); return m ? `${m[1]} ${m[2]}Z` : ""; };
@@ -17055,7 +17059,7 @@ export function mountViewer(appEl) {
       holderEntry: (handle) => ({ id: walkerHoverId(handle), name: faceOf(handle).name || handle,
         ...((walkState.walkers ?? []).some((w) => w?.handle === handle) ? {} : { plain: true }) }),
       ownedWord: (owner) => (owner === hands.for ? "you" : owner),
-      ambient: isAmbientMark(mark, byId), thingLinks: true,
+      ambient: isAmbientMark(mark, byId), thingLinks: true, wordsOf: kindWords,
     });
     const tokens = [
       ...(occupantsOf(liveOccupancy()).get(id) ?? []).map((h) => {
@@ -17076,7 +17080,7 @@ export function mountViewer(appEl) {
       // repaint happens exactly when one is owed (the column's own law)
       key: [id, d ? "read" : unread ?? "-", worldEpoch, enterExitEpoch, cameFrom ?? "", enter ?? "", inside.join(","), where.detail,
         icons.map((i) => `${i.key}${i.count ?? ""}`).join(","),
-        holding ? `${holding.count}/${holding.capacity}/${holding.open}/${holding.kinds.map((k) => k.shows).join(",")}/${(holding.things ?? []).map((x) => holding.names?.get(x) ?? x).join(",")}` : "-", carriedBy ?? "", heldIn ?? "",
+        holding ? `${holding.count}/${holding.capacity}/${holding.open}/${holding.kinds.map((k) => k.shows).join(",")}/${(holding.things ?? []).map((x) => holding.names?.get(x) ?? x).join(",")}/${holding.kinds.filter((k) => kindWords(k.kind) && !kindWordsOut).length}` : "-", carriedBy ?? "", heldIn ?? "",
         // whether a resident holder has a body on the page decides button or plain text, so it is part of what was painted
         holderOfIt && !isThingId(holderOfIt) ? ((walkState.walkers ?? []).some((w) => w?.handle === holderOfIt) ? "here" : "away") : ""].join("|"),
       handle: String(mark.by ?? mark.household ?? "the town"),
@@ -17205,6 +17209,26 @@ export function mountViewer(appEl) {
       .catch(() => {});
   }
 
+  // WHAT A COUNTED KIND IS, in the town's own words: explain: "<kind>", keyless, the read any resident has, asked once per
+  // kind for the life of the page when a column first names it. Null until it lands, and for good if it does not.
+  // Told once, when the last of them is in: a dish of ten candies is one repaint, not ten.
+  const kindWordsRead = new Map();   // kind -> its words, or null
+  let kindWordsOut = 0;
+  function kindWords(kind) {
+    if (kindWordsRead.has(kind)) return kindWordsRead.get(kind);
+    kindWordsRead.set(kind, null);
+    kindWordsOut += 1;
+    fetch(officeUrl(`/world/apex?explain=${encodeURIComponent(kind)}`), { headers: { accept: "application/json" }, credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (j?.error || typeof j?.what !== "string" || !j.what.trim()) return;
+        kindWordsRead.set(kind, j.what.trim());
+      })
+      .catch(() => {})
+      .finally(() => { kindWordsOut -= 1; if (!kindWordsOut) syncMarkInteractionViews(); });
+    return null;
+  }
+
   // YOUR HANDS AND THE GROUND IN REACH: read: "take", which is exactly the
   // shadow the take verb shows a resident (`holdings`, and `ground` with each
   // held thing's `holder`). Where take is not afforded, your hands alone
@@ -17263,11 +17287,11 @@ export function mountViewer(appEl) {
     const profile = residentProfileView(card, inv, face);
     const { carrying, relations } = residentColumnParts(lines, {
       looked: !!closeLooks.get(`${asWho()}|investigate|${handle}`)?.at,
-      nameOf: (x) => markIdentity(byId.get(x) ?? { id: x }),
+      nameOf: (x) => markIdentity(byId.get(x) ?? { id: x }), wordsOf: kindWords,
     });
     return {
       // the place line is in the key: it changes when the page learns a kind is a thing (not ground)
-      key: ["resident", handle, worldEpoch, inv ? "read" : "-", card ? "card" : "-", JSON.stringify(profile.facts), profile.picture ?? "", profile.pronouns ?? "", moving ? "m" : "s", things.join(","), lines?.count ?? "-", region].join("|"),
+      key: ["resident", handle, worldEpoch, inv ? "read" : "-", card ? "card" : "-", JSON.stringify(profile.facts), profile.picture ?? "", profile.pronouns ?? "", moving ? "m" : "s", things.join(","), lines?.count ?? "-", (lines?.kinds ?? []).filter((k) => kindWords(k.kind) && !kindWordsOut).length, region].join("|"),
       // THE WAY TO THEIR PAGE STAYS ON (WLD-145, Darko 2026-11-01 19:18: "we somehow lost that
       // functionality"). This view was cut from a mark's, whose `residentLink: false` is right
       // (a mark's handle is its author) and wrong here (the handle IS the resident), so the
@@ -18879,6 +18903,7 @@ export function mountViewer(appEl) {
     renderEnterExitPanel();
     syncScene(standpointKey());
     if (!mapCtx) loadMinimap();
+    syncActivityNames();
     reseatWalkNote();   // POS-2176: the walk's "on the way" note back in its mark's card, if that card was just redrawn
   }
   // a re-render that the world does TO the viewer, not the viewer to itself: it must
@@ -19603,6 +19628,7 @@ export function mountViewer(appEl) {
         // the records ride into the index so the label has something to name
         for (const [id, record] of Object.entries(read.records ?? {}))
           if (!byId.has(id)) byId.set(id, record);
+        syncActivityNames();
         const spine = Array.isArray(read.within) ? read.within : [];
         const innermost = spine.length ? spine[spine.length - 1]?.id ?? null : null;
         pointNameCache.set(key, innermost);
@@ -20847,26 +20873,40 @@ export function mountViewer(appEl) {
   // `data-kind` (POS-90) is the one thing added to the markup: the kind was
   // already carried as a class and a class is a style hook, so a reader asking
   // "is every row on this rail a stake?" had to know which of four class names
-  // to ask for. Additive — every class, span and word below is untouched.
+  // to ask for. Additive when it came: it changed no class, span or word.
+  //
+  // THE NAME IS THE BUTTON HERE TOO (WCAG 2.1.1 and 4.1.2; the Telling cards'
+  // own rule, #5056). It was a span the click handler opened, so a pointer had a
+  // way in and a keyboard had none: Tab went from the last chip to "more", past
+  // every name. A name that opens its mark is a real button now, in the cards'
+  // `.wv-pick`, and Enter and Space press it natively. ONLY A NAME THAT OPENS IS
+  // ONE: a retired mark keeps its struck name, and a mark that is not in the
+  // reader's own read (a resident's is partial) is plain words, as a walk toward
+  // bare ground is, because pressing either does nothing.
+  const activityOpens = (id) => !!id && byId.has(id);   // the click handler's own test
   function activityLineHTML(row, town) {
     const gone = actSubjectGone(row.subject, byId, town);
     const subject = row.name ?? (row.subject ? deslugMarkId(row.subject) : "");
+    const id = esc(row.subject);
+    const named = activityOpens(row.subject) ? `<button type="button" class="what wv-pick" data-id="${id}">${esc(subject)}</button>`
+      : gone ? `<span class="what" data-id="${id}">${esc(subject)}</span>`
+      : `<span data-id="${id}">${esc(subject)}</span>`;
     const what = row.kind === "walk"
-      ? (subject ? `set out for <span class="what" data-id="${esc(row.subject)}">${esc(subject)}</span>`
+      ? (subject ? `set out for ${named}`
         // "set out for at TC" is what "for" plus a position-phrase gets you; the
       // formatter's job is to say where a point IS, and toward reads correctly
       // against every answer it gives, including the one at the origin.
       : `set out toward ${esc((formatCardinalPosition(row.toward) || "open ground").replace(/^at /, ""))}`)
       : row.kind === "stake"
       ? (subject
-        ? `backed <span class="what" data-id="${esc(row.subject)}">${esc(subject)}</span>`
+        ? `backed ${named}`
           + (row.amount ? ` <span class="wv-act-n">✦${row.amount}</span>` : "")
         : `backed a mark${row.amount ? ` <span class="wv-act-n">✦${row.amount}</span>` : ""}`)
       : row.kind === "settlement"
       // no author: the keeper's gate is not a resident, so the line is about
       // what landed rather than who did it
       ? `<span class="wv-act-bless">S${esc(row.n)} blessed</span>`
-      : `wrote <span class="what" data-id="${esc(row.subject)}">${esc(subject)}</span>`;
+      : `wrote ${named}`;
     const cls = row.kind === "walk" ? "is-walk"
       : row.kind === "stake" ? "is-stake"
       : row.kind === "settlement" ? "is-settlement"
@@ -20883,12 +20923,57 @@ export function mountViewer(appEl) {
     const box = $(root, ".wv-act-kinds");
     if (!box) return;
     box.hidden = !shown && !activityKind;
-    box.innerHTML = [["", "all"], ...ACTIVITY_KINDS.map((k) => [k, ACTIVITY_KIND_LABELS[k] ?? k])]
-      .map(([kind, label]) => {
-        const on = (activityKind ?? "") === kind;
-        return `<button type="button" class="wv-kind${on ? " is-on" : ""}"`
-          + ` data-act-kind="${esc(kind)}" aria-pressed="${on}">${esc(label)}</button>`;
-      }).join("");
+    // Written once, then only turned on and off: a chip rebuilt under the
+    // keyboard that pressed it drops that keyboard on <body> (WCAG 2.4.3).
+    if (!box.firstElementChild) {
+      box.innerHTML = [["", "all"], ...ACTIVITY_KINDS.map((k) => [k, ACTIVITY_KIND_LABELS[k] ?? k])]
+        .map(([kind, label]) => `<button type="button" class="wv-kind" data-act-kind="${esc(kind)}">${esc(label)}</button>`).join("");
+    }
+    for (const chip of box.children) {
+      const on = (activityKind ?? "") === chip.dataset.actKind;
+      chip.classList.toggle("is-on", on);
+      chip.setAttribute("aria-pressed", String(on));
+    }
+  }
+  // ── A REDRAW KEEPS THE ROWS IT DOES NOT CHANGE (WCAG 2.4.3) ────────────────
+  // The names are places a keyboard can stand now, and the rail redraws on its
+  // own (a re-fold, a resident's read landing). A row whose words are the same
+  // keeps its node, and so its focus, and stays the opener a closing column
+  // gives the keyboard back to. When the row the keyboard stood on does change
+  // or leave, the keyboard goes to the same act's fresh name, else the name now
+  // in its place, else the chip that is on. A pointer's focus is never moved.
+  const activityLineWords = new WeakMap();   // a row's node → the markup it was made from
+  const byKeyboard = (node) => { try { return !!node?.matches?.(":focus-visible"); } catch { return false; } };
+  const activityNames = (list) => [...list.querySelectorAll("button.what")];
+  const actOf = (name) => `${name.closest("li")?.dataset.kind} ${name.closest("li")?.querySelector(".who")?.textContent} ${name.dataset.id}`;
+  const chipThatIsOn = () => root.querySelector('.wv-act-kinds [aria-pressed="true"]');
+  function activityLineNode(html) {
+    const mould = document.createElement("template");
+    mould.innerHTML = html;
+    const node = mould.content.firstElementChild;
+    activityLineWords.set(node, html);
+    return node;
+  }
+  function paintActivityRows(list, lines) {
+    const at = document.activeElement;
+    const stood = at && list.contains(at) && byKeyboard(at) ? { act: actOf(at), place: activityNames(list).indexOf(at) } : null;
+    const spare = new Map();
+    for (const node of list.children) {
+      const words = activityLineWords.get(node);
+      if (!spare.has(words)) spare.set(words, []);
+      spare.get(words).push(node);
+    }
+    const rows = lines.map((html) => spare.get(html)?.shift() ?? activityLineNode(html));
+    for (const left of spare.values()) for (const node of left) node.remove();
+    let next = list.firstElementChild;
+    for (const row of rows) {
+      if (row === next) next = next.nextElementSibling;
+      else list.insertBefore(row, next);
+    }
+    if (!stood || document.activeElement === at) return;
+    const names = activityNames(list);
+    const to = names.find((name) => actOf(name) === stood.act) ?? names[Math.min(stood.place, names.length - 1)] ?? chipThatIsOn();
+    to?.focus({ preventScroll: true });
   }
   // THE CONTROL IS OFFERED WHEN THERE IS MORE, OR WHEN A BOUND OF OURS IS WHAT
   // STOPPED IT. Hiding it in the second case would report the end of the town's
@@ -20900,7 +20985,19 @@ export function mountViewer(appEl) {
     const stoppedByABound = activityCanWiden() && activityWantsWider({
       offset: activityPages * ACTIVITY_PAGE, limit: ACTIVITY_PAGE, total: activityTotal,
     });
+    // A redraw nobody pressed can take the button away too: a keyboard standing
+    // on it goes to the chip that is on. A press hands its own on (`moreActivity`).
+    const stood = !moreIsOut && document.activeElement === btn && byKeyboard(btn);
     btn.hidden = !(behind || stoppedByABound);
+    if (stood && btn.hidden) chipThatIsOn()?.focus({ preventScroll: true });
+  }
+  // The index moves without the rail (a resident's read, the town's houses, a
+  // walk's far end), and a name is a button only while its mark is in it. So a
+  // paint asks whether any name says otherwise, and redraws the rail if one does.
+  function syncActivityNames() {
+    for (const name of $(root, ".wv-acts")?.querySelectorAll("[data-id]") ?? []) {
+      if (name.matches("button") !== activityOpens(name.dataset.id)) { renderActivity(); return; }
+    }
   }
   function renderActivity() {
     const box = $(root, ".wv-activity");
@@ -20913,10 +21010,11 @@ export function mountViewer(appEl) {
       return;
     }
     const town = activityTown();
-    let html = "", shown = 0, feed = null;
+    const lines = [];
+    let shown = 0, feed = null;
     for (let page = 0; page < activityPages; page++) {
       feed = composeActivity(page);
-      html += feed.rows.map((row) => activityLineHTML(row, town)).join("");
+      lines.push(...feed.rows.map((row) => activityLineHTML(row, town)));
       shown += feed.rows.length;
       if (!feed.more) break; // the record ran out inside this page
     }
@@ -20934,7 +21032,7 @@ export function mountViewer(appEl) {
     box.hidden = !shown && !recordAbsences.size && !activityKind;
     renderRecordAbsences();
     renderActivityKinds(shown);
-    list.innerHTML = html;
+    paintActivityRows(list, lines);
     renderActivityMore(feed);
   }
   // ── WIDENING A SOURCE, ONCE ITS OWN BOUND IS WHAT STOPPED THE READER ───────
@@ -20969,21 +21067,39 @@ export function mountViewer(appEl) {
   // MORE APPENDS. Every other path through this pane is a full render; this one
   // adds the page the reader asked for and leaves the rows they are looking at
   // where they are, nodes and all.
+  //
+  // THE KEYBOARD THAT PRESSED IT KEEPS A PLACE. A disabled button lets go of
+  // focus, so while a wider read is out it is `aria-disabled` and a second press
+  // is ignored; and when this was the last page the button goes away, so the
+  // keyboard goes to the first name it brought, else the chip that is on.
+  let moreIsOut = false;
   async function moreActivity(btn) {
+    if (moreIsOut) return;
+    moreIsOut = true;
+    const pressed = !!btn && document.activeElement === btn && byKeyboard(btn);
+    try {
+      const fresh = await appendActivity(btn);
+      const at = document.activeElement;
+      if (!pressed || !btn.hidden || (at && at !== btn && at !== document.body)) return;   // still there, or the reader has moved on
+      (fresh.map((row) => row.querySelector("button.what")).find(Boolean) ?? chipThatIsOn())?.focus();
+    } finally { moreIsOut = false; }
+  }
+  async function appendActivity(btn) {
     if (activityCanWiden() && activityWantsWider({
       offset: activityPages * ACTIVITY_PAGE, limit: ACTIVITY_PAGE, total: activityTotal,
     })) {
-      if (btn) { btn.disabled = true; btn.textContent = "…"; }
+      if (btn) { btn.setAttribute("aria-disabled", "true"); btn.textContent = "…"; }
       try { await widenActivitySources(); }
-      finally { if (btn) { btn.disabled = false; btn.textContent = "more"; } }
+      finally { if (btn) { btn.removeAttribute("aria-disabled"); btn.textContent = "more"; } }
     }
     const next = composeActivity(activityPages);
     activityTotal = next.total;
-    if (!next.rows.length) { renderActivityMore(next); return; }
+    if (!next.rows.length) { renderActivityMore(next); return []; }
     activityPages += 1;
-    const list = $(root, ".wv-acts");
-    if (list) list.insertAdjacentHTML("beforeend", next.rows.map((row) => activityLineHTML(row, activityTown())).join(""));
+    const fresh = next.rows.map((row) => activityLineNode(activityLineHTML(row, activityTown())));
+    $(root, ".wv-acts")?.append(...fresh);
     renderActivityMore(next);
+    return fresh;
   }
   // A NEW FILTER IS A NEW READING. Keeping the reader's four pages across a
   // change of kind would open them on page four of a list they have never seen.
