@@ -419,6 +419,8 @@ async function openSpectator() {
   // the first draw and each draws again, so a count snapshotted before them reads
   // their writes as the test's. Every read answered and drawn, not a sleep.
   await readsSettled(page);
+  // …and so has the look, which is taken in pieces after the map stands and draws once more when it lands (POS-2116)
+  await page.waitForFunction(() => !window.__pmViewer.looksTaken().now, null, { timeout: 60_000 });
   return { page, errors, answer };
 }
 // the layer as it stands: how many writes so far, its nodes (held by reference
